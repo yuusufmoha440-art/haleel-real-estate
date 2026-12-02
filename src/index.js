@@ -207,25 +207,39 @@ async function signup(request, env) {
   }
 
   if (password.length < 8) {
-    return json(
-      {
-        success: false,
-        message:
-          "Password must contain at least 8 characters."
-      },
-      400
-    );
-  }
+  return json(
+    {
+      success: false,
+      message: "Password must contain at least 8 characters."
+    },
+    400
+  );
+}
 
-  if (password.length > 128) {
-    return json(
-      {
-        success: false,
-        message: "Password is too long."
-      },
-      400
-    );
-  }
+if (password.length > 128) {
+  return json(
+    {
+      success: false,
+      message: "Password is too long."
+    },
+    400
+  );
+}
+
+// Strong password validation
+const strongPassword =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+=\[\]{};:'",.<>/?\\|`~]).{8,128}$/;
+
+if (!strongPassword.test(password)) {
+  return json(
+    {
+      success: false,
+      message:
+        "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character."
+    },
+    400
+  );
+}
 
   // ----------------------------------------------------------
   // OPTIONAL PROFILE PICTURE FROM CREATE ACCOUNT
