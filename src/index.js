@@ -1853,11 +1853,6 @@ async function deleteProfilePicture(
 // LOGIN RATE LIMIT HELPERS
 // ============================================================
 
-
-// ============================================================
-// BUILD SESSION
-// ============================================================
-
 async function buildSession(accountId) {
   const tokenBytes = new Uint8Array(32);
 
