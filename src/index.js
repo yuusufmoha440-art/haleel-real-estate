@@ -1850,63 +1850,68 @@ async function deleteProfilePicture(
 }
 
 // ============================================================
+// LOGIN RATE LIMIT HELPERS
+// ============================================================
+
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOGIN_LOCK_MINUTES = 5;
+
+async function getLoginAttempts(env, accountId) {
+  return await env.ACCOUNTS_DB
+    .prepare(
+      "SELECT attempts, locked_until FROM login_attempts WHERE account_id = ? LIMIT 1"
+    )
+    .bind(accountId)
+    .first();
+}
+
+async function recordFailedLogin(env, accountId) {
+  const record = await getLoginAttempts(env, accountId);
+
+  let attempts = 1;
+
+  if (record) {
+    attempts = Number(record.attempts || 0) + 1;
+  }
+
+  let lockedUntil = null;
+
+  if (attempts >= MAX_LOGIN_ATTEMPTS) {
+    lockedUntil = new Date(
+      Date.now() + LOGIN_LOCK_MINUTES * 60 * 1000
+    ).toISOString();
+  }
+
+  await env.ACCOUNTS_DB
+    .prepare(`
+      INSERT OR REPLACE INTO login_attempts
+      (account_id, attempts, locked_until, last_attempt)
+      VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+    `)
+    .bind(accountId, attempts, lockedUntil)
+    .run();
+
+  return {
+    attempts,
+    lockedUntil
+  };
+}
+
+async function clearLoginAttempts(env, accountId) {
+  await env.ACCOUNTS_DB
+    .prepare(
+      "DELETE FROM login_attempts WHERE account_id = ?"
+    )
+    .bind(accountId)
+    .run();
+}
+
+// ============================================================
 // BUILD SESSION
 // ============================================================
 
-async function buildSession(
-  accountId
-) {
-  const tokenBytes =
-    new Uint8Array(32);
-
-  crypto.getRandomValues(
-    tokenBytes
-  );
-
-  const token =
-    bytesToBase64Url(
-      tokenBytes
-    );
-
-  const tokenHash =
-    await sha256(token);
-
-  const expiresAt =
-    new Date(
-      Date.now() +
-        SESSION_DAYS *
-          24 *
-          60 *
-          60 *
-          1000
-    ).toISOString();
-
-  const cookie =
-    "haleel_session=" +
-    token +
-    "; " +
-    "HttpOnly; " +
-    "Secure; " +
-    "SameSite=Lax; " +
-    "Path=/; " +
-    "Max-Age=" +
-    SESSION_DAYS *
-      24 *
-      60 *
-      60;
-
-  return {
-    accountId:
-      accountId,
-    token:
-      token,
-    tokenHash:
-      tokenHash,
-    expiresAt:
-      expiresAt,
-    cookie:
-      cookie
-  };
+async function buildSession(accountId) {
+    ...
 }
 
 // ============================================================
