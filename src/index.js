@@ -865,7 +865,21 @@ if (!passwordCorrect) {
     Number(user.account_id)
   );
 
+  await logAudit(
+    env,
+    Number(user.account_id),
+    "LOGIN_FAILED",
+    "Incorrect password"
+  );
+
   if (result.lockedUntil) {
+    await logAudit(
+      env,
+      Number(user.account_id),
+      "ACCOUNT_LOCKED",
+      "Account locked after too many failed login attempts"
+    );
+
     return json(
       {
         success: false,
