@@ -859,9 +859,25 @@ if (
     return invalidLogin();
   }
 
-  if (!passwordCorrect) {
-    return invalidLogin();
+if (!passwordCorrect) {
+  const result = await recordFailedLogin(
+    env,
+    Number(user.account_id)
+  );
+
+  if (result.lockedUntil) {
+    return json(
+      {
+        success: false,
+        message:
+          "Too many failed login attempts. Your account has been locked for 5 minutes."
+      },
+      429
+    );
   }
+
+  return invalidLogin();
+}
 
   let session;
 
