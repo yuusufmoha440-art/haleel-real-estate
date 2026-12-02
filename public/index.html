@@ -2620,62 +2620,105 @@ body.dark .ejaar-listing-body h3{color:#f1f5f9}
 }
 </style>
 <style id="sahmiye-tv-css">
-/* ===== SAHMIYE TV ===== */
+/* ===== SAHMIYE TV v2 ===== */
+.stv-scope,.stv-toast{--stv-card:#fff;--stv-text:#081b2e;--stv-muted:#718096;--stv-line:rgba(13,61,98,.10);--stv-soft:#EAF5FF;--stv-soft-text:#33506b}
+body.dark .stv-scope,body.dark .stv-toast{--stv-card:#131c26;--stv-text:#f1f5f9;--stv-muted:#91a0b1;--stv-line:rgba(255,255,255,.09);--stv-soft:#10202f;--stv-soft-text:#b8c7d6}
 .sahmiye-bg{background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.18),transparent 40%),linear-gradient(135deg,#081b2e 0%,#00539a 55%,#20a2ff 100%);display:flex;align-items:flex-start;justify-content:flex-end;padding:22px;font-size:68px;line-height:1}
-.stv-hero{border-radius:24px;padding:38px;color:#fff;margin-bottom:22px;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.16),transparent 40%),linear-gradient(120deg,#081b2e,#00539a 60%,#0b8bea);box-shadow:0 20px 55px rgba(0,54,100,.2)}
-.stv-hero h1{font-size:clamp(30px,4.5vw,46px);margin-bottom:10px}
-.stv-hero p{color:rgba(255,255,255,.86);line-height:1.7;max-width:680px}
+.stv-hero{border-radius:26px;padding:40px;color:#fff;margin:16px 0 24px;position:relative;overflow:hidden;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.18),transparent 42%),linear-gradient(120deg,#081b2e,#00539a 60%,#0b8bea);box-shadow:0 22px 60px rgba(0,54,100,.22)}
+.stv-hero::after{content:"📺";position:absolute;right:28px;bottom:-14px;font-size:120px;opacity:.12}
+.stv-hero h1{font-size:clamp(30px,4.5vw,48px);margin-bottom:10px}
+.stv-hero p{color:rgba(255,255,255,.86);line-height:1.7;max-width:640px}
 .stv-period-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
-.stv-now{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-weight:800;font-size:14px}
+.stv-now{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-weight:800;font-size:14px;backdrop-filter:blur(8px)}
 .stv-dot{width:9px;height:9px;border-radius:50%;background:#20B26B;box-shadow:0 0 0 4px rgba(32,178,107,.3);animation:stvPulse 1.6s infinite}
 @keyframes stvPulse{50%{box-shadow:0 0 0 8px rgba(32,178,107,0)}}
 .stv-clock{font-weight:700;font-size:14px;opacity:.9}
-.stv-albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.stv-album{background:#fff;border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:0 10px 35px rgba(9,44,73,.06);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
-.stv-album:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,74,130,.15)}
-.stv-album-icon{width:58px;height:58px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:14px;color:#fff}
-.stv-album h3{font-size:21px;color:#081b2e;margin-bottom:6px}
-.stv-album p{color:#718096;font-size:14px;line-height:1.6;margin-bottom:12px;flex:1}
-.stv-count{font-size:12px;font-weight:800;color:#006CC2;margin-bottom:14px}
-.stv-btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#006CC2,#0b8bea);box-shadow:0 10px 22px rgba(0,108,194,.22);transition:transform .25s}
-.stv-btn:hover{transform:translateY(-2px)}
-.stv-btn.green{background:#159957;box-shadow:none}
-.stv-btn.ghost{background:#fff;color:#006CC2;border:1px solid rgba(0,108,194,.25);box-shadow:none}
-.stv-chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 20px}
-.stv-chip{border:1px solid rgba(0,108,194,.2);background:#fff;color:#33506b;padding:11px 16px;border-radius:14px;font-weight:700;text-align:left;line-height:1.3}
-.stv-chip small{display:block;font-weight:600;color:#718096;font-size:11px}
-.stv-chip.active{background:linear-gradient(135deg,#006CC2,#0b8bea);color:#fff;border-color:transparent}
-.stv-chip.active small{color:rgba(255,255,255,.85)}
+.stv-continue{display:none;align-items:center;gap:14px;flex-wrap:wrap;background:var(--stv-card);border:1px solid var(--stv-line);border-radius:20px;padding:16px 18px;margin-bottom:22px;box-shadow:0 10px 30px rgba(9,44,73,.06)}
+.stv-continue.show{display:flex}
+.stv-continue .ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;background:linear-gradient(135deg,#006CC2,#0b8bea)}
+.stv-continue .txt{flex:1;min-width:160px}
+.stv-continue small{display:block;color:var(--stv-muted);font-size:12px}
+.stv-continue strong{color:var(--stv-text);font-size:16px}
+.stv-albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.stv-album{position:relative;overflow:hidden;background:var(--stv-card);border:1px solid var(--stv-line);border-radius:24px;padding:24px;box-shadow:0 10px 35px rgba(9,44,73,.06);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.stv-album::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.stv-album:hover{transform:translateY(-7px);box-shadow:0 24px 55px rgba(0,74,130,.16)}
+.stv-album-icon{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:29px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 12px 24px rgba(0,0,0,.14)}
+.stv-album h3{font-size:22px;color:var(--stv-text);margin-bottom:6px}
+.stv-album p{color:var(--stv-muted);font-size:14px;line-height:1.6;margin-bottom:12px}
+.stv-album .mini{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;flex:1;align-content:flex-start}
+.stv-album .mini span{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--stv-soft);color:var(--stv-soft-text)}
+.stv-count{font-size:12px;font-weight:800;color:var(--a1);margin-bottom:14px}
+.stv-btn{border:0;border-radius:13px;padding:12px 18px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a1,#006CC2),var(--a2,#0b8bea));box-shadow:0 10px 22px rgba(0,108,194,.22);transition:transform .25s,filter .25s}
+.stv-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.stv-btn.green{background:linear-gradient(135deg,#159957,#20B26B);box-shadow:0 10px 22px rgba(21,153,87,.25)}
+.stv-btn.sm{padding:10px 14px;font-size:13px}
+.stv-ahero{position:relative;overflow:hidden;border-radius:26px;padding:30px 32px;margin:16px 0 20px;color:#fff;display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:radial-gradient(circle at 90% 0,rgba(255,255,255,.2),transparent 45%),linear-gradient(120deg,var(--a1),var(--a2));box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.stv-ahero .big{width:76px;height:76px;border-radius:22px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:38px}
+.stv-ahero h2{font-size:clamp(26px,4vw,38px);color:#fff}
+.stv-ahero p{color:rgba(255,255,255,.9);margin-top:4px}
+.stv-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stv-stats span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.stv-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.stv-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--stv-card);border:1px solid var(--stv-line);border-radius:15px;padding:0 14px}
+.stv-search input{flex:1;border:0;outline:0;background:transparent!important;padding:13px 0;color:var(--stv-text)!important;font-weight:600}
+body.dark .stv-search input{border:0!important}
+.stv-pills{display:flex;gap:8px;flex-wrap:wrap}
+.stv-pill{border:1px solid var(--stv-line);background:var(--stv-card);color:var(--stv-soft-text);padding:10px 14px;border-radius:999px;font-weight:800;font-size:13px;transition:.2s}
+.stv-pill.active{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+.stv-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.stv-chip{border:1px solid var(--stv-line);background:var(--stv-card);color:var(--stv-text);padding:11px 16px;border-radius:15px;font-weight:800;text-align:left;line-height:1.3;transition:.2s}
+.stv-chip small{display:block;font-weight:600;color:var(--stv-muted);font-size:11px}
+.stv-chip.active{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.stv-chip.active small{color:rgba(255,255,255,.88)}
 .stv-live-tag{display:inline-block;margin-left:6px;font-size:10px;background:#20B26B;color:#fff;border-radius:6px;padding:2px 6px}
-.stv-player{display:none;background:#000;border-radius:20px;overflow:hidden;margin-bottom:22px;box-shadow:0 20px 55px rgba(0,0,0,.25)}
-.stv-player.open{display:block}
-.stv-player-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#081b2e;color:#fff}
-.stv-player-head strong{font-size:16px}
-.stv-player-actions{display:flex;gap:8px;flex-wrap:wrap}
-.stv-player-actions a,.stv-player-actions button{font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700;text-decoration:none}
-.stv-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
-.stv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.stv-channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.stv-channel{background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(9,44,73,.055);display:flex;flex-direction:column;gap:8px}
-.stv-channel.playing{border-color:#006CC2;box-shadow:0 0 0 3px rgba(0,108,194,.18)}
+.stv-stage{display:none;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:16px;margin-bottom:24px}
+.stv-stage.open{display:grid}
+.stv-screen{position:relative;background:#000;border-radius:22px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.stv-frame,.stv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stv-shield{position:absolute;inset:0;z-index:2;cursor:pointer}
+.stv-topbar{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);pointer-events:none}
+.stv-topbar strong{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stv-topbar button{pointer-events:auto;border:0;background:rgba(255,255,255,.18);color:#fff;width:34px;height:34px;border-radius:50%;font-weight:900}
+.stv-controls{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 14px 14px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent)}
+.stv-controls button{border:0;background:rgba(255,255,255,.16);color:#fff;min-width:42px;height:42px;border-radius:14px;font-size:17px;backdrop-filter:blur(6px);padding:0 12px;transition:.2s}
+.stv-controls button:hover{background:rgba(255,255,255,.3)}
+.stv-controls button.main{background:#fff;color:#081b2e;min-width:52px;border-radius:50%;height:52px;font-size:20px}
+.stv-loader{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;background:rgba(3,15,28,.72);text-align:center;padding:20px;font-weight:700;pointer-events:none}
+.stv-loader.show{display:flex}
+.stv-spin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:stvSpin 1s linear infinite}
+@keyframes stvSpin{to{transform:rotate(360deg)}}
+.stv-queue{background:var(--stv-card);border:1px solid var(--stv-line);border-radius:22px;padding:14px;max-height:520px;overflow:auto}
+.stv-queue h4{color:var(--stv-text);margin:4px 6px 10px;font-size:15px}
+.stv-qitem{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:9px;border-radius:14px;text-align:left;color:var(--stv-text);font-weight:700;transition:.2s}
+.stv-qitem:hover{background:var(--stv-soft)}
+.stv-qitem.on{background:var(--stv-soft);box-shadow:inset 3px 0 0 var(--a1)}
+.stv-qitem .lg{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;flex-shrink:0;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.stv-qitem small{display:block;color:var(--stv-muted);font-weight:600;font-size:11px}
+.stv-channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.stv-channel{position:relative;background:var(--stv-card);border:1px solid var(--stv-line);border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(9,44,73,.06);display:flex;flex-direction:column;gap:10px;transition:transform .3s,box-shadow .3s;animation:stvIn .45s ease both}
+@keyframes stvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.stv-channel:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(0,74,130,.15)}
+.stv-channel.playing{border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 25%,transparent)}
 .stv-ch-top{display:flex;align-items:center;gap:12px}
-.stv-ch-logo{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff;flex-shrink:0}
-.stv-channel h4{font-size:17px;color:#081b2e;line-height:1.25}
-.stv-badge{display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;margin-top:3px;color:#fff;background:#E5484D}
+.stv-ch-logo{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;color:#fff;flex-shrink:0;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 10px 20px rgba(0,0,0,.14)}
+.stv-channel h4{font-size:17px;color:var(--stv-text);line-height:1.25}
+.stv-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.stv-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;border-radius:7px;padding:3px 8px;color:#fff;background:#E5484D;letter-spacing:.4px}
+.stv-badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:stvPulse 1.2s infinite}
 .stv-badge.vod{background:#006CC2}
-.stv-channel p{color:#718096;font-size:13px;line-height:1.55;flex:1}
-.stv-note{margin-top:22px;padding:16px 18px;border-radius:16px;background:#EAF5FF;color:#33506b;font-size:13px;line-height:1.7;border:1px solid rgba(0,108,194,.15)}
-.stv-empty{padding:30px;text-align:center;color:#718096;background:#fff;border-radius:18px;border:1px dashed rgba(0,108,194,.25)}
-.stv-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#081b2e;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.4s;z-index:9999;max-width:90vw;text-align:center}
+.stv-badge.so{background:#1b7f4b}
+.stv-channel p{color:var(--stv-muted);font-size:13px;line-height:1.55;flex:1}
+.stv-row{display:flex;gap:8px;align-items:center}
+.stv-row .stv-btn{flex:1}
+.stv-fav{border:1px solid var(--stv-line);background:var(--stv-card);color:#b7c2cf;width:42px;height:42px;border-radius:13px;font-size:19px;transition:.2s}
+.stv-fav.on{color:#F5B942;border-color:#F5B942}
+.stv-empty{grid-column:1/-1;padding:34px;text-align:center;color:var(--stv-muted);background:var(--stv-card);border-radius:20px;border:1px dashed rgba(0,108,194,.3)}
+.stv-note{margin-top:24px;padding:16px 18px;border-radius:16px;background:var(--stv-soft);color:var(--stv-soft-text);font-size:13px;line-height:1.7;border:1px solid var(--stv-line)}
+.stv-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#081b2e;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.4s;z-index:9999;max-width:90vw;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3)}
 .stv-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-body.dark .stv-album,body.dark .stv-channel,body.dark .stv-chip,body.dark .stv-empty,body.dark .stv-btn.ghost{background:#131c26;border-color:rgba(255,255,255,.08);color:#e8eef5}
-body.dark .stv-album h3,body.dark .stv-channel h4{color:#f1f5f9}
-body.dark .stv-album p,body.dark .stv-channel p,body.dark .stv-chip small,body.dark .stv-empty{color:#91a0b1}
-body.dark .stv-chip.active{background:linear-gradient(135deg,#006CC2,#0b8bea);color:#fff}
-body.dark .stv-chip.active small{color:rgba(255,255,255,.85)}
-body.dark .stv-note{background:#10202f;color:#b8c7d6;border-color:rgba(255,255,255,.08)}
-body.dark .stv-btn.ghost{color:#6cb8ff}
-@media(max-width:650px){.stv-hero{padding:26px 20px}.stv-albums,.stv-channels{grid-template-columns:1fr}}
+@media(max-width:900px){.stv-stage{grid-template-columns:1fr}.stv-queue{max-height:260px}}
+@media(max-width:650px){.stv-hero{padding:26px 20px}.stv-albums,.stv-channels{grid-template-columns:1fr}.stv-ahero{padding:22px}.stv-controls button{min-width:38px;height:38px}}
 </style>
 </head>
 <body>
@@ -3036,9 +3079,9 @@ View All
     </article>
   </div>
 </div>
-<div class="page" id="sahmiyeTv">
+<div class="page stv-scope" id="sahmiyeTv">
   <button class="btn btn-outline" onclick="openPage('services')">← Back to Services</button>
-  <div class="stv-hero" style="margin-top:16px">
+  <div class="stv-hero">
     <div class="services-kicker" style="margin-bottom:10px">HALEEL GROUP</div>
     <h1>📺 Sahmiye TV</h1>
     <p>Dooro Album, kadibna daawo channels nadiif ah oo ku habboon qoyska. Channels-ka waxay isku cusboonaysiiyaan waqtiga maalinta.</p>
@@ -3047,27 +3090,39 @@ View All
       <span class="stv-clock" id="stvClock"></span>
     </div>
   </div>
+  <div class="stv-continue" id="stvContinue"></div>
   <div class="section-header"><h2>Albums</h2></div>
   <div class="stv-albums" id="stvAlbums"></div>
-  <div class="stv-note">🛡️ <strong>Ilaalinta anshaxa:</strong> Channels-ka ku jira waa kuwo rasmi ah oo si taxaddar leh loo xushay. Ma jiraan wax laga soo geliyo dibadda, Album-ka Kids wuxuu leeyahay oo keliya channels carruurta ku habboon. Haddii aad aragto wax aan habboonayn, ku soo sheeg <a href="#" onclick="openPage('care');return false;">Customer Care</a>.</div>
+  <div class="stv-note">🛡️ <strong>Ilaalinta anshaxa:</strong> Channels-ka ku jira waa kuwo rasmi ah oo si taxaddar leh loo xushay, wax dibadda laga soo geliyana ma jiraan. Album-ka Kids wuxuu leeyahay channels carruurta ku habboon oo keliya. Haddii aad aragto wax aan habboonayn, ku soo sheeg <a href="#" onclick="openPage('care');return false;">Customer Care</a>.</div>
 </div>
 
-<div class="page" id="sahmiyeTvChannels">
+<div class="page stv-scope" id="sahmiyeTvChannels">
   <button class="btn btn-outline" onclick="openPage('sahmiyeTv')">← Back to Albums</button>
-  <div class="section-header" style="margin-top:18px"><h2 id="stvAlbumTitle">Channels</h2></div>
-  <div class="stv-chips" id="stvChips"></div>
-  <div class="stv-player" id="stvPlayer">
-    <div class="stv-player-head">
-      <strong id="stvPlayerName"></strong>
-      <div class="stv-player-actions">
-        <a id="stvPlayerLink" href="#" target="_blank" rel="noopener noreferrer">Fur YouTube ↗</a>
-        <button type="button" onclick="stvClosePlayer()">✕ Xidh</button>
+  <div class="stv-ahero" id="stvAHero"></div>
+  <div class="stv-stage" id="stvStage">
+    <div class="stv-screen" id="stvScreen">
+      <div class="stv-frame" id="stvFrame"></div>
+      <div class="stv-shield" id="stvShield" data-stv="toggle"></div>
+      <div class="stv-topbar"><strong id="stvPName"></strong><span class="stv-badge live" id="stvPBadge">LIVE</span><button type="button" data-stv="close" title="Xidh">✕</button></div>
+      <div class="stv-loader" id="stvLoader"><div class="stv-spin"></div><div id="stvLoaderTxt">Waa la furayaa…</div></div>
+      <div class="stv-controls">
+        <button type="button" data-stv="prev" title="Hore">⏮</button>
+        <button type="button" class="main" id="stvPlayBtn" data-stv="toggle" title="Play / Pause">⏸</button>
+        <button type="button" data-stv="next" title="Xiga">⏭</button>
+        <button type="button" id="stvVidBtn" data-stv="nextvideo" title="Muuqaal cusub">🔀</button>
+        <button type="button" id="stvMuteBtn" data-stv="mute" title="Cod">🔊</button>
+        <button type="button" data-stv="full" title="Shaashad buuxda">⛶</button>
       </div>
     </div>
-    <div class="stv-frame" id="stvFrame"></div>
+    <aside class="stv-queue"><h4>📋 Channels-ka xiga</h4><div id="stvQueue"></div></aside>
   </div>
+  <div class="stv-toolbar">
+    <div class="stv-search"><span>🔎</span><input id="stvSearch" type="search" placeholder="Raadi channel…" autocomplete="off"></div>
+    <div class="stv-pills" id="stvFilters"></div>
+  </div>
+  <div class="stv-chips" id="stvChips"></div>
   <div class="stv-channels" id="stvChannels"></div>
-  <div class="stv-note">ℹ️ Channels-ka hadda muuqda waxay ku xiran yihiin waqtiga qalabkaaga. Marka gelinku beddelmo, liiska si toos ah ayuu isu cusboonaysiiyaa. Haddii channel uusan furmin, taabo <strong>Fur YouTube</strong>.</div>
+  <div class="stv-note">ℹ️ Channels-ka hadda muuqda waxay ku xiran yihiin waqtiga qalabkaaga, marka gelinku beddelmana liiska si toos ah ayuu isu cusboonaysiiyaa. Channel kasta oo aan shaqaynayn si toos ah ayaa laga qariyaa liiska oo mid kale ayaa la bilaabaa. ⭐ ku badbaadi channels-ka aad jeceshahay.</div>
 </div>
 
 <div class="page chicking-page" id="chickingHouse">
@@ -6323,7 +6378,7 @@ try{ initAccessibilityVoice(); }catch(_){ }
 </script>
 <script>
 /* =========================================================
-   SAHMIYE TV — Albums, Channels, Auto time-slot updates
+   SAHMIYE TV v2 — Albums, Channels, Smart player, Auto updates
 ========================================================= */
 (function(){
 "use strict";
@@ -6332,175 +6387,339 @@ var PERIODS={
   afternoon:{name:"Gelinka Dambe",sub:"Duhurnimo – Makhribnimo",range:"12:00 PM – 6:00 PM",icon:"☀️"},
   night:{name:"Gelinka Habeenka",sub:"Makhribnimo – Habeenimo",range:"6:00 PM – 12:00 AM",icon:"🌙"}
 };
-var ORDER=["morning","afternoon","night"];
-var ALL=["morning","afternoon","night"];
-function currentPeriod(d){
-  var h=(d||new Date()).getHours();
-  if(h>=1&&h<12)return "morning";
-  if(h>=12&&h<18)return "afternoon";
-  return "night";
-}
-/* kind: "live" = YouTube live stream, "videos" = latest uploads playlist */
-function C(id,name,desc,kind,periods){return {id:id,name:name,desc:desc,kind:kind,periods:periods||ALL};}
+var ORDER=["morning","afternoon","night"],ALL=ORDER.slice();
+function currentPeriod(d){var h=(d||new Date()).getHours();if(h>=1&&h<12)return"morning";if(h>=12&&h<18)return"afternoon";return"night";}
+/* kind: "live" = toos ah, "videos" = muuqaalada ugu dambeeyay. so:true = Soomaali */
+function C(id,name,desc,kind,periods,so){return{id:id,name:name,desc:desc,kind:kind,periods:periods||ALL,so:!!so};}
 var ALBUMS=[
- {id:"news",name:"News",icon:"📰",grad:"#006CC2,#0b8bea",desc:"Wararka maanta ee Soomaaliya iyo dunida.",channels:[
+ {id:"news",name:"News",icon:"📰",a1:"#006CC2",a2:"#0b8bea",desc:"Wararka Soomaaliya, Geeska Afrika iyo adduunka.",channels:[
+  C("UC_QuRsbRQpaC4iS8WlxW0NA","BBC News Somali","Wararka BBC ee af Soomaali.","videos",ALL,1),
+  C("UCi5fZhV7tPitSjnhEHJirGA","Somali National TV (SNTV)","Telefishanka Qaranka Soomaaliya.","videos",ALL,1),
+  C("UC5Igaywuob6TNzMqBy0M0Cw","Puntland TV","Telefishanka Dawladda Puntland — Garoowe.","videos",ALL,1),
+  C("UCHoq0l91NIxYZ4d97aHDnbQ","Horn Cable TV (HCTV)","Wararka Hargeysa iyo Geeska Afrika.","videos",ALL,1),
+  C("UC4Wc1pJ0hV3zLMegTXeIJeQ","Universal TV","Wararka iyo falanqeyn Soomaaliyeed.","videos",ALL,1),
+  C("UC08whKX37ZuiGe8kjCImSmQ","SBC Somali TV","Somali Broadcasting Corporation — Boosaaso.","videos",ALL,1),
+  C("UCXSorfoPFZbMraJP4XCtDQw","Shabelle TV","Wararka Muqdisho iyo Soomaaliya.","videos",ALL,1),
+  C("UC3rc77c7FwsUx3LoRSoNgpA","Somali TV of Minnesota","Wararka Soomaalida Minnesota.","videos",["afternoon","night"],1),
   C("UCNye-wNBqNL5ZzHSJj3l8Bg","Al Jazeera English","Wararka caalamka 24 saac.","live"),
   C("UCfiwzLy-8yKzIbsmZTzxDgw","Al Jazeera Arabic","قناة الجزيرة — wararka Carabiga.","live"),
-  C("UCi5fZhV7tPitSjnhEHJirGA","Somali National TV (SNTV)","Wararka iyo barnaamijyada Soomaaliyeed.","videos"),
-  C("UC4Wc1pJ0hV3zLMegTXeIJeQ","Universal TV","Wararka iyo falanqeyn Soomaaliyeed.","videos"),
+  C("UCahpxixMCwoANAftn6IxkTg","Al Arabiya","العربية — wararka Carabiga.","live",["morning","afternoon"]),
   C("UCknLrEdhRCp1aegoMqRaCZg","DW News","Wararka caalamiga ah ee Jarmalka.","live",["morning","afternoon"]),
   C("UCQfwfsi5VrQ8yKZ-UWmAEFg","France 24 English","Wararka iyo falanqeyn caalami ah.","live",["morning","night"]),
   C("UCoMdktPbSTixAyNGwb-UYkQ","Sky News","Wararka degdegga ah.","live",["afternoon","night"]),
-  C("UCSrZ3UV4jOidv8ppoVuvW9Q","Euronews English","Wararka Yurub iyo adduunka.","live",["afternoon","night"])
+  C("UCSrZ3UV4jOidv8ppoVuvW9Q","Euronews English","Wararka Yurub iyo adduunka.","live",["afternoon","night"]),
+  C("UC1_E8NeF5QHY2dtdLRBCCLA","Africanews","Wararka Afrika.","live",["morning","night"]),
+  C("UCgrNz-aDmcr2uuto8_DL2jg","CGTN","Wararka Shiinaha iyo adduunka.","live",["afternoon"]),
+  C("UChqUTb7kYRX8-EiaN3XFrSQ","Reuters","Wararka degdegga ah ee Reuters.","videos",["morning","afternoon"])
  ]},
- {id:"islamic",name:"Islamic",icon:"🕌",grad:"#159957,#20B26B",desc:"Quraan, tilaawo iyo daawasho Islaami ah.",channels:[
+ {id:"islamic",name:"Islamic",icon:"🕌",a1:"#159957",a2:"#20B26B",desc:"Quraan, tilaawo iyo daawasho Islaami ah.",channels:[
   C("UCos52azQNBgW63_9uDJoPDA","Saudi Quran TV","Quraanka Kariimka ah — Makkah & Madiina.","live"),
   C("UCy5ugDa0Zh9YSfIT14Fji4A","Holy Quran Live","القرآن الكريم مباشر — tilaawo toos ah.","live",["morning","night"]),
-  C("UCWainKMJPyXikjekccFf3NA","Ar Rahman — Quran Tilawat","Tilaawo qurux badan oo Makkah & Madina ah.","live",["morning","afternoon"]),
+  C("UCWainKMJPyXikjekccFf3NA","Ar Rahman — Quran","Tilaawo qurux badan oo Makkah & Madina ah.","live",["morning","afternoon"]),
   C("UC-3bcVtFXAPAiRjgSPXSmlg","Idaacadda Quraanka","إذاعة القرآن الكريم — tilaawo joogto ah.","live",["afternoon","night"])
  ]},
- {id:"sports",name:"Sports",icon:"⚽",grad:"#E5484D,#ff7a59",desc:"Isboorti, kubbadda cagta iyo tartamo caalami ah.",channels:[
+ {id:"sports",name:"Sports",icon:"⚽",a1:"#E5484D",a2:"#ff7a59",desc:"Kubbadda cagta, kubbadda koleyga iyo tartamo caalami ah.",channels:[
   C("UCG5qGWdu8nIRZqJ_GgDwQ-w","Premier League","Goolasha iyo ciyaaraha Premier League.","videos"),
   C("UCpcTrCXblq78GZrTUTLWeBw","FIFA","Koobka Adduunka iyo FIFA.","videos"),
   C("UCTl3QQTvqHFjurroKxexy2Q","Olympics","Ciyaaraha Olombikada.","videos"),
+  C("UC6UL29enLNe4mqwTfAyeNuw","Bundesliga","Goolasha Bundesliga.","videos",["morning","afternoon"]),
+  C("UCTv-XvfzLX3i4IGWAm4sbmA","LaLiga","Goolasha iyo ciyaaraha LaLiga.","videos",["afternoon","night"]),
+  C("UCWJ2lWNubArHWmf3FIHbfcQ","NBA","Kubbadda koleyga NBA.","videos",["morning","night"]),
   C("UCblfuW_4rakIf2h6aqANefA","Red Bull","Isboorti xiiso leh iyo tartamo.","videos",["morning","afternoon"]),
   C("UCiWLfSweyRNmLpgEHekhoAg","ESPN","Warbixinno iyo xoogaa ciyaareed.","videos",["afternoon","night"]),
   C("UCWV3obpZVGgJ3j9FVhEjF2Q","Real Madrid","Kooxda Real Madrid.","videos",["afternoon","night"]),
-  C("UC14UlmYlSNiQCBe9Eookf_A","FC Barcelona","Kooxda FC Barcelona.","videos",["morning","night"])
+  C("UC14UlmYlSNiQCBe9Eookf_A","FC Barcelona","Kooxda FC Barcelona.","videos",["morning","night"]),
+  C("UC9LQwHZoucFT94I2h6JOcjw","Liverpool FC","Kooxda Liverpool.","videos",["afternoon"]),
+  C("UC6yW44UGJJBvYTlfC7CRg2Q","Manchester United","Kooxda Man United.","videos",["morning"])
  ]},
- {id:"entertainment",name:"Entertainment",icon:"🎬",grad:"#8b5cf6,#c084fc",desc:"Madadaalo iyo aqoon nadiif ah oo qoys walba ku habboon.",channels:[
+ {id:"entertainment",name:"Entertainment",icon:"🎬",a1:"#8b5cf6",a2:"#c084fc",desc:"Madadaalo iyo aqoon nadiif ah oo qoys walba ku habboon.",channels:[
   C("UCAuUUnT6oDeKwE6v1NGQxug","TED","Fikrado dhiirigelin leh.","videos"),
   C("UCpVm7bg6pXKo1Pr6k5kxG9A","National Geographic","Dabeecadda iyo adduunka.","videos"),
   C("UCwmZiChSryoWQCZMIQezgTg","BBC Earth","Nolosha duurjoogta.","videos",["morning","afternoon"]),
-  C("UCY1kMZp36IQSyNx_9h4mpCg","Mark Rober","Tijaabooyin sayniska ah oo xiiso leh.","videos",["afternoon","night"]),
+  C("UCY1kMZp36IQSyNx_9h4mpCg","Mark Rober","Tijaabooyin sayniska ah.","videos",["afternoon","night"]),
   C("UCsXVk37bltHxD1rDPwtNM8Q","Kurzgesagt","Sayniska oo si fudud loo sharaxay.","videos",["morning","night"]),
-  C("UCHnyfMqiRRG1u-2MsSQLbXA","Veritasium","Sayniska iyo aqoonta.","videos",["afternoon","night"])
+  C("UCHnyfMqiRRG1u-2MsSQLbXA","Veritasium","Sayniska iyo aqoonta.","videos",["afternoon","night"]),
+  C("UCsooa4yRKGN_zEE8iknghZA","TED-Ed","Casharo xiiso leh oo animation ah.","videos",["morning","afternoon"]),
+  C("UCLA_DiR1FfKNvjuUpBHmylQ","NASA","Hawada sare iyo sayniska.","videos",["night"]),
+  C("UCJFp8uSYCjXOMnkUyb3CQ3Q","Tasty","Cunto karinta oo fudud.","videos",["afternoon"]),
+  C("UCRijo3ddMTht_IHyNSNXpNQ","Dude Perfect","Tartamo madadaalo qoys.","videos",["afternoon","night"])
  ]},
- {id:"kids",name:"Kids",icon:"🧸",grad:"#F5B942,#ffd36e",desc:"Channels carruurta ku habboon oo keliya.",channels:[
+ {id:"kids",name:"Kids",icon:"🧸",a1:"#f59e0b",a2:"#ffc857",desc:"Channels carruurta ku habboon oo keliya.",channels:[
   C("UCbCmjCuTUZos6Inko4u57UQ","Cocomelon","Heeso iyo sheekooyin carruur.","videos"),
   C("UCcdwLMPsaU2ezNSJU1nFoBQ","Pinkfong Baby Shark","Heeso carruurta u dhigan.","videos"),
   C("UCLsooMJoIpl_7ux2jvdPB-Q","Super Simple Songs","Heeso barasho ah.","videos",["morning","afternoon"]),
   C("UCKAqou7V9FAWXpZd9xtOg3Q","Little Baby Bum","Heeso iyo sheekooyin yaryar.","videos",["morning","night"]),
   C("UCAOtE1V7Ots4DjM8JLlrYgg","Peppa Pig","Sheekooyinka Peppa Pig.","videos",["afternoon"]),
   C("UCoookXUzPciGrEZEXmh4Jjg","Sesame Street","Barasho iyo madadaalo carruur.","videos",["morning","afternoon"]),
-  C("UCVzLLZkDuFGAE2BGdBuBNBg","Bluey","Sheekooyinka qoyska ee Bluey.","videos",["afternoon","night"])
+  C("UCVzLLZkDuFGAE2BGdBuBNBg","Bluey","Sheekooyinka qoyska ee Bluey.","videos",["afternoon","night"]),
+  C("UCBnZ16ahKA2DZ_T5W0FPUXg","ChuChu TV","Heeso carruur oo midabbo badan.","videos",["morning","afternoon"]),
+  C("UC5PYHgAzJ1wLEidB58SK6Xw","Blippi","Barasho madadaalo leh.","videos",["afternoon","night"])
  ]},
- {id:"economic",name:"Economic",icon:"📈",grad:"#0f766e,#14b8a6",desc:"Dhaqaalaha, ganacsiga iyo suuqyada.",channels:[
+ {id:"economic",name:"Economic",icon:"📈",a1:"#0f766e",a2:"#14b8a6",desc:"Dhaqaalaha, ganacsiga iyo suuqyada.",channels:[
   C("UCIALMKvObZNtJ6AmdCLP7Lg","Bloomberg Television","Wararka dhaqaalaha caalamka.","live"),
   C("UCEAZeUIeJs0IjQiqTCdVSIg","Yahoo Finance","Suuqyada iyo maalgashiga.","live",["morning","afternoon"]),
   C("UCrp_UI8XtuYfpiqluWLD7Lw","CNBC Television","Wararka ganacsiga iyo suuqyada.","videos",["afternoon","night"]),
   C("UCvJJ_dzjViJCoLf5uKUTwoA","CNBC International","Dhaqaalaha adduunka.","videos",["morning","night"]),
   C("UCUMZ7gohGI9HcU9VNsr2FJQ","Bloomberg Originals","Dhaqaale iyo ganacsi qoto dheer.","videos"),
-  C("UC0p5jTq6Xx_DosDFxVXnWaQ","World Economic Forum","Fikrado dhaqaale iyo hoggaamin.","videos",["morning","afternoon"])
+  C("UC0p5jTq6Xx_DosDFxVXnWaQ","World Economic Forum","Fikrado dhaqaale iyo hoggaamin.","videos",["morning","afternoon"]),
+  C("UCrM7B7SL_g1edFOnmj-SDKg","Bloomberg Markets","Suuqyada iyo maalgashiga.","videos",["morning","night"]),
+  C("UCz4tgANd4yy8Oe0iXCdSWfA","The Economist","Falanqeyn dhaqaale iyo siyaasad.","videos",["afternoon","night"]),
+  C("UCoUxsWakJucWg46KW5RsvPw","Financial Times","Wararka maaliyadda.","videos",["morning"]),
+  C("UCcyq283he07B7_KUX07mmtA","Business Insider","Ganacsi iyo tignoolajiyo.","videos",["afternoon"])
  ]},
- {id:"films",name:"Films",icon:"🎞️",grad:"#334155,#64748b",desc:"Trailers iyo muuqaallo filimo oo rasmi ah.",channels:[
+ {id:"films",name:"Films",icon:"🎞️",a1:"#334155",a2:"#64748b",desc:"Trailers iyo muuqaallo filimo oo rasmi ah.",channels:[
   C("UCjmJDM5pRKbUlVIzDYYWb6g","Warner Bros. Pictures","Trailers rasmi ah.","videos"),
   C("UCq0OueAsdxH6b8nyAspwViw","Universal Pictures","Trailers rasmi ah.","videos"),
   C("UCz97F7dMxBNOfGYu3rx8aCw","Sony Pictures","Trailers rasmi ah.","videos",["morning","afternoon"]),
   C("UCF9imwPMSGz4Vq1NiTWCC7g","Paramount Pictures","Trailers rasmi ah.","videos",["afternoon","night"]),
   C("UCWOA1ZGywLbqmigxE4Qlvuw","Netflix","Trailers iyo muuqaallo.","videos",["morning","night"]),
-  C("UC3gNmTGu-TTbFPpfSs5kNkg","Movieclips","Qeybo filimo ah.","videos",["afternoon","night"])
+  C("UC3gNmTGu-TTbFPpfSs5kNkg","Movieclips","Qeybo filimo ah.","videos",["afternoon","night"]),
+  C("UCuaFvcY4MhZY3U43mMt1dYQ","Disney Studios","Filimo qoys oo Disney ah.","videos",["morning","afternoon"]),
+  C("UCJ6nMHaJPZvsJ-HmUmj1SeA","Lionsgate","Trailers rasmi ah.","videos",["night"]),
+  C("UCvC4D8onUfXzvjTOM-dBfEA","Marvel","Trailers iyo muuqaallo.","videos",["afternoon","night"])
  ]}
 ];
-var state={album:null,view:currentPeriod(),live:currentPeriod(),playing:null};
+/* ---------- storage ---------- */
+var LS_BAD="stv_bad_v2",LS_FAV="stv_fav_v2",LS_LAST="stv_last_v2",BAD_TTL=6*3600*1000;
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var bad=lsGet(LS_BAD,{}),favs=lsGet(LS_FAV,[]),last=lsGet(LS_LAST,null);
+function isBad(id){var t=bad[id];if(!t)return false;if(Date.now()-t>BAD_TTL){delete bad[id];lsSet(LS_BAD,bad);return false;}return true;}
+function markBad(id){bad[id]=Date.now();lsSet(LS_BAD,bad);}
+function isFav(id){return favs.indexOf(id)>-1;}
+function toggleFav(id){var i=favs.indexOf(id);if(i>-1)favs.splice(i,1);else favs.push(id);lsSet(LS_FAV,favs);}
+/* ---------- helpers ---------- */
+var state={album:null,view:currentPeriod(),live:currentPeriod(),filter:"all",q:"",playing:null,attempts:0};
+var player=null,playToken=0,apiQueue=[],slowTimer=null;
 function $id(i){return document.getElementById(i);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function findAlbum(id){for(var i=0;i<ALBUMS.length;i++)if(ALBUMS[i].id===id)return ALBUMS[i];return null;}
-function channelsFor(album,period){return album.channels.filter(function(c){return c.periods.indexOf(period)>-1;});}
-
+function findChannel(album,id){for(var i=0;i<album.channels.length;i++)if(album.channels[i].id===id)return album.channels[i];return null;}
+function okFor(album,period){return album.channels.filter(function(c){return c.periods.indexOf(period)>-1&&!isBad(c.id);});}
+function visible(album){
+  var q=state.q.trim().toLowerCase();
+  return okFor(album,state.view).filter(function(c){
+    if(state.filter==="live"&&c.kind!=="live")return false;
+    if(state.filter==="videos"&&c.kind!=="videos")return false;
+    if(state.filter==="so"&&!c.so)return false;
+    if(state.filter==="fav"&&!isFav(c.id))return false;
+    if(q&&(c.name+" "+c.desc).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+}
+function accent(album){var p=$id("sahmiyeTvChannels");if(p&&album){p.style.setProperty("--a1",album.a1);p.style.setProperty("--a2",album.a2);}}
+function toast(msg){
+  var t=document.createElement("div");t.className="stv-toast";t.textContent=msg;document.body.appendChild(t);
+  requestAnimationFrame(function(){t.classList.add("show");});
+  setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove();},500);},3600);
+}
+/* ---------- render: albums ---------- */
 function renderAlbums(){
   var box=$id("stvAlbums");if(!box)return;
   box.innerHTML=ALBUMS.map(function(a){
-    var n=channelsFor(a,state.live).length;
-    return '<div class="stv-album">'+
-      '<div class="stv-album-icon" style="background:linear-gradient(135deg,'+a.grad+')">'+a.icon+'</div>'+
-      '<h3>'+esc(a.name)+'</h3><p>'+esc(a.desc)+'</p>'+
-      '<div class="stv-count">'+n+' channels hadda</div>'+
-      '<button class="stv-btn" onclick="stvOpenAlbum(\''+a.id+'\')">View Channels</button></div>';
+    var list=okFor(a,state.live),live=list.filter(function(c){return c.kind==="live";}).length;
+    var mini=list.slice(0,3).map(function(c){return"<span>"+esc(c.name)+"</span>";}).join("");
+    return'<div class="stv-album" style="--a1:'+a.a1+';--a2:'+a.a2+'">'+
+      '<div class="stv-album-icon">'+a.icon+'</div><h3>'+esc(a.name)+'</h3><p>'+esc(a.desc)+'</p>'+
+      '<div class="mini">'+mini+'</div>'+
+      '<div class="stv-count">'+list.length+' channels hadda'+(live?' • '+live+' toos ah':'')+'</div>'+
+      '<button class="stv-btn" data-stv="album" data-id="'+a.id+'">View Channels</button></div>';
   }).join("");
+  renderContinue();
+}
+function renderContinue(){
+  var box=$id("stvContinue");if(!box)return;
+  var a=last&&findAlbum(last.album),c=a&&findChannel(a,last.id);
+  if(!c||isBad(c.id)){box.className="stv-continue";box.innerHTML="";return;}
+  box.className="stv-continue show";
+  box.innerHTML='<div class="ico">▶</div><div class="txt"><small>Sii wad daawashada</small><strong>'+esc(c.name)+' • '+esc(a.name)+'</strong></div>'+
+    '<button class="stv-btn green sm" data-stv="resume">▶ Sii wad</button>';
+}
+/* ---------- render: channels page ---------- */
+function renderHero(){
+  var a=findAlbum(state.album);if(!a)return;accent(a);
+  var list=okFor(a,state.view),live=list.filter(function(c){return c.kind==="live";}).length,so=list.filter(function(c){return c.so;}).length;
+  $id("stvAHero").innerHTML='<div class="big">'+a.icon+'</div><div><h2>'+esc(a.name)+'</h2><p>'+esc(a.desc)+'</p>'+
+    '<div class="stv-stats"><span>📺 '+list.length+' channels</span>'+(live?'<span>🔴 '+live+' toos ah</span>':'')+(so?'<span>🇸🇴 '+so+' Soomaali</span>':'')+
+    '<span>'+PERIODS[state.view].icon+' '+PERIODS[state.view].name+'</span></div></div>';
+}
+function renderFilters(){
+  var a=findAlbum(state.album);if(!a)return;
+  var f=[["all","Dhammaan"],["live","🔴 Toos ah"],["videos","🎞️ Muuqaallo"]];
+  if(a.channels.some(function(c){return c.so;}))f.push(["so","🇸🇴 Soomaali"]);
+  f.push(["fav","⭐ Favorites"]);
+  $id("stvFilters").innerHTML=f.map(function(x){return'<button class="stv-pill'+(state.filter===x[0]?' active':'')+'" data-stv="filter" data-id="'+x[0]+'">'+x[1]+'</button>';}).join("");
 }
 function renderChips(){
-  var box=$id("stvChips");if(!box)return;
-  box.innerHTML=ORDER.map(function(k){
-    var p=PERIODS[k];
-    return '<button class="stv-chip'+(state.view===k?' active':'')+'" onclick="stvSetView(\''+k+'\')">'+
-      p.icon+' '+p.name+(state.live===k?'<span class="stv-live-tag">HADDA</span>':'')+
-      '<small>'+p.sub+' • '+p.range+'</small></button>';
+  $id("stvChips").innerHTML=ORDER.map(function(k){var p=PERIODS[k];
+    return'<button class="stv-chip'+(state.view===k?' active':'')+'" data-stv="period" data-id="'+k+'">'+p.icon+' '+p.name+(state.live===k?'<span class="stv-live-tag">HADDA</span>':'')+'<small>'+p.sub+' • '+p.range+'</small></button>';
   }).join("");
 }
-function renderChannels(){
-  var box=$id("stvChannels"),album=findAlbum(state.album);
-  if(!box||!album)return;
-  $id("stvAlbumTitle").textContent=album.icon+" "+album.name+" — Channels";
-  var list=channelsFor(album,state.view);
-  if(!list.length){box.innerHTML='<div class="stv-empty">Channels ma jiraan gelinkan.</div>';return;}
-  box.innerHTML=list.map(function(c){
-    var playing=state.playing===c.id;
-    return '<div class="stv-channel'+(playing?' playing':'')+'">'+
-      '<div class="stv-ch-top"><div class="stv-ch-logo" style="background:linear-gradient(135deg,'+album.grad+')">'+esc(c.name.charAt(0))+'</div>'+
-      '<div><h4>'+esc(c.name)+'</h4><span class="stv-badge'+(c.kind==="live"?'">LIVE':' vod">VIDEOS')+'</span></div></div>'+
+function renderList(){
+  var box=$id("stvChannels"),a=findAlbum(state.album);if(!box||!a)return;
+  var list=visible(a);
+  if(!list.length){box.innerHTML='<div class="stv-empty">😕 Channels ma jiraan raadintan ama gelinkan. Isku day filter kale.</div>';return;}
+  box.innerHTML=list.map(function(c,i){
+    var on=state.playing===c.id;
+    return'<div class="stv-channel'+(on?' playing':'')+'" style="animation-delay:'+Math.min(i,10)*35+'ms">'+
+      '<div class="stv-ch-top"><div class="stv-ch-logo">'+esc(c.name.charAt(0))+'</div><div><h4>'+esc(c.name)+'</h4>'+
+      '<div class="stv-tags"><span class="stv-badge '+(c.kind==="live"?'live">LIVE':'vod">VIDEOS')+'</span>'+(c.so?'<span class="stv-badge so">🇸🇴 SOOMAALI</span>':'')+'</div></div></div>'+
       '<p>'+esc(c.desc)+'</p>'+
-      '<button class="stv-btn green" onclick="stvPlay(\''+c.id+'\')">▶ Watch</button></div>';
+      '<div class="stv-row"><button class="stv-btn green" data-stv="play" data-id="'+c.id+'">'+(on?'▶ Hadda waa socotaa':'▶ Watch')+'</button>'+
+      '<button class="stv-fav'+(isFav(c.id)?' on':'')+'" data-stv="fav" data-id="'+c.id+'" title="Favorite">'+(isFav(c.id)?'★':'☆')+'</button></div></div>';
   }).join("");
+  renderQueue();
 }
+function renderQueue(){
+  var a=findAlbum(state.album),box=$id("stvQueue");if(!a||!box)return;
+  box.innerHTML=visible(a).map(function(c){
+    return'<button class="stv-qitem'+(state.playing===c.id?' on':'')+'" data-stv="play" data-id="'+c.id+'"><span class="lg">'+esc(c.name.charAt(0))+'</span><span>'+esc(c.name)+'<small>'+(c.kind==="live"?'🔴 Toos ah':'🎞️ Muuqaallo')+'</small></span></button>';
+  }).join("")||'<div class="stv-empty" style="padding:16px">Wax ma jiraan</div>';
+}
+function renderAll(){renderHero();renderFilters();renderChips();renderList();}
 function renderStatus(){
   var p=PERIODS[state.live],el=$id("stvNowLabel");
   if(el)el.textContent=p.icon+" "+p.name+" • "+p.sub+" ("+p.range+")";
-  var ck=$id("stvClock");
-  if(ck)ck.textContent="🕒 "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  var ck=$id("stvClock");if(ck)ck.textContent="🕒 "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 }
-function toast(msg){
-  var t=document.createElement("div");t.className="stv-toast";t.textContent=msg;
-  document.body.appendChild(t);
-  requestAnimationFrame(function(){t.classList.add("show");});
-  setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove();},500);},3500);
+/* ---------- player ---------- */
+function loadApi(cb){
+  if(window.YT&&window.YT.Player){cb();return;}
+  apiQueue.push(cb);
+  if(!$id("stv-api")){
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){if(typeof prev==="function")try{prev();}catch(e){}apiQueue.splice(0).forEach(function(f){f();});};
+    var s=document.createElement("script");s.id="stv-api";s.src="https://www.youtube.com/iframe_api";s.onerror=function(){setLoader(true,"Internet-ka hubi, kadibna mar kale isku day.");};
+    document.head.appendChild(s);
+  }
 }
-window.stvOpenAlbum=function(id){
-  state.album=id;state.view=state.live;
-  stvClosePlayer();
-  renderChips();renderChannels();
-  openPage("sahmiyeTvChannels");
-};
-window.stvSetView=function(k){state.view=k;renderChips();renderChannels();};
-window.stvPlay=function(id){
-  var album=findAlbum(state.album),ch=null;
-  if(!album)return;
-  album.channels.forEach(function(c){if(c.id===id)ch=c;});
-  if(!ch)return;
-  var src=ch.kind==="live"
-    ? "https://www.youtube.com/embed/live_stream?channel="+encodeURIComponent(ch.id)+"&autoplay=1&rel=0&playsinline=1"
-    : "https://www.youtube.com/embed/videoseries?list=UU"+encodeURIComponent(ch.id.slice(2))+"&autoplay=1&rel=0&playsinline=1";
-  var link="https://www.youtube.com/channel/"+encodeURIComponent(ch.id)+(ch.kind==="live"?"/live":"/videos");
-  $id("stvFrame").innerHTML='<iframe src="'+src+'" title="'+esc(ch.name)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-  $id("stvPlayerName").textContent="📺 "+ch.name;
-  $id("stvPlayerLink").href=link;
-  $id("stvPlayer").classList.add("open");
-  state.playing=ch.id;
-  renderChannels();
-  $id("stvPlayer").scrollIntoView({behavior:"smooth",block:"start"});
-};
-window.stvClosePlayer=function(){
-  var f=$id("stvFrame"),p=$id("stvPlayer");
-  if(f)f.innerHTML="";if(p)p.classList.remove("open");
-  state.playing=null;
-  if(state.album)renderChannels();
-};
-/* Auto update by time-of-day */
+function setLoader(show,txt){var l=$id("stvLoader");if(!l)return;l.classList.toggle("show",!!show);if(txt)$id("stvLoaderTxt").textContent=txt;}
+function destroyPlayer(){
+  playToken++;clearTimeout(slowTimer);
+  try{if(player&&player.destroy)player.destroy();}catch(e){}
+  player=null;var f=$id("stvFrame");if(f)f.innerHTML="";
+}
+function closePlayer(){
+  destroyPlayer();state.playing=null;
+  var s=$id("stvStage");if(s)s.classList.remove("open");
+  if(state.album&&$id("stvChannels"))renderList();
+}
+function playChannel(id,quiet){
+  var a=findAlbum(state.album),ch=a&&findChannel(a,id);if(!ch)return;
+  state.playing=id;state.attempts=0;
+  last={album:a.id,id:id};lsSet(LS_LAST,last);
+  $id("stvStage").classList.add("open");
+  $id("stvPName").textContent=ch.name;
+  var b=$id("stvPBadge");b.textContent=ch.kind==="live"?"LIVE":"VIDEOS";b.className="stv-badge "+(ch.kind==="live"?"live":"vod");
+  $id("stvVidBtn").style.display=ch.kind==="live"?"none":"";
+  $id("stvPlayBtn").textContent="⏸";
+  setLoader(true,"Waa la furayaa… "+ch.name);
+  destroyPlayer();
+  var tok=playToken;
+  loadApi(function(){if(tok===playToken)buildPlayer(ch,tok);});
+  renderList();
+  if(!quiet)$id("stvStage").scrollIntoView({behavior:"smooth",block:"start"});
+  slowTimer=setTimeout(function(){if(tok===playToken)setLoader(true,"Wuu gaabiyay… haddii aanu furmin taabo ⏭ si aad channel kale u daawato.");},12000);
+}
+function buildPlayer(ch,tok){
+  var frame=$id("stvFrame");frame.innerHTML="";
+  var ifr=document.createElement("iframe");ifr.id="stvIfr"+tok;
+  var base=ch.kind==="live"?"https://www.youtube.com/embed/live_stream?channel="+encodeURIComponent(ch.id):"https://www.youtube.com/embed/videoseries?list=UU"+encodeURIComponent(ch.id.slice(2));
+  var q="&enablejsapi=1&autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&fs=0&disablekb=1";
+  if(/^https?:$/.test(location.protocol))q+="&origin="+encodeURIComponent(location.origin);
+  ifr.src=base+q;ifr.title=ch.name;
+  ifr.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");
+  ifr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+  frame.appendChild(ifr);
+  player=new YT.Player(ifr.id,{events:{
+    onReady:function(e){if(tok!==playToken)return;try{e.target.playVideo();}catch(x){}},
+    onStateChange:function(e){
+      if(tok!==playToken)return;var s=e.data;
+      if(s===1){clearTimeout(slowTimer);setLoader(false);$id("stvPlayBtn").textContent="⏸";}
+      else if(s===2){$id("stvPlayBtn").textContent="▶";}
+      else if(s===3){setLoader(true,"Waa la rarayaa…");}
+    },
+    onError:function(e){if(tok!==playToken)return;handleError(ch,e.data);}
+  }});
+}
+function handleError(ch,code){
+  clearTimeout(slowTimer);
+  if(code===153||code===152){ /* referrer / origin — ma aha khalad channel */
+    setLoader(true,"Website-ka ka fur https:// ama server (ma aha file). Kadibna mar kale isku day.");return;
+  }
+  if(ch.kind==="videos"&&state.attempts<3&&code!==2){
+    state.attempts++;try{player.nextVideo();}catch(e){}return;
+  }
+  markBad(ch.id);
+  toast("⚠️ "+ch.name+" hadda lama heli karo — waa laga saaray, mid kale ayaa la bilaabayaa");
+  var a=findAlbum(state.album),idx=-1,list=visible(a);
+  renderHero();renderList();renderAlbums();
+  var fresh=visible(a);
+  if(!fresh.length){closePlayer();return;}
+  playChannel(fresh[Math.min(fresh.length-1,Math.max(0,list.findIndex(function(c){return c.id===ch.id;})))].id,true);
+}
+function step(dir){
+  var a=findAlbum(state.album);if(!a)return;var list=visible(a);if(!list.length)return;
+  var i=-1;list.forEach(function(c,k){if(c.id===state.playing)i=k;});
+  playChannel(list[(i+dir+list.length)%list.length].id,true);
+}
+function togglePlay(){
+  if(!player||!player.getPlayerState)return;
+  try{if(player.getPlayerState()===1)player.pauseVideo();else player.playVideo();}catch(e){}
+}
+function toggleMute(){
+  if(!player||!player.isMuted)return;
+  try{if(player.isMuted()){player.unMute();$id("stvMuteBtn").textContent="🔊";}else{player.mute();$id("stvMuteBtn").textContent="🔇";}}catch(e){}
+}
+function fullscreen(){
+  var el=$id("stvScreen");if(!el)return;
+  if(document.fullscreenElement){document.exitFullscreen();return;}
+  var f=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;if(f)f.call(el);
+}
+/* ---------- actions ---------- */
+function openAlbum(id,thenPlay){
+  state.album=id;state.view=state.live;state.filter="all";state.q="";
+  var s=$id("stvSearch");if(s)s.value="";
+  closePlayer();renderAll();openPage("sahmiyeTvChannels");
+  if(thenPlay)setTimeout(function(){playChannel(thenPlay);},350);
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-stv]");if(!t)return;
+  var act=t.getAttribute("data-stv"),id=t.getAttribute("data-id");
+  switch(act){
+    case"album":openAlbum(id);break;
+    case"resume":if(last)openAlbum(last.album,last.id);break;
+    case"play":playChannel(id);break;
+    case"fav":toggleFav(id);renderList();break;
+    case"filter":state.filter=id;renderFilters();renderList();break;
+    case"period":state.view=id;renderHero();renderChips();renderList();break;
+    case"close":closePlayer();break;
+    case"prev":step(-1);break;
+    case"next":step(1);break;
+    case"toggle":togglePlay();break;
+    case"mute":toggleMute();break;
+    case"full":fullscreen();break;
+    case"nextvideo":try{player.nextVideo();}catch(x){}break;
+  }
+});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="stvSearch"){state.q=e.target.value;renderList();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&state.playing&&!document.fullscreenElement)closePlayer();});
+/* stop playback when leaving the channels page */
+var _open=window.openPage;
+if(typeof _open==="function"){window.openPage=function(p){if(p!=="sahmiyeTvChannels"&&state.playing)closePlayer();return _open.apply(this,arguments);};}
+/* ---------- auto update by time ---------- */
 function tick(){
-  var now=currentPeriod();
-  renderStatus();
+  var now=currentPeriod();renderStatus();
   if(now!==state.live){
-    var wasFollowing=(state.view===state.live);
-    state.live=now;
-    if(wasFollowing)state.view=now;
-    renderAlbums();renderChips();
-    if(state.album)renderChannels();
+    var follow=(state.view===state.live);state.live=now;if(follow)state.view=now;
+    renderAlbums();if(state.album){renderHero();renderChips();renderList();}
     toast("🔄 Channels waa la cusboonaysiiyay — "+PERIODS[now].name);
   }
 }
 function init(){
   renderAlbums();renderStatus();
   setInterval(tick,1000);
+  setInterval(function(){renderAlbums();if(state.album&&!state.playing)renderList();},30*60*1000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
