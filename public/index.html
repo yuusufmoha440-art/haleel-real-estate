@@ -2623,7 +2623,14 @@ body.dark .ejaar-listing-body h3{color:#f1f5f9}
 /* ===== SAHMIYE TV v2 ===== */
 .stv-scope,.stv-toast{--stv-card:#fff;--stv-text:#081b2e;--stv-muted:#718096;--stv-line:rgba(13,61,98,.10);--stv-soft:#EAF5FF;--stv-soft-text:#33506b}
 body.dark .stv-scope,body.dark .stv-toast{--stv-card:#131c26;--stv-text:#f1f5f9;--stv-muted:#91a0b1;--stv-line:rgba(255,255,255,.09);--stv-soft:#10202f;--stv-soft-text:#b8c7d6}
-.sahmiye-bg{background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.18),transparent 40%),linear-gradient(135deg,#081b2e 0%,#00539a 55%,#20a2ff 100%);display:flex;align-items:flex-start;justify-content:flex-end;padding:22px;font-size:68px;line-height:1}
+.sahmiye-bg{display:block;padding:0;font-size:0;background:#0b1d4a}
+.sahmiye-bg svg{width:100%;height:100%;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.premium-service-card:hover .sahmiye-bg svg{transform:scale(1.07)}
+.sahmiye-bg .tvglow{animation:stvGlow 3s ease-in-out infinite}
+@keyframes stvGlow{50%{opacity:.55}}
+.sahmiye-bg .wave{animation:stvWave 2.4s ease-in-out infinite}
+.sahmiye-bg .wave.w2{animation-delay:.4s}.sahmiye-bg .wave.w3{animation-delay:.8s}
+@keyframes stvWave{0%,100%{opacity:.15}50%{opacity:.9}}
 .stv-hero{border-radius:26px;padding:40px;color:#fff;margin:16px 0 24px;position:relative;overflow:hidden;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.18),transparent 42%),linear-gradient(120deg,#081b2e,#00539a 60%,#0b8bea);box-shadow:0 22px 60px rgba(0,54,100,.22)}
 .stv-hero::after{content:"📺";position:absolute;right:28px;bottom:-14px;font-size:120px;opacity:.12}
 .stv-hero h1{font-size:clamp(30px,4.5vw,48px);margin-bottom:10px}
@@ -2640,10 +2647,13 @@ body.dark .stv-scope,body.dark .stv-toast{--stv-card:#131c26;--stv-text:#f1f5f9;
 .stv-continue small{display:block;color:var(--stv-muted);font-size:12px}
 .stv-continue strong{color:var(--stv-text);font-size:16px}
 .stv-albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.stv-album{position:relative;overflow:hidden;background:var(--stv-card);border:1px solid var(--stv-line);border-radius:24px;padding:24px;box-shadow:0 10px 35px rgba(9,44,73,.06);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
-.stv-album::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.stv-album{position:relative;overflow:hidden;background:var(--stv-card);border:1px solid var(--stv-line);border-radius:24px;padding:0;box-shadow:0 10px 35px rgba(9,44,73,.06);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
 .stv-album:hover{transform:translateY(-7px);box-shadow:0 24px 55px rgba(0,74,130,.16)}
-.stv-album-icon{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:29px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 12px 24px rgba(0,0,0,.14)}
+.stv-album-banner{height:128px;background:var(--scene) center/cover;transition:transform .6s}
+.stv-album:hover .stv-album-banner{transform:scale(1.06)}
+.stv-album-bwrap{overflow:hidden;height:128px}
+.stv-album-body{padding:0 24px 24px;display:flex;flex-direction:column;flex:1}
+.stv-album-icon{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:29px;margin:-30px 0 14px;border:4px solid var(--stv-card);position:relative;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 12px 24px rgba(0,0,0,.14)}
 .stv-album h3{font-size:22px;color:var(--stv-text);margin-bottom:6px}
 .stv-album p{color:var(--stv-muted);font-size:14px;line-height:1.6;margin-bottom:12px}
 .stv-album .mini{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;flex:1;align-content:flex-start}
@@ -2719,6 +2729,28 @@ body.dark .stv-search input{border:0!important}
 .stv-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:900px){.stv-stage{grid-template-columns:1fr}.stv-queue{max-height:260px}}
 @media(max-width:650px){.stv-hero{padding:26px 20px}.stv-albums,.stv-channels{grid-template-columns:1fr}.stv-ahero{padding:22px}.stv-controls button{min-width:38px;height:38px}}
+
+/* logos & banners */
+.stv-logo{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:16px;background:linear-gradient(135deg,var(--a1,#006CC2),var(--a2,#0b8bea));color:#fff;font-weight:900;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.stv-logo b{font-size:inherit}
+.stv-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:18%;border-radius:inherit}
+.stv-logo.sm{width:38px;height:38px;font-size:16px;border-radius:12px}
+.stv-logo.sm img{padding:12%}
+.stv-logo.md{width:62px;height:62px;font-size:25px;border:3px solid var(--stv-card);border-radius:18px}
+.stv-logo.xl{width:96px;height:96px;font-size:40px;border-radius:26px;border:4px solid rgba(255,255,255,.85)}
+.stv-channel{padding-top:0;overflow:hidden}
+.stv-ch-banner{position:relative;height:106px;margin:0 -18px;background:var(--scene) center/cover;transition:transform .5s}
+.stv-channel:hover .stv-ch-banner{transform:scale(1.05)}
+.stv-ch-bwrap{position:relative;margin:0 -18px;overflow:hidden;height:106px}
+.stv-ch-bwrap .stv-ch-banner{margin:0;height:100%}
+.stv-ch-bwrap .stv-tags{position:absolute;right:10px;top:10px;margin:0;z-index:2}
+.stv-ch-head{display:flex;align-items:flex-end;gap:12px;margin-top:-30px;position:relative;z-index:3}
+.stv-ch-head h4{padding-bottom:1px}
+.stv-splash{display:flex;flex-direction:column;align-items:center;gap:10px}
+.stv-splash .nm{font-size:22px;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+.stv-loader{background-size:cover!important;background-position:center!important}
+.stv-topbar .stv-logo{pointer-events:none}
+.stv-qitem .stv-logo{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -3069,7 +3101,7 @@ View All
       </div>
     </article>
     <article class="premium-service-card sahmiye-tv-main-card">
-      <div class="premium-service-bg sahmiye-bg" aria-hidden="true">📺</div>
+      <div class="premium-service-bg sahmiye-bg" aria-hidden="true"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sahmiye TV"><defs><linearGradient id="tvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d4a"/><stop offset=".55" stop-color="#6d3bbd"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient><linearGradient id="tvScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20a2ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="tvBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc15e"/><stop offset="1" stop-color="#e5762f"/></linearGradient><radialGradient id="tvGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient></defs><rect width="400" height="420" fill="url(#tvSky)"/><g fill="#fff"><circle cx="40" cy="40" r="1.8"/><circle cx="92" cy="18" r="1.4"/><circle cx="330" cy="30" r="1.8"/><circle cx="372" cy="70" r="1.4"/><circle cx="58" cy="96" r="1.4"/><circle cx="350" cy="130" r="1.6"/><circle cx="22" cy="150" r="1.4"/></g><circle cx="326" cy="86" r="26" fill="#ffe08a" opacity=".92"/><g fill="#fff" opacity=".85"><ellipse cx="70" cy="64" rx="30" ry="11"/><ellipse cx="92" cy="58" rx="20" ry="11"/><ellipse cx="342" cy="156" rx="28" ry="10"/></g><ellipse class="tvglow" cx="200" cy="150" rx="150" ry="110" fill="url(#tvGlow)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path class="wave w1" d="M161 72.5A45 45 0 0 1 239 72.5"/><path class="wave w2" d="M144 62.5A65 65 0 0 1 256 62.5"/><path class="wave w3" d="M126 52.5A85 85 0 0 1 274 52.5"/></g><g stroke="#2b1b4d" stroke-width="4" stroke-linecap="round"><line x1="200" y1="92" x2="152" y2="34"/><line x1="200" y1="92" x2="248" y2="34"/></g><circle cx="152" cy="34" r="6" fill="#ffd166"/><circle cx="248" cy="34" r="6" fill="#ffd166"/><path d="M0 330Q100 280 200 322T400 300V420H0z" fill="#1b3a6b"/><path d="M0 370Q120 322 240 360T400 350V420H0z" fill="#12284d"/><g fill="#2b1b4d"><polygon points="146,208 158,208 152,228 142,228"/><polygon points="242,208 254,208 258,228 248,228"/></g><rect x="115" y="92" width="170" height="118" rx="20" fill="url(#tvBody)"/><rect x="124" y="101" width="122" height="100" rx="14" fill="#1a1a2e"/><rect x="129" y="106" width="112" height="90" rx="10" fill="url(#tvScr)"/><g><rect x="129" y="106" width="16" height="18" fill="#fde047"/><rect x="145" y="106" width="16" height="18" fill="#22d3ee"/><rect x="161" y="106" width="16" height="18" fill="#4ade80"/><rect x="177" y="106" width="16" height="18" fill="#f472b6"/><rect x="193" y="106" width="16" height="18" fill="#ef4444"/><rect x="209" y="106" width="16" height="18" fill="#3b82f6"/><rect x="225" y="106" width="16" height="18" fill="#fff"/></g><circle cx="185" cy="162" r="22" fill="#fff" opacity=".22"/><polygon points="177,149 177,175 199,162" fill="#fff"/><path d="M129 196V150Q150 140 180 146L129 196z" fill="#fff" opacity=".14"/><circle cx="265" cy="120" r="9" fill="#fff7e0" stroke="#b45309" stroke-width="2"/><line x1="265" y1="120" x2="265" y2="113" stroke="#b45309" stroke-width="2"/><circle cx="265" cy="148" r="9" fill="#fff7e0" stroke="#b45309" stroke-width="2"/><line x1="265" y1="148" x2="270" y2="144" stroke="#b45309" stroke-width="2"/><g stroke="#b45309" stroke-width="2.5" stroke-linecap="round"><line x1="256" y1="172" x2="274" y2="172"/><line x1="256" y1="180" x2="274" y2="180"/><line x1="256" y1="188" x2="274" y2="188"/></g><g fill="#fff"><path d="M60 230l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".9"/><path d="M340 214l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".8"/></g></svg></div>
       <div class="premium-service-content">
         <div class="premium-service-icon">📡</div>
         <h3>Sahmiye Tv</h3>
@@ -3103,8 +3135,8 @@ View All
     <div class="stv-screen" id="stvScreen">
       <div class="stv-frame" id="stvFrame"></div>
       <div class="stv-shield" id="stvShield" data-stv="toggle"></div>
-      <div class="stv-topbar"><strong id="stvPName"></strong><span class="stv-badge live" id="stvPBadge">LIVE</span><button type="button" data-stv="close" title="Xidh">✕</button></div>
-      <div class="stv-loader" id="stvLoader"><div class="stv-spin"></div><div id="stvLoaderTxt">Waa la furayaa…</div></div>
+      <div class="stv-topbar"><span id="stvPLogo"></span><strong id="stvPName"></strong><span class="stv-badge live" id="stvPBadge">LIVE</span><button type="button" data-stv="close" title="Xidh">✕</button></div>
+      <div class="stv-loader" id="stvLoader"><div class="stv-splash" id="stvSplash"></div><div class="stv-spin"></div><div id="stvLoaderTxt">Waa la furayaa…</div></div>
       <div class="stv-controls">
         <button type="button" data-stv="prev" title="Hore">⏮</button>
         <button type="button" class="main" id="stvPlayBtn" data-stv="toggle" title="Play / Pause">⏸</button>
@@ -6479,6 +6511,53 @@ var ALBUMS=[
   C("UCvC4D8onUfXzvjTOM-dBfEA","Marvel","Trailers iyo muuqaallo.","videos",["afternoon","night"])
  ]}
 ];
+
+/* ---------- logos (brand marks) ---------- */
+var DOM={
+ "UC_QuRsbRQpaC4iS8WlxW0NA":"bbc.com","UCi5fZhV7tPitSjnhEHJirGA":"sntv.so","UC5Igaywuob6TNzMqBy0M0Cw":"pltv.so","UCHoq0l91NIxYZ4d97aHDnbQ":"hctv.tv",
+ "UC4Wc1pJ0hV3zLMegTXeIJeQ":"universaltvsomali.net","UC08whKX37ZuiGe8kjCImSmQ":"allsbc.com","UCXSorfoPFZbMraJP4XCtDQw":"shabellemedia.com","UC3rc77c7FwsUx3LoRSoNgpA":"somalitvminnesota.com",
+ "UCNye-wNBqNL5ZzHSJj3l8Bg":"aljazeera.com","UCfiwzLy-8yKzIbsmZTzxDgw":"aljazeera.net","UCahpxixMCwoANAftn6IxkTg":"alarabiya.net","UCknLrEdhRCp1aegoMqRaCZg":"dw.com",
+ "UCQfwfsi5VrQ8yKZ-UWmAEFg":"france24.com","UCoMdktPbSTixAyNGwb-UYkQ":"news.sky.com","UCSrZ3UV4jOidv8ppoVuvW9Q":"euronews.com","UC1_E8NeF5QHY2dtdLRBCCLA":"africanews.com",
+ "UCgrNz-aDmcr2uuto8_DL2jg":"cgtn.com","UChqUTb7kYRX8-EiaN3XFrSQ":"reuters.com",
+ "UCos52azQNBgW63_9uDJoPDA":"makkahlive.net","UCy5ugDa0Zh9YSfIT14Fji4A":"makkahlive.net",
+ "UCG5qGWdu8nIRZqJ_GgDwQ-w":"premierleague.com","UCpcTrCXblq78GZrTUTLWeBw":"fifa.com","UCTl3QQTvqHFjurroKxexy2Q":"olympics.com","UC6UL29enLNe4mqwTfAyeNuw":"bundesliga.com",
+ "UCTv-XvfzLX3i4IGWAm4sbmA":"laliga.com","UCWJ2lWNubArHWmf3FIHbfcQ":"nba.com","UCblfuW_4rakIf2h6aqANefA":"redbull.com","UCiWLfSweyRNmLpgEHekhoAg":"espn.com",
+ "UCWV3obpZVGgJ3j9FVhEjF2Q":"realmadrid.com","UC14UlmYlSNiQCBe9Eookf_A":"fcbarcelona.com","UC9LQwHZoucFT94I2h6JOcjw":"liverpoolfc.com","UC6yW44UGJJBvYTlfC7CRg2Q":"manutd.com",
+ "UCAuUUnT6oDeKwE6v1NGQxug":"ted.com","UCpVm7bg6pXKo1Pr6k5kxG9A":"nationalgeographic.com","UCwmZiChSryoWQCZMIQezgTg":"bbcearth.com","UCY1kMZp36IQSyNx_9h4mpCg":"markrober.com",
+ "UCsXVk37bltHxD1rDPwtNM8Q":"kurzgesagt.org","UCHnyfMqiRRG1u-2MsSQLbXA":"veritasium.com","UCsooa4yRKGN_zEE8iknghZA":"ed.ted.com","UCLA_DiR1FfKNvjuUpBHmylQ":"nasa.gov",
+ "UCJFp8uSYCjXOMnkUyb3CQ3Q":"tasty.co","UCRijo3ddMTht_IHyNSNXpNQ":"dudeperfect.com",
+ "UCbCmjCuTUZos6Inko4u57UQ":"cocomelon.com","UCcdwLMPsaU2ezNSJU1nFoBQ":"pinkfong.com","UCLsooMJoIpl_7ux2jvdPB-Q":"supersimplesongs.com","UCKAqou7V9FAWXpZd9xtOg3Q":"littlebabybum.com",
+ "UCAOtE1V7Ots4DjM8JLlrYgg":"peppapig.com","UCoookXUzPciGrEZEXmh4Jjg":"sesamestreet.org","UCVzLLZkDuFGAE2BGdBuBNBg":"bluey.tv","UCBnZ16ahKA2DZ_T5W0FPUXg":"chuchutv.com","UC5PYHgAzJ1wLEidB58SK6Xw":"blippi.com",
+ "UCIALMKvObZNtJ6AmdCLP7Lg":"bloomberg.com","UCEAZeUIeJs0IjQiqTCdVSIg":"finance.yahoo.com","UCrp_UI8XtuYfpiqluWLD7Lw":"cnbc.com","UCvJJ_dzjViJCoLf5uKUTwoA":"cnbc.com",
+ "UCUMZ7gohGI9HcU9VNsr2FJQ":"bloomberg.com","UC0p5jTq6Xx_DosDFxVXnWaQ":"weforum.org","UCrM7B7SL_g1edFOnmj-SDKg":"bloomberg.com","UCz4tgANd4yy8Oe0iXCdSWfA":"economist.com",
+ "UCoUxsWakJucWg46KW5RsvPw":"ft.com","UCcyq283he07B7_KUX07mmtA":"businessinsider.com",
+ "UCjmJDM5pRKbUlVIzDYYWb6g":"warnerbros.com","UCq0OueAsdxH6b8nyAspwViw":"universalpictures.com","UCz97F7dMxBNOfGYu3rx8aCw":"sonypictures.com","UCF9imwPMSGz4Vq1NiTWCC7g":"paramountpictures.com",
+ "UCWOA1ZGywLbqmigxE4Qlvuw":"netflix.com","UC3gNmTGu-TTbFPpfSs5kNkg":"movieclips.com","UCuaFvcY4MhZY3U43mMt1dYQ":"disney.com","UCJ6nMHaJPZvsJ-HmUmj1SeA":"lionsgate.com","UCvC4D8onUfXzvjTOM-dBfEA":"marvel.com"
+};
+function logoUrl(ch){var d=DOM[ch.id];return d?"https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url="+encodeURIComponent("http://"+d)+"&size=128":"";}
+function logo(ch,cls){
+  var u=logoUrl(ch);
+  return'<span class="stv-logo '+(cls||"")+'"><b>'+esc(ch.name.charAt(0))+'</b>'+(u?'<img src="'+u+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span>';
+}
+/* ---------- scenic backgrounds per album ---------- */
+var sceneCache={};
+function sceneUrl(a){
+  if(sceneCache[a.id])return sceneCache[a.id];
+  var g='<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a.a1+'"/><stop offset="1" stop-color="'+a.a2+'"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/>'+
+    '<circle cx="330" cy="46" r="26" fill="#fff" opacity=".32"/><g fill="#fff"><circle cx="50" cy="34" r="2"/><circle cx="118" cy="20" r="1.6"/><circle cx="205" cy="38" r="2"/><circle cx="262" cy="18" r="1.5"/><circle cx="380" cy="90" r="1.6"/></g>';
+  var art="";
+  switch(a.id){
+   case"news":art='<g fill="#04121f" opacity=".45"><rect x="0" y="130" width="40" height="70"/><rect x="34" y="100" width="34" height="100"/><rect x="72" y="142" width="46" height="58"/><rect x="122" y="84" width="30" height="116"/><rect x="156" y="120" width="42" height="80"/><rect x="238" y="112" width="36" height="88"/><rect x="278" y="142" width="48" height="58"/><rect x="330" y="96" width="34" height="104"/><rect x="368" y="126" width="32" height="74"/><rect x="199" y="64" width="6" height="136"/><polygon points="202,28 195,68 209,68"/></g><g fill="#ffd166" opacity=".85"><rect x="40" y="110" width="4" height="4"/><rect x="48" y="126" width="4" height="4"/><rect x="128" y="96" width="4" height="4"/><rect x="136" y="116" width="4" height="4"/><rect x="246" y="124" width="4" height="4"/><rect x="338" y="108" width="4" height="4"/><rect x="346" y="130" width="4" height="4"/></g><circle cx="202" cy="26" r="5" fill="#ff5a5f"/>';break;
+   case"islamic":art='<path d="M312 28a24 24 0 1 0 14 40a19 19 0 1 1-14-40z" fill="#fff" opacity=".9"/><g fill="#04121f" opacity=".55"><rect x="0" y="166" width="400" height="34"/><path d="M130 166a70 64 0 0 1 140 0z"/><rect x="198" y="84" width="4" height="20"/><circle cx="200" cy="80" r="5"/><rect x="70" y="80" width="16" height="120"/><polygon points="78,52 70,80 86,80"/><rect x="314" y="80" width="16" height="120"/><polygon points="322,52 314,80 330,80"/><path d="M166 166a34 34 0 0 1 68 0z" opacity=".5"/></g><g fill="#ffd166"><circle cx="78" cy="48" r="3"/><circle cx="322" cy="48" r="3"/></g>';break;
+   case"sports":art='<ellipse cx="200" cy="214" rx="280" ry="78" fill="#14532d" opacity=".7"/><ellipse cx="200" cy="214" rx="200" ry="52" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><line x1="200" y1="162" x2="200" y2="200" stroke="#fff" stroke-width="2" opacity=".6"/><g fill="#04121f" opacity=".5"><rect x="40" y="60" width="5" height="110"/><rect x="355" y="60" width="5" height="110"/><rect x="28" y="50" width="30" height="14" rx="3"/><rect x="342" y="50" width="30" height="14" rx="3"/></g><g fill="#fff"><rect x="32" y="53" width="6" height="4" opacity=".95"/><rect x="42" y="53" width="6" height="4"/><rect x="346" y="53" width="6" height="4"/><rect x="356" y="53" width="6" height="4"/></g><polygon points="40,64 0,200 90,200" fill="#fff" opacity=".1"/><polygon points="360,64 400,200 310,200" fill="#fff" opacity=".1"/><circle cx="250" cy="150" r="16" fill="#fff"/><polygon points="250,142 257,147 254,155 246,155 243,147" fill="#222"/>';break;
+   case"entertainment":art='<polygon points="200,0 150,200 250,200" fill="#fff" opacity=".13"/><polygon points="120,0 40,200 150,200" fill="#fff" opacity=".09"/><polygon points="280,0 250,200 360,200" fill="#fff" opacity=".09"/><path d="M0 0h96c-34 64-34 130 0 200H0z" fill="#7f1d1d" opacity=".62"/><path d="M400 0h-96c34 64 34 130 0 200h96z" fill="#7f1d1d" opacity=".62"/><rect y="172" width="400" height="28" fill="#04121f" opacity=".45"/><g fill="#ffd166"><circle cx="150" cy="40" r="3"/><circle cx="260" cy="60" r="2.5"/><circle cx="200" cy="100" r="3"/></g>';break;
+   case"kids":art='<ellipse cx="90" cy="206" rx="170" ry="62" fill="#7ed957" opacity=".85"/><ellipse cx="320" cy="214" rx="190" ry="66" fill="#4cc38a" opacity=".9"/><circle cx="330" cy="46" r="30" fill="#ffe08a" opacity=".95"/><g fill="#fff" opacity=".9"><ellipse cx="90" cy="46" rx="30" ry="12"/><ellipse cx="112" cy="40" rx="20" ry="12"/><ellipse cx="220" cy="70" rx="26" ry="10"/></g><g><line x1="170" y1="120" x2="178" y2="170" stroke="#fff" opacity=".7"/><ellipse cx="168" cy="112" rx="13" ry="16" fill="#ff5a5f"/><line x1="200" y1="126" x2="196" y2="172" stroke="#fff" opacity=".7"/><ellipse cx="202" cy="116" rx="13" ry="16" fill="#3b82f6"/><line x1="232" y1="122" x2="226" y2="172" stroke="#fff" opacity=".7"/><ellipse cx="234" cy="112" rx="13" ry="16" fill="#facc15"/></g>';break;
+   case"economic":art='<g fill="#fff" opacity=".28"><rect x="30" y="140" width="30" height="60"/><rect x="76" y="118" width="30" height="82"/><rect x="122" y="130" width="30" height="70"/><rect x="168" y="96" width="30" height="104"/><rect x="214" y="104" width="30" height="96"/><rect x="260" y="70" width="30" height="130"/><rect x="306" y="46" width="30" height="154"/></g><polyline points="45,126 91,100 137,112 183,76 229,86 275,52 321,26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffd166"><circle cx="45" cy="126" r="4"/><circle cx="183" cy="76" r="4"/><circle cx="275" cy="52" r="4"/><circle cx="321" cy="26" r="5"/></g>';break;
+   case"films":art='<polygon points="0,70 400,0 400,200 0,200" fill="#04121f" opacity=".32"/><polygon points="20,100 260,40 260,170 20,150" fill="#fff" opacity=".12"/><g fill="#04121f" opacity=".7"><rect x="0" y="150" width="400" height="34"/></g><g fill="#fff" opacity=".85"><rect x="8" y="158" width="14" height="18" rx="2"/><rect x="34" y="158" width="14" height="18" rx="2"/><rect x="60" y="158" width="14" height="18" rx="2"/><rect x="86" y="158" width="14" height="18" rx="2"/><rect x="112" y="158" width="14" height="18" rx="2"/><rect x="138" y="158" width="14" height="18" rx="2"/><rect x="164" y="158" width="14" height="18" rx="2"/><rect x="190" y="158" width="14" height="18" rx="2"/><rect x="216" y="158" width="14" height="18" rx="2"/><rect x="242" y="158" width="14" height="18" rx="2"/><rect x="268" y="158" width="14" height="18" rx="2"/><rect x="294" y="158" width="14" height="18" rx="2"/><rect x="320" y="158" width="14" height="18" rx="2"/><rect x="346" y="158" width="14" height="18" rx="2"/><rect x="372" y="158" width="14" height="18" rx="2"/></g><g fill="#fff" opacity=".9"><rect x="296" y="52" width="70" height="46" rx="4"/></g><polygon points="296,52 366,52 360,40 290,44" fill="#222"/><g fill="#222"><rect x="304" y="62" width="12" height="6"/><rect x="326" y="62" width="12" height="6"/><rect x="348" y="62" width="10" height="6"/></g>';break;
+  }
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">'+g+art+'</svg>';
+  return(sceneCache[a.id]='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")');
+}
 /* ---------- storage ---------- */
 var LS_BAD="stv_bad_v2",LS_FAV="stv_fav_v2",LS_LAST="stv_last_v2",BAD_TTL=6*3600*1000;
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
@@ -6507,7 +6586,7 @@ function visible(album){
     return true;
   });
 }
-function accent(album){var p=$id("sahmiyeTvChannels");if(p&&album){p.style.setProperty("--a1",album.a1);p.style.setProperty("--a2",album.a2);}}
+function accent(album){var p=$id("sahmiyeTvChannels");if(p&&album){p.style.setProperty("--a1",album.a1);p.style.setProperty("--a2",album.a2);p.style.setProperty("--scene",sceneUrl(album));}}
 function toast(msg){
   var t=document.createElement("div");t.className="stv-toast";t.textContent=msg;document.body.appendChild(t);
   requestAnimationFrame(function(){t.classList.add("show");});
@@ -6519,12 +6598,14 @@ function renderAlbums(){
   box.innerHTML=ALBUMS.map(function(a){
     var list=okFor(a,state.live),live=list.filter(function(c){return c.kind==="live";}).length;
     var mini=list.slice(0,3).map(function(c){return"<span>"+esc(c.name)+"</span>";}).join("");
-    return'<div class="stv-album" style="--a1:'+a.a1+';--a2:'+a.a2+'">'+
+    return'<div class="stv-album" data-aid="'+a.id+'" style="--a1:'+a.a1+';--a2:'+a.a2+'">'+
+      '<div class="stv-album-bwrap"><div class="stv-album-banner"></div></div><div class="stv-album-body">'+
       '<div class="stv-album-icon">'+a.icon+'</div><h3>'+esc(a.name)+'</h3><p>'+esc(a.desc)+'</p>'+
       '<div class="mini">'+mini+'</div>'+
       '<div class="stv-count">'+list.length+' channels hadda'+(live?' • '+live+' toos ah':'')+'</div>'+
-      '<button class="stv-btn" data-stv="album" data-id="'+a.id+'">View Channels</button></div>';
+      '<button class="stv-btn" data-stv="album" data-id="'+a.id+'">View Channels</button></div></div>';
   }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll(".stv-album"),function(el){var al=findAlbum(el.getAttribute("data-aid"));if(al)el.style.setProperty("--scene",sceneUrl(al));});
   renderContinue();
 }
 function renderContinue(){
@@ -6562,8 +6643,8 @@ function renderList(){
   box.innerHTML=list.map(function(c,i){
     var on=state.playing===c.id;
     return'<div class="stv-channel'+(on?' playing':'')+'" style="animation-delay:'+Math.min(i,10)*35+'ms">'+
-      '<div class="stv-ch-top"><div class="stv-ch-logo">'+esc(c.name.charAt(0))+'</div><div><h4>'+esc(c.name)+'</h4>'+
-      '<div class="stv-tags"><span class="stv-badge '+(c.kind==="live"?'live">LIVE':'vod">VIDEOS')+'</span>'+(c.so?'<span class="stv-badge so">🇸🇴 SOOMAALI</span>':'')+'</div></div></div>'+
+      '<div class="stv-ch-bwrap"><div class="stv-ch-banner"></div><div class="stv-tags"><span class="stv-badge '+(c.kind==="live"?'live">LIVE':'vod">VIDEOS')+'</span>'+(c.so?'<span class="stv-badge so">🇸🇴 SOOMAALI</span>':'')+'</div></div>'+
+      '<div class="stv-ch-head">'+logo(c,"md")+'<h4>'+esc(c.name)+'</h4></div>'+
       '<p>'+esc(c.desc)+'</p>'+
       '<div class="stv-row"><button class="stv-btn green" data-stv="play" data-id="'+c.id+'">'+(on?'▶ Hadda waa socotaa':'▶ Watch')+'</button>'+
       '<button class="stv-fav'+(isFav(c.id)?' on':'')+'" data-stv="fav" data-id="'+c.id+'" title="Favorite">'+(isFav(c.id)?'★':'☆')+'</button></div></div>';
@@ -6573,7 +6654,7 @@ function renderList(){
 function renderQueue(){
   var a=findAlbum(state.album),box=$id("stvQueue");if(!a||!box)return;
   box.innerHTML=visible(a).map(function(c){
-    return'<button class="stv-qitem'+(state.playing===c.id?' on':'')+'" data-stv="play" data-id="'+c.id+'"><span class="lg">'+esc(c.name.charAt(0))+'</span><span>'+esc(c.name)+'<small>'+(c.kind==="live"?'🔴 Toos ah':'🎞️ Muuqaallo')+'</small></span></button>';
+    return'<button class="stv-qitem'+(state.playing===c.id?' on':'')+'" data-stv="play" data-id="'+c.id+'">'+logo(c,"sm")+'<span>'+esc(c.name)+'<small>'+(c.kind==="live"?'🔴 Toos ah':'🎞️ Muuqaallo')+'</small></span></button>';
   }).join("")||'<div class="stv-empty" style="padding:16px">Wax ma jiraan</div>';
 }
 function renderAll(){renderHero();renderFilters();renderChips();renderList();}
@@ -6610,6 +6691,9 @@ function playChannel(id,quiet){
   last={album:a.id,id:id};lsSet(LS_LAST,last);
   $id("stvStage").classList.add("open");
   $id("stvPName").textContent=ch.name;
+  $id("stvPLogo").innerHTML=logo(ch,"sm");
+  $id("stvSplash").innerHTML=logo(ch,"xl")+'<div class="nm">'+esc(ch.name)+'</div>';
+  $id("stvLoader").style.backgroundImage="linear-gradient(rgba(3,15,28,.45),rgba(3,15,28,.82)),"+sceneUrl(a);
   var b=$id("stvPBadge");b.textContent=ch.kind==="live"?"LIVE":"VIDEOS";b.className="stv-badge "+(ch.kind==="live"?"live":"vod");
   $id("stvVidBtn").style.display=ch.kind==="live"?"none":"";
   $id("stvPlayBtn").textContent="⏸";
