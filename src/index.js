@@ -406,12 +406,17 @@ if (!strongPassword.test(password)) {
   // SESSION
   // ----------------------------------------------------------
 
-  let session;
+await clearLoginAttempts(
+  env,
+  Number(user.account_id)
+);
 
-  try {
-    session =
-      await buildSession(accountId);
-  } catch (error) {
+let session;
+
+try {
+  session =
+    await buildSession(accountId);
+} catch (error) {
     console.error(
       "SESSION BUILD ERROR:",
       error
