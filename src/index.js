@@ -2172,21 +2172,24 @@ async function readJSON(
 // JSON RESPONSE
 // ============================================================
 
-function json(
-  data,
-  status = 200
-) {
+function json(data, status = 200) {
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=UTF-8",
+    "Cache-Control": "no-store",
+
+    // Security Headers
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Cross-Origin-Resource-Policy": "same-origin"
+  });
+
   return new Response(
     JSON.stringify(data),
     {
-      status: status,
-      headers: {
-        "Content-Type":
-          "application/json; charset=UTF-8",
-
-        "Cache-Control":
-          "no-store"
-      }
+      status,
+      headers
     }
   );
 }
