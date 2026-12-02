@@ -803,9 +803,36 @@ async function login(request, env) {
     );
   }
 
-  if (!user) {
-    return invalidLogin();
-  }
+if (!user) {
+  return invalidLogin();
+}
+
+const loginAttempt = await getLoginAttempts(
+  env,
+  Number(user.account_id)
+);
+
+if (
+  loginAttempt &&
+  loginAttempt.locked_until &&
+  new Date(loginAttempt.locked_until) > new Date()
+) {
+  return json(
+    {
+      success: false,
+      message:
+        "Too many failed login attempts. Please try again in 5 minutes."
+    },
+    429
+  );
+}
+
+if (
+  typeof user.password_hash !== "string" ||
+  !user.password_hash
+) {
+  return invalidLogin();
+}
 
   if (
     typeof user.password_hash !==
