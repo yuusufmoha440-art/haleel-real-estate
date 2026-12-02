@@ -403,13 +403,8 @@ if (!strongPassword.test(password)) {
   }
 
   // ----------------------------------------------------------
-  // SESSION
-  // ----------------------------------------------------------
-
-await clearLoginAttempts(
-  env,
-  Number(user.account_id)
-);
+// SESSION
+// ----------------------------------------------------------
 
 let session;
 
@@ -417,20 +412,20 @@ try {
   session =
     await buildSession(accountId);
 } catch (error) {
-    console.error(
-      "SESSION BUILD ERROR:",
-      error
-    );
+  console.error(
+    "SESSION BUILD ERROR:",
+    error
+  );
 
-    return json(
-      {
-        success: false,
-        message:
-          "Unable to create session."
-      },
-      500
-    );
-  }
+  return json(
+    {
+      success: false,
+      message:
+        "Unable to create session."
+    },
+    500
+  );
+}
 
   // ----------------------------------------------------------
   // SAVE PROFILE PICTURE TO R2 BEFORE DATABASE INSERT
