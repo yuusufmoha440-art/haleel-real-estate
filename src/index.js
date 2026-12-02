@@ -1948,6 +1948,37 @@ async function clearLoginAttempts(env, accountId) {
     .bind(accountId)
     .run();
 }
+
+// ============================================================
+// AUDIT LOG HELPER
+// ============================================================
+
+async function logAudit(
+  env,
+  accountId,
+  action,
+  details = ""
+) {
+  try {
+    await env.ACCOUNTS_DB
+      .prepare(
+        `INSERT INTO audit_logs
+        (account_id, action, details)
+        VALUES (?, ?, ?)`
+      )
+      .bind(
+        accountId || null,
+        action,
+        details
+      )
+      .run();
+  } catch (error) {
+    console.error(
+      "AUDIT LOG ERROR:",
+      error
+    );
+  }
+}
 // ============================================================
 // CLEAR SESSION COOKIE
 // ============================================================
