@@ -90,6 +90,97 @@ export default {
 // FIREBASE CLOUD MESSAGING (FCM HTTP v1)
 // ============================================================
 
+async function getGoogleAccessToken(serviceAccount) {
+
+  const now = Math.floor(Date.now() / 1000);
+
+  const header = {
+    alg: "RS256",
+    typ: "JWT"
+  };
+
+  const payload = {
+    iss: serviceAccount.client_email,
+    scope: "https://www.googleapis.com/auth/firebase.messaging",
+    aud: "https://oauth2.googleapis.com/token",
+    iat: now,
+    exp: now + 3600
+  };
+
+  const encodedHeader =
+    bytesToBase64Url(
+      new TextEncoder()
+        .encode(JSON.stringify(header))
+    );
+
+  const encodedPayload =
+    bytesToBase64Url(
+      new TextEncoder()
+        .encode(JSON.stringify(payload))
+    );
+
+
+  const signingInput =
+    `${encodedHeader}.${encodedPayload}`;
+
+
+  const privateKey =
+    await importRsaPrivateKey(
+      serviceAccount.private_key
+    );
+
+
+  const signature =
+    await crypto.subtle.sign(
+      {
+        name: "RSASSA-PKCS1-v1_5"
+      },
+      privateKey,
+      new TextEncoder()
+        .encode(signingInput)
+    );
+
+
+  const jwt =
+    `${signingInput}.${bytesToBase64Url(
+      new Uint8Array(signature)
+    )}`;
+
+
+  const response =
+    await fetch(
+      "https://oauth2.googleapis.com/token",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type":
+            "application/x-www-form-urlencoded"
+        },
+        body:
+          new URLSearchParams({
+            grant_type:
+              "urn:ietf:params:oauth:grant-type:jwt-bearer",
+            assertion:
+              jwt
+          })
+      }
+    );
+
+
+  const data =
+    await response.json();
+
+
+  if (!data.access_token) {
+    throw new Error(
+      "Google access token failed"
+    );
+  }
+
+
+  return data.access_token;
+}
+
 async function registerFcmToken(request, env) {
   if (request.method !== "POST") {
     return json(
