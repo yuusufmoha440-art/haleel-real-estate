@@ -38,6 +38,10 @@ export default {
         return await getCurrentUser(request, env);
       }
 
+      if (url.pathname === "/api/register-fcm-token") {
+  return await registerFcmToken(request, env);
+}
+
       if (url.pathname === "/api/profile-picture") {
         if (request.method === "POST") {
           return await uploadProfilePicture(request, env);
