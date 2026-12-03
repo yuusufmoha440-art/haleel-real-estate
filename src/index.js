@@ -44,6 +44,9 @@ export default {
       if (url.pathname === "/api/register-fcm-token") {
   return await registerFcmToken(request, env);
 }
+      if (url.pathname === "/api/admin/send-notification") {
+  return await adminSendNotification(request, env);
+}
 
 if (url.pathname === "/api/send-push") {
   return await sendPushNotification(request, env);
