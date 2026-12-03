@@ -142,75 +142,12 @@ async function sendNotification(){
 
 </body>
 
-  <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging.js";
-
 const firebaseConfig = {
-  apiKey: "GELI_API_KEY",
+  apiKey: "AIzaSyCYx7b0FYIZqyXuk_t23uAaskTRMagyrKM",
   authDomain: "haleel-app-c0991.firebaseapp.com",
   projectId: "haleel-app-c0991",
   storageBucket: "haleel-app-c0991.firebasestorage.app",
   messagingSenderId: "364752293089",
-  appId: "GELI_APP_ID"
+  appId: "1:364752293089:web:0a804f44e9408759483ba0"
 };
-
-const app = initializeApp(firebaseConfig);
-const messaging = getMessaging(app);
-
-
-async function registerNotifications(){
-
-  try {
-
-    const permission = await Notification.requestPermission();
-
-    if(permission !== "granted"){
-      console.log("Notification permission denied");
-      return;
-    }
-
-
-    const token = await getToken(
-      messaging,
-      {
-        vapidKey: "GELI_WEB_PUSH_CERTIFICATE_KEY"
-      }
-    );
-
-
-    if(token){
-
-      await fetch("/api/register-fcm-token",{
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json"
-        },
-        body: JSON.stringify({
-          token: token,
-          platform:"web"
-        })
-      });
-
-
-      console.log("FCM token registered");
-
-    }
-
-
-  } catch(error){
-
-    console.error(
-      "FCM ERROR:",
-      error
-    );
-
-  }
-
-}
-
-
-registerNotifications();
-
-</script>
 </html>
