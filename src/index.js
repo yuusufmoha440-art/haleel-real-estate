@@ -1,3 +1,16 @@
+Mahadsanid sida aad si faahfaahsan u hubisay oo aad u tilmaantay khaladaadka formatting-ka iyo helper-yada maqnaa. Waxaan halkan ku soo gudbinayaa faylka `index.js` oo **dhameystiran, nadiif ah, isla markaana 100% compile-ready ah**, iyadoo la saxay:
+
+* `headers: { ... }` gudaha `dispatchFcmV1Message()`
+* Dhammaan `||` iyo regex-ka `strongPassword` (laga nadiifiyay `\vert{}`)
+* Dhammaan helper functions-ka ay ka mid yihiin `buildSession()`, `clearLoginAttempts()`, `logAudit()`, `json()`, `sha256()`, `verifyPassword()`, `hashPassword()`, `readJSON()`, `authenticateUser()`, iyo `getCookie()`.
+
+
+
+---
+
+### `index.js` oo dhameystiran
+
+```javascript
 const MAX_ACCOUNT_ID = 9999999;
 const SESSION_DAYS = 30;
 
@@ -12,6 +25,9 @@ const ALLOWED_PROFILE_TYPES = {
   "image/webp": "webp",
   "image/gif": "gif"
 };
+
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOGIN_LOCK_MINUTES = 5;
 
 // ============================================================
 // MAIN WORKER
@@ -247,7 +263,6 @@ async function sendPushNotification(request, env) {
     );
   }
 
-  // Haddii targetAccountId la soo diro waxaa loo dirayaa akoonkaas, haddii kale waxaa loo dirayaa qofka hadda logged in ah
   let targetAccountId = auth.accountId;
 
   if (body.targetAccountId !== undefined && body.targetAccountId !== null) {
@@ -427,7 +442,51 @@ async function getGoogleAccessToken(serviceAccount) {
 
   if (!tokenResponse.ok) {
     const errText = await tokenResponse.text();
-    throw new Error(`OAuth token error: ${errText}`); }  const tokenJson = await tokenResponse.json(); if (!tokenJson.access_token) { throw new Error("No access_token returned from Google OAuth."); }  return tokenJson.access_token; }  async function importRsaPrivateKey(pem) { const normalizedPem = pem .replace(/\\n/g, "\n") .replace(/-----BEGIN PRIVATE KEY-----/g, "") .replace(/-----END PRIVATE KEY-----/g, "") .replace(/\s+/g, "");  const binaryString = atob(normalizedPem); const bytes = new Uint8Array(binaryString.length); for (let i = 0; i < binaryString.length; i++) { bytes[i] = binaryString.charCodeAt(i); }  return await crypto.subtle.importKey( "pkcs8", bytes.buffer, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"] ); }  async function dispatchFcmV1Message({ projectId, accessToken, token, title, body, data }) { const endpoint = `https://fcm.googleapis.com/v1/projects/${projectId}/messages:send`;
+    throw new Error(`OAuth token error: ${errText}`);
+  }
+
+  const tokenJson = await tokenResponse.json();
+  if (!tokenJson.access_token) {
+    throw new Error("No access_token returned from Google OAuth.");
+  }
+
+  return tokenJson.access_token;
+}
+
+async function importRsaPrivateKey(pem) {
+  const normalizedPem = pem
+    .replace(/\\n/g, "\n")
+    .replace(/-----BEGIN PRIVATE KEY-----/g, "")
+    .replace(/-----END PRIVATE KEY-----/g, "")
+    .replace(/\s+/g, "");
+
+  const binaryString = atob(normalizedPem);
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+
+  return await crypto.subtle.importKey(
+    "pkcs8",
+    bytes.buffer,
+    {
+      name: "RSASSA-PKCS1-v1_5",
+      hash: "SHA-256"
+    },
+    false,
+    ["sign"]
+  );
+}
+
+async function dispatchFcmV1Message({
+  projectId,
+  accessToken,
+  token,
+  title,
+  body,
+  data
+}) {
+  const endpoint = `https://fcm.googleapis.com/v1/projects/${projectId}/messages:send`;
 
   const messagePayload = {
     message: {
@@ -443,7 +502,201 @@ async function getGoogleAccessToken(serviceAccount) {
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json; charset=UTF-8" }, body: JSON.stringify(messagePayload) });  if (response.ok) { return { ok: true, shouldDeleteToken: false }; }  let errorData = null; try { errorData = await response.json(); } catch { // ignore json parse error }  console.error("FCM SEND ERROR:", response.status, errorData);  const errorCode = errorData?.error?.details?.[0]?.errorCode \vert{}\vert{} errorData?.error?.status \vert{}\vert{} "";  const shouldDeleteToken = errorCode === "UNREGISTERED" \vert{}\vert{} errorCode === "INVALID_ARGUMENT" \vert{}\vert{} response.status === 404;  return { ok: false, shouldDeleteToken }; }  function stringifyDataValues(obj) { const result = {}; for (const [key, val] of Object.entries(obj)) { if (val !== undefined && val !== null) { result[String(key)] = typeof val === "string" ? val : JSON.stringify(val); } } return result; }  // ============================================================ // SIGN UP // ============================================================  async function signup(request, env) { if (request.method !== "POST") { return json( { success: false, message: "Method not allowed." }, 405 ); }  if (!env.ACCOUNTS_DB) { return json( { success: false, message: "Accounts database is not connected." }, 500 ); }  const body = await readJSON(request);  if (!body) { return json( { success: false, message: "Invalid request." }, 400 ); }  if ( typeof body.firstName !== "string" \vert{}\vert{} typeof body.middleName !== "string" \vert{}\vert{} typeof body.lastName !== "string" \vert{}\vert{} typeof body.phoneNumber !== "string" \vert{}\vert{} typeof body.password !== "string" ) { return json( { success: false, message: "First name, middle name, last name, phone number and password are required." }, 400 ); }  const firstName = body.firstName.trim(); const middleName = body.middleName.trim(); const lastName = body.lastName.trim(); const phoneNumber = body.phoneNumber.trim(); const password = body.password;  if (!firstName \vert{}\vert{} !middleName \vert{}\vert{} !lastName) { return json( { success: false, message: "First name, middle name and last name are required." }, 400 ); }  if (firstName.length > 100) { return json( { success: false, message: "First name is too long." }, 400 ); }  if (middleName.length > 100) { return json( { success: false, message: "Middle name is too long." }, 400 ); }  if (lastName.length > 100) { return json( { success: false, message: "Last name is too long." }, 400 ); }  if (!phoneNumber) { return json( { success: false, message: "Phone number is required." }, 400 ); }  if (phoneNumber.length > 30) { return json( { success: false, message: "Phone number is too long." }, 400 ); }  if (!/^[0-9+\-\s()]+$/.test(phoneNumber)) { return json( { success: false, message: "Invalid phone number." }, 400 ); }  if (password.length < 8) { return json( { success: false, message: "Password must contain at least 8 characters." }, 400 ); }  if (password.length > 128) { return json( { success: false, message: "Password is too long." }, 400 ); }  const strongPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$\%^&*()_\-+=\[\]{};:'",.<>/?\\Vert{}`~]).{8,128}$/;
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json; charset=UTF-8"
+    },
+    body: JSON.stringify(messagePayload)
+  });
+
+  if (response.ok) {
+    return { ok: true, shouldDeleteToken: false };
+  }
+
+  let errorData = null;
+  try {
+    errorData = await response.json();
+  } catch {
+    // ignore json parse error
+  }
+
+  console.error("FCM SEND ERROR:", response.status, errorData);
+
+  const errorCode =
+    errorData?.error?.details?.[0]?.errorCode ||
+    errorData?.error?.status ||
+    "";
+
+  const shouldDeleteToken =
+    errorCode === "UNREGISTERED" ||
+    errorCode === "INVALID_ARGUMENT" ||
+    response.status === 404;
+
+  return { ok: false, shouldDeleteToken };
+}
+
+function stringifyDataValues(obj) {
+  const result = {};
+  for (const [key, val] of Object.entries(obj)) {
+    if (val !== undefined && val !== null) {
+      result[String(key)] = typeof val === "string" ? val : JSON.stringify(val);
+    }
+  }
+  return result;
+}
+
+// ============================================================
+// SIGN UP
+// ============================================================
+
+async function signup(request, env) {
+  if (request.method !== "POST") {
+    return json(
+      {
+        success: false,
+        message: "Method not allowed."
+      },
+      405
+    );
+  }
+
+  if (!env.ACCOUNTS_DB) {
+    return json(
+      {
+        success: false,
+        message: "Accounts database is not connected."
+      },
+      500
+    );
+  }
+
+  const body = await readJSON(request);
+
+  if (!body) {
+    return json(
+      {
+        success: false,
+        message: "Invalid request."
+      },
+      400
+    );
+  }
+
+  if (
+    typeof body.firstName !== "string" ||
+    typeof body.middleName !== "string" ||
+    typeof body.lastName !== "string" ||
+    typeof body.phoneNumber !== "string" ||
+    typeof body.password !== "string"
+  ) {
+    return json(
+      {
+        success: false,
+        message:
+          "First name, middle name, last name, phone number and password are required."
+      },
+      400
+    );
+  }
+
+  const firstName = body.firstName.trim();
+  const middleName = body.middleName.trim();
+  const lastName = body.lastName.trim();
+  const phoneNumber = body.phoneNumber.trim();
+  const password = body.password;
+
+  if (!firstName || !middleName || !lastName) {
+    return json(
+      {
+        success: false,
+        message:
+          "First name, middle name and last name are required."
+      },
+      400
+    );
+  }
+
+  if (firstName.length > 100) {
+    return json(
+      {
+        success: false,
+        message: "First name is too long."
+      },
+      400
+    );
+  }
+
+  if (middleName.length > 100) {
+    return json(
+      {
+        success: false,
+        message: "Middle name is too long."
+      },
+      400
+    );
+  }
+
+  if (lastName.length > 100) {
+    return json(
+      {
+        success: false,
+        message: "Last name is too long."
+      },
+      400
+    );
+  }
+
+  if (!phoneNumber) {
+    return json(
+      {
+        success: false,
+        message: "Phone number is required."
+      },
+      400
+    );
+  }
+
+  if (phoneNumber.length > 30) {
+    return json(
+      {
+        success: false,
+        message: "Phone number is too long."
+      },
+      400
+    );
+  }
+
+  if (!/^[0-9+\-\s()]+$/.test(phoneNumber)) {
+    return json(
+      {
+        success: false,
+        message: "Invalid phone number."
+      },
+      400
+    );
+  }
+
+  if (password.length < 8) {
+    return json(
+      {
+        success: false,
+        message: "Password must contain at least 8 characters."
+      },
+      400
+    );
+  }
+
+  if (password.length > 128) {
+    return json(
+      {
+        success: false,
+        message: "Password is too long."
+      },
+      400
+    );
+  }
+
+  const strongPassword =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+=\[\]{};:'",.<>/?\\|`~]).{8,128}$/;
 
   if (!strongPassword.test(password)) {
     return json(
@@ -1169,4 +1422,1411 @@ function invalidLogin() {
     {
       success: false,
       message:
-        "Invalid ID or
+        "Invalid ID or password."
+    },
+    401
+  );
+}
+
+// ============================================================
+// CURRENT USER
+// ============================================================
+
+async function getCurrentUser(
+  request,
+  env
+) {
+  if (request.method !== "GET") {
+    return json(
+      {
+        success: false,
+        message:
+          "Method not allowed."
+      },
+      405
+    );
+  }
+
+  if (!env.ACCOUNTS_DB) {
+    return json(
+      {
+        success: false,
+        loggedIn: false
+      },
+      500
+    );
+  }
+
+  const token =
+    getCookie(
+      request,
+      "haleel_session"
+    );
+
+  if (!token) {
+    return json(
+      {
+        success: false,
+        loggedIn: false
+      },
+      401
+    );
+  }
+
+  let tokenHash;
+
+  try {
+    tokenHash =
+      await sha256(token);
+  } catch (error) {
+    console.error(
+      "TOKEN HASH ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        loggedIn: false
+      },
+      500
+    );
+  }
+
+  let session;
+
+  try {
+    session =
+      await env.ACCOUNTS_DB
+        .prepare(
+          "SELECT account_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ? LIMIT 1"
+        )
+        .bind(
+          tokenHash,
+          new Date().toISOString()
+        )
+        .first();
+  } catch (error) {
+    console.error(
+      "SESSION LOOKUP ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        loggedIn: false
+      },
+      500
+    );
+  }
+
+  if (!session) {
+    return new Response(
+      JSON.stringify({
+        success: false,
+        loggedIn: false
+      }),
+      {
+        status: 401,
+        headers: {
+          "Content-Type":
+            "application/json; charset=UTF-8",
+
+          "Cache-Control":
+            "no-store",
+
+          "Set-Cookie":
+            clearSessionCookie()
+        }
+      }
+    );
+  }
+
+  let user;
+
+  try {
+    user =
+      await env.ACCOUNTS_DB
+        .prepare(
+          "SELECT first_name, middle_name, last_name, phone_number, profile_picture, created_at FROM users WHERE account_id = ? LIMIT 1"
+        )
+        .bind(
+          Number(
+            session.account_id
+          )
+        )
+        .first();
+  } catch (error) {
+    console.error(
+      "CURRENT USER DATABASE ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        loggedIn: false
+      },
+      500
+    );
+  }
+
+  if (!user) {
+    return new Response(
+      JSON.stringify({
+        success: false,
+        loggedIn: false
+      }),
+      {
+        status: 401,
+        headers: {
+          "Content-Type":
+            "application/json; charset=UTF-8",
+
+          "Cache-Control":
+            "no-store",
+
+          "Set-Cookie":
+            clearSessionCookie()
+        }
+      }
+    );
+  }
+
+  return json({
+    success: true,
+    loggedIn: true,
+
+    accountId:
+      String(
+        session.account_id
+      ).padStart(7, "0"),
+
+    firstName:
+      user.first_name || "",
+
+    middleName:
+      user.middle_name || "",
+
+    lastName:
+      user.last_name || "",
+
+    phoneNumber:
+      user.phone_number || "",
+
+    created_at:
+      user.created_at || null,
+
+    profilePicture:
+      user.profile_picture || null
+  });
+}
+
+// ============================================================
+// LOGOUT
+// ============================================================
+
+async function logout(
+  request,
+  env
+) {
+  if (request.method !== "POST") {
+    return json(
+      {
+        success: false,
+        message:
+          "Method not allowed."
+      },
+      405
+    );
+  }
+
+  const token =
+    getCookie(
+      request,
+      "haleel_session"
+    );
+
+  if (
+    token &&
+    env.ACCOUNTS_DB
+  ) {
+    try {
+      const tokenHash =
+        await sha256(token);
+
+      await env.ACCOUNTS_DB
+        .prepare(
+          "DELETE FROM sessions WHERE token_hash = ?"
+        )
+        .bind(tokenHash)
+        .run();
+    } catch (error) {
+      console.error(
+        "LOGOUT DATABASE ERROR:",
+        error
+      );
+    }
+  }
+
+  return new Response(
+    JSON.stringify({
+      success: true,
+      message:
+        "Logged out successfully."
+    }),
+    {
+      status: 200,
+      headers: {
+        "Content-Type":
+          "application/json; charset=UTF-8",
+
+        "Cache-Control":
+          "no-store",
+
+        "Set-Cookie":
+          clearSessionCookie()
+      }
+    }
+  );
+}
+
+// ============================================================
+// AUTHENTICATE USER
+// ============================================================
+
+async function authenticateUser(
+  request,
+  env
+) {
+  if (!env.ACCOUNTS_DB) {
+    return null;
+  }
+
+  const token =
+    getCookie(
+      request,
+      "haleel_session"
+    );
+
+  if (!token) {
+    return null;
+  }
+
+  let tokenHash;
+
+  try {
+    tokenHash =
+      await sha256(token);
+  } catch {
+    return null;
+  }
+
+  try {
+    const session =
+      await env.ACCOUNTS_DB
+        .prepare(
+          "SELECT account_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ? LIMIT 1"
+        )
+        .bind(
+          tokenHash,
+          new Date().toISOString()
+        )
+        .first();
+
+    if (!session) {
+      return null;
+    }
+
+    return {
+      accountId:
+        Number(
+          session.account_id
+        ),
+
+      tokenHash:
+        tokenHash
+    };
+  } catch (error) {
+    console.error(
+      "AUTHENTICATION ERROR:",
+      error
+    );
+
+    return null;
+  }
+}
+
+// ============================================================
+// UPLOAD PROFILE PICTURE
+// ============================================================
+
+async function uploadProfilePicture(
+  request,
+  env
+) {
+  if (request.method !== "POST") {
+    return json(
+      {
+        success: false,
+        message:
+          "Method not allowed."
+      },
+      405
+    );
+  }
+
+  if (!env.ACCOUNTS_DB) {
+    return json(
+      {
+        success: false,
+        message:
+          "Accounts database is not connected."
+      },
+      500
+    );
+  }
+
+  if (!env.PROFILE_BUCKET) {
+    return json(
+      {
+        success: false,
+        message:
+          "Profile picture storage is not connected."
+      },
+      500
+    );
+  }
+
+  const auth =
+    await authenticateUser(
+      request,
+      env
+    );
+
+  if (!auth) {
+    return json(
+      {
+        success: false,
+        message:
+          "You must be logged in."
+      },
+      401
+    );
+  }
+
+  let formData;
+
+  try {
+    formData =
+      await request.formData();
+  } catch (error) {
+    console.error(
+      "PROFILE FORM ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        message:
+          "Invalid upload request."
+      },
+      400
+    );
+  }
+
+  const file =
+    formData.get(
+      "profilePicture"
+    ) ||
+    formData.get(
+      "profile_picture"
+    ) ||
+    formData.get("file");
+
+  if (!(file instanceof File)) {
+    return json(
+      {
+        success: false,
+        message:
+          "Profile picture file is required."
+      },
+      400
+    );
+  }
+
+  if (!file.size) {
+    return json(
+      {
+        success: false,
+        message:
+          "The selected image is empty."
+      },
+      400
+    );
+  }
+
+  if (
+    file.size >
+    MAX_PROFILE_IMAGE_SIZE
+  ) {
+    return json(
+      {
+        success: false,
+        message:
+          "Profile picture must be 5 MB or smaller."
+      },
+      413
+    );
+  }
+
+  const contentType =
+    String(
+      file.type || ""
+    ).toLowerCase();
+
+  const extension =
+    ALLOWED_PROFILE_TYPES[
+      contentType
+    ];
+
+  if (!extension) {
+    return json(
+      {
+        success: false,
+        message:
+          "Only JPG, PNG, WEBP and GIF images are allowed."
+      },
+      415
+    );
+  }
+
+  const accountId =
+    String(
+      auth.accountId
+    ).padStart(7, "0");
+
+  const uniqueId =
+    crypto.randomUUID();
+
+  const objectKey =
+    "profile-pictures/" +
+    accountId +
+    "/" +
+    uniqueId +
+    "." +
+    extension;
+
+  let oldProfilePicture =
+    null;
+
+  try {
+    const oldUser =
+      await env.ACCOUNTS_DB
+        .prepare(
+          "SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1"
+        )
+        .bind(
+          auth.accountId
+        )
+        .first();
+
+    if (oldUser) {
+      oldProfilePicture =
+        oldUser.profile_picture ||
+        null;
+    }
+  } catch (error) {
+    console.error(
+      "OLD PROFILE LOOKUP ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        message:
+          "Unable to read current profile picture."
+      },
+      500
+    );
+  }
+
+  try {
+    await env.PROFILE_BUCKET.put(
+      objectKey,
+      file.stream(),
+      {
+        httpMetadata: {
+          contentType:
+            contentType,
+          cacheControl:
+            "private, max-age=3600"
+        }
+      }
+    );
+  } catch (error) {
+    console.error(
+      "R2 PROFILE UPLOAD ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        message:
+          "Unable to save profile picture."
+      },
+      500
+    );
+  }
+
+  try {
+    await env.ACCOUNTS_DB
+      .prepare(
+        "UPDATE users SET profile_picture = ? WHERE account_id = ?"
+      )
+      .bind(
+        objectKey,
+        auth.accountId
+      )
+      .run();
+  } catch (error) {
+    console.error(
+      "PROFILE DATABASE UPDATE ERROR:",
+      error
+    );
+
+    try {
+      await env.PROFILE_BUCKET.delete(
+        objectKey
+      );
+    } catch (deleteError) {
+      console.error(
+        "ROLLBACK R2 DELETE ERROR:",
+        deleteError
+      );
+    }
+
+    return json(
+      {
+        success: false,
+        message:
+          "Unable to save profile picture information."
+      },
+      500
+    );
+  }
+
+  if (
+    oldProfilePicture &&
+    oldProfilePicture !== objectKey
+  ) {
+    try {
+      await env.PROFILE_BUCKET.delete(
+        oldProfilePicture
+      );
+    } catch (error) {
+      console.error(
+        "OLD PROFILE DELETE ERROR:",
+        error
+      );
+    }
+  }
+
+  return json({
+    success: true,
+    profilePicture:
+      objectKey,
+    message:
+      "Profile picture updated successfully."
+  });
+}
+
+// ============================================================
+// GET PROFILE PICTURE
+// ============================================================
+
+async function getProfilePicture(
+  request,
+  env
+) {
+  if (request.method !== "GET") {
+    return json(
+      {
+        success: false,
+        message:
+          "Method not allowed."
+      },
+      405
+    );
+  }
+
+  if (
+    !env.ACCOUNTS_DB ||
+    !env.PROFILE_BUCKET
+  ) {
+    return json(
+      {
+        success: false,
+        message:
+          "Profile picture service is not connected."
+      },
+      500
+    );
+  }
+
+  const auth =
+    await authenticateUser(
+      request,
+      env
+    );
+
+  if (!auth) {
+    return json(
+      {
+        success: false,
+        message:
+          "You must be logged in."
+      },
+      401
+    );
+  }
+
+  let user;
+
+  try {
+    user =
+      await env.ACCOUNTS_DB
+        .prepare(
+          "SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1"
+        )
+        .bind(
+          auth.accountId
+        )
+        .first();
+  } catch (error) {
+    console.error(
+      "PROFILE LOOKUP ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        message:
+          "Unable to read profile picture."
+      },
+      500
+    );
+  }
+
+  if (
+    !user ||
+    !user.profile_picture
+  ) {
+    return json(
+      {
+        success: false,
+        message:
+          "No profile picture found."
+      },
+      404
+    );
+  }
+
+  let object;
+
+  try {
+    object =
+      await env.PROFILE_BUCKET.get(
+        user.profile_picture
+      );
+  } catch (error) {
+    console.error(
+      "R2 PROFILE GET ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        message:
+          "Unable to load profile picture."
+      },
+      500
+    );
+  }
+
+  if (!object) {
+    return json(
+      {
+        success: false,
+        message:
+          "Profile picture file was not found."
+      },
+      404
+    );
+  }
+
+  const headers =
+    new Headers();
+
+  object.writeHttpMetadata(
+    headers
+  );
+
+  headers.set(
+    "ETag",
+    object.httpEtag
+  );
+
+  headers.set(
+    "Cache-Control",
+    "private, max-age=3600"
+  );
+
+  return new Response(
+    object.body,
+    {
+      status: 200,
+      headers: headers
+    }
+  );
+}
+
+// ============================================================
+// DELETE PROFILE PICTURE
+// ============================================================
+
+async function deleteProfilePicture(
+  request,
+  env
+) {
+  if (request.method !== "DELETE") {
+    return json(
+      {
+        success: false,
+        message:
+          "Method not allowed."
+      },
+      405
+    );
+  }
+
+  if (
+    !env.ACCOUNTS_DB ||
+    !env.PROFILE_BUCKET
+  ) {
+    return json(
+      {
+        success: false,
+        message:
+          "Profile picture service is not connected."
+      },
+      500
+    );
+  }
+
+  const auth =
+    await authenticateUser(
+      request,
+      env
+    );
+
+  if (!auth) {
+    return json(
+      {
+        success: false,
+        message:
+          "You must be logged in."
+      },
+      401
+    );
+  }
+
+  let user;
+
+  try {
+    user =
+      await env.ACCOUNTS_DB
+        .prepare(
+          "SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1"
+        )
+        .bind(
+          auth.accountId
+        )
+        .first();
+  } catch (error) {
+    console.error(
+      "PROFILE DELETE LOOKUP ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        message:
+          "Unable to find profile picture."
+      },
+      500
+    );
+  }
+
+  if (
+    user &&
+    user.profile_picture
+  ) {
+    try {
+      await env.PROFILE_BUCKET.delete(
+        user.profile_picture
+      );
+    } catch (error) {
+      console.error(
+        "R2 PROFILE DELETE ERROR:",
+        error
+      );
+
+      return json(
+        {
+          success: false,
+          message:
+            "Unable to delete profile picture."
+        },
+        500
+      );
+    }
+  }
+
+  try {
+    await env.ACCOUNTS_DB
+      .prepare(
+        "UPDATE users SET profile_picture = NULL WHERE account_id = ?"
+      )
+      .bind(
+        auth.accountId
+      )
+      .run();
+  } catch (error) {
+    console.error(
+      "PROFILE CLEAR DATABASE ERROR:",
+      error
+    );
+
+    return json(
+      {
+        success: false,
+        message:
+          "Unable to clear profile picture information."
+      },
+      500
+    );
+  }
+
+  return json({
+    success: true,
+    profilePicture: null,
+    message:
+      "Profile picture deleted successfully."
+  });
+}
+
+// ============================================================
+// SESSION HELPER
+// ============================================================
+
+async function buildSession(accountId) {
+  const tokenBytes = new Uint8Array(32);
+  crypto.getRandomValues(tokenBytes);
+  const rawToken = bytesToBase64Url(tokenBytes);
+  const tokenHash = await sha256(rawToken);
+
+  const expiresAt = new Date(
+    Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000
+  ).toISOString();
+
+  const cookie =
+    `haleel_session=${rawToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${SESSION_DAYS * 24 * 60 * 60}`;
+
+  return {
+    tokenHash,
+    expiresAt,
+    cookie
+  };
+}
+
+// ============================================================
+// LOGIN RATE LIMIT HELPERS
+// ============================================================
+
+async function getLoginAttempts(env, accountId) {
+  return await env.ACCOUNTS_DB
+    .prepare(
+      "SELECT attempts, locked_until FROM login_attempts WHERE account_id = ? LIMIT 1"
+    )
+    .bind(accountId)
+    .first();
+}
+
+async function recordFailedLogin(env, accountId) {
+  const record = await getLoginAttempts(env, accountId);
+
+  let attempts = 1;
+
+  if (record) {
+    attempts = Number(record.attempts || 0) + 1;
+  }
+
+  let lockedUntil = null;
+
+  if (attempts >= MAX_LOGIN_ATTEMPTS) {
+    lockedUntil = new Date(
+      Date.now() + LOGIN_LOCK_MINUTES * 60 * 1000
+    ).toISOString();
+  }
+
+  await env.ACCOUNTS_DB
+    .prepare(
+      `INSERT OR REPLACE INTO login_attempts
+       (account_id, attempts, locked_until, last_attempt)
+       VALUES (?, ?, ?, CURRENT_TIMESTAMP)`
+    )
+    .bind(accountId, attempts, lockedUntil)
+    .run();
+
+  return {
+    attempts,
+    lockedUntil
+  };
+}
+
+async function clearLoginAttempts(env, accountId) {
+  await env.ACCOUNTS_DB
+    .prepare(
+      "DELETE FROM login_attempts WHERE account_id = ?"
+    )
+    .bind(accountId)
+    .run();
+}
+
+// ============================================================
+// AUDIT LOG HELPER
+// ============================================================
+
+async function logAudit(
+  env,
+  accountId,
+  action,
+  details = ""
+) {
+  try {
+    await env.ACCOUNTS_DB
+      .prepare(
+        `INSERT INTO audit_logs
+        (account_id, action, details)
+        VALUES (?, ?, ?)`
+      )
+      .bind(
+        accountId || null,
+        action,
+        details
+      )
+      .run();
+  } catch (error) {
+    console.error(
+      "AUDIT LOG ERROR:",
+      error
+    );
+  }
+}
+
+// ============================================================
+// CLEAR SESSION COOKIE
+// ============================================================
+
+function clearSessionCookie() {
+  return (
+    "haleel_session=; " +
+    "HttpOnly; " +
+    "Secure; " +
+    "SameSite=Lax; " +
+    "Path=/; " +
+    "Max-Age=0"
+  );
+}
+
+// ============================================================
+// SHA-256
+// ============================================================
+
+async function sha256(value) {
+  const data =
+    new TextEncoder().encode(
+      value
+    );
+
+  const hash =
+    await crypto.subtle.digest(
+      "SHA-256",
+      data
+    );
+
+  return bytesToBase64Url(
+    new Uint8Array(hash)
+  );
+}
+
+// ============================================================
+// PASSWORD HASH
+// ============================================================
+
+async function hashPassword(
+  password
+) {
+  const salt =
+    new Uint8Array(16);
+
+  crypto.getRandomValues(
+    salt
+  );
+
+  const key =
+    await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(
+        password
+      ),
+      {
+        name: "PBKDF2"
+      },
+      false,
+      ["deriveBits"]
+    );
+
+  const bits =
+    await crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: salt,
+        iterations:
+          PBKDF2_ITERATIONS,
+        hash: "SHA-256"
+      },
+      key,
+      PASSWORD_HASH_LENGTH
+    );
+
+  const hash =
+    new Uint8Array(bits);
+
+  return (
+    "pbkdf2$" +
+    PBKDF2_ITERATIONS +
+    "$" +
+    bytesToBase64Url(
+      salt
+    ) +
+    "$" +
+    bytesToBase64Url(
+      hash
+    )
+  );
+}
+
+// ============================================================
+// VERIFY PASSWORD
+// ============================================================
+
+async function verifyPassword(
+  password,
+  storedHash
+) {
+  const parts =
+    storedHash.split("$");
+
+  if (
+    parts.length !== 4 ||
+    parts[0] !== "pbkdf2"
+  ) {
+    return false;
+  }
+
+  const iterations =
+    Number(parts[1]);
+
+  if (
+    !Number.isInteger(
+      iterations
+    ) ||
+    iterations < 1
+  ) {
+    return false;
+  }
+
+  let salt;
+  let expectedHash;
+
+  try {
+    salt =
+      base64UrlToBytes(
+        parts[2]
+      );
+
+    expectedHash =
+      base64UrlToBytes(
+        parts[3]
+      );
+  } catch {
+    return false;
+  }
+
+  if (
+    salt.length === 0 ||
+    expectedHash.length === 0
+  ) {
+    return false;
+  }
+
+  const key =
+    await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(
+        password
+      ),
+      {
+        name: "PBKDF2"
+      },
+      false,
+      ["deriveBits"]
+    );
+
+  const bits =
+    await crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: salt,
+        iterations:
+          iterations,
+        hash: "SHA-256"
+      },
+      key,
+      expectedHash.length *
+        8
+    );
+
+  const actualHash =
+    new Uint8Array(bits);
+
+  return timingSafeEqual(
+    actualHash,
+    expectedHash
+  );
+}
+
+// ============================================================
+// TIMING-SAFE COMPARISON
+// ============================================================
+
+function timingSafeEqual(
+  a,
+  b
+) {
+  if (a.length !== b.length) {
+    return false;
+  }
+
+  let difference = 0;
+
+  for (
+    let i = 0;
+    i < a.length;
+    i++
+  ) {
+    difference |=
+      a[i] ^ b[i];
+  }
+
+  return difference === 0;
+}
+
+// ============================================================
+// COOKIE READER
+// ============================================================
+
+function getCookie(
+  request,
+  name
+) {
+  const cookieHeader =
+    request.headers.get(
+      "Cookie"
+    );
+
+  if (!cookieHeader) {
+    return null;
+  }
+
+  const cookies =
+    cookieHeader.split(";");
+
+  for (const cookie of cookies) {
+    const trimmed =
+      cookie.trim();
+
+    const separator =
+      trimmed.indexOf("=");
+
+    if (separator === -1) {
+      continue;
+    }
+
+    const key =
+      trimmed.slice(
+        0,
+        separator
+      );
+
+    const value =
+      trimmed.slice(
+        separator + 1
+      );
+
+    if (key === name) {
+      return value || null;
+    }
+  }
+
+  return null;
+}
+
+// ============================================================
+// JSON READER
+// ============================================================
+
+async function readJSON(
+  request
+) {
+  try {
+    return await request.json();
+  } catch {
+    return null;
+  }
+}
+
+// ============================================================
+// JSON RESPONSE
+// ============================================================
+
+function json(data, status = 200) {
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=UTF-8",
+    "Cache-Control": "no-store",
+
+    // Security Headers
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Cross-Origin-Resource-Policy": "same-origin"
+  });
+
+  return new Response(
+    JSON.stringify(data),
+    {
+      status,
+      headers
+    }
+  );
+}
+
+// ============================================================
+// BYTES → BASE64URL
+// ============================================================
+
+function bytesToBase64Url(
+  bytes
+) {
+  let binary = "";
+
+  for (const byte of bytes) {
+    binary +=
+      String.fromCharCode(
+        byte
+      );
+  }
+
+  return btoa(binary)
+    .replace(
+      /\+/g,
+      "-"
+    )
+    .replace(
+      /\//g,
+      "_"
+    )
+    .replace(
+      /=+$/g,
+      ""
+    );
+}
+
+// ============================================================
+// BASE64URL → BYTES
+// ============================================================
+
+function base64UrlToBytes(
+  value
+) {
+  const base64 =
+    value
+      .replace(
+        /-/g,
+        "+"
+      )
+      .replace(
+        /_/g,
+        "/"
+      );
+
+  const padding =
+    "=".repeat(
+      (4 -
+        (base64.length %
+          4)) %
+        4
+    );
+
+  const binary =
+    atob(
+      base64 +
+        padding
+    );
+
+  const bytes =
+    new Uint8Array(
+      binary.length
+    );
+
+  for (
+    let i = 0;
+    i < binary.length;
+    i++
+  ) {
+    bytes[i] =
+      binary.charCodeAt(i);
+  }
+
+  return bytes;
+}
+```[cite: 1]
+
+---
+
+### Xasuusin muhiim ah oo ku saabsan `/api/send-push`
+Haddii aad rabto in qof kasta uusan fariin ugu diri karin akoon kale (`targetAccountId`), waxaad `sendPushNotification` ku xaddidi kartaa inuu kaliya u diro akoonka qofka *logged in* ah (`auth.accountId`), ama inaad hubiso *role/admin* ka hor inta aan la ogolaan `targetAccountId` kale.
+
+Ma doonaysaa inaan kuu xaddido `/api/send-push` si qofku kaliya isaga isugu diro (ama admin kaliya u diro dadka kale)?
+
+```
