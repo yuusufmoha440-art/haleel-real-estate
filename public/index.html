@@ -6236,6 +6236,67 @@ const firebaseConfig = {
 // Firebase App
 const app = initializeApp(firebaseConfig);
 
+ // Firebase Messaging
+const messaging = getMessaging(app);
+
+
+async function saveFCMToken() {
+
+  try {
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      console.log("Notification permission denied");
+      return;
+    }
+
+
+    const token = await getToken(messaging, {
+      vapidKey: "HALKAN_GELI_VAPID_KEY"
+    });
+
+
+    if (!token) {
+      console.log("FCM token lama helin");
+      return;
+    }
+
+
+    console.log("FCM TOKEN:", token);
+
+
+    await fetch("/api/register-fcm-token", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      credentials: "include",
+
+      body: JSON.stringify({
+        token: token,
+        platform: "web"
+      })
+    });
+
+
+    console.log("FCM token waa la kaydiyay");
+
+
+  } catch (error) {
+
+    console.error("FCM ERROR:", error);
+
+  }
+
+}
+
+
+// Bilaaw token samaynta
+saveFCMToken();
+
 
 // Firebase Messaging
 const messaging = getMessaging(app);
