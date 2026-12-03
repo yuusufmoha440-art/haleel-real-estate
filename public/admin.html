@@ -1,1 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Haleel Admin Notifications</title>
 
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      height: 120px;
+    }
+
+    button {
+      background: #006CC2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Haleel Admin Push Notification</h2>
+
+<input id="title" placeholder="Notification Title">
+
+<textarea id="message" placeholder="Notification Message"></textarea>
+
+<label>
+  <input type="checkbox" id="broadcast" checked>
+  Send to all Haleel App users
+</label>
+
+<button onclick="sendNotification()">
+  SEND NOTIFICATION
+</button>
+
+<p id="result"></p>
+
+
+<script>
+
+async function sendNotification(){
+
+  const title =
+    document.getElementById("title").value.trim();
+
+  const message =
+    document.getElementById("message").value.trim();
+
+  const broadcast =
+    document.getElementById("broadcast").checked;
+
+
+  const result =
+    document.getElementById("result");
+
+
+  if(!title || !message){
+    result.innerText =
+      "Title iyo message geli.";
+    return;
+  }
+
+
+  result.innerText =
+    "Sending...";
+
+
+  try {
+
+    const response = await fetch(
+      "/api/send-push",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+          title:title,
+          body:message,
+          broadcast:broadcast
+        })
+      }
+    );
+
+
+    const data =
+      await response.json();
+
+
+    if(data.success){
+
+      result.innerText =
+      "✅ Notification sent. Sent: "
+      + data.sentCount;
+
+    }else{
+
+      result.innerText =
+      "❌ " + data.message;
+
+    }
+
+
+  } catch(error){
+
+    result.innerText =
+    "Server error.";
+
+    console.error(error);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
