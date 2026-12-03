@@ -1,16 +1,3 @@
-Mahadsanid sida aad si faahfaahsan u hubisay oo aad u tilmaantay khaladaadka formatting-ka iyo helper-yada maqnaa. Waxaan halkan ku soo gudbinayaa faylka `index.js` oo **dhameystiran, nadiif ah, isla markaana 100% compile-ready ah**, iyadoo la saxay:
-
-* `headers: { ... }` gudaha `dispatchFcmV1Message()`
-* Dhammaan `||` iyo regex-ka `strongPassword` (laga nadiifiyay `\vert{}`)
-* Dhammaan helper functions-ka ay ka mid yihiin `buildSession()`, `clearLoginAttempts()`, `logAudit()`, `json()`, `sha256()`, `verifyPassword()`, `hashPassword()`, `readJSON()`, `authenticateUser()`, iyo `getCookie()`.
-
-
-
----
-
-### `index.js` oo dhameystiran
-
-```javascript
 const MAX_ACCOUNT_ID = 9999999;
 const SESSION_DAYS = 30;
 
@@ -201,6 +188,29 @@ async function registerFcmToken(request, env) {
   }
 }
 
+function isAdminUser(request, env, accountId) {
+  const adminHeaderKey = request.headers.get("X-Admin-Key");
+  if (
+    env.ADMIN_API_KEY &&
+    typeof adminHeaderKey === "string" &&
+    adminHeaderKey.length > 0 &&
+    adminHeaderKey === env.ADMIN_API_KEY
+  ) {
+    return true;
+  }
+
+  if (!env.ADMIN_ACCOUNT_IDS) {
+    return false;
+  }
+
+  const allowedIds = String(env.ADMIN_ACCOUNT_IDS)
+    .split(",")
+    .map((id) => Number(id.trim()))
+    .filter((num) => Number.isInteger(num) && num >= 1 && num <= MAX_ACCOUNT_ID);
+
+  return allowedIds.includes(Number(accountId));
+}
+
 async function sendPushNotification(request, env) {
   if (request.method !== "POST") {
     return json(
@@ -248,6 +258,7 @@ async function sendPushNotification(request, env) {
 
   const title = body.title.trim();
   const messageBody = body.body.trim();
+  const broadcast = body.broadcast === true;
   const dataPayload =
     body.data && typeof body.data === "object" && !Array.isArray(body.data)
       ? stringifyDataValues(body.data)
@@ -262,6 +273,8 @@ async function sendPushNotification(request, env) {
       400
     );
   }
+
+  const isAdmin = isAdminUser(request, env, auth.accountId);
 
   let targetAccountId = auth.accountId;
 
@@ -280,20 +293,45 @@ async function sendPushNotification(request, env) {
         400
       );
     }
+
+    if (parsedTarget !== auth.accountId && !isAdmin) {
+      return json(
+        {
+          success: false,
+          message: "Admin permission required to send push to another account."
+        },
+        403
+      );
+    }
+
     targetAccountId = parsedTarget;
+  }
+
+  if (broadcast && !isAdmin) {
+    return json(
+      {
+        success: false,
+        message: "Admin permission required to broadcast push to all Haleel App users."
+      },
+      403
+    );
   }
 
   let rows;
 
   try {
-    const result = await env.ACCOUNTS_DB
-      .prepare(
-        "SELECT token FROM fcm_tokens WHERE account_id = ?"
-      )
-      .bind(targetAccountId)
-      .all();
-
-    rows = result?.results || [];
+    if (broadcast) {
+      const result = await env.ACCOUNTS_DB
+        .prepare("SELECT DISTINCT token FROM fcm_tokens")
+        .all();
+      rows = result?.results || [];
+    } else {
+      const result = await env.ACCOUNTS_DB
+        .prepare("SELECT token FROM fcm_tokens WHERE account_id = ?")
+        .bind(targetAccountId)
+        .all();
+      rows = result?.results || [];
+    }
   } catch (error) {
     console.error("FCM TOKENS LOOKUP ERROR:", error);
 
@@ -310,7 +348,9 @@ async function sendPushNotification(request, env) {
     return json(
       {
         success: false,
-        message: "No registered FCM tokens found for this account."
+        message: broadcast
+          ? "No registered FCM tokens found for Haleel App users."
+          : "No registered FCM tokens found for this account."
       },
       404
     );
@@ -367,13 +407,25 @@ async function sendPushNotification(request, env) {
     }
   }
 
+  await logAudit(
+    env,
+    auth.accountId,
+    broadcast ? "BROADCAST_PUSH_SENT" : "PUSH_SENT",
+    `Title: "${title}", Sent: ${sentCount}, Failed: ${failedCount}, Target: ${
+      broadcast ? "ALL_USERS" : targetAccountId
+    }`
+  );
+
   return json({
     success: sentCount > 0,
+    broadcast,
     sentCount,
     failedCount,
     message:
       sentCount > 0
-        ? "Push notification processed."
+        ? broadcast
+          ? "Broadcast push notification sent to Haleel App users."
+          : "Push notification processed."
         : "Failed to deliver push notification."
   });
 }
@@ -2820,13 +2872,3 @@ function base64UrlToBytes(
 
   return bytes;
 }
-```[cite: 1]
-
----
-
-### Xasuusin muhiim ah oo ku saabsan `/api/send-push`
-Haddii aad rabto in qof kasta uusan fariin ugu diri karin akoon kale (`targetAccountId`), waxaad `sendPushNotification` ku xaddidi kartaa inuu kaliya u diro akoonka qofka *logged in* ah (`auth.accountId`), ama inaad hubiso *role/admin* ka hor inta aan la ogolaan `targetAccountId` kale.
-
-Ma doonaysaa inaan kuu xaddido `/api/send-push` si qofku kaliya isaga isugu diro (ama admin kaliya u diro dadka kale)?
-
-```
