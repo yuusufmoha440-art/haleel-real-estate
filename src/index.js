@@ -153,16 +153,14 @@ async function registerFcmToken(request, env) {
 
   try {
     await env.ACCOUNTS_DB
-      .prepare(
-        `INSERT INTO fcm_tokens (account_id, token, platform, updated_at)
-         VALUES (?, ?, ?, CURRENT_TIMESTAMP)
-         ON CONFLICT(token) DO UPDATE SET
-           account_id = excluded.account_id,
-           platform = excluded.platform,
-           updated_at = CURRENT_TIMESTAMP`
-      )
-      .bind(auth.accountId, fcmToken, platform)
-      .run();
+  .prepare(
+    `INSERT INTO fcm_tokens (account_id, token, created_at)
+     VALUES (?, ?, CURRENT_TIMESTAMP)
+     ON CONFLICT(token) DO UPDATE SET
+       account_id = excluded.account_id`
+  )
+  .bind(auth.accountId, fcmToken)
+  .run();
 
     await logAudit(
       env,
