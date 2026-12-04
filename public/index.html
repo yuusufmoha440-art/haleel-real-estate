@@ -3,177 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chat UI</title>
+<title>Facebook Style UI</title>
 
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
 }
 
 body{
-    background:#ece5dd;
-    display:flex;
-    justify-content:center;
-    padding:20px;
+background:#f0f2f5;
+display:flex;
+justify-content:center;
+padding:20px;
 }
 
 .phone{
-    width:390px;
-    max-width:100%;
-    background:#fff;
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow:0 10px 35px rgba(0,0,0,.2);
+width:420px;
+max-width:100%;
+background:#fff;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 8px 25px rgba(0,0,0,.2);
 }
 
 /* Header */
 
 .header{
-    background:#075E54;
-    color:white;
-    padding:18px;
-}
-
-.header-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+background:#1877f2;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
 .logo{
-    font-size:24px;
-    font-weight:bold;
+font-size:28px;
+font-weight:bold;
 }
 
-.icons span{
-    margin-left:18px;
-    cursor:pointer;
-    font-size:20px;
+.icons{
+display:flex;
+gap:10px;
 }
 
-.tabs{
-    display:flex;
-    justify-content:space-around;
-    margin-top:18px;
+.icon{
+width:38px;
+height:38px;
+background:rgba(255,255,255,.2);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
 }
 
-.tabs div{
-    padding-bottom:10px;
-    cursor:pointer;
+/* Create Post */
+
+.post-box{
+padding:15px;
+background:#fff;
 }
 
-.active{
-    border-bottom:3px solid white;
+.post-top{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.avatar{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#ccc;
+}
+
+.input{
+flex:1;
+background:#f0f2f5;
+padding:12px;
+border-radius:25px;
+color:#555;
+}
+
+.line{
+height:1px;
+background:#ddd;
+margin:15px 0;
+}
+
+.post-actions{
+display:flex;
+justify-content:space-around;
+}
+
+.post-actions div{
+cursor:pointer;
+font-size:14px;
+color:#555;
 }
 
 /* Stories */
 
-.story-section{
-    display:flex;
-    overflow:auto;
-    padding:15px;
-    background:#fff;
+.stories{
+display:flex;
+overflow-x:auto;
+padding:15px;
+gap:12px;
+background:#fff;
 }
 
 .story{
-    text-align:center;
-    margin-right:15px;
+min-width:100px;
+height:170px;
+border-radius:15px;
+background:linear-gradient(to top,rgba(0,0,0,.7),transparent),
+url("https://picsum.photos/200");
+background-size:cover;
+background-position:center;
+color:white;
+display:flex;
+align-items:flex-end;
+padding:10px;
+font-weight:bold;
 }
 
-.story img{
-    width:65px;
-    height:65px;
-    border-radius:50%;
-    border:3px solid #25D366;
-    object-fit:cover;
+/* Feed */
+
+.feed{
+margin-top:10px;
+background:#fff;
+padding:15px;
 }
 
-.story p{
-    margin-top:5px;
-    font-size:12px;
+.feed-top{
+display:flex;
+align-items:center;
+gap:10px;
 }
 
-/* Chats */
-
-.chat{
-    display:flex;
-    align-items:center;
-    padding:15px;
-    border-bottom:1px solid #eee;
-    background:#fff;
-    cursor:pointer;
-    transition:.3s;
+.feed-name{
+font-weight:bold;
 }
 
-.chat:hover{
-    background:#f6f6f6;
+.feed-time{
+font-size:12px;
+color:#666;
 }
 
-.chat img{
-    width:60px;
-    height:60px;
-    border-radius:50%;
-    object-fit:cover;
+.feed-text{
+margin:15px 0;
+line-height:1.5;
 }
 
-.chat-info{
-    flex:1;
-    margin-left:15px;
+.feed img{
+width:100%;
+border-radius:12px;
 }
 
-.chat-info h3{
-    font-size:17px;
+.react{
+display:flex;
+justify-content:space-around;
+padding-top:12px;
+border-top:1px solid #ddd;
+margin-top:10px;
 }
 
-.chat-info p{
-    color:#666;
-    margin-top:4px;
-    font-size:14px;
-}
-
-.time{
-    text-align:right;
-}
-
-.time span{
-    color:#25D366;
-    font-size:13px;
-}
-
-.badge{
-    background:#25D366;
-    color:white;
-    width:22px;
-    height:22px;
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin-top:8px;
-    margin-left:auto;
-    font-size:12px;
-}
-
-/* Floating Button */
-
-.fab{
-    position:fixed;
-    right:30px;
-    bottom:30px;
-    width:60px;
-    height:60px;
-    border-radius:50%;
-    background:#25D366;
-    color:white;
-    font-size:32px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    cursor:pointer;
-    box-shadow:0 8px 20px rgba(0,0,0,.3);
+.react div{
+cursor:pointer;
+color:#555;
+font-size:15px;
 }
 </style>
 
@@ -183,133 +185,67 @@ body{
 <div class="phone">
 
 <div class="header">
-
-<div class="header-top">
-<div class="logo">WhatsApp</div>
+<div class="logo">facebook</div>
 
 <div class="icons">
-<span>📷</span>
-<span>🔍</span>
-<span>⋮</span>
+<div class="icon">🔍</div>
+<div class="icon">💬</div>
 </div>
 </div>
 
-<div class="tabs">
-<div class="active">Chats</div>
-<div>Updates</div>
-<div>Calls</div>
+<div class="post-box">
+
+<div class="post-top">
+<div class="avatar"></div>
+<div class="input">What's on your mind?</div>
 </div>
 
-</div>
+<div class="line"></div>
 
-<div class="story-section">
-
-<div class="story">
-<img src="https://i.pravatar.cc/100?img=1">
-<p>You</p>
-</div>
-
-<div class="story">
-<img src="https://i.pravatar.cc/100?img=5">
-<p>Ahmed</p>
-</div>
-
-<div class="story">
-<img src="https://i.pravatar.cc/100?img=8">
-<p>Ali</p>
-</div>
-
-<div class="story">
-<img src="https://i.pravatar.cc/100?img=12">
-<p>Fatima</p>
-</div>
-
-<div class="story">
-<img src="https://i.pravatar.cc/100?img=15">
-<p>Abdi</p>
+<div class="post-actions">
+<div>📹 Live</div>
+<div>🖼 Photo</div>
+<div>😊 Feeling</div>
 </div>
 
 </div>
 
-<div class="chat">
+<div class="stories">
 
-<img src="https://i.pravatar.cc/100?img=5">
-
-<div class="chat-info">
-<h3>Ahmed</h3>
-<p>✔✔ Hello, sidee tahay?</p>
-</div>
-
-<div class="time">
-<span>10:25</span>
-<div class="badge">2</div>
-</div>
+<div class="story">Your Story</div>
+<div class="story">Ahmed</div>
+<div class="story">Ali</div>
+<div class="story">Fatima</div>
 
 </div>
 
-<div class="chat">
+<div class="feed">
 
-<img src="https://i.pravatar.cc/100?img=8">
+<div class="feed-top">
+<div class="avatar"></div>
 
-<div class="chat-info">
-<h3>Ali</h3>
-<p>✔ Waan soo socdaa.</p>
-</div>
-
-<div class="time">
-<span>09:40</span>
+<div>
+<div class="feed-name">Yuusuf Mohamed</div>
+<div class="feed-time">2 hrs ago 🌍</div>
 </div>
 
 </div>
 
-<div class="chat">
-
-<img src="https://i.pravatar.cc/100?img=12">
-
-<div class="chat-info">
-<h3>Fatima</h3>
-<p>📷 Photo</p>
+<div class="feed-text">
+Welcome to my Facebook style interface built with HTML & CSS.
 </div>
 
-<div class="time">
-<span>Yesterday</span>
-</div>
+<img src="https://picsum.photos/500/350">
 
-</div>
-
-<div class="chat">
-
-<img src="https://i.pravatar.cc/100?img=15">
-
-<div class="chat-info">
-<h3>Abdi</h3>
-<p>🎤 Voice message</p>
-</div>
-
-<div class="time">
-<span>Yesterday</span>
-</div>
-
-</div>
-
-<div class="chat">
-
-<img src="https://i.pravatar.cc/100?img=18">
-
-<div class="chat-info">
-<h3>Mohamed</h3>
-<p>📄 Document</p>
-</div>
-
-<div class="time">
-<span>Monday</span>
+<div class="react">
+<div>👍 Like</div>
+<div>💬 Comment</div>
+<div>↗ Share</div>
 </div>
 
 </div>
 
 </div>
-
-<div class="fab">💬</div>
 
 </body>
 </html>
