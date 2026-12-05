@@ -6238,7 +6238,56 @@ const app = initializeApp(firebaseConfig);
 const messaging = getMessaging(app);
 
 console.log("✅ Firebase Messaging Ready");
- 
+async function registerNotifications() {
+  try {
+    if (!("Notification" in window)) {
+      console.log("Notifications are not supported.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      console.log("Notification permission denied.");
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.ready;
+
+    const token = await getToken(messaging, {
+      vapidKey: "BMXCVOH2BUrZ_VXnGwGMKdZ4eh-x3RPfGDcIJqo3Bnae4jjp-E3_JcbqTEGWFg_dMJeuWNesv74Y4WGr37Qg_aA",
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      console.log("No FCM token received.");
+      return;
+    }
+
+    console.log("FCM Token:", token);
+
+    const response = await fetch("/api/register-fcm-token", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        token,
+        platform: "web"
+      })
+    });
+
+    const result = await response.json();
+
+    console.log(result);
+
+  } catch (error) {
+    console.error("Notification registration failed:", error);
+  }
+}
+
+window.addEventListener("load", registerNotifications);
 </script>
 
 </body>
