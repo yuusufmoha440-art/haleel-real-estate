@@ -6290,5 +6290,69 @@ async function registerNotifications() {
 window.addEventListener("load", registerNotifications);
 </script>
 
+ <script>
+async function sendHaleelNotification() {
+
+  const title = document.getElementById("notificationTitle").value.trim();
+  const message = document.getElementById("notificationBody").value.trim();
+
+  if (!title || !message) {
+    alert("Fadlan geli Title iyo Message");
+    return;
+  }
+
+  try {
+
+    const response = await fetch("/api/send-push", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        title: title,
+        body: message,
+        broadcast: true
+      })
+    });
+
+
+    const result = await response.json();
+
+    console.log(result);
+
+
+    if(result.success){
+
+      alert(
+        "✅ Notification sent. Sent: " 
+        + result.sentCount
+      );
+
+    }else{
+
+      alert(
+        "❌ Notification failed"
+      );
+
+    }
+
+
+  } catch(error){
+
+    console.error(
+      "SEND PUSH ERROR:",
+      error
+    );
+
+    alert(
+      "Server error"
+    );
+
+  }
+
+}
+</script>
+
 </body>
 </html>
