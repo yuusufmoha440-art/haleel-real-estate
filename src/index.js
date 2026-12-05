@@ -247,7 +247,7 @@ async function sendPushNotification(request, env) {
     return json(
       {
         success: false,
-        message: "You must be logged in."
+        message: "Mudane si'aad fariin udirtid soo gal account-kaaga admin-ka ah."
       },
       401
     );
