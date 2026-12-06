@@ -15,51 +15,12 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage((payload) => {
   console.log("Background message:", payload);
 
-  const title =
-    payload.notification?.title ||
-    payload.data?.title ||
-    "Haleel App";
-
-  const body =
-    payload.notification?.body ||
-    payload.data?.body ||
-    "";
-
-  const options = {
-    body,
-    icon: "/icon-192.png",
-    badge: "/icon-192.png",
-    data: payload.data || {},
-    requireInteraction: false
-  };
-
-  self.registration.showNotification(title, options);
-});
-
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-
-  const url = event.notification.data?.url || "/";
-
-  event.waitUntil(
-    clients.matchAll({
-      type: "window",
-      includeUncontrolled: true
-    }).then((clientList) => {
-      for (const client of clientList) {
-        if ("focus" in client) {
-          client.focus();
-          client.postMessage({
-            type: "NOTIFICATION_CLICK",
-            url
-          });
-          return;
-        }
-      }
-
-      if (clients.openWindow) {
-        return clients.openWindow(url);
-      }
-    })
+  self.registration.showNotification(
+    payload.notification?.title || "Haleel App",
+    {
+      body: payload.notification?.body || "",
+      icon: "/icon-192.png",
+      badge: "/icon-192.png"
+    }
   );
 });
