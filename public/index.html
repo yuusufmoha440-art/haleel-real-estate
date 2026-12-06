@@ -6238,6 +6238,29 @@ const app = initializeApp(firebaseConfig);
 const messaging = getMessaging(app);
 
 console.log("✅ Firebase Messaging Ready");
+
+// 👇 Ku dar halkan
+onMessage(messaging, (payload) => {
+  console.log("Foreground message:", payload);
+
+  const title =
+    payload.notification?.title ||
+    payload.data?.title ||
+    "Haleel App";
+
+  const body =
+    payload.notification?.body ||
+    payload.data?.body ||
+    "";
+
+  if (Notification.permission === "granted") {
+    new Notification(title, {
+      body,
+      icon: "/icon-192.png"
+    });
+  }
+});
+ 
 async function registerNotifications() {
   try {
     if (!("Notification" in window)) {
