@@ -19,8 +19,8 @@ messaging.onBackgroundMessage((payload) => {
     payload.notification?.title || "Haleel App",
     {
       body: payload.notification?.body || "",
-      icon: "/icon-192.png",
-      badge: "/icon-192.png"
+      icon: "/icons/haleel-statusbar-icon.png",
+      badge: "/icons/haleel-statusbar-icon.png"
     }
   );
 });
