@@ -1,4 +1,16 @@
 self.addEventListener("push", (event) => {
+  console.log("Push event received");
+
+  if (event.data) {
+    console.log("Push text:", event.data.text());
+
+    try {
+      console.log("Push JSON:", event.data.json());
+    } catch (e) {
+      console.log("Push payload is not JSON");
+    }
+  }
+
   let payload = {};
 
   if (event.data) {
@@ -27,23 +39,6 @@ self.addEventListener("push", (event) => {
       icon,
       badge: icon,
       data: { url }
-    })
-  );
-});
-
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-
-  const targetUrl = event.notification.data?.url || "/";
-
-  event.waitUntil(
-    clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
-      for (const client of list) {
-        if ("focus" in client) {
-          return client.focus();
-        }
-      }
-      return clients.openWindow(targetUrl);
     })
   );
 });
