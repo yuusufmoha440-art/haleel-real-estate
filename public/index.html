@@ -4312,6 +4312,15 @@ Contact Us
 </select>
 </div>
 <div class="setting-card">
+  <div class="setting-icon">🌦️</div>
+  <h3>Weather</h3>
+  <p>View live weather forecasts for Somalia and worldwide.</p>
+  <br>
+  <button class="btn btn-primary" onclick="openWeather()">
+    Open Weather
+  </button>
+</div>
+<div class="setting-card">
 <div class="setting-icon">ℹ️</div>
 <h3>About</h3>
 <p>
@@ -4996,6 +5005,12 @@ async function logout(){
   $("authLoginPassword").value="";
   showSignIn();
 }
+
+/* Open Weather Page */
+function openWeather() {
+  window.location.href = "/weather.html";
+}
+ 
 /* 7-digit ID input: digits only */
 document.addEventListener("input",function(event){
   if(event.target && event.target.id==="authLoginId"){
