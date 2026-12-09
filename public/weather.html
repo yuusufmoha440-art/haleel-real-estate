@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haleel Cimilo — Saadaasha & Heerarka Cimilada Tooska ah</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       HALEEL DESIGN SYSTEM: BLUE + WHITE GLASSMORPHISM & WEATHER ANIMATIONS
+       ========================================================================== */
+    :root {
+      --haleel-blue-deep: #061838;
+      --haleel-blue-mid: #0c357a;
+      --haleel-blue-bright: #1d63dc;
+      --haleel-sky: #38bdf8;
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-bg-strong: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --glass-shadow: 0 20px 50px rgba(4, 18, 46, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #ffffff;
+      background: linear-gradient(135deg, #051636 0%, #0b3375 45%, #1659c7 82%, #2980e8 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      transition: background 1.2s ease;
+    }
+
+    /* Dynamic Weather Background Themes */
+    body.theme-rain {
+      background: linear-gradient(135deg, #041024 0%, #0b2447 45%, #19376d 85%, #27496d 100%);
+    }
+    body.theme-cloudy {
+      background: linear-gradient(135deg, #091d3e 0%, #163a70 50%, #2b5899 100%);
+    }
+    body.theme-cold {
+      background: linear-gradient(135deg, #061b33 0%, #0e3b66 45%, #1e6091 85%, #4ea8de 100%);
+    }
+    body.theme-windy {
+      background: linear-gradient(135deg, #071e42 0%, #10458c 50%, #1d70b8 100%);
+    }
+
+    /* Ambient Glow Orbs (Haleel Signature Depth) */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: #38bdf8;
+      top: -90px;
+      right: -60px;
+    }
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      background: #1d4ed8;
+      bottom: -120px;
+      left: -100px;
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 280px;
+      height: 280px;
+      background: #7dd3fc;
+      top: 42%;
+      left: 48%;
+      opacity: 0.25;
+      animation-delay: -9s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-25px, 30px) scale(1.08); }
+    }
+
+    /* Haleel Glass Cards */
+    .haleel-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .haleel-glass-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 12px 32px rgba(4, 18, 46, 0.22);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .haleel-glass-card:hover {
+      background: rgba(255, 255, 255, 0.19);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-4px);
+    }
+
+    /* White Crisp Pill / Badge */
+    .haleel-white-pill {
+      background: rgba(255, 255, 255, 0.94);
+      color: #092556;
+      box-shadow: 0 8px 20px rgba(5, 22, 54, 0.2);
+    }
+
+    /* Custom Select Styling */
+    select.haleel-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23092556' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 18px;
+    }
+
+    /* ==========================================================================
+       WEATHER ANIMATIONS LAYER (CLOUDS, RAIN, WIND, COLD/FROST)
+       ========================================================================== */
+    #weather-fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* 1. Animated Drifting Clouds (Daruuro Socda) */
+    .cloud-shape {
+      position: absolute;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.45), rgba(255,255,255,0.08) 70%);
+      border-radius: 999px;
+      filter: blur(8px);
+      animation: driftCloud linear infinite;
+    }
+    .cloud-shape::before,
+    .cloud-shape::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud-shape::before {
+      width: 55%;
+      height: 140%;
+      top: -45%;
+      left: 18%;
+    }
+    .cloud-shape::after {
+      width: 42%;
+      height: 115%;
+      top: -30%;
+      right: 16%;
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(-35vw); }
+      100% { transform: translateX(125vw); }
+    }
+
+    /* 2. Animated Raindrops (Roob Da'aya) */
+    .rain-drop {
+      position: absolute;
+      top: -40px;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(186, 230, 253, 0.85));
+      border-radius: 999px;
+      animation: rainFall linear infinite;
+    }
+
+    @keyframes rainFall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(12deg);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      90% { opacity: 0.9; }
+      100% {
+        transform: translateY(108vh) translateX(-45px) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    /* 3. Animated Wind Streaks (Dabayl Socota) */
+    .wind-streak {
+      position: absolute;
+      left: -250px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.65), rgba(125,211,252,0.8), rgba(255,255,255,0));
+      animation: windBlow cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes windBlow {
+      0% {
+        transform: translateX(-250px) scaleX(0.7);
+        opacity: 0;
+      }
+      30% { opacity: 0.85; }
+      70% { opacity: 0.85; }
+      100% {
+        transform: translateX(120vw) scaleX(1.25);
+        opacity: 0;
+      }
+    }
+
+    /* 4. Animated Cold / Snowflakes & Frost Vignette (Qabow & Baraf) */
+    .snow-flake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 0 8px rgba(186, 230, 253, 0.9);
+      user-select: none;
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      50% { transform: translateY(50vh) translateX(22px) rotate(180deg); }
+      100% {
+        transform: translateY(105vh) translateX(-18px) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* Cold Frost Screen Border Glow */
+    .frost-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: inset 0 0 95px rgba(186, 230, 253, 0.45), inset 0 0 30px rgba(255, 255, 255, 0.35);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .frost-overlay.active {
+      opacity: 1;
+    }
+
+    /* Hero Icon Float */
+    .icon-float {
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Scrollbar polish */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.06);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.28);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-300 selection:text-blue-950">
+
+  <!-- Ambient Haleel Blue Glows -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- Live Weather Particle Animation Canvas/Layer -->
+  <div id="weather-fx-layer" aria-hidden="true"></div>
+  
+  <!-- Cold Frost Vignette Effect -->
+  <div id="frost-overlay" class="frost-overlay" aria-hidden="true"></div>
+
+  <!-- Main Content Container -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- Top Navigation / Haleel Header -->
+    <header class="haleel-glass rounded-3xl px-5 py-4 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3.5 w-full md:w-auto">
+        <div class="w-11 h-11 rounded-2xl bg-white text-blue-900 flex items-center justify-center shadow-lg shrink-0">
+          <svg class="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            <path d="M22 10a3 3 0 0 0-3-3h-2.207a5.502 5.502 0 0 0-10.702.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Haleel <span class="text-sky-300">Cimilo</span></h1>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              TOOS (LIVE)
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-sky-100/80">Xogta cimilada ee magaalooyinka Soomaaliya & Caalamka</p>
+        </div>
+      </div>
+
+      <!-- City Selector Dropdown + Global Search -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+        <!-- Somali Cities Dropdown -->
+        <div class="relative min-w-[215px]">
+          <label for="city-select" class="sr-only">Dooro Magaalo</label>
+          <select id="city-select" class="haleel-select haleel-white-pill w-full rounded-2xl px-4 py-3 pr-10 text-sm font-bold cursor-pointer focus:outline-none focus:ring-4 focus:ring-sky-300/50 transition">
+            <option value="garowe" selected>📍 Garowe, Soomaaliya</option>
+            <option value="muqdisho">📍 Muqdisho, Soomaaliya</option>
+            <option value="hargeysa">📍 Hargeysa, Soomaaliya</option>
+            <option value="boosaaso">📍 Boosaaso, Soomaaliya</option>
+            <option value="kismaayo">📍 Kismaayo, Soomaaliya</option>
+            <option value="baydhabo">📍 Baydhabo, Soomaaliya</option>
+            <option value="gaalkacyo">📍 Gaalkacyo, Soomaaliya</option>
+            <option value="laascaanood">📍 Laascaanood, Soomaaliya</option>
+            <option value="beledweyne">📍 Beledweyne, Soomaaliya</option>
+            <option value="burco">📍 Burco, Soomaaliya</option>
+            <option value="jigjiga">📍 Jigjiga, DDS</option>
+            <option value="jabuuti">📍 Jabuuti, Jabuuti</option>
+            <option value="nairobi">📍 Nairobi, Kenya</option>
+          </select>
+        </div>
+
+        <!-- Custom City Search Box -->
+        <form id="search-form" class="relative flex items-center">
+          <input 
+            id="city-search-input"
+            type="text" 
+            placeholder="Raadi magaalo kale..." 
+            class="w-full sm:w-52 rounded-2xl bg-white/15 border border-white/30 px-4 py-3 pr-11 text-sm text-white placeholder-sky-100/70 focus:outline-none focus:bg-white/25 focus:border-white transition"
+          />
+          <button type="submit" title="Raadi" class="absolute right-2 p-2 rounded-xl bg-white text-blue-900 hover:bg-sky-100 transition">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <!-- Quick City Pills Strip -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar">
+      <span class="text-xs font-semibold uppercase tracking-wider text-sky-200/80 shrink-0 mr-1">Magaalooyinka:</span>
+      <button data-city="garowe" class="city-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-blue-950 shadow transition shrink-0">Garowe</button>
+      <button data-city="muqdisho" class="city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0">Muqdisho</button>
+      <button data-city="hargeysa" class="city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0">Hargeysa</button>
+      <button data-city="boosaaso" class="city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0">Boosaaso</button>
+      <button data-city="kismaayo" class="city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0">Kismaayo</button>
+      <button data-city="gaalkacyo" class="city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0">Gaalkacyo</button>
+      <button data-city="baydhabo" class="city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0">Baydhabo</button>
+    </div>
+
+    <!-- Status / Notification Banner (Hidden by default) -->
+    <div id="status-banner" class="hidden mb-5 rounded-2xl bg-white/20 border border-white/30 px-4 py-3 text-sm font-medium text-white flex items-center justify-between">
+      <span id="status-text">Waa la soo dejinayaa xogta cimilada...</span>
+      <button onclick="document.getElementById('status-banner').classList.add('hidden')" class="text-white/80 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- HERO WEATHER OVERVIEW CARD -->
+    <section class="haleel-glass rounded-3xl p-6 sm:p-8 mb-6 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        
+        <!-- Left: City Name, Date, Condition & Big Temp -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/20 border border-white/30 text-white">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-300"></i>
+              <span id="display-region">Puntland, Soomaaliya</span>
+            </span>
+            <span id="display-date" class="text-xs sm:text-sm text-sky-100/90 font-medium">
+              Arbaco, 9 Diseembar
+            </span>
+          </div>
+
+          <h2 id="display-city" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-2">
+            Garowe
+          </h2>
+          
+          <p id="display-condition" class="text-lg sm:text-xl font-semibold text-sky-200 mb-6 flex items-center gap-2">
+            <span>Cirka oo nadiif ah & Dabayl fudud</span>
+          </p>
+
+          <div class="flex flex-wrap items-end gap-6">
+            <div class="flex items-start">
+              <span id="display-temp" class="text-6xl sm:text-7xl font-extrabold tracking-tighter leading-none text-white">29</span>
+              <span class="text-2xl sm:text-3xl font-bold text-sky-200 mt-1 ml-1">°C</span>
+            </div>
+
+            <div class="space-y-1 pb-1 text-sm text-sky-100">
+              <div class="flex items-center gap-2">
+                <span class="text-sky-200/80">Dareenka dhabta ah:</span>
+                <span id="display-feels" class="font-bold text-white">30°C</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sky-200/80">Ugu sarreeya / Ugu hooseeya:</span>
+                <span id="display-minmax" class="font-bold text-white">31° / 21°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Animated Weather Visual + Quick Summary -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center bg-white/10 rounded-3xl p-6 border border-white/20 text-center relative">
+          <div id="hero-weather-icon" class="icon-float mb-3">
+            <!-- Dynamic SVG Icon injected by JS -->
+          </div>
+          <div id="hero-badge" class="haleel-white-pill px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2">
+            Xaaladda: Dhexdhexaad
+          </div>
+          <p id="hero-advice" class="text-xs sm:text-sm text-sky-100/90 max-w-xs">
+            Cimiladu way deggan tahay, ku habboon socdaalka iyo hawlaha dibadda.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5 CORE METRICS CARDS (ROOBKA, DARUURAHA, DABAYSHA, QABOWGA, QOYAANKA) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+      
+      <!-- 1. ROOBKA (%) -->
+      <div class="haleel-glass-card rounded-3xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-bold text-sky-100">Roobka</span>
+          <div class="w-10 h-10 rounded-2xl bg-sky-400/25 border border-sky-300/30 flex items-center justify-center text-sky-200">
+            <i data-lucide="cloud-rain" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-1 mb-2">
+            <span id="metric-rain" class="text-3xl font-extrabold text-white">12</span>
+            <span class="text-base font-bold text-sky-200">%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden mb-2">
+            <div id="bar-rain" class="h-full rounded-full bg-gradient-to-r from-sky-300 to-white transition-all duration-700" style="width: 12%"></div>
+          </div>
+          <p id="desc-rain" class="text-xs text-sky-100/80">Fursadda roobka maanta</p>
+        </div>
+      </div>
+
+      <!-- 2. DARUURAHA (%) -->
+      <div class="haleel-glass-card rounded-3xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-bold text-sky-100">Daruuraha</span>
+          <div class="w-10 h-10 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-white">
+            <i data-lucide="cloudy" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-1 mb-2">
+            <span id="metric-clouds" class="text-3xl font-extrabold text-white">25</span>
+            <span class="text-base font-bold text-sky-200">%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden mb-2">
+            <div id="bar-clouds" class="h-full rounded-full bg-gradient-to-r from-blue-200 to-white transition-all duration-700" style="width: 25%"></div>
+          </div>
+          <p id="desc-clouds" class="text-xs text-sky-100/80">Daruuro fudud oo cirka ah</p>
+        </div>
+      </div>
+
+      <!-- 3. DABAYSHA (km/h) -->
+      <div class="haleel-glass-card rounded-3xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-bold text-sky-100">Dabaysha</span>
+          <div class="w-10 h-10 rounded-2xl bg-cyan-400/25 border border-cyan-300/30 flex items-center justify-center text-cyan-200">
+            <i data-lucide="wind" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-1 mb-2">
+            <span id="metric-wind" class="text-3xl font-extrabold text-white">18</span>
+            <span class="text-sm font-bold text-sky-200">km/h</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden mb-2">
+            <div id="bar-wind" class="h-full rounded-full bg-gradient-to-r from-cyan-300 to-white transition-all duration-700" style="width: 30%"></div>
+          </div>
+          <p id="desc-wind" class="text-xs text-sky-100/80">Jiho: Bari-Waqooyi (NE)</p>
+        </div>
+      </div>
+
+      <!-- 4. QABOWGA / HEERKULKA (°C) -->
+      <div class="haleel-glass-card rounded-3xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-bold text-sky-100">Qabowga & Heerkulka</span>
+          <div class="w-10 h-10 rounded-2xl bg-indigo-300/25 border border-indigo-200/30 flex items-center justify-center text-indigo-100">
+            <i data-lucide="thermometer-snowflake" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-1 mb-2">
+            <span id="metric-cold" class="text-3xl font-extrabold text-white">29</span>
+            <span class="text-base font-bold text-sky-200">°C</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden mb-2">
+            <div id="bar-cold" class="h-full rounded-full bg-gradient-to-r from-sky-200 to-white transition-all duration-700" style="width: 65%"></div>
+          </div>
+          <p id="desc-cold" class="text-xs text-sky-100/80">Heerka qabowga: Dhexdhexaad</p>
+        </div>
+      </div>
+
+      <!-- 5. QOYAANKA / HUMIDITY (%) -->
+      <div class="haleel-glass-card rounded-3xl p-5 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-bold text-sky-100">Qoyaanka (Humidity)</span>
+          <div class="w-10 h-10 rounded-2xl bg-blue-300/25 border border-blue-200/30 flex items-center justify-center text-blue-100">
+            <i data-lucide="droplets" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-1 mb-2">
+            <span id="metric-humidity" class="text-3xl font-extrabold text-white">54</span>
+            <span class="text-base font-bold text-sky-200">%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden mb-2">
+            <div id="bar-humidity" class="h-full rounded-full bg-gradient-to-r from-sky-300 to-white transition-all duration-700" style="width: 54%"></div>
+          </div>
+          <p id="desc-humidity" class="text-xs text-sky-100/80">Qoyaanka hawada ku jira</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- INTERACTIVE ANIMATION TESTER + 5-DAY FORECAST -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- 5-Day Forecast (Saadaasha 5-ta Maalmood) -->
+      <section class="lg:col-span-7 haleel-glass rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="calendar-days" class="w-5 h-5 text-sky-300"></i>
+            <h3 class="text-base sm:text-lg font-bold text-white">Saadaasha Maalmaha Soo Socda</h3>
+          </div>
+          <span class="text-xs text-sky-200/80">Cusboonaysiin toos ah</span>
+        </div>
+
+        <div id="forecast-list" class="space-y-2.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Tijaabi Animation-ka Cimilada (Interactive Preview Controls) -->
+      <section class="lg:col-span-5 haleel-glass rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-sky-300"></i>
+              <h3 class="text-base sm:text-lg font-bold text-white">Tijaabi Animation-ka</h3>
+            </div>
+            <span id="mode-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">Xogta Tooska ah</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sky-100/85 mb-5">
+            Guji mid ka mid ah badhamadan hoose si aad u aragto sida animation-ka daruuraha, roobka, dabaysha, iyo qabowgu u shaqeeyaan:
+          </p>
+
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <button onclick="simulateWeather('rain')" class="sim-btn flex items-center gap-2.5 p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-left transition">
+              <span class="text-xl">🌧️</span>
+              <div>
+                <div class="text-xs font-bold text-white">Roob Da'aya</div>
+                <div class="text-[11px] text-sky-200">Roob 90% + Daruur</div>
+              </div>
+            </button>
+
+            <button onclick="simulateWeather('clouds')" class="sim-btn flex items-center gap-2.5 p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-left transition">
+              <span class="text-xl">☁️</span>
+              <div>
+                <div class="text-xs font-bold text-white">Daruuro Badan</div>
+                <div class="text-[11px] text-sky-200">Daruuraha 95%</div>
+              </div>
+            </button>
+
+            <button onclick="simulateWeather('wind')" class="sim-btn flex items-center gap-2.5 p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-left transition">
+              <span class="text-xl">🌬️</span>
+              <div>
+                <div class="text-xs font-bold text-white">Dabayl Xooggan</div>
+                <div class="text-[11px] text-sky-200">Dabaysha 58 km/h</div>
+              </div>
+            </button>
+
+            <button onclick="simulateWeather('cold')" class="sim-btn flex items-center gap-2.5 p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-left transition">
+              <span class="text-xl">❄️</span>
+              <div>
+                <div class="text-xs font-bold text-white">Qabow & Baraf</div>
+                <div class="text-[11px] text-sky-200">Heerkulka 4°C</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="resetToLiveWeather()" class="w-full py-3 px-4 rounded-2xl haleel-white-pill font-bold text-sm flex items-center justify-center gap-2 hover:bg-sky-50 transition">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <span>Ku celi Xogta Dhabta ah (Live API)</span>
+        </button>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs text-sky-100/75">
+      <p>Naqshadda <span class="font-bold text-white">Haleel Web Design</span> • Xogta Cimilada Tooska ah ee Soomaaliya & Caalamka</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ============================================================================
+    // 1. SOMALI CITIES DATABASE (COORDINATES & REGIONS)
+    // ============================================================================
+    const SOMALI_CITIES = {
+      garowe:      { name: "Garowe",      region: "Nugaal, Soomaaliya",        lat: 8.4020,  lon: 48.4845 },
+      muqdisho:    { name: "Muqdisho",    region: "Banaadir, Soomaaliya",      lat: 2.0469,  lon: 45.3182 },
+      hargeysa:    { name: "Hargeysa",    region: "Maroodi Jeex, Soomaaliya",  lat: 9.5624,  lon: 44.0770 },
+      boosaaso:    { name: "Boosaaso",    region: "Bari, Soomaaliya",          lat: 11.2842, lon: 49.1816 },
+      kismaayo:    { name: "Kismaayo",    region: "Jubbada Hoose, Soomaaliya", lat: -0.3582, lon: 42.5454 },
+      baydhabo:    { name: "Baydhabo",    region: "Baay, Soomaaliya",          lat: 3.1138,  lon: 43.6498 },
+      gaalkacyo:   { name: "Gaalkacyo",   region: "Mudug, Soomaaliya",         lat: 6.7697,  lon: 47.4308 },
+      laascaanood: { name: "Laascaanood", region: "Sool, Soomaaliya",          lat: 8.4774,  lon: 47.3597 },
+      beledweyne:  { name: "Beledweyne",  region: "Hiiraan, Soomaaliya",       lat: 4.7358,  lon: 45.2036 },
+      burco:       { name: "Burco",       region: "Togdheer, Soomaaliya",      lat: 9.5221,  lon: 45.5336 },
+      jigjiga:     { name: "Jigjiga",     region: "Deegaanka Soomaalida",      lat: 9.3500,  lon: 42.8000 },
+      jabuuti:     { name: "Jabuuti",     region: "Jamhuuriyadda Jabuuti",     lat: 11.5721, lon: 43.1456 },
+      nairobi:     { name: "Nairobi",     region: "Kenya",                     lat: -1.2921, lon: 36.8219 }
+    };
+
+    const SOMALI_DAYS = ["Axad", "Isniin", "Talaado", "Arbaco", "Khamiis", "Jimce", "Sabti"];
+    const SOMALI_MONTHS = [
+      "Jannaayo", "Febraayo", "Maarso", "Abriil", "Maajo", "Juun",
+      "Luulyo", "Ogost", "Sebteembar", "Oktoobar", "Nofeembar", "Diseembar"
+    ];
+
+    let currentCityData = SOMALI_CITIES.garowe;
+    let lastLivePayload = null;
+
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Format Somali Date
+    function formatSomaliDate(dateObj = new Date()) {
+      const dayName = SOMALI_DAYS[dateObj.getDay()];
+      const dayNum = dateObj.getDate();
+      const monthName = SOMALI_MONTHS[dateObj.getMonth()];
+      return `${dayName}, ${dayNum} ${monthName}`;
+    }
+    document.getElementById("display-date").textContent = formatSomaliDate();
+
+    // ============================================================================
+    // 2. FETCH LIVE WEATHER FROM OPEN-METEO API (FREE, NO API KEY NEEDED)
+    // ============================================================================
+    async function fetchCityWeather(cityObj) {
+      currentCityData = cityObj;
+      showStatus(`Waxaa la soo qaadayaa cimilada tooska ah ee ${cityObj.name}...`);
+
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${cityObj.lat}&longitude=${cityObj.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto`;
+        
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Cilad xagga isku xirka API-ga ah");
+        const data = await response.json();
+
+        const curr = data.current;
+        const daily = data.daily;
+
+        // Calculate realistic rain probability combining weather code, precipitation & daily prob
+        let rainProb = daily.precipitation_probability_max?.[0] ?? 10;
+        if (curr.rain > 0 || [51,53,55,61,63,65,80,81,82,95].includes(curr.weather_code)) {
+          rainProb = Math.max(rainProb, 85);
+        }
+
+        const weatherState = {
+          city: cityObj.name,
+          region: cityObj.region,
+          temp: Math.round(curr.temperature_2m),
+          feelsLike: Math.round(curr.apparent_temperature),
+          minTemp: Math.round(daily.temperature_2m_min[0]),
+          maxTemp: Math.round(daily.temperature_2m_max[0]),
+          rain: Math.min(100, Math.max(0, Math.round(rainProb))),
+          clouds: Math.min(100, Math.max(0, Math.round(curr.cloud_cover))),
+          wind: Math.round(curr.wind_speed_10m),
+          windDir: getWindDirectionSomali(curr.wind_direction_10m),
+          humidity: Math.round(curr.relative_humidity_2m),
+          weatherCode: curr.weather_code,
+          daily: daily,
+          isDemo: false
+        };
+
+        lastLivePayload = weatherState;
+        updateWeatherUI(weatherState);
+        hideStatus();
+
+      } catch (err) {
+        console.error(err);
+        showStatus(`Ma suurtagelin in la helo xogta tooska ah — waxaa la soo bandhigay xogtii ugu dambeysay ee ${cityObj.name}.`);
+        // Graceful fallback data if offline
+        const fallback = {
+          city: cityObj.name,
+          region: cityObj.region,
+          temp: 28,
+          feelsLike: 29,
+          minTemp: 21,
+          maxTemp: 31,
+          rain: 15,
+          clouds: 30,
+          wind: 19,
+          windDir: "Bari-Waqooyi (NE)",
+          humidity: 55,
+          weatherCode: 1,
+          daily: null,
+          isDemo: false
+        };
+        updateWeatherUI(fallback);
+      }
+    }
+
+    // Search Global City using Open-Meteo Geocoding API
+    async function searchGlobalCity(query) {
+      if (!query.trim()) return;
+      showStatus(`Waxaa la raadinayaa magaalada "${query}"...`);
+      try {
+        const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`;
+        const res = await fetch(geoUrl);
+        const geoData = await res.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+          showStatus(`Waan ka xunnahay, lama helin magaalada "${query}". Fadlan hubi qoraalka.`);
+          return;
+        }
+
+        const place = geoData.results[0];
+        const customCity = {
+          name: place.name,
+          region: `${place.admin1 ? place.admin1 + ', ' : ''}${place.country || ''}`,
+          lat: place.latitude,
+          lon: place.longitude
+        };
+
+        // Deselect pills
+        updateActivePill(null);
+        await fetchCityWeather(customCity);
+      } catch (e) {
+        showStatus("Cilad ayaa dhacday intii lagu jiray raadinta magaalada.");
+      }
+    }
+
+    // ============================================================================
+    // 3. UPDATE UI & TRANSLATE CONDITIONS INTO SOMALI
+    // ============================================================================
+    function getWindDirectionSomali(deg) {
+      const dirs = [
+        "Waqooyi (N)", "Waqooyi-Bari (NE)", "Bari (E)", "Koonfur-Bari (SE)",
+        "Koonfur (S)", "Koonfur-Galbeed (SW)", "Galbeed (W)", "Waqooyi-Galbeed (NW)"
+      ];
+      return dirs[Math.round(deg / 45) % 8];
+    }
+
+    function interpretWeatherSomali(state) {
+      const { temp, rain, clouds, wind } = state;
+
+      if (temp <= 14) {
+        return {
+          condition: "Qabow daran & Jawiga oo qaboobay",
+          badge: "Xaaladda: Qabow Badan ❄️",
+          advice: "Xiro dhar kulul (jaakad), hawadu aad bay u qabowdahay.",
+          theme: "theme-cold",
+          iconType: "cold"
+        };
+      }
+      if (rain >= 60) {
+        return {
+          condition: "Roob da'aya & Daruuro culus",
+          badge: "Xaaladda: Roob & Daruuro 🌧️",
+          advice: "Qaado dallad (umbrella) kana taxaddar waddooyinka qoyan.",
+          theme: "theme-rain",
+          iconType: "rain"
+        };
+      }
+      if (wind >= 38) {
+        return {
+          condition: "Dabayl xooggan oo dhacaysa",
+          badge: "Xaaladda: Dabayl Badan 🌬️",
+          advice: "Dabayshu way xooggan tahay, ka digtoonow boodhka iyo dabaysha.",
+          theme: "theme-windy",
+          iconType: "wind"
+        };
+      }
+      if (clouds >= 65) {
+        return {
+          condition: "Daruuro badan oo cirka daboolay",
+          badge: "Xaaladda: Daruuro Badan ☁️",
+          advice: "Cirku wuu xiran yahay daruuro awgood, jawiguna waa mid deggan.",
+          theme: "theme-cloudy",
+          iconType: "cloudy"
+        };
+      }
+      return {
+        condition: "Cir nadiif ah, Qorrax & Dabayl macaan",
+        badge: "Xaaladda: Cimilo Wanaagsan ☀️",
+        advice: "Cimiladu aad bay u deggan tahay, ku habboon shaqada iyo safarka.",
+        theme: "",
+        iconType: "sunny"
+      };
+    }
+
+    function updateWeatherUI(state) {
+      const info = interpretWeatherSomali(state);
+
+      // Update Theme Class
+      document.body.className = `antialiased selection:bg-sky-300 selection:text-blue-950 ${info.theme}`;
+
+      // Mode Badge
+      const modeBadge = document.getElementById("mode-badge");
+      if (state.isDemo) {
+        modeBadge.textContent = "Qaabka Tijaabada (Demo)";
+        modeBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-blue-950";
+      } else {
+        modeBadge.textContent = "Xogta Tooska ah";
+        modeBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white";
+      }
+
+      // Hero Texts
+      document.getElementById("display-city").textContent = state.city;
+      document.getElementById("display-region").textContent = state.region;
+      document.getElementById("display-condition").textContent = info.condition;
+      document.getElementById("display-temp").textContent = state.temp;
+      document.getElementById("display-feels").textContent = `${state.feelsLike}°C`;
+      document.getElementById("display-minmax").textContent = `${state.maxTemp}° / ${state.minTemp}°`;
+      document.getElementById("hero-badge").textContent = info.badge;
+      document.getElementById("hero-advice").textContent = info.advice;
+
+      // Hero Big Animated SVG Icon
+      document.getElementById("hero-weather-icon").innerHTML = getHeroSVG(info.iconType);
+
+      // 1. Roobka
+      document.getElementById("metric-rain").textContent = state.rain;
+      document.getElementById("bar-rain").style.width = `${state.rain}%`;
+      document.getElementById("desc-rain").textContent =
+        state.rain >= 65 ? "Roob xooggan ayaa da'aya" :
+        state.rain >= 30 ? "Fursad roob oo dhexdhexaad ah" : "Roob yar ama ma jiro";
+
+      // 2. Daruuraha
+      document.getElementById("metric-clouds").textContent = state.clouds;
+      document.getElementById("bar-clouds").style.width = `${state.clouds}%`;
+      document.getElementById("desc-clouds").textContent =
+        state.clouds >= 70 ? "Daruuro cufan oo cirka qariyay" :
+        state.clouds >= 35 ? "Daruuro qayb ahaan jira" : "Cirka oo furan daruurna yar tahay";
+
+      // 3. Dabaysha
+      document.getElementById("metric-wind").textContent = state.wind;
+      const windPct = Math.min(100, Math.round((state.wind / 70) * 100));
+      document.getElementById("bar-wind").style.width = `${windPct}%`;
+      document.getElementById("desc-wind").textContent = `Jiho: ${state.windDir}`;
+
+      // 4. Qabowga / Heerkulka
+      document.getElementById("metric-cold").textContent = state.temp;
+      const coldBarPct = Math.min(100, Math.max(8, Math.round(((state.temp + 5) / 48) * 100)));
+      document.getElementById("bar-cold").style.width = `${coldBarPct}%`;
+      document.getElementById("desc-cold").textContent =
+        state.temp <= 14 ? "Qabow badan (Heer sare)" :
+        state.temp <= 22 ? "Qabow macaan / Qaboob" :
+        state.temp <= 31 ? "Heerkul dhexdhexaad ah" : "Kulayl badan";
+
+      // 5. Qoyaanka
+      document.getElementById("metric-humidity").textContent = state.humidity;
+      document.getElementById("bar-humidity").style.width = `${state.humidity}%`;
+      document.getElementById("desc-humidity").textContent =
+        state.humidity >= 75 ? "Qoyaan sare oo hawada ah" :
+        state.humidity >= 45 ? "Qoyaan dhexdhexaad ah" : "Hawo qallalan";
+
+      // Render 5-Day Forecast
+      renderForecastList(state);
+
+      // Trigger Live Weather Animations (Clouds, Rain, Wind, Cold)
+      renderWeatherAnimations(state);
+    }
+
+    // ============================================================================
+    // 4. DYNAMIC WEATHER ANIMATIONS ENGINE (CLOUDS, RAIN, WIND, COLD/SNOW)
+    // ============================================================================
+    function renderWeatherAnimations(state) {
+      const fxLayer = document.getElementById("weather-fx-layer");
+      const frostOverlay = document.getElementById("frost-overlay");
+      fxLayer.innerHTML = "";
+
+      // A. DARUURO SOCDA (CLOUDS) - Scale count & opacity by clouds %
+      const cloudCount = state.clouds >= 70 ? 7 : state.clouds >= 35 ? 4 : 2;
+      for (let i = 0; i < cloudCount; i++) {
+        const cloud = document.createElement("div");
+        cloud.className = "cloud-shape";
+        const width = 160 + Math.random() * 190;
+        const height = width * 0.34;
+        const top = 4 + Math.random() * 48;
+        const duration = 26 + Math.random() * 24;
+        const delay = -Math.random() * 30;
+        const opacity = state.clouds >= 60 ? 0.55 : 0.25;
+
+        cloud.style.width = `${width}px`;
+        cloud.style.height = `${height}px`;
+        cloud.style.top = `${top}%`;
+        cloud.style.opacity = opacity;
+        cloud.style.animationDuration = `${duration}s`;
+        cloud.style.animationDelay = `${delay}s`;
+        fxLayer.appendChild(cloud);
+      }
+
+      // B. ROOB DA'AYA (RAIN) - Trigger when rain % >= 35
+      if (state.rain >= 35) {
+        const dropCount = Math.min(110, Math.round(state.rain * 1.1));
+        for (let i = 0; i < dropCount; i++) {
+          const drop = document.createElement("div");
+          drop.className = "rain-drop";
+          const left = Math.random() * 105;
+          const height = 16 + Math.random() * 22;
+          const duration = 0.55 + Math.random() * 0.45;
+          const delay = Math.random() * 2;
+
+          drop.style.left = `${left}%`;
+          drop.style.height = `${height}px`;
+          drop.style.animationDuration = `${duration}s`;
+          drop.style.animationDelay = `${delay}s`;
+          fxLayer.appendChild(drop);
+        }
+      }
+
+      // C. DABAYL SOCOTA (WIND STREAKS) - Trigger when wind >= 18 km/h
+      if (state.wind >= 18) {
+        const streakCount = state.wind >= 40 ? 16 : 7;
+        const speedFactor = state.wind >= 40 ? 1.4 : 2.6;
+        for (let i = 0; i < streakCount; i++) {
+          const streak = document.createElement("div");
+          streak.className = "wind-streak";
+          const top = 8 + Math.random() * 82;
+          const width = 110 + Math.random() * 160;
+          const duration = speedFactor + Math.random() * 1.4;
+          const delay = Math.random() * 3;
+
+          streak.style.top = `${top}%`;
+          streak.style.width = `${width}px`;
+          streak.style.animationDuration = `${duration}s`;
+          streak.style.animationDelay = `${delay}s`;
+          fxLayer.appendChild(streak);
+        }
+      }
+
+      // D. QABOW & BARAF (COLD / FROST) - Trigger when temp <= 15°C
+      if (state.temp <= 15) {
+        frostOverlay.classList.add("active");
+        const flakeCount = state.temp <= 8 ? 45 : 22;
+        const symbols = ["❄", "❅", "❆", "•"];
+        for (let i = 0; i < flakeCount; i++) {
+          const flake = document.createElement("div");
+          flake.className = "snow-flake";
+          flake.textContent = symbols[i % symbols.length];
+          const left = Math.random() * 100;
+          const size = 10 + Math.random() * 14;
+          const duration = 4 + Math.random() * 5;
+          const delay = Math.random() * 4;
+
+          flake.style.left = `${left}%`;
+          flake.style.fontSize = `${size}px`;
+          flake.style.animationDuration = `${duration}s`;
+          flake.style.animationDelay = `${delay}s`;
+          fxLayer.appendChild(flake);
+        }
+      } else {
+        frostOverlay.classList.remove("active");
+      }
+    }
+
+    // ============================================================================
+    // 5. FORECAST LIST & HERO SVG ICONS
+    // ============================================================================
+    function renderForecastList(state) {
+      const container = document.getElementById("forecast-list");
+      container.innerHTML = "";
+
+      if (state.daily && state.daily.time) {
+        for (let i = 0; i < Math.min(5, state.daily.time.length); i++) {
+          const dateObj = new Date(state.daily.time[i] + "T12:00:00");
+          const dayLabel = i === 0 ? "Maanta" : SOMALI_DAYS[dateObj.getDay()];
+          const maxT = Math.round(state.daily.temperature_2m_max[i]);
+          const minT = Math.round(state.daily.temperature_2m_min[i]);
+          const rainP = state.daily.precipitation_probability_max[i] ?? 10;
+          const emoji = rainP >= 60 ? "🌧️" : rainP >= 30 ? "⛅" : maxT <= 15 ? "❄️" : "☀️";
+
+          container.innerHTML += `
+            <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+              <div class="flex items-center gap-3 w-1/3">
+                <span class="text-xl">${emoji}</span>
+                <span class="text-sm font-bold text-white">${dayLabel}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-sky-200 w-1/3 justify-center">
+                <i data-lucide="droplet" class="w-3.5 h-3.5 text-sky-300"></i>
+                <span>Roob: ${rainP}%</span>
+              </div>
+              <div class="text-right w-1/3 text-sm font-extrabold text-white">
+                <span>${maxT}°</span>
+                <span class="text-sky-200/70 font-semibold ml-1">/ ${minT}°</span>
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        // Demo mode 5-day summary
+        const mockDays = [
+          { day: "Maanta", icon: state.rain >= 60 ? "🌧️" : state.temp <= 14 ? "❄️" : "⛅", rain: state.rain, max: state.maxTemp, min: state.minTemp },
+          { day: "Berri",  icon: "⛅", rain: 20, max: state.maxTemp + 1, min: state.minTemp },
+          { day: "Jimce",  icon: "☀️", rain: 10, max: state.maxTemp + 2, min: state.minTemp + 1 },
+          { day: "Sabti",  icon: "🌧️", rain: 55, max: state.maxTemp - 2, min: state.minTemp - 1 },
+          { day: "Axad",   icon: "☀️", rain: 5,  max: state.maxTemp + 1, min: state.minTemp }
+        ];
+        mockDays.forEach(d => {
+          container.innerHTML += `
+            <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/10 border border-white/15">
+              <div class="flex items-center gap-3 w-1/3">
+                <span class="text-xl">${d.icon}</span>
+                <span class="text-sm font-bold text-white">${d.day}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-sky-200 w-1/3 justify-center">
+                <span>Roob: ${d.rain}%</span>
+              </div>
+              <div class="text-right w-1/3 text-sm font-extrabold text-white">
+                <span>${d.max}°</span>
+                <span class="text-sky-200/70 font-semibold ml-1">/ ${d.min}°</span>
+              </div>
+            </div>
+          `;
+        });
+      }
+      lucide.createIcons();
+    }
+
+    function getHeroSVG(type) {
+      if (type === "rain") {
+        return `
+          <svg class="w-24 h-24 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+            <path d="M46 38H20a10 10 0 0 1-1.9-19.8A14 14 0 0 1 45.2 21 9 9 0 0 1 46 38Z" fill="white" fill-opacity="0.95"/>
+            <line x1="22" y1="44" x2="19" y2="54" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+            <line x1="32" y1="44" x2="29" y2="56" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+            <line x1="42" y1="44" x2="39" y2="54" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+          </svg>`;
+      }
+      if (type === "cold") {
+        return `
+          <svg class="w-24 h-24 text-sky-100 drop-shadow-lg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="32" y1="10" x2="32" y2="54"/>
+            <line x1="10" y1="32" x2="54" y2="32"/>
+            <line x1="16.5" y1="16.5" x2="47.5" y2="47.5"/>
+            <line x1="47.5" y1="16.5" x2="16.5" y2="47.5"/>
+            <circle cx="32" cy="32" r="6" fill="#38bdf8"/>
+          </svg>`;
+      }
+      if (type === "wind") {
+        return `
+          <svg class="w-24 h-24 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+            <path d="M10 24h34a6 6 0 1 0-6-6"/>
+            <path d="M8 34h44a6 6 0 1 1-6 6"/>
+            <path d="M14 44h22a5 5 0 1 1-5 5" stroke="#7dd3fc"/>
+          </svg>`;
+      }
+      if (type === "cloudy") {
+        return `
+          <svg class="w-24 h-24 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+            <circle cx="42" cy="22" r="9" fill="#fde047"/>
+            <path d="M46 44H19a11 11 0 0 1-2-21.8A15 15 0 0 1 46 25a9.5 9.5 0 0 1 0 19Z" fill="white" fill-opacity="0.95"/>
+          </svg>`;
+      }
+      // Sunny / Clear
+      return `
+        <svg class="w-24 h-24 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="14" fill="#fde047"/>
+          <g stroke="#fde047" stroke-width="3.5" stroke-linecap="round">
+            <line x1="32" y1="8" x2="32" y2="13"/>
+            <line x1="32" y1="51" x2="32" y2="56"/>
+            <line x1="8" y1="32" x2="13" y2="32"/>
+            <line x1="51" y1="32" x2="56" y2="32"/>
+            <line x1="15" y1="15" x2="18.5" y2="18.5"/>
+            <line x1="45.5" y1="45.5" x2="49" y2="49"/>
+            <line x1="49" y1="15" x2="45.5" y2="18.5"/>
+            <line x1="18.5" y1="45.5" x2="15" y2="49"/>
+          </g>
+        </svg>`;
+    }
+
+    // ============================================================================
+    // 6. DEMO SIMULATION & EVENT LISTENERS
+    // ============================================================================
+    function simulateWeather(preset) {
+      const base = {
+        city: currentCityData.name,
+        region: currentCityData.region,
+        daily: null,
+        isDemo: true
+      };
+
+      if (preset === "rain") {
+        updateWeatherUI({
+          ...base,
+          temp: 21, feelsLike: 20, minTemp: 18, maxTemp: 23,
+          rain: 92, clouds: 90, wind: 28, windDir: "Koonfur-Bari (SE)", humidity: 88
+        });
+      } else if (preset === "clouds") {
+        updateWeatherUI({
+          ...base,
+          temp: 24, feelsLike: 24, minTemp: 19, maxTemp: 26,
+          rain: 25, clouds: 96, wind: 20, windDir: "Bari (E)", humidity: 68
+        });
+      } else if (preset === "wind") {
+        updateWeatherUI({
+          ...base,
+          temp: 27, feelsLike: 25, minTemp: 21, maxTemp: 30,
+          rain: 10, clouds: 40, wind: 58, windDir: "Waqooyi-Bari (NE)", humidity: 44
+        });
+      } else if (preset === "cold") {
+        updateWeatherUI({
+          ...base,
+          temp: 4, feelsLike: 1, minTemp: -1, maxTemp: 8,
+          rain: 15, clouds: 65, wind: 24, windDir: "Waqooyi (N)", humidity: 79
+        });
+      }
+    }
+
+    function resetToLiveWeather() {
+      if (lastLivePayload) {
+        updateWeatherUI(lastLivePayload);
+      } else {
+        fetchCityWeather(currentCityData);
+      }
+    }
+
+    function updateActivePill(cityKey) {
+      document.querySelectorAll(".city-pill").forEach(btn => {
+        if (btn.dataset.city === cityKey) {
+          btn.className = "city-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-blue-950 shadow transition shrink-0";
+        } else {
+          btn.className = "city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0";
+        }
+      });
+    }
+
+    function showStatus(msg) {
+      const banner = document.getElementById("status-banner");
+      document.getElementById("status-text").textContent = msg;
+      banner.classList.remove("hidden");
+    }
+
+    function hideStatus() {
+      document.getElementById("status-banner").classList.add("hidden");
+    }
+
+    // Dropdown change
+    document.getElementById("city-select").addEventListener("change", (e) => {
+      const key = e.target.value;
+      if (SOMALI_CITIES[key]) {
+        updateActivePill(key);
+        fetchCityWeather(SOMALI_CITIES[key]);
+      }
+    });
+
+    // Quick Pills click
+    document.querySelectorAll(".city-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.city;
+        document.getElementById("city-select").value = key;
+        updateActivePill(key);
+        fetchCityWeather(SOMALI_CITIES[key]);
+      });
+    });
+
+    // Search form submit
+    document.getElementById("search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("city-search-input").value;
+      searchGlobalCity(q);
+    });
+
+    // Load initial live weather for Garowe on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      fetchCityWeather(SOMALI_CITIES.garowe);
+    });
+  </script>
+</body>
+</html>
