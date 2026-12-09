@@ -2,8 +2,16 @@
 <html lang="so">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Haleel Cimilo — Saadaasha & Heerarka Cimilada Tooska ah</title>
+
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#0b3375" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Haleel Cimilo" />
+  <link id="pwa-manifest" rel="manifest" href="" />
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,9 +42,11 @@
     * {
       box-sizing: border-box;
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       min-height: 100vh;
       color: #ffffff;
@@ -44,6 +54,8 @@
       background-attachment: fixed;
       overflow-x: hidden;
       transition: background 1.2s ease;
+      -ms-touch-action: manipulation;
+      overscroll-behavior-y: contain;
     }
 
     /* Dynamic Weather Background Themes */
@@ -289,6 +301,13 @@
       background: rgba(255,255,255,0.28);
       border-radius: 999px;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-300 selection:text-blue-950">
@@ -305,7 +324,29 @@
   <div id="frost-overlay" class="frost-overlay" aria-hidden="true"></div>
 
   <!-- Main Content Container -->
-  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+
+    <!-- Top Action Bar: Back Button + PWA Install Button -->
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <button
+        id="back-btn"
+        type="button"
+        onclick="handleBackNavigation()"
+        class="haleel-glass inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold text-white hover:bg-white/25 active:scale-95 transition"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4 text-sky-300"></i>
+        <span>Noqo (Back)</span>
+      </button>
+
+      <button
+        id="install-pwa-btn"
+        type="button"
+        class="hidden haleel-white-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold active:scale-95 transition"
+      >
+        <i data-lucide="download" class="w-4 h-4 text-blue-900"></i>
+        <span>Soo Degso App-ka (PWA)</span>
+      </button>
+    </div>
 
     <!-- Top Navigation / Haleel Header -->
     <header class="haleel-glass rounded-3xl px-5 py-4 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -395,7 +436,7 @@
           <div class="flex flex-wrap items-center gap-2.5 mb-3">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/20 border border-white/30 text-white">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-300"></i>
-              <span id="display-region">Puntland, Soomaaliya</span>
+              <span id="display-region">Nugaal, Soomaaliya</span>
             </span>
             <span id="display-date" class="text-xs sm:text-sm text-sky-100/90 font-medium">
               Arbaco, 9 Diseembar
@@ -634,6 +675,120 @@
 
   <script>
     // ============================================================================
+    // 0. DISABLE ZOOM & SETUP PWA (MANIFEST + SERVICE WORKER + BACK NAVIGATION)
+    // ============================================================================
+    (function setupNoZoomAndPWA() {
+      // Prevent pinch zoom (iOS Safari & mobile browsers)
+      document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+      document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+      document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+
+      // Prevent multi-touch pinch zoom
+      document.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Prevent double-tap zoom
+      let lastTouchEnd = 0;
+      document.addEventListener("touchend", (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+
+      // Prevent Ctrl/Cmd + Wheel zoom on desktop
+      window.addEventListener("wheel", (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Inject PWA Manifest dynamically
+      const manifestData = {
+        name: "Haleel Cimilo",
+        short_name: "Haleel Cimilo",
+        description: "Saadaasha & Heerarka Cimilada Tooska ah ee Soomaaliya & Caalamka",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#051636",
+        theme_color: "#0b3375",
+        orientation: "portrait-primary",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230b3375'/%3E%3Cpath d='M140 152H72a56 56 0 1 1 53.7-72h14.3a36 36 0 1 1 0 72Z' fill='%23ffffff'/%3E%3C/svg%3E",
+            sizes: "192x192",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          },
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230b3375'/%3E%3Cpath d='M373 405H192a149 149 0 1 1 143-192h38a96 96 0 1 1 0 192Z' fill='%23ffffff'/%3E%3C/svg%3E",
+            sizes: "512x512",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.getElementById("pwa-manifest");
+      if (manifestLink) manifestLink.setAttribute("href", manifestUrl);
+
+      // Register Service Worker if supported on secure origin
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        const swCode = `
+          const CACHE_NAME = 'haleel-cimilo-v1';
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+            );
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              fetch(event.request).then((res) => {
+                const copy = res.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy).catch(() => {}));
+                return res;
+              }).catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    })();
+
+    // PWA Install Prompt Handler
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("install-pwa-btn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.classList.remove("hidden");
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBtn.classList.add("hidden");
+      });
+    }
+
+    // ============================================================================
     // 1. SOMALI CITIES DATABASE (COORDINATES & REGIONS)
     // ============================================================================
     const SOMALI_CITIES = {
@@ -660,6 +815,7 @@
 
     let currentCityData = SOMALI_CITIES.garowe;
     let lastLivePayload = null;
+    let cityHistoryStack = [];
 
     // Initialize Lucide Icons
     lucide.createIcons();
@@ -673,10 +829,81 @@
     }
     document.getElementById("display-date").textContent = formatSomaliDate();
 
+    // Back Button Navigation Handler
+    function handleBackNavigation() {
+      if (lastLivePayload && lastLivePayload.isSimulated) {
+        resetToLiveWeather();
+        showStatus("Waxaa lagugu celiyay xogta cimilada ee tooska ah.", 2500);
+        return;
+      }
+
+      if (cityHistoryStack.length > 0) {
+        const previousCity = cityHistoryStack.pop();
+        const matchingKey = Object.keys(SOMALI_CITIES).find(
+          (k) => SOMALI_CITIES[k].name === previousCity.name && SOMALI_CITIES[k].lat === previousCity.lat
+        );
+        if (matchingKey) {
+          selectCityByKey(matchingKey, false);
+        } else {
+          fetchCityWeather(previousCity, false);
+        }
+        return;
+      }
+
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        selectCityByKey("garowe", false);
+      }
+    }
+
+    // Show / Hide Status Banner
+    function showStatus(msg, autoHideMs = 0) {
+      const banner = document.getElementById("status-banner");
+      const textEl = document.getElementById("status-text");
+      textEl.textContent = msg;
+      banner.classList.remove("hidden");
+      if (autoHideMs > 0) {
+        setTimeout(() => banner.classList.add("hidden"), autoHideMs);
+      }
+    }
+
+    function hideStatus() {
+      document.getElementById("status-banner").classList.add("hidden");
+    }
+
+    // Wind Direction Translator (Somali)
+    function getWindDirectionSomali(deg) {
+      if (deg >= 337.5 || deg < 22.5) return "Waqooyi (N)";
+      if (deg >= 22.5 && deg < 67.5) return "Waqooyi-Bari (NE)";
+      if (deg >= 67.5 && deg < 112.5) return "Bari (E)";
+      if (deg >= 112.5 && deg < 157.5) return "Koonfur-Bari (SE)";
+      if (deg >= 157.5 && deg < 202.5) return "Koonfur (S)";
+      if (deg >= 202.5 && deg < 247.5) return "Koonfur-Galbeed (SW)";
+      if (deg >= 247.5 && deg < 292.5) return "Galbeed (W)";
+      return "Waqooyi-Galbeed (NW)";
+    }
+
+    // WMO Weather Code -> Somali Description & Icon Type
+    function interpretWeatherCode(code) {
+      if (code === 0) return { label: "Cirka oo nadiif ah & Qorrax", type: "sunny", emoji: "☀️" };
+      if ([1, 2].includes(code)) return { label: "Daruuro fudud & Qorrax", type: "partly-cloudy", emoji: "⛅" };
+      if (code === 3) return { label: "Daruuro badan oo cirka daboolay", type: "cloudy", emoji: "☁️" };
+      if ([45, 48].includes(code)) return { label: "Ceeryaamo & Daruur hoose", type: "cloudy", emoji: "🌫️" };
+      if ([51, 53, 55, 56, 57].includes(code)) return { label: "Tiix & Roob fudud", type: "rain", emoji: "🌦️" };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { label: "Roob da'aya", type: "rain", emoji: "🌧️" };
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return { label: "Qabow daran & Baraf", type: "cold", emoji: "❄️" };
+      if ([95, 96, 99].includes(code)) return { label: "Onkod, Hillaac & Roob mahiigaan ah", type: "rain", emoji: "⛈️" };
+      return { label: "Cimilo deggan", type: "partly-cloudy", emoji: "⛅" };
+    }
+
     // ============================================================================
     // 2. FETCH LIVE WEATHER FROM OPEN-METEO API (FREE, NO API KEY NEEDED)
     // ============================================================================
-    async function fetchCityWeather(cityObj) {
+    async function fetchCityWeather(cityObj, recordHistory = true) {
+      if (recordHistory && currentCityData && (currentCityData.name !== cityObj.name || currentCityData.lat !== cityObj.lat)) {
+        cityHistoryStack.push({ ...currentCityData });
+      }
       currentCityData = cityObj;
       showStatus(`Waxaa la soo qaadayaa cimilada tooska ah ee ${cityObj.name}...`);
 
@@ -690,10 +917,27 @@
         const curr = data.current;
         const daily = data.daily;
 
-        // Calculate realistic rain probability combining weather code, precipitation & daily prob
         let rainProb = daily.precipitation_probability_max?.[0] ?? 10;
         if (curr.rain > 0 || [51,53,55,61,63,65,80,81,82,95].includes(curr.weather_code)) {
           rainProb = Math.max(rainProb, 85);
+        }
+
+        const weatherInfo = interpretWeatherCode(curr.weather_code);
+
+        const forecast = [];
+        for (let i = 0; i < Math.min(5, daily.time.length); i++) {
+          const dDate = new Date(daily.time[i] + "T12:00:00");
+          const dayLabel = i === 0 ? "Maanta" : SOMALI_DAYS[dDate.getDay()];
+          const wMeta = interpretWeatherCode(daily.weather_code[i]);
+          forecast.push({
+            day: dayLabel,
+            date: `${dDate.getDate()} ${SOMALI_MONTHS[dDate.getMonth()].slice(0, 3)}`,
+            emoji: wMeta.emoji,
+            desc: wMeta.label,
+            rain: daily.precipitation_probability_max?.[i] ?? 0,
+            max: Math.round(daily.temperature_2m_max[i]),
+            min: Math.round(daily.temperature_2m_min[i])
+          });
         }
 
         const weatherState = {
@@ -708,455 +952,310 @@
           wind: Math.round(curr.wind_speed_10m),
           windDir: getWindDirectionSomali(curr.wind_direction_10m),
           humidity: Math.round(curr.relative_humidity_2m),
-          weatherCode: curr.weather_code,
-          daily: daily,
-          isDemo: false
+          conditionText: weatherInfo.label,
+          weatherType: weatherInfo.type,
+          forecast: forecast,
+          isSimulated: false
         };
 
-        lastLivePayload = weatherState;
-        updateWeatherUI(weatherState);
+        lastLivePayload = JSON.parse(JSON.stringify(weatherState));
+        renderWeatherUI(weatherState);
         hideStatus();
-
       } catch (err) {
         console.error(err);
-        showStatus(`Ma suurtagelin in la helo xogta tooska ah — waxaa la soo bandhigay xogtii ugu dambeysay ee ${cityObj.name}.`);
-        // Graceful fallback data if offline
-        const fallback = {
-          city: cityObj.name,
-          region: cityObj.region,
-          temp: 28,
-          feelsLike: 29,
-          minTemp: 21,
-          maxTemp: 31,
-          rain: 15,
-          clouds: 30,
-          wind: 19,
-          windDir: "Bari-Waqooyi (NE)",
-          humidity: 55,
-          weatherCode: 1,
-          daily: null,
-          isDemo: false
-        };
-        updateWeatherUI(fallback);
+        showStatus("Cilad ayaa dhacday soo dejinta xogta. Fadlan hubi khadka internet-ka.", 5000);
       }
     }
 
-    // Search Global City using Open-Meteo Geocoding API
-    async function searchGlobalCity(query) {
+    // Search Global / Other Cities via Open-Meteo Geocoding API
+    async function searchCustomCity(query) {
       if (!query.trim()) return;
-      showStatus(`Waxaa la raadinayaa magaalada "${query}"...`);
+      showStatus(`Waxaa la raadinayaa "${query}"...`);
       try {
         const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`;
         const res = await fetch(geoUrl);
         const geoData = await res.json();
 
         if (!geoData.results || geoData.results.length === 0) {
-          showStatus(`Waan ka xunnahay, lama helin magaalada "${query}". Fadlan hubi qoraalka.`);
+          showStatus(`Lagama helin magaalo magaceedu yahay "${query}".`, 4000);
           return;
         }
 
         const place = geoData.results[0];
         const customCity = {
           name: place.name,
-          region: `${place.admin1 ? place.admin1 + ', ' : ''}${place.country || ''}`,
+          region: `${place.admin1 ? place.admin1 + ", " : ""}${place.country || ""}`,
           lat: place.latitude,
           lon: place.longitude
         };
 
-        // Deselect pills
-        updateActivePill(null);
-        await fetchCityWeather(customCity);
-      } catch (e) {
-        showStatus("Cilad ayaa dhacday intii lagu jiray raadinta magaalada.");
+        document.querySelectorAll(".city-pill").forEach(btn => {
+          btn.className = "city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0";
+        });
+
+        await fetchCityWeather(customCity, true);
+      } catch (err) {
+        showStatus("Cilad ayaa ka dhacday raadinta magaalada.", 4000);
       }
     }
 
     // ============================================================================
-    // 3. UPDATE UI & TRANSLATE CONDITIONS INTO SOMALI
+    // 3. RENDER UI & DYNAMIC WEATHER PARTICLE EFFECTS
     // ============================================================================
-    function getWindDirectionSomali(deg) {
-      const dirs = [
-        "Waqooyi (N)", "Waqooyi-Bari (NE)", "Bari (E)", "Koonfur-Bari (SE)",
-        "Koonfur (S)", "Koonfur-Galbeed (SW)", "Galbeed (W)", "Waqooyi-Galbeed (NW)"
-      ];
-      return dirs[Math.round(deg / 45) % 8];
-    }
+    function renderWeatherUI(state) {
+      document.getElementById("display-city").textContent = state.city;
+      document.getElementById("display-region").textContent = state.region;
+      document.getElementById("display-condition").textContent = state.conditionText;
+      document.getElementById("display-temp").textContent = state.temp;
+      document.getElementById("display-feels").textContent = `${state.feelsLike}°C`;
+      document.getElementById("display-minmax").textContent = `${state.maxTemp}° / ${state.minTemp}°`;
 
-    function interpretWeatherSomali(state) {
-      const { temp, rain, clouds, wind } = state;
-
-      if (temp <= 14) {
-        return {
-          condition: "Qabow daran & Jawiga oo qaboobay",
-          badge: "Xaaladda: Qabow Badan ❄️",
-          advice: "Xiro dhar kulul (jaakad), hawadu aad bay u qabowdahay.",
-          theme: "theme-cold",
-          iconType: "cold"
-        };
-      }
-      if (rain >= 60) {
-        return {
-          condition: "Roob da'aya & Daruuro culus",
-          badge: "Xaaladda: Roob & Daruuro 🌧️",
-          advice: "Qaado dallad (umbrella) kana taxaddar waddooyinka qoyan.",
-          theme: "theme-rain",
-          iconType: "rain"
-        };
-      }
-      if (wind >= 38) {
-        return {
-          condition: "Dabayl xooggan oo dhacaysa",
-          badge: "Xaaladda: Dabayl Badan 🌬️",
-          advice: "Dabayshu way xooggan tahay, ka digtoonow boodhka iyo dabaysha.",
-          theme: "theme-windy",
-          iconType: "wind"
-        };
-      }
-      if (clouds >= 65) {
-        return {
-          condition: "Daruuro badan oo cirka daboolay",
-          badge: "Xaaladda: Daruuro Badan ☁️",
-          advice: "Cirku wuu xiran yahay daruuro awgood, jawiguna waa mid deggan.",
-          theme: "theme-cloudy",
-          iconType: "cloudy"
-        };
-      }
-      return {
-        condition: "Cir nadiif ah, Qorrax & Dabayl macaan",
-        badge: "Xaaladda: Cimilo Wanaagsan ☀️",
-        advice: "Cimiladu aad bay u deggan tahay, ku habboon shaqada iyo safarka.",
-        theme: "",
-        iconType: "sunny"
-      };
-    }
-
-    function updateWeatherUI(state) {
-      const info = interpretWeatherSomali(state);
-
-      // Update Theme Class
-      document.body.className = `antialiased selection:bg-sky-300 selection:text-blue-950 ${info.theme}`;
-
-      // Mode Badge
       const modeBadge = document.getElementById("mode-badge");
-      if (state.isDemo) {
-        modeBadge.textContent = "Qaabka Tijaabada (Demo)";
-        modeBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-blue-950";
+      if (state.isSimulated) {
+        modeBadge.textContent = "Qaab Tijaabo (Demo)";
+        modeBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/30 text-amber-100 border border-amber-300/40";
       } else {
         modeBadge.textContent = "Xogta Tooska ah";
         modeBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white";
       }
 
-      // Hero Texts
-      document.getElementById("display-city").textContent = state.city;
-      document.getElementById("display-region").textContent = state.region;
-      document.getElementById("display-condition").textContent = info.condition;
-      document.getElementById("display-temp").textContent = state.temp;
-      document.getElementById("display-feels").textContent = `${state.feelsLike}°C`;
-      document.getElementById("display-minmax").textContent = `${state.maxTemp}° / ${state.minTemp}°`;
-      document.getElementById("hero-badge").textContent = info.badge;
-      document.getElementById("hero-advice").textContent = info.advice;
-
-      // Hero Big Animated SVG Icon
-      document.getElementById("hero-weather-icon").innerHTML = getHeroSVG(info.iconType);
-
-      // 1. Roobka
       document.getElementById("metric-rain").textContent = state.rain;
       document.getElementById("bar-rain").style.width = `${state.rain}%`;
       document.getElementById("desc-rain").textContent =
-        state.rain >= 65 ? "Roob xooggan ayaa da'aya" :
-        state.rain >= 30 ? "Fursad roob oo dhexdhexaad ah" : "Roob yar ama ma jiro";
+        state.rain >= 60 ? "Roob xooggan ayaa la filayaa" :
+        state.rain >= 25 ? "Fursad dhexdhexaad ah oo roob" : "Fursadda roobku way yar tahay";
 
-      // 2. Daruuraha
       document.getElementById("metric-clouds").textContent = state.clouds;
       document.getElementById("bar-clouds").style.width = `${state.clouds}%`;
       document.getElementById("desc-clouds").textContent =
-        state.clouds >= 70 ? "Daruuro cufan oo cirka qariyay" :
-        state.clouds >= 35 ? "Daruuro qayb ahaan jira" : "Cirka oo furan daruurna yar tahay";
+        state.clouds >= 70 ? "Cirka daruuro ayaa qariyay" :
+        state.clouds >= 30 ? "Daruuro qayb ah" : "Cirka oo nadiif ah";
 
-      // 3. Dabaysha
       document.getElementById("metric-wind").textContent = state.wind;
-      const windPct = Math.min(100, Math.round((state.wind / 70) * 100));
-      document.getElementById("bar-wind").style.width = `${windPct}%`;
+      document.getElementById("bar-wind").style.width = `${Math.min(100, Math.round((state.wind / 75) * 100))}%`;
       document.getElementById("desc-wind").textContent = `Jiho: ${state.windDir}`;
 
-      // 4. Qabowga / Heerkulka
       document.getElementById("metric-cold").textContent = state.temp;
-      const coldBarPct = Math.min(100, Math.max(8, Math.round(((state.temp + 5) / 48) * 100)));
-      document.getElementById("bar-cold").style.width = `${coldBarPct}%`;
+      const coldBarWidth = Math.min(100, Math.max(8, Math.round(((state.temp + 5) / 50) * 100)));
+      document.getElementById("bar-cold").style.width = `${coldBarWidth}%`;
       document.getElementById("desc-cold").textContent =
-        state.temp <= 14 ? "Qabow badan (Heer sare)" :
-        state.temp <= 22 ? "Qabow macaan / Qaboob" :
-        state.temp <= 31 ? "Heerkul dhexdhexaad ah" : "Kulayl badan";
+        state.temp <= 14 ? "Heerka qabowga: Qabow daran" :
+        state.temp <= 22 ? "Heerka qabowga: Qabow macaan" :
+        state.temp >= 34 ? "Heerka kulaylka: Kulayl sare" : "Heerka qabowga: Dhexdhexaad";
 
-      // 5. Qoyaanka
       document.getElementById("metric-humidity").textContent = state.humidity;
       document.getElementById("bar-humidity").style.width = `${state.humidity}%`;
       document.getElementById("desc-humidity").textContent =
-        state.humidity >= 75 ? "Qoyaan sare oo hawada ah" :
-        state.humidity >= 45 ? "Qoyaan dhexdhexaad ah" : "Hawo qallalan";
+        state.humidity >= 75 ? "Qoyaan sare oo hawada ah" : "Qoyaanka hawada ku jira";
 
-      // Render 5-Day Forecast
-      renderForecastList(state);
+      updateHeroVisuals(state);
 
-      // Trigger Live Weather Animations (Clouds, Rain, Wind, Cold)
-      renderWeatherAnimations(state);
+      const forecastContainer = document.getElementById("forecast-list");
+      forecastContainer.innerHTML = state.forecast.map(item => `
+        <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+          <div class="flex items-center gap-3 min-w-[130px]">
+            <span class="text-2xl">${item.emoji}</span>
+            <div>
+              <div class="text-sm font-bold text-white">${item.day}</div>
+              <div class="text-[11px] text-sky-200/80">${item.date}</div>
+            </div>
+          </div>
+          <div class="hidden sm:block text-xs text-sky-100/90 font-medium text-center flex-1 px-2">
+            ${item.desc}
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-sky-200">
+              💧 ${item.rain}%
+            </span>
+            <div class="text-sm font-extrabold text-white min-w-[68px] text-right">
+              ${item.max}° <span class="text-sky-200/70 font-semibold">/ ${item.min}°</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      applyWeatherFX(state);
     }
 
-    // ============================================================================
-    // 4. DYNAMIC WEATHER ANIMATIONS ENGINE (CLOUDS, RAIN, WIND, COLD/SNOW)
-    // ============================================================================
-    function renderWeatherAnimations(state) {
+    function updateHeroVisuals(state) {
+      const iconBox = document.getElementById("hero-weather-icon");
+      const badge = document.getElementById("hero-badge");
+      const advice = document.getElementById("hero-advice");
+
+      if (state.rain >= 60 || state.weatherType === "rain") {
+        badge.textContent = "Xaaladda: Roob & Daruur";
+        advice.textContent = "Roob ayaa da'aya ama la filayaa — qaado dallad iyo dhar roobka celiya.";
+        iconBox.innerHTML = `
+          <svg class="w-24 h-24 text-sky-200 drop-shadow-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+            <path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>
+          </svg>`;
+      } else if (state.temp <= 14 || state.weatherType === "cold") {
+        badge.textContent = "Xaaladda: Qabow Daran";
+        advice.textContent = "Hawadu aad bay u qabowdahay — xiro dhar diirran oo ka taxaddar dhaxanta.";
+        iconBox.innerHTML = `
+          <svg class="w-24 h-24 text-cyan-200 drop-shadow-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/>
+            <path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/>
+            <path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>
+          </svg>`;
+      } else if (state.wind >= 40) {
+        badge.textContent = "Xaaladda: Dabayl Xooggan";
+        advice.textContent = "Dabayl xooggan ayaa dhacaysa — ka taxaddar boodhka iyo socdaalka badda.";
+        iconBox.innerHTML = `
+          <svg class="w-24 h-24 text-sky-200 drop-shadow-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+            <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+            <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+          </svg>`;
+      } else if (state.clouds >= 65 || state.weatherType === "cloudy") {
+        badge.textContent = "Xaaladda: Daruuro Badan";
+        advice.textContent = "Daruuro culus ayaa cirka daboolay, jawiguna waa mid neecow leh.";
+        iconBox.innerHTML = `
+          <svg class="w-24 h-24 text-white drop-shadow-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>`;
+      } else {
+        badge.textContent = state.temp >= 34 ? "Xaaladda: Qorrax & Kulayl" : "Xaaladda: Dhexdhexaad";
+        advice.textContent = state.temp >= 34
+          ? "Qorrax kulul ayaa jirta — cab biyo badan kana fogow cadceedda tooska ah."
+          : "Cimiladu way deggan tahay, ku habboon socdaalka iyo hawlaha dibadda.";
+        iconBox.innerHTML = `
+          <svg class="w-24 h-24 text-amber-200 drop-shadow-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>`;
+      }
+    }
+
+    function applyWeatherFX(state) {
       const fxLayer = document.getElementById("weather-fx-layer");
       const frostOverlay = document.getElementById("frost-overlay");
       fxLayer.innerHTML = "";
+      document.body.className = "antialiased selection:bg-sky-300 selection:text-blue-950";
+      frostOverlay.classList.remove("active");
 
-      // A. DARUURO SOCDA (CLOUDS) - Scale count & opacity by clouds %
-      const cloudCount = state.clouds >= 70 ? 7 : state.clouds >= 35 ? 4 : 2;
+      const isRain = state.rain >= 55 || state.weatherType === "rain";
+      const isCold = state.temp <= 14 || state.weatherType === "cold";
+      const isWindy = state.wind >= 35;
+      const isCloudy = state.clouds >= 45 || isRain;
+
+      if (isRain) document.body.classList.add("theme-rain");
+      else if (isCold) document.body.classList.add("theme-cold");
+      else if (isWindy) document.body.classList.add("theme-windy");
+      else if (isCloudy) document.body.classList.add("theme-cloudy");
+
+      // 1. Drifting Clouds
+      const cloudCount = isCloudy ? 6 : 2;
       for (let i = 0; i < cloudCount; i++) {
         const cloud = document.createElement("div");
         cloud.className = "cloud-shape";
-        const width = 160 + Math.random() * 190;
-        const height = width * 0.34;
-        const top = 4 + Math.random() * 48;
-        const duration = 26 + Math.random() * 24;
-        const delay = -Math.random() * 30;
-        const opacity = state.clouds >= 60 ? 0.55 : 0.25;
-
+        const width = 160 + Math.random() * 180;
         cloud.style.width = `${width}px`;
-        cloud.style.height = `${height}px`;
-        cloud.style.top = `${top}%`;
-        cloud.style.opacity = opacity;
-        cloud.style.animationDuration = `${duration}s`;
-        cloud.style.animationDelay = `${delay}s`;
+        cloud.style.height = `${width * 0.36}px`;
+        cloud.style.top = `${5 + Math.random() * 35}%`;
+        cloud.style.animationDuration = `${28 + Math.random() * 25}s`;
+        cloud.style.animationDelay = `${-Math.random() * 30}s`;
         fxLayer.appendChild(cloud);
       }
 
-      // B. ROOB DA'AYA (RAIN) - Trigger when rain % >= 35
-      if (state.rain >= 35) {
-        const dropCount = Math.min(110, Math.round(state.rain * 1.1));
-        for (let i = 0; i < dropCount; i++) {
+      // 2. Raindrops
+      if (isRain) {
+        for (let i = 0; i < 65; i++) {
           const drop = document.createElement("div");
           drop.className = "rain-drop";
-          const left = Math.random() * 105;
-          const height = 16 + Math.random() * 22;
-          const duration = 0.55 + Math.random() * 0.45;
-          const delay = Math.random() * 2;
-
-          drop.style.left = `${left}%`;
-          drop.style.height = `${height}px`;
-          drop.style.animationDuration = `${duration}s`;
-          drop.style.animationDelay = `${delay}s`;
+          drop.style.left = `${Math.random() * 105}%`;
+          drop.style.height = `${16 + Math.random() * 22}px`;
+          drop.style.animationDuration = `${0.65 + Math.random() * 0.55}s`;
+          drop.style.animationDelay = `${Math.random() * 2}s`;
           fxLayer.appendChild(drop);
         }
       }
 
-      // C. DABAYL SOCOTA (WIND STREAKS) - Trigger when wind >= 18 km/h
-      if (state.wind >= 18) {
-        const streakCount = state.wind >= 40 ? 16 : 7;
-        const speedFactor = state.wind >= 40 ? 1.4 : 2.6;
+      // 3. Wind Streaks
+      if (isWindy || state.wind >= 22) {
+        const streakCount = isWindy ? 16 : 6;
         for (let i = 0; i < streakCount; i++) {
           const streak = document.createElement("div");
           streak.className = "wind-streak";
-          const top = 8 + Math.random() * 82;
-          const width = 110 + Math.random() * 160;
-          const duration = speedFactor + Math.random() * 1.4;
-          const delay = Math.random() * 3;
-
-          streak.style.top = `${top}%`;
-          streak.style.width = `${width}px`;
-          streak.style.animationDuration = `${duration}s`;
-          streak.style.animationDelay = `${delay}s`;
+          streak.style.top = `${10 + Math.random() * 80}%`;
+          streak.style.width = `${120 + Math.random() * 160}px`;
+          streak.style.animationDuration = `${(isWindy ? 1.4 : 2.8) + Math.random() * 1.5}s`;
+          streak.style.animationDelay = `${Math.random() * 3}s`;
           fxLayer.appendChild(streak);
         }
       }
 
-      // D. QABOW & BARAF (COLD / FROST) - Trigger when temp <= 15°C
-      if (state.temp <= 15) {
+      // 4. Cold / Frost & Snowflakes
+      if (isCold) {
         frostOverlay.classList.add("active");
-        const flakeCount = state.temp <= 8 ? 45 : 22;
-        const symbols = ["❄", "❅", "❆", "•"];
-        for (let i = 0; i < flakeCount; i++) {
+        for (let i = 0; i < 38; i++) {
           const flake = document.createElement("div");
           flake.className = "snow-flake";
-          flake.textContent = symbols[i % symbols.length];
-          const left = Math.random() * 100;
-          const size = 10 + Math.random() * 14;
-          const duration = 4 + Math.random() * 5;
-          const delay = Math.random() * 4;
-
-          flake.style.left = `${left}%`;
-          flake.style.fontSize = `${size}px`;
-          flake.style.animationDuration = `${duration}s`;
-          flake.style.animationDelay = `${delay}s`;
+          flake.textContent = "❄";
+          flake.style.left = `${Math.random() * 100}%`;
+          flake.style.fontSize = `${10 + Math.random() * 14}px`;
+          flake.style.animationDuration = `${4 + Math.random() * 5}s`;
+          flake.style.animationDelay = `${Math.random() * 4}s`;
           fxLayer.appendChild(flake);
         }
-      } else {
-        frostOverlay.classList.remove("active");
       }
     }
 
     // ============================================================================
-    // 5. FORECAST LIST & HERO SVG ICONS
+    // 4. SIMULATION CONTROLS & EVENT LISTENERS
     // ============================================================================
-    function renderForecastList(state) {
-      const container = document.getElementById("forecast-list");
-      container.innerHTML = "";
+    function simulateWeather(mode) {
+      if (!lastLivePayload) return;
+      const sim = JSON.parse(JSON.stringify(lastLivePayload));
+      sim.isSimulated = true;
 
-      if (state.daily && state.daily.time) {
-        for (let i = 0; i < Math.min(5, state.daily.time.length); i++) {
-          const dateObj = new Date(state.daily.time[i] + "T12:00:00");
-          const dayLabel = i === 0 ? "Maanta" : SOMALI_DAYS[dateObj.getDay()];
-          const maxT = Math.round(state.daily.temperature_2m_max[i]);
-          const minT = Math.round(state.daily.temperature_2m_min[i]);
-          const rainP = state.daily.precipitation_probability_max[i] ?? 10;
-          const emoji = rainP >= 60 ? "🌧️" : rainP >= 30 ? "⛅" : maxT <= 15 ? "❄️" : "☀️";
+      if (mode === "rain") {
+        sim.rain = 90;
+        sim.clouds = 88;
+        sim.humidity = 86;
+        sim.temp = Math.max(18, sim.temp - 4);
+        sim.feelsLike = sim.temp - 1;
+        sim.conditionText = "Roob xooggan & Daruuro culus (Tijaabo)";
+        sim.weatherType = "rain";
+      } else if (mode === "clouds") {
+        sim.rain = 20;
+        sim.clouds = 95;
+        sim.conditionText = "Daruuro badan oo cirka daboolay (Tijaabo)";
+        sim.weatherType = "cloudy";
+      } else if (mode === "wind") {
+        sim.wind = 58;
+        sim.conditionText = "Dabayl xooggan oo dhacaysa (Tijaabo)";
+        sim.weatherType = "wind";
+      } else if (mode === "cold") {
+        sim.temp = 4;
+        sim.feelsLike = 1;
+        sim.minTemp = 2;
+        sim.maxTemp = 8;
+        sim.conditionText = "Qabow daran & Baraf (Tijaabo)";
+        sim.weatherType = "cold";
+      }
 
-          container.innerHTML += `
-            <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
-              <div class="flex items-center gap-3 w-1/3">
-                <span class="text-xl">${emoji}</span>
-                <span class="text-sm font-bold text-white">${dayLabel}</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-sky-200 w-1/3 justify-center">
-                <i data-lucide="droplet" class="w-3.5 h-3.5 text-sky-300"></i>
-                <span>Roob: ${rainP}%</span>
-              </div>
-              <div class="text-right w-1/3 text-sm font-extrabold text-white">
-                <span>${maxT}°</span>
-                <span class="text-sky-200/70 font-semibold ml-1">/ ${minT}°</span>
-              </div>
-            </div>
-          `;
-        }
-      } else {
-        // Demo mode 5-day summary
-        const mockDays = [
-          { day: "Maanta", icon: state.rain >= 60 ? "🌧️" : state.temp <= 14 ? "❄️" : "⛅", rain: state.rain, max: state.maxTemp, min: state.minTemp },
-          { day: "Berri",  icon: "⛅", rain: 20, max: state.maxTemp + 1, min: state.minTemp },
-          { day: "Jimce",  icon: "☀️", rain: 10, max: state.maxTemp + 2, min: state.minTemp + 1 },
-          { day: "Sabti",  icon: "🌧️", rain: 55, max: state.maxTemp - 2, min: state.minTemp - 1 },
-          { day: "Axad",   icon: "☀️", rain: 5,  max: state.maxTemp + 1, min: state.minTemp }
-        ];
-        mockDays.forEach(d => {
-          container.innerHTML += `
-            <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/10 border border-white/15">
-              <div class="flex items-center gap-3 w-1/3">
-                <span class="text-xl">${d.icon}</span>
-                <span class="text-sm font-bold text-white">${d.day}</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-sky-200 w-1/3 justify-center">
-                <span>Roob: ${d.rain}%</span>
-              </div>
-              <div class="text-right w-1/3 text-sm font-extrabold text-white">
-                <span>${d.max}°</span>
-                <span class="text-sky-200/70 font-semibold ml-1">/ ${d.min}°</span>
-              </div>
-            </div>
-          `;
-        });
-      }
-      lucide.createIcons();
-    }
-
-    function getHeroSVG(type) {
-      if (type === "rain") {
-        return `
-          <svg class="w-24 h-24 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none">
-            <path d="M46 38H20a10 10 0 0 1-1.9-19.8A14 14 0 0 1 45.2 21 9 9 0 0 1 46 38Z" fill="white" fill-opacity="0.95"/>
-            <line x1="22" y1="44" x2="19" y2="54" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
-            <line x1="32" y1="44" x2="29" y2="56" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
-            <line x1="42" y1="44" x2="39" y2="54" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
-          </svg>`;
-      }
-      if (type === "cold") {
-        return `
-          <svg class="w-24 h-24 text-sky-100 drop-shadow-lg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-            <line x1="32" y1="10" x2="32" y2="54"/>
-            <line x1="10" y1="32" x2="54" y2="32"/>
-            <line x1="16.5" y1="16.5" x2="47.5" y2="47.5"/>
-            <line x1="47.5" y1="16.5" x2="16.5" y2="47.5"/>
-            <circle cx="32" cy="32" r="6" fill="#38bdf8"/>
-          </svg>`;
-      }
-      if (type === "wind") {
-        return `
-          <svg class="w-24 h-24 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
-            <path d="M10 24h34a6 6 0 1 0-6-6"/>
-            <path d="M8 34h44a6 6 0 1 1-6 6"/>
-            <path d="M14 44h22a5 5 0 1 1-5 5" stroke="#7dd3fc"/>
-          </svg>`;
-      }
-      if (type === "cloudy") {
-        return `
-          <svg class="w-24 h-24 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
-            <circle cx="42" cy="22" r="9" fill="#fde047"/>
-            <path d="M46 44H19a11 11 0 0 1-2-21.8A15 15 0 0 1 46 25a9.5 9.5 0 0 1 0 19Z" fill="white" fill-opacity="0.95"/>
-          </svg>`;
-      }
-      // Sunny / Clear
-      return `
-        <svg class="w-24 h-24 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="32" r="14" fill="#fde047"/>
-          <g stroke="#fde047" stroke-width="3.5" stroke-linecap="round">
-            <line x1="32" y1="8" x2="32" y2="13"/>
-            <line x1="32" y1="51" x2="32" y2="56"/>
-            <line x1="8" y1="32" x2="13" y2="32"/>
-            <line x1="51" y1="32" x2="56" y2="32"/>
-            <line x1="15" y1="15" x2="18.5" y2="18.5"/>
-            <line x1="45.5" y1="45.5" x2="49" y2="49"/>
-            <line x1="49" y1="15" x2="45.5" y2="18.5"/>
-            <line x1="18.5" y1="45.5" x2="15" y2="49"/>
-          </g>
-        </svg>`;
-    }
-
-    // ============================================================================
-    // 6. DEMO SIMULATION & EVENT LISTENERS
-    // ============================================================================
-    function simulateWeather(preset) {
-      const base = {
-        city: currentCityData.name,
-        region: currentCityData.region,
-        daily: null,
-        isDemo: true
-      };
-
-      if (preset === "rain") {
-        updateWeatherUI({
-          ...base,
-          temp: 21, feelsLike: 20, minTemp: 18, maxTemp: 23,
-          rain: 92, clouds: 90, wind: 28, windDir: "Koonfur-Bari (SE)", humidity: 88
-        });
-      } else if (preset === "clouds") {
-        updateWeatherUI({
-          ...base,
-          temp: 24, feelsLike: 24, minTemp: 19, maxTemp: 26,
-          rain: 25, clouds: 96, wind: 20, windDir: "Bari (E)", humidity: 68
-        });
-      } else if (preset === "wind") {
-        updateWeatherUI({
-          ...base,
-          temp: 27, feelsLike: 25, minTemp: 21, maxTemp: 30,
-          rain: 10, clouds: 40, wind: 58, windDir: "Waqooyi-Bari (NE)", humidity: 44
-        });
-      } else if (preset === "cold") {
-        updateWeatherUI({
-          ...base,
-          temp: 4, feelsLike: 1, minTemp: -1, maxTemp: 8,
-          rain: 15, clouds: 65, wind: 24, windDir: "Waqooyi (N)", humidity: 79
-        });
-      }
+      renderWeatherUI(sim);
     }
 
     function resetToLiveWeather() {
       if (lastLivePayload) {
-        updateWeatherUI(lastLivePayload);
+        renderWeatherUI(lastLivePayload);
       } else {
-        fetchCityWeather(currentCityData);
+        fetchCityWeather(currentCityData, false);
       }
     }
 
-    function updateActivePill(cityKey) {
+    function selectCityByKey(cityKey, recordHistory = true) {
+      const cityObj = SOMALI_CITIES[cityKey];
+      if (!cityObj) return;
+
+      document.getElementById("city-select").value = cityKey;
+
       document.querySelectorAll(".city-pill").forEach(btn => {
         if (btn.dataset.city === cityKey) {
           btn.className = "city-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-blue-950 shadow transition shrink-0";
@@ -1164,48 +1263,28 @@
           btn.className = "city-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0";
         }
       });
+
+      fetchCityWeather(cityObj, recordHistory);
     }
 
-    function showStatus(msg) {
-      const banner = document.getElementById("status-banner");
-      document.getElementById("status-text").textContent = msg;
-      banner.classList.remove("hidden");
-    }
-
-    function hideStatus() {
-      document.getElementById("status-banner").classList.add("hidden");
-    }
-
-    // Dropdown change
     document.getElementById("city-select").addEventListener("change", (e) => {
-      const key = e.target.value;
-      if (SOMALI_CITIES[key]) {
-        updateActivePill(key);
-        fetchCityWeather(SOMALI_CITIES[key]);
-      }
+      selectCityByKey(e.target.value, true);
     });
 
-    // Quick Pills click
     document.querySelectorAll(".city-pill").forEach(btn => {
       btn.addEventListener("click", () => {
-        const key = btn.dataset.city;
-        document.getElementById("city-select").value = key;
-        updateActivePill(key);
-        fetchCityWeather(SOMALI_CITIES[key]);
+        selectCityByKey(btn.dataset.city, true);
       });
     });
 
-    // Search form submit
     document.getElementById("search-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const q = document.getElementById("city-search-input").value;
-      searchGlobalCity(q);
+      searchCustomCity(q);
     });
 
-    // Load initial live weather for Garowe on page load
-    window.addEventListener("DOMContentLoaded", () => {
-      fetchCityWeather(SOMALI_CITIES.garowe);
-    });
+    // Initial load: Garowe
+    fetchCityWeather(SOMALI_CITIES.garowe, false);
   </script>
 </body>
 </html>
