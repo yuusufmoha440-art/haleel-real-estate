@@ -5007,8 +5007,13 @@ async function logout(){
 }
 
 
+
 /* Open Weather Page */
+let weatherOpening = false;
+
 function openWeather() {
+  if (weatherOpening) return;
+
   const loading = document.getElementById("weatherLoading");
 
   if (!loading) {
@@ -5016,12 +5021,14 @@ function openWeather() {
     return;
   }
 
+  weatherOpening = true;
   loading.classList.add("show");
 
   setTimeout(() => {
     window.location.href = "/weather.html";
   }, 1800);
 }
+
 
  
 /* 7-digit ID input: digits only */
@@ -6405,37 +6412,39 @@ async function sendHaleelNotification() {
 }
 </script>
 
-<!-- HALEEL WEATHER PREMIUM LOADING SCREEN -->
+
+<!-- HALEEL WEATHER LOADING -->
 <div id="weatherLoading" class="weather-loading">
+  <div class="weather-loading-card">
 
-  <div class="weather-glow"></div>
-
-  <div class="weather-content">
-
-    <div class="weather-icon">
-      <span class="sun">☀️</span>
-      <span class="cloud">☁️</span>
+    <div class="weather-brand">
+      <div class="weather-brand-icon">☁</div>
+      <div>
+        <h2>HALEEL</h2>
+        <span>REAL ESTATE</span>
+      </div>
     </div>
 
-    <h1>HALEEL <span>WEATHER</span></h1>
+    <div class="weather-divider"></div>
 
+    <div class="weather-main-icon">🌤️</div>
+
+    <h3>Haleel Weather</h3>
     <p class="weather-subtitle">
       Saadaasha Cimilada Tooska ah
     </p>
 
-    <div class="weather-spinner"></div>
+    <div class="weather-loader"></div>
 
-    <h3>Cimilada waa la diyaarinayaa</h3>
-
-    <p class="weather-description">
-      Fadlan sug inta xogta cimilada la soo diyaarinayo...
+    <p class="weather-status">
+      Diyaarinta xogta cimilada...
     </p>
 
     <div class="weather-progress">
-      <div class="weather-progress-fill"></div>
+      <div></div>
     </div>
 
-    <span class="weather-footer">
+    <span class="weather-powered">
       Powered by Haleel Real Estate
     </span>
 
@@ -6448,13 +6457,10 @@ async function sendHaleelNotification() {
   position: fixed;
   inset: 0;
   z-index: 999999;
-  overflow: hidden;
+  background: #f3f7fb;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at 50% 20%, #64c5ff 0%, transparent 40%),
-    linear-gradient(145deg, #003d78, #006CC2, #062d59);
-  color: white;
+  padding: 20px;
   font-family: Arial, sans-serif;
 }
 
@@ -6462,139 +6468,137 @@ async function sendHaleelNotification() {
   display: flex;
 }
 
-.weather-glow {
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: #ffffff12;
-  filter: blur(30px);
-  animation: glowPulse 3s infinite alternate;
-}
-
-.weather-content {
-  position: relative;
-  z-index: 2;
-  width: 90%;
-  max-width: 420px;
-  padding: 35px 24px;
+.weather-loading-card {
+  width: 100%;
+  max-width: 360px;
+  background: #ffffff;
+  border: 1px solid #e5edf5;
+  border-radius: 18px;
+  padding: 30px 24px;
   text-align: center;
-  background: #ffffff12;
-  border: 1px solid #ffffff35;
-  border-radius: 28px;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 20px 60px #001b3c55;
+  box-shadow: 0 12px 35px rgba(0, 50, 100, .08);
 }
 
-.weather-icon {
-  position: relative;
-  width: 130px;
-  height: 110px;
-  margin: 0 auto 15px;
+.weather-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
-.weather-icon .sun {
-  position: absolute;
-  top: 0;
-  right: 5px;
-  font-size: 65px;
-  animation: sunRotate 12s linear infinite;
+.weather-brand-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #006CC2;
+  color: white;
+  font-size: 26px;
 }
 
-.weather-icon .cloud {
-  position: absolute;
-  bottom: 0;
-  left: 5px;
-  font-size: 85px;
-  animation: cloudFloat 2s ease-in-out infinite alternate;
-}
-
-.weather-content h1 {
-  font-size: 27px;
+.weather-brand h2 {
+  margin: 0;
+  color: #006CC2;
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: 2px;
-  margin: 10px 0;
+  letter-spacing: 1px;
 }
 
-.weather-content h1 span {
-  color: #bdeaff;
+.weather-brand span {
+  color: #718096;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.weather-divider {
+  height: 1px;
+  background: #edf1f5;
+  margin: 24px 0;
+}
+
+.weather-main-icon {
+  font-size: 57px;
+  margin-bottom: 12px;
+  animation: weatherFloat 2s ease-in-out infinite alternate;
+}
+
+.weather-loading-card h3 {
+  color: #173b5e;
+  font-size: 21px;
+  margin: 0 0 8px;
 }
 
 .weather-subtitle {
+  color: #8291a2;
   font-size: 13px;
-  opacity: .85;
-  margin-bottom: 30px;
+  margin: 0;
 }
 
-.weather-spinner {
-  width: 38px;
-  height: 38px;
-  margin: 0 auto 20px;
-  border: 3px solid #ffffff35;
-  border-top-color: white;
+.weather-loader {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #dcecf8;
+  border-top-color: #006CC2;
   border-radius: 50%;
-  animation: spinWeather 1s linear infinite;
+  margin: 25px auto 14px;
+  animation: weatherSpin .8s linear infinite;
 }
 
-.weather-content h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
-}
-
-.weather-description {
-  font-size: 12px;
-  line-height: 1.7;
-  opacity: .8;
+.weather-status {
+  color: #526b82;
+  font-size: 13px;
+  margin: 0 0 18px;
 }
 
 .weather-progress {
   width: 100%;
-  height: 6px;
-  margin: 25px 0;
-  border-radius: 20px;
+  height: 5px;
+  border-radius: 10px;
+  background: #e8f0f7;
   overflow: hidden;
-  background: #ffffff35;
 }
 
-.weather-progress-fill {
+.weather-progress div {
   width: 35%;
   height: 100%;
-  background: white;
-  border-radius: 20px;
-  animation: progressWeather 1.5s ease-in-out infinite;
+  background: #006CC2;
+  border-radius: 10px;
+  animation: weatherProgress 1.4s ease-in-out infinite;
 }
 
-.weather-footer {
+.weather-powered {
   display: block;
+  color: #9aa9b7;
   font-size: 10px;
-  letter-spacing: 1px;
-  opacity: .7;
-  margin-top: 20px;
+  margin-top: 25px;
 }
 
-@keyframes spinWeather {
+@keyframes weatherSpin {
   to { transform: rotate(360deg); }
 }
 
-@keyframes cloudFloat {
-  from { transform: translateX(-8px); }
-  to { transform: translateX(8px); }
+@keyframes weatherFloat {
+  from { transform: translateY(-5px); }
+  to { transform: translateY(5px); }
 }
 
-@keyframes sunRotate {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes glowPulse {
-  from { transform: scale(.85); opacity: .5; }
-  to { transform: scale(1.2); opacity: 1; }
-}
-
-@keyframes progressWeather {
+@keyframes weatherProgress {
   from { transform: translateX(-110%); }
-  to { transform: translateX(290%); }
+  to { transform: translateX(310%); }
 }
 </style>
+
+<script>
+/* Hide loading when returning to Haleel website */
+window.addEventListener("pageshow", function () {
+  const loading = document.getElementById("weatherLoading");
+
+  if (loading) {
+    loading.classList.remove("show");
+  }
+});
 
 </body>
 </html>
