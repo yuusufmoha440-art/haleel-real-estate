@@ -5006,10 +5006,23 @@ async function logout(){
   showSignIn();
 }
 
+
 /* Open Weather Page */
 function openWeather() {
-  window.location.href = "/weather.html";
+  const loading = document.getElementById("weatherLoading");
+
+  if (!loading) {
+    window.location.href = "/weather.html";
+    return;
+  }
+
+  loading.classList.add("show");
+
+  setTimeout(() => {
+    window.location.href = "/weather.html";
+  }, 1800);
 }
+
  
 /* 7-digit ID input: digits only */
 document.addEventListener("input",function(event){
@@ -6391,6 +6404,197 @@ async function sendHaleelNotification() {
 
 }
 </script>
+
+<!-- HALEEL WEATHER PREMIUM LOADING SCREEN -->
+<div id="weatherLoading" class="weather-loading">
+
+  <div class="weather-glow"></div>
+
+  <div class="weather-content">
+
+    <div class="weather-icon">
+      <span class="sun">☀️</span>
+      <span class="cloud">☁️</span>
+    </div>
+
+    <h1>HALEEL <span>WEATHER</span></h1>
+
+    <p class="weather-subtitle">
+      Saadaasha Cimilada Tooska ah
+    </p>
+
+    <div class="weather-spinner"></div>
+
+    <h3>Cimilada waa la diyaarinayaa</h3>
+
+    <p class="weather-description">
+      Fadlan sug inta xogta cimilada la soo diyaarinayo...
+    </p>
+
+    <div class="weather-progress">
+      <div class="weather-progress-fill"></div>
+    </div>
+
+    <span class="weather-footer">
+      Powered by Haleel Real Estate
+    </span>
+
+  </div>
+</div>
+
+<style>
+.weather-loading {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 20%, #64c5ff 0%, transparent 40%),
+    linear-gradient(145deg, #003d78, #006CC2, #062d59);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.weather-loading.show {
+  display: flex;
+}
+
+.weather-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: #ffffff12;
+  filter: blur(30px);
+  animation: glowPulse 3s infinite alternate;
+}
+
+.weather-content {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 420px;
+  padding: 35px 24px;
+  text-align: center;
+  background: #ffffff12;
+  border: 1px solid #ffffff35;
+  border-radius: 28px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px #001b3c55;
+}
+
+.weather-icon {
+  position: relative;
+  width: 130px;
+  height: 110px;
+  margin: 0 auto 15px;
+}
+
+.weather-icon .sun {
+  position: absolute;
+  top: 0;
+  right: 5px;
+  font-size: 65px;
+  animation: sunRotate 12s linear infinite;
+}
+
+.weather-icon .cloud {
+  position: absolute;
+  bottom: 0;
+  left: 5px;
+  font-size: 85px;
+  animation: cloudFloat 2s ease-in-out infinite alternate;
+}
+
+.weather-content h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+.weather-content h1 span {
+  color: #bdeaff;
+}
+
+.weather-subtitle {
+  font-size: 13px;
+  opacity: .85;
+  margin-bottom: 30px;
+}
+
+.weather-spinner {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 20px;
+  border: 3px solid #ffffff35;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spinWeather 1s linear infinite;
+}
+
+.weather-content h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.weather-description {
+  font-size: 12px;
+  line-height: 1.7;
+  opacity: .8;
+}
+
+.weather-progress {
+  width: 100%;
+  height: 6px;
+  margin: 25px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff35;
+}
+
+.weather-progress-fill {
+  width: 35%;
+  height: 100%;
+  background: white;
+  border-radius: 20px;
+  animation: progressWeather 1.5s ease-in-out infinite;
+}
+
+.weather-footer {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  opacity: .7;
+  margin-top: 20px;
+}
+
+@keyframes spinWeather {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cloudFloat {
+  from { transform: translateX(-8px); }
+  to { transform: translateX(8px); }
+}
+
+@keyframes sunRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glowPulse {
+  from { transform: scale(.85); opacity: .5; }
+  to { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes progressWeather {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(290%); }
+}
+</style>
 
 </body>
 </html>
