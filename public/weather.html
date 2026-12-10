@@ -831,12 +831,9 @@
     document.getElementById("display-date").textContent = formatSomaliDate();
 
     // Back Button Navigation Handler
-    function handleBackNavigation() {
-      if (lastLivePayload && lastLivePayload.isSimulated) {
-        resetToLiveWeather();
-        showStatus("Waxaa lagugu celiyay xogta cimilada ee tooska ah.", 2500);
-        return;
-      }
+function handleBackNavigation() {
+  window.location.replace("/");
+}
 
       if (cityHistoryStack.length > 0) {
         const previousCity = cityHistoryStack.pop();
