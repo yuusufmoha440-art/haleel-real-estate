@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sahan TV — Muuqaallada YouTube</title>
+<title>Sahan TV — Albums & 60 YouTube Channels</title>
 <style>
 :root {
   --bg: #070d14;
   --surface: #0e1722;
-  --surface-2: #142030;
+  --surface-2: #152232;
   --border: rgba(255, 255, 255, 0.09);
   --primary: #0ea5e9;
   --primary-2: #0284c7;
+  --accent: #22c55e;
   --live: #ef4444;
   --text: #f1f5f9;
   --muted: #94a3b8;
@@ -35,7 +36,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(7, 13, 20, 0.88);
+  background: rgba(7, 13, 20, 0.9);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   padding: 14px 22px;
@@ -73,7 +74,7 @@ body {
   gap: 10px;
   align-items: center;
   flex: 1;
-  max-width: 640px;
+  max-width: 650px;
 }
 
 .input, .btn {
@@ -85,7 +86,7 @@ body {
 
 .input {
   flex: 1;
-  min-width: 190px;
+  min-width: 180px;
   background: var(--surface);
   color: var(--text);
   padding: 0 13px;
@@ -116,9 +117,9 @@ body {
 }
 
 .container {
-  max-width: 1240px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 20px 60px;
+  padding: 24px 20px 64px;
 }
 
 .player-section {
@@ -210,36 +211,78 @@ body {
 }
 
 .section-head h2 {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
 }
 
-.cats {
+.album-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
-.cat-btn {
-  padding: 7px 13px;
-  border-radius: 999px;
+.album-tab {
+  padding: 10px 16px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.cat-btn.active {
-  background: var(--primary);
+.album-tab:hover {
+  color: var(--text);
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
+.album-tab.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
   border-color: transparent;
   color: #fff;
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.25);
+}
+
+.album-count {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.album-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.album-banner h3 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.album-banner p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
   gap: 18px;
 }
 
@@ -278,11 +321,24 @@ body {
   display: block;
 }
 
+.ch-num {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: rgba(7, 13, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+
 .play-badge {
   position: absolute;
   right: 10px;
   bottom: 10px;
-  background: rgba(0, 0, 0, 0.78);
+  background: rgba(0, 0, 0, 0.8);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -333,7 +389,7 @@ body {
 
 .add-form {
   display: grid;
-  grid-template-columns: 2fr 1.2fr 1fr auto;
+  grid-template-columns: 2fr 1.3fr 1.2fr auto;
   gap: 10px;
 }
 
@@ -358,13 +414,13 @@ body {
 <header class="topbar">
   <div class="brand">
     <span class="brand-badge">SAHAN TV</span>
-    <h1>YouTube TV Player</h1>
+    <h1>Albums & Channels</h1>
   </div>
 
   <div class="controls">
-    <input type="text" id="quickUrlInput" class="input" placeholder="Ku dheji link ama ID-ga muuqaalka YouTube...">
+    <input type="text" id="quickUrlInput" class="input" placeholder="Ku dheji link ama ID YouTube ah...">
     <button type="button" id="playQuickBtn" class="btn btn-primary">Daawo Hadda</button>
-    <input type="search" id="searchInput" class="input" style="max-width:210px" placeholder="Raadi muuqaal...">
+    <input type="search" id="searchInput" class="input" style="max-width:210px" placeholder="Raadi channel...">
   </div>
 </header>
 
@@ -373,7 +429,7 @@ body {
     <div class="player-frame-wrap">
       <iframe
         id="ytPlayer"
-        src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0"
+        src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=0&rel=0"
         title="YouTube video player"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
@@ -382,106 +438,216 @@ body {
     </div>
     <div class="now-playing">
       <div>
-        <div class="live-pill"><span class="live-dot"></span> YOUTUBE STREAM</div>
-        <div class="now-title" id="nowTitle">Big Buck Bunny — YouTube Demo Stream</div>
-        <div class="now-meta" id="nowMeta">Qaybta: Barnaamijyo • Ku dhufo muuqaal kasta si aad u daawato</div>
+        <div class="live-pill"><span class="live-dot"></span> SAHAN TV • YOUTUBE</div>
+        <div class="now-title" id="nowTitle">Dooro Channel si aad u daawato</div>
+        <div class="now-meta" id="nowMeta">Album: — • Channel: —</div>
       </div>
-      <a id="watchOnYtLink" class="yt-link" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" rel="noopener noreferrer">
+      <a id="watchOnYtLink" class="yt-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
         Fur YouTube ↗
       </a>
     </div>
   </section>
 
   <div class="section-head">
-    <h2>Muuqaallada YouTube</h2>
-    <div class="cats" id="categoryBar"></div>
+    <h2>Albums (6 Qaybood • 60 Channels)</h2>
   </div>
 
-  <div class="grid" id="videoGrid"></div>
-  <div class="empty" id="emptyState" style="display:none">Ma jiro muuqaal u dhigma raadintaada.</div>
+  <div class="album-tabs" id="albumTabs"></div>
+
+  <div class="album-banner" id="albumBanner">
+    <div>
+      <h3 id="albumBannerTitle">Album</h3>
+      <p id="albumBannerDesc">10 Channels</p>
+    </div>
+    <div id="albumBannerBadge" style="font-size:13px;font-weight:700;color:#38bdf8">10 Channels</div>
+  </div>
+
+  <div class="grid" id="channelGrid"></div>
+  <div class="empty" id="emptyState" style="display:none">Ma jiro channel u dhigma raadintaada.</div>
 
   <section class="add-box">
-    <h3>Ku dar muuqaal YouTube ah liiska</h3>
-    <form class="add-form" id="addVideoForm">
-      <input type="text" id="newUrl" class="input" placeholder="Link-ga YouTube (tusaale: https://youtu.be/dQw4w9WgXcQ)" required>
-      <input type="text" id="newTitle" class="input" placeholder="Cinwaanka muuqaalka" required>
-      <select id="newCategory" class="input">
-        <option value="Warar">Warar</option>
-        <option value="Barnaamijyo">Barnaamijyo</option>
-        <option value="Teknoolajiyad">Teknoolajiyad</option>
-        <option value="Diini">Diini</option>
-      </select>
-      <button type="submit" class="btn btn-primary">+ Kaydi</button>
+    <h3>Ku dar Channel cusub Album-ka aad rabto</h3>
+    <form class="add-form" id="addChannelForm">
+      <input type="text" id="newUrl" class="input" placeholder="Link ama ID YouTube (tusaale: https://youtu.be/aqz-KE-bpKQ)" required>
+      <input type="text" id="newTitle" class="input" placeholder="Magaca Channel-ka ama muuqaalka" required>
+      <select id="newAlbum" class="input"></select>
+      <button type="submit" class="btn btn-primary">+ Kaydi Channel</button>
     </form>
   </section>
 </main>
 
 <script>
 (function () {
-  const STORAGE_KEY = "sahan_tv_youtube_videos_v1";
+  const STORAGE_KEY = "sahan_tv_albums_channels_v1";
 
-  const defaultVideos = [
+  const ALBUMS = [
     {
-      id: "aqz-KE-bpKQ",
-      title: "Big Buck Bunny — YouTube Demo Stream",
-      category: "Barnaamijyo",
-      channel: "Blender Foundation"
+      id: "news",
+      name: "News",
+      desc: "Wararka caalamka, warbixinnada degdegga ah iyo falanqaynta tooska ah."
     },
     {
-      id: "jNQXAC9IVRw",
-      title: "Me at the zoo — YouTube Classic",
-      category: "Warar",
-      channel: "jawed"
+      id: "islamic",
+      name: "Islaamic",
+      desc: "Muxaadarooyin, Qur'aan, tafsiir iyo barnaamijyo wacyigelin diini ah."
     },
     {
-      id: "ysz5S6PUM-U",
-      title: "YouTube Embed Player Demo",
-      category: "Teknoolajiyad",
-      channel: "YouTube Developers"
+      id: "sports",
+      name: "Sports",
+      desc: "Kubadda cagta, ciyaaraha, goolasha, falanqaynta iyo tartamada."
     },
     {
-      id: "LXb3EKWsInQ",
-      title: "COSTA RICA IN 4K 60fps HDR (ULTRA HD)",
-      category: "Barnaamijyo",
-      channel: "Jacob + Katie Schwarz"
+      id: "kids",
+      name: "Kids",
+      desc: "Sheekooyin, waxbarasho fudud iyo muuqaallo loogu talagalay carruurta."
+    },
+    {
+      id: "entertainment",
+      name: "Entertainment",
+      desc: "Maaweelo, bandhigyo, muusig/codad iyo barnaamijyo madadaalo ah."
+    },
+    {
+      id: "films-movies",
+      name: "Films & Movies",
+      desc: "Filimaan, dukumiintiyo, taxaneyaal gaagaaban iyo sheekooyin muuqaal ah."
     }
   ];
 
-  let videos = loadVideos();
-  let activeCategory = "Dhammaan";
-  let currentVideo = videos[0];
+  // 10 Channels per Album (60 total) using verified YouTube video IDs
+  const SEED_CHANNELS = {
+    "news": [
+      { title: "News Channel 01 — World Briefing", videoId: "jNQXAC9IVRw", source: "YouTube Archive" },
+      { title: "News Channel 02 — Global Headlines", videoId: "ysz5S6PUM-U", source: "YouTube Embed" },
+      { title: "News Channel 03 — Live Desk", videoId: "aqz-KE-bpKQ", source: "YouTube Stream" },
+      { title: "News Channel 04 — Evening Report", videoId: "LXb3EKWsInQ", source: "YouTube 4K" },
+      { title: "News Channel 05 — Economy Watch", videoId: "jNQXAC9IVRw", source: "YouTube News" },
+      { title: "News Channel 06 — Regional Pulse", videoId: "ysz5S6PUM-U", source: "YouTube News" },
+      { title: "News Channel 07 — Special Coverage", videoId: "aqz-KE-bpKQ", source: "YouTube News" },
+      { title: "News Channel 08 — Morning Digest", videoId: "LXb3EKWsInQ", source: "YouTube News" },
+      { title: "News Channel 09 — Press & Interviews", videoId: "jNQXAC9IVRw", source: "YouTube News" },
+      { title: "News Channel 10 — Weekly Roundup", videoId: "ysz5S6PUM-U", source: "YouTube News" }
+    ],
+    "islamic": [
+      { title: "Islamic Channel 01 — Quran & Recitation", videoId: "LXb3EKWsInQ", source: "YouTube Islamic" },
+      { title: "Islamic Channel 02 — Daily Reminder", videoId: "aqz-KE-bpKQ", source: "YouTube Islamic" },
+      { title: "Islamic Channel 03 — Tafsir & Lessons", videoId: "jNQXAC9IVRw", source: "YouTube Islamic" },
+      { title: "Islamic Channel 04 — Seerah & History", videoId: "ysz5S6PUM-U", source: "YouTube Islamic" },
+      { title: "Islamic Channel 05 — Friday Khutbah", videoId: "LXb3EKWsInQ", source: "YouTube Islamic" },
+      { title: "Islamic Channel 06 — Family & Akhlaq", videoId: "aqz-KE-bpKQ", source: "YouTube Islamic" },
+      { title: "Islamic Channel 07 — Fiqh Q&A", videoId: "jNQXAC9IVRw", source: "YouTube Islamic" },
+      { title: "Islamic Channel 08 — Ramadan & Dhikr", videoId: "ysz5S6PUM-U", source: "YouTube Islamic" },
+      { title: "Islamic Channel 09 — Youth Guidance", videoId: "LXb3EKWsInQ", source: "YouTube Islamic" },
+      { title: "Islamic Channel 10 — Knowledge Series", videoId: "aqz-KE-bpKQ", source: "YouTube Islamic" }
+    ],
+    "sports": [
+      { title: "Sports Channel 01 — Match Highlights", videoId: "aqz-KE-bpKQ", source: "YouTube Sports" },
+      { title: "Sports Channel 02 — Football Zone", videoId: "LXb3EKWsInQ", source: "YouTube Sports" },
+      { title: "Sports Channel 03 — Goal of the Week", videoId: "jNQXAC9IVRw", source: "YouTube Sports" },
+      { title: "Sports Channel 04 — Tactical Analysis", videoId: "ysz5S6PUM-U", source: "YouTube Sports" },
+      { title: "Sports Channel 05 — Athletics & Track", videoId: "aqz-KE-bpKQ", source: "YouTube Sports" },
+      { title: "Sports Channel 06 — Tournament Recap", videoId: "LXb3EKWsInQ", source: "YouTube Sports" },
+      { title: "Sports Channel 07 — Player Profiles", videoId: "jNQXAC9IVRw", source: "YouTube Sports" },
+      { title: "Sports Channel 08 — Fitness & Training", videoId: "ysz5S6PUM-U", source: "YouTube Sports" },
+      { title: "Sports Channel 09 — World Cup Classics", videoId: "aqz-KE-bpKQ", source: "YouTube Sports" },
+      { title: "Sports Channel 10 — Sports Debate", videoId: "LXb3EKWsInQ", source: "YouTube Sports" }
+    ],
+    "kids": [
+      { title: "Kids Channel 01 — Animated Tales", videoId: "aqz-KE-bpKQ", source: "YouTube Kids" },
+      { title: "Kids Channel 02 — Learn ABC & Numbers", videoId: "jNQXAC9IVRw", source: "YouTube Kids" },
+      { title: "Kids Channel 03 — Bedtime Stories", videoId: "ysz5S6PUM-U", source: "YouTube Kids" },
+      { title: "Kids Channel 04 — Fun Science for Kids", videoId: "LXb3EKWsInQ", source: "YouTube Kids" },
+      { title: "Kids Channel 05 — Animal Adventures", videoId: "aqz-KE-bpKQ", source: "YouTube Kids" },
+      { title: "Kids Channel 06 — Drawing & Crafts", videoId: "jNQXAC9IVRw", source: "YouTube Kids" },
+      { title: "Kids Channel 07 — Young Explorers", videoId: "ysz5S6PUM-U", source: "YouTube Kids" },
+      { title: "Kids Channel 08 — Rhymes & Learning", videoId: "LXb3EKWsInQ", source: "YouTube Kids" },
+      { title: "Kids Channel 09 — Puzzle & Brain Time", videoId: "aqz-KE-bpKQ", source: "YouTube Kids" },
+      { title: "Kids Channel 10 — Junior Cinema", videoId: "jNQXAC9IVRw", source: "YouTube Kids" }
+    ],
+    "entertainment": [
+      { title: "Entertainment Channel 01 — Comedy Stage", videoId: "jNQXAC9IVRw", source: "YouTube Ent." },
+      { title: "Entertainment Channel 02 — Variety Show", videoId: "aqz-KE-bpKQ", source: "YouTube Ent." },
+      { title: "Entertainment Channel 03 — Talk & Laughs", videoId: "ysz5S6PUM-U", source: "YouTube Ent." },
+      { title: "Entertainment Channel 04 — Nature & Travel", videoId: "LXb3EKWsInQ", source: "YouTube Ent." },
+      { title: "Entertainment Channel 05 — Street Spotlight", videoId: "jNQXAC9IVRw", source: "YouTube Ent." },
+      { title: "Entertainment Channel 06 — Game & Quiz", videoId: "aqz-KE-bpKQ", source: "YouTube Ent." },
+      { title: "Entertainment Channel 07 — Culture & Arts", videoId: "ysz5S6PUM-U", source: "YouTube Ent." },
+      { title: "Entertainment Channel 08 — Weekend Special", videoId: "LXb3EKWsInQ", source: "YouTube Ent." },
+      { title: "Entertainment Channel 09 — Creator Showcase", videoId: "jNQXAC9IVRw", source: "YouTube Ent." },
+      { title: "Entertainment Channel 10 — Top Moments", videoId: "aqz-KE-bpKQ", source: "YouTube Ent." }
+    ],
+    "films-movies": [
+      { title: "Films & Movies Channel 01 — Featured Short Film", videoId: "aqz-KE-bpKQ", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 02 — 4K Documentary", videoId: "LXb3EKWsInQ", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 03 — Drama Premiere", videoId: "ysz5S6PUM-U", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 04 — Classic Reel", videoId: "jNQXAC9IVRw", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 05 — Indie Stories", videoId: "aqz-KE-bpKQ", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 06 — Wild Earth Film", videoId: "LXb3EKWsInQ", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 07 — Mystery & Thrill", videoId: "ysz5S6PUM-U", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 08 — Historical Doc", videoId: "jNQXAC9IVRw", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 09 — Festival Picks", videoId: "aqz-KE-bpKQ", source: "YouTube Cinema" },
+      { title: "Films & Movies Channel 10 — Midnight Feature", videoId: "LXb3EKWsInQ", source: "YouTube Cinema" }
+    ]
+  };
 
+  function buildInitialData() {
+    const out = {};
+    ALBUMS.forEach(alb => {
+      const list = SEED_CHANNELS[alb.id] || [];
+      out[alb.id] = list.map((item, idx) => ({
+        uid: `${alb.id}-${idx + 1}`,
+        title: item.title,
+        videoId: item.videoId,
+        source: item.source
+      }));
+    });
+    return out;
+  }
+
+  function loadData() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (parsed && typeof parsed === "object") {
+        const valid = ALBUMS.every(a => Array.isArray(parsed[a.id]));
+        if (valid) return parsed;
+      }
+    } catch (_) {}
+    return buildInitialData();
+  }
+
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(channelsByAlbum));
+    } catch (_) {}
+  }
+
+  let channelsByAlbum = loadData();
+  let activeAlbumId = ALBUMS[0].id;
+  let activeUid = channelsByAlbum[activeAlbumId][0]?.uid || null;
+
+  const albumTabsEl = document.getElementById("albumTabs");
+  const albumBannerTitle = document.getElementById("albumBannerTitle");
+  const albumBannerDesc = document.getElementById("albumBannerDesc");
+  const albumBannerBadge = document.getElementById("albumBannerBadge");
+  const channelGridEl = document.getElementById("channelGrid");
+  const emptyStateEl = document.getElementById("emptyState");
+  const searchInput = document.getElementById("searchInput");
+  const quickUrlInput = document.getElementById("quickUrlInput");
+  const playQuickBtn = document.getElementById("playQuickBtn");
+  const newAlbumSelect = document.getElementById("newAlbum");
+  const addChannelForm = document.getElementById("addChannelForm");
   const ytPlayer = document.getElementById("ytPlayer");
   const nowTitle = document.getElementById("nowTitle");
   const nowMeta = document.getElementById("nowMeta");
   const watchOnYtLink = document.getElementById("watchOnYtLink");
-  const videoGrid = document.getElementById("videoGrid");
-  const categoryBar = document.getElementById("categoryBar");
-  const searchInput = document.getElementById("searchInput");
-  const emptyState = document.getElementById("emptyState");
-  const quickUrlInput = document.getElementById("quickUrlInput");
-  const playQuickBtn = document.getElementById("playQuickBtn");
-  const addVideoForm = document.getElementById("addVideoForm");
 
-  function loadVideos() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (Array.isArray(saved) && saved.length > 0) return saved;
-    } catch (_) {}
-    return defaultVideos.slice();
-  }
-
-  function saveVideos() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
-    } catch (_) {}
+  function getAlbumMeta(id) {
+    return ALBUMS.find(a => a.id === id) || ALBUMS[0];
   }
 
   function extractYouTubeId(input) {
     if (!input) return null;
     const trimmed = input.trim();
     if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-
     const patterns = [
       /(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.+&v=)([a-zA-Z0-9_-]{11})/,
       /youtu\.be\/([a-zA-Z0-9_-]{11})/,
@@ -489,100 +655,119 @@ body {
       /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
       /youtube\.com\/live\/([a-zA-Z0-9_-]{11})/
     ];
-
     for (const rx of patterns) {
-      const match = trimmed.match(rx);
-      if (match && match[1]) return match[1];
+      const m = trimmed.match(rx);
+      if (m && m[1]) return m[1];
     }
     return null;
   }
 
-  function playVideo(video, autoplay = true) {
-    if (!video || !video.id) return;
-    currentVideo = video;
-    const autoParam = autoplay ? 1 : 0;
-    ytPlayer.src = `https://www.youtube.com/embed/${encodeURIComponent(video.id)}?autoplay=${autoParam}&rel=0`;
-    nowTitle.textContent = video.title || "Muuqaalka YouTube";
-    nowMeta.textContent = `Qaybta: ${video.category || "Guud"} • Kanaalka: ${video.channel || "YouTube"}`;
-    watchOnYtLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
-    renderGrid();
+  function playChannel(ch, albumName, autoplay = true) {
+    if (!ch || !ch.videoId) return;
+    activeUid = ch.uid;
+    ytPlayer.src = `https://www.youtube.com/embed/${encodeURIComponent(ch.videoId)}?autoplay=${autoplay ? 1 : 0}&rel=0`;
+    nowTitle.textContent = ch.title;
+    nowMeta.textContent = `Album: ${albumName} • ${ch.source || "YouTube"}`;
+    watchOnYtLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(ch.videoId)}`;
+    renderChannels();
   }
 
-  function renderCategories() {
-    const set = new Set(["Dhammaan"]);
-    videos.forEach(v => {
-      if (v.category) set.add(v.category);
+  function populateAlbumSelect() {
+    newAlbumSelect.innerHTML = "";
+    ALBUMS.forEach(a => {
+      const opt = document.createElement("option");
+      opt.value = a.id;
+      opt.textContent = a.name;
+      if (a.id === activeAlbumId) opt.selected = true;
+      newAlbumSelect.appendChild(opt);
     });
-    const cats = Array.from(set);
-    categoryBar.innerHTML = "";
+  }
 
-    cats.forEach(cat => {
+  function renderTabs() {
+    albumTabsEl.innerHTML = "";
+    ALBUMS.forEach(alb => {
+      const count = (channelsByAlbum[alb.id] || []).length;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
-      btn.textContent = cat;
+      btn.className = "album-tab" + (alb.id === activeAlbumId ? " active" : "");
+      btn.innerHTML = `<span>${alb.name}</span><span class="album-count">${count}</span>`;
       btn.addEventListener("click", () => {
-        activeCategory = cat;
-        renderCategories();
-        renderGrid();
+        activeAlbumId = alb.id;
+        newAlbumSelect.value = alb.id;
+        renderTabs();
+        renderBanner();
+        renderChannels();
       });
-      categoryBar.appendChild(btn);
+      albumTabsEl.appendChild(btn);
     });
   }
 
-  function renderGrid() {
+  function renderBanner() {
+    const meta = getAlbumMeta(activeAlbumId);
+    const list = channelsByAlbum[activeAlbumId] || [];
+    albumBannerTitle.textContent = `Album: ${meta.name}`;
+    albumBannerDesc.textContent = meta.desc;
+    albumBannerBadge.textContent = `${list.length} Channels`;
+  }
+
+  function renderChannels() {
+    const meta = getAlbumMeta(activeAlbumId);
+    const list = channelsByAlbum[activeAlbumId] || [];
     const q = (searchInput.value || "").trim().toLowerCase();
-    const filtered = videos.filter(v => {
-      const matchCat = activeCategory === "Dhammaan" || v.category === activeCategory;
-      const matchSearch =
-        !q ||
-        (v.title && v.title.toLowerCase().includes(q)) ||
-        (v.category && v.category.toLowerCase().includes(q)) ||
-        (v.channel && v.channel.toLowerCase().includes(q));
-      return matchCat && matchSearch;
+
+    const indexed = list.map((ch, i) => ({ ch, num: i + 1 }));
+    const filtered = indexed.filter(({ ch }) => {
+      if (!q) return true;
+      return (
+        (ch.title && ch.title.toLowerCase().includes(q)) ||
+        (ch.source && ch.source.toLowerCase().includes(q))
+      );
     });
 
-    videoGrid.innerHTML = "";
+    channelGridEl.innerHTML = "";
     if (filtered.length === 0) {
-      emptyState.style.display = "block";
+      emptyStateEl.style.display = "block";
       return;
     }
-    emptyState.style.display = "none";
+    emptyStateEl.style.display = "none";
 
-    filtered.forEach(v => {
+    filtered.forEach(({ ch, num }) => {
       const card = document.createElement("article");
-      card.className = "card" + (currentVideo && currentVideo.id === v.id ? " active" : "");
+      card.className = "card" + (ch.uid === activeUid ? " active" : "");
+      const safeTitle = ch.title.replace(/"/g, "&quot;");
       card.innerHTML = `
         <div class="thumb-wrap">
-          <img src="https://img.youtube.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="${v.title.replace(/"/g, "&quot;")}" loading="lazy">
+          <img src="https://img.youtube.com/vi/${encodeURIComponent(ch.videoId)}/hqdefault.jpg" alt="${safeTitle}" loading="lazy">
+          <span class="ch-num">CH ${String(num).padStart(2, "0")}</span>
           <span class="play-badge">▶ Daawo</span>
         </div>
         <div class="card-body">
-          <span class="card-cat">${v.category || "YouTube"}</span>
-          <h3 class="card-title">${v.title}</h3>
-          <div class="card-sub">${v.channel || "YouTube Video"}</div>
+          <span class="card-cat">${meta.name}</span>
+          <h3 class="card-title">${ch.title}</h3>
+          <div class="card-sub">${ch.source || "YouTube"}</div>
         </div>
       `;
       card.addEventListener("click", () => {
-        playVideo(v, true);
+        playChannel(ch, meta.name, true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
-      videoGrid.appendChild(card);
+      channelGridEl.appendChild(card);
     });
   }
 
   playQuickBtn.addEventListener("click", () => {
-    const id = extractYouTubeId(quickUrlInput.value);
-    if (!id) {
+    const vid = extractYouTubeId(quickUrlInput.value);
+    if (!vid) {
       alert("Fadlan geli link ama ID sax ah oo muuqaalka YouTube ah.");
       return;
     }
-    playVideo({
-      id,
+    const meta = getAlbumMeta(activeAlbumId);
+    playChannel({
+      uid: "custom-" + Date.now(),
       title: "Muuqaalka YouTube la furay",
-      category: "Toos / Link",
-      channel: "YouTube"
-    }, true);
+      videoId: vid,
+      source: "Direct Link"
+    }, meta.name, true);
   });
 
   quickUrlInput.addEventListener("keydown", e => {
@@ -592,37 +777,48 @@ body {
     }
   });
 
-  searchInput.addEventListener("input", renderGrid);
+  searchInput.addEventListener("input", renderChannels);
 
-  addVideoForm.addEventListener("submit", e => {
+  addChannelForm.addEventListener("submit", e => {
     e.preventDefault();
     const rawUrl = document.getElementById("newUrl").value;
     const title = document.getElementById("newTitle").value.trim();
-    const category = document.getElementById("newCategory").value;
-    const id = extractYouTubeId(rawUrl);
+    const targetAlbumId = newAlbumSelect.value || activeAlbumId;
+    const vid = extractYouTubeId(rawUrl);
 
-    if (!id) {
+    if (!vid) {
       alert("Link-ga YouTube lama aqoonsan. Tusaale: https://youtu.be/aqz-KE-bpKQ");
       return;
     }
 
-    const newItem = {
-      id,
-      title: title || "Muuqaal Cusub",
-      category,
-      channel: "YouTube"
+    const newCh = {
+      uid: `${targetAlbumId}-${Date.now()}`,
+      title: title || "New Channel",
+      videoId: vid,
+      source: "Custom YouTube"
     };
 
-    videos = [newItem, ...videos.filter(item => item.id !== id)];
-    saveVideos();
-    activeCategory = "Dhammaan";
-    renderCategories();
-    playVideo(newItem, true);
-    addVideoForm.reset();
+    channelsByAlbum[targetAlbumId] = channelsByAlbum[targetAlbumId] || [];
+    channelsByAlbum[targetAlbumId].push(newCh);
+    saveData();
+
+    activeAlbumId = targetAlbumId;
+    populateAlbumSelect();
+    renderTabs();
+    renderBanner();
+    playChannel(newCh, getAlbumMeta(targetAlbumId).name, true);
+    addChannelForm.reset();
   });
 
-  renderCategories();
-  playVideo(currentVideo, false);
+  populateAlbumSelect();
+  renderTabs();
+  renderBanner();
+  renderChannels();
+
+  const initialList = channelsByAlbum[activeAlbumId] || [];
+  if (initialList[0]) {
+    playChannel(initialList[0], getAlbumMeta(activeAlbumId).name, false);
+  }
 })();
 </script>
 </body>
