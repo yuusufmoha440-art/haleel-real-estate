@@ -186,10 +186,21 @@
 
     <!-- Top Navigation & Smart Search Bar -->
     <header class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-5">
-      <!-- Brand Identity -->
+      <!-- Brand Identity & Back Button -->
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-[#006CC2] border border-white/30 shadow-lg flex items-center justify-center">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Back Button (Dib u noqo) -->
+          <button
+            id="back-btn"
+            onclick="handleBackNavigation()"
+            title="Dib u noqo / Back"
+            class="glass-pill px-3 py-2.5 rounded-2xl flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white hover:bg-[#006CC2] transition active:scale-95 shrink-0"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span data-i18n="backBtn">Dib u noqo</span>
+          </button>
+
+          <div class="w-11 h-11 rounded-2xl bg-[#006CC2] border border-white/30 shadow-lg flex items-center justify-center shrink-0">
             <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
               <path d="M12 2v2"/>
@@ -199,10 +210,10 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-xl font-extrabold tracking-tight text-white">Haleel Weather</h1>
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Haleel Weather</h1>
               <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 text-white">LIVE</span>
             </div>
-            <p id="brand-subtitle" class="text-xs text-sky-100/80">Saadaasha Cimilada Soomaaliya & Caalamka</p>
+            <p id="brand-subtitle" class="text-xs text-sky-100/80 hidden sm:block">Saadaasha Cimilada Soomaaliya & Caalamka</p>
           </div>
         </div>
 
@@ -892,6 +903,7 @@
     // =========================================================================
     const I18N = {
       so: {
+        backBtn: "Dib u noqo",
         subtitle: "Saadaasha Cimilada Soomaaliya & Caalamka",
         searchPlaceholder: "Raadi magaalo (tusaale: Garowe, Muqdisho, Hargeysa, London)...",
         high: "Sare:",
@@ -964,6 +976,7 @@
         }
       },
       en: {
+        backBtn: "Back",
         subtitle: "Somalia & Global Live Weather Forecast",
         searchPlaceholder: "Search city (e.g., Garowe, Mogadishu, Hargeisa, London)...",
         high: "High:",
@@ -1045,6 +1058,7 @@
       lang: localStorage.getItem("haleel_lang") || "so",
       unit: localStorage.getItem("haleel_unit") || "C", // 'C' or 'F'
       currentCity: CITIES_DB[0], // Default: Garowe, Somalia (8.4020, 48.4828)
+      cityHistory: [], // Internal navigation stack for Back button
       favorites: JSON.parse(localStorage.getItem("haleel_favs") || "null") || DEFAULT_FAVORITES,
       directoryArea: "Somalia",
       weatherData: null,
@@ -1054,90 +1068,29 @@
     };
 
     // =========================================================================
-    // 4. SVG WEATHER ICON GENERATOR (APPLE WEATHER INSPIRED)
+    // 3B. SMART BACK NAVIGATION HANDLER
     // =========================================================================
-    function getWeatherSVG(code, isDay = 1, sizeClass = "w-8 h-8") {
-      // Sun / Moon
-      const sun = `
-        <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="32" r="14" fill="url(#sunGrad)" />
-          <g stroke="#FDE047" stroke-width="3.5" stroke-linecap="round">
-            <line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="58"/>
-            <line x1="6" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="58" y2="32"/>
-            <line x1="13.6" y1="13.6" x2="17.8" y2="17.8"/><line x1="46.2" y1="46.2" x2="50.4" y2="50.4"/>
-            <line x1="50.4" y1="13.6" x2="46.2" y2="17.8"/><line x1="17.8" y1="46.2" x2="13.6" y2="50.4"/>
-          </g>
-          <defs>
-            <linearGradient id="sunGrad" x1="18" y1="18" x2="46" y2="46" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#FEF08A"/><stop offset="1" stop-color="#F59E0B"/>
-            </linearGradient>
-          </defs>
-        </svg>`;
+    function handleBackNavigation() {
+      // 1. If user switched cities inside the app, return to the previous city first
+      if (state.cityHistory.length > 0) {
+        const previousCity = state.cityHistory.pop();
+        loadCityWeather(previousCity, true);
+        return;
+      }
 
-      const moon = `
-        <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
-          <path d="M44 39.5A17 17 0 0 1 24.5 20c0-2.8.7-5.4 1.9-7.7A18 18 0 1 0 51.7 37.6c-2.3 1.2-4.9 1.9-7.7 1.9Z" fill="url(#moonGrad)"/>
-          <circle cx="46" cy="16" r="2" fill="#FEF9C3"/>
-          <circle cx="52" cy="24" r="1.4" fill="#FEF9C3"/>
-          <defs>
-            <linearGradient id="moonGrad" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#FEF9C3"/><stop offset="1" stop-color="#FACC15"/>
-            </linearGradient>
-          </defs>
-        </svg>`;
+      // 2. Otherwise go back to the referring page (e.g., Haleel Home / Portal)
+      if (document.referrer && document.referrer !== window.location.href) {
+        window.location.href = document.referrer;
+        return;
+      }
 
-      const partlyCloudy = `
-        <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
-          ${isDay ? '<circle cx="24" cy="24" r="11" fill="#FACC15"/>' : '<path d="M27 28a11 11 0 0 1-11-11c0-1.8.4-3.5 1.2-5A12 12 0 1 0 32 26.8c-1.5.8-3.2 1.2-5 1.2Z" fill="#FEF08A"/>'}
-          <path d="M22 48h24a10 10 0 0 0 1.4-19.9A13 13 0 0 0 22.3 25 11.5 11.5 0 0 0 22 48Z" fill="url(#cloudGrad)"/>
-          <defs>
-            <linearGradient id="cloudGrad" x1="20" y1="22" x2="46" y2="48" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#CBD5E1"/>
-            </linearGradient>
-          </defs>
-        </svg>`;
+      if (window.history.length > 1) {
+        window.history.back();
+        return;
+      }
 
-      const cloudy = `
-        <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
-          <path d="M18 46h28a11 11 0 0 0 1.5-21.9A14.5 14.5 0 0 0 19.6 21 12.5 12.5 0 0 0 18 46Z" fill="url(#ovCloud)"/>
-          <defs>
-            <linearGradient id="ovCloud" x1="16" y1="16" x2="48" y2="46" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#F8FAFC"/><stop offset="1" stop-color="#94A3B8"/>
-            </linearGradient>
-          </defs>
-        </svg>`;
-
-      const rain = `
-        <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
-          <path d="M18 40h28a10.5 10.5 0 0 0 1.4-20.9A14 14 0 0 0 19.8 16 12 12 0 0 0 18 40Z" fill="#E2E8F0"/>
-          <g stroke="#38BDF8" stroke-width="3" stroke-linecap="round">
-            <line x1="23" y1="45" x2="20" y2="54"/>
-            <line x1="33" y1="45" x2="30" y2="56"/>
-            <line x1="43" y1="45" x2="40" y2="54"/>
-          </g>
-        </svg>`;
-
-      const storm = `
-        <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
-          <path d="M18 39h28a10.5 10.5 0 0 0 1.4-20.9A14 14 0 0 0 19.8 15 12 12 0 0 0 18 39Z" fill="#94A3B8"/>
-          <polygon points="34,36 25,49 32,49 29,60 41,45 34,45" fill="#FACC15"/>
-        </svg>`;
-
-      const snow = `
-        <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
-          <path d="M18 40h28a10.5 10.5 0 0 0 1.4-20.9A14 14 0 0 0 19.8 16 12 12 0 0 0 18 40Z" fill="#F1F5F9"/>
-          <g fill="#BAE6FD">
-            <circle cx="23" cy="48" r="2.5"/><circle cx="33" cy="52" r="2.5"/><circle cx="43" cy="48" r="2.5"/>
-          </g>
-        </svg>`;
-
-      if (code === 0 || code === 1) return isDay ? sun : moon;
-      if (code === 2) return partlyCloudy;
-      if (code === 3 || code === 45 || code === 48) return cloudy;
-      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return rain;
-      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return snow;
-      if (code >= 95) return storm;
-      return isDay ? sun : moon;
+      // 3. Fallback if opened directly in a standalone tab with no prior history
+      window.location.href = "index.html";
     }
 
     // =========================================================================
@@ -1188,7 +1141,10 @@
     // =========================================================================
     // 6. OPEN-METEO LIVE WEATHER & AIR QUALITY API FETCHING
     // =========================================================================
-    async function loadCityWeather(city) {
+    async function loadCityWeather(city, isBackAction = false) {
+      if (!isBackAction && state.currentCity && state.currentCity.name !== city.name) {
+        state.cityHistory.push(state.currentCity);
+      }
       state.currentCity = city;
       hideBanner();
 
