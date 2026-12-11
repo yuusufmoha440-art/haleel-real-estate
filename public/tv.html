@@ -37,12 +37,19 @@
         }
     </script>
     <style>
+        html {
+            scroll-behavior: smooth;
+            overflow-y: auto;
+            overflow-x: hidden;
+            touch-action: pan-y pinch-zoom;
+            -webkit-overflow-scrolling: touch;
+        }
         html, body {
             background-color: #090b10;
             color: #f8fafc;
             overflow-x: hidden;
             touch-action: pan-x pan-y;
-            overscroll-behavior: none;
+            overscroll-behavior-x: none;
             -webkit-text-size-adjust: 100%;
             text-size-adjust: 100%;
         }
@@ -83,19 +90,27 @@
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-4">
                 
-                <!-- Brand Logo -->
-                <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="resetFilters()">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
-                        <i class="fa-solid fa-play text-white text-lg ml-0.5"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">SAHAN</span>
-                            <span class="px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-sky-500 text-slate-950 rounded-md">TV</span>
+                <!-- Back Button & Brand Logo -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <button id="tvBackBtn" onclick="returnToTvOverview()" title="Ka noqo muuqaalka guud ee TV-ga"
+                        class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-sky-500 text-slate-200 hover:text-slate-950 border border-slate-700 hover:border-sky-400 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Ka Noqo TV-ga</span>
+                    </button>
+
+                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="returnToTvOverview()">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
+                            <i class="fa-solid fa-play text-white text-lg ml-0.5"></i>
                         </div>
-                        <p class="text-[10px] text-slate-400 hidden sm:block tracking-wide">Live 24/7 & Is-bedel Saacad Walba</p>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">SAHAN</span>
+                                <span class="px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-sky-500 text-slate-950 rounded-md">TV</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 hidden sm:block tracking-wide">Live 24/7 & Is-bedel Saacad Walba</p>
+                        </div>
                     </div>
                 </div>
 
@@ -155,6 +170,20 @@
     <!-- Main Content -->
     <main class="pb-20">
         
+        <!-- Active TV Mode Banner with Quick Back Action -->
+        <div id="tvModeBanner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-sky-500/10 border border-sky-500/30">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm text-sky-200">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+                    <span id="tvModeBannerText" class="font-semibold">Waxaad ku jirtaa daawashada tooska ah ee TV-ga.</span>
+                </div>
+                <button onclick="returnToTvOverview()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-all active:scale-95">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>← Ka Noqo TV-ga</span>
+                </button>
+            </div>
+        </div>
+
         <!-- Featured Hero Cinema Player Section -->
         <section id="heroPlayerSection" class="hero-gradient border-b border-slate-800/70 pt-6 pb-8 sm:pt-8 sm:pb-10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -699,6 +728,8 @@
         // State Management
         let albumsData = [];
         let activeChannelId = 'live-aje';
+        let defaultHomeChannelId = 'live-aje';
+        let isViewingActiveChannel = false;
         let selectedAlbumFilter = 'all';
         let searchQuery = '';
         let showOnlyMyList = false;
@@ -706,36 +737,9 @@
         let isTheaterMode = false;
 
         // Hourly Scheduler State
-        let currentHourIndex = new Date().getHours();
-        let manualHourOffset = 0; // Allows user to preview/advance hours anytime
-        let manualProgramBump = 0; // Allows switching backup stream on current channel
-
-        // Initialize App on Window Load
-        window.addEventListener('DOMContentLoaded', () => {
-            installZoomLockGuards();
-            loadStateFromStorage();
-            renderCategoryNav();
-            renderChannelQuickBar();
-            renderAlbums();
-            updateMyListBadge();
-            startHourlyClockEngine();
-
-            // Load initial hero channel (Al-Jazeera English Live)
-            const initialChannel = findChannelById(activeChannelId) || albumsData[0].channels[0];
-            selectChannel(initialChannel.id, false, false);
-
-            // Search input listener
-            const searchInput = document.getElementById('searchInput');
-            searchInput.addEventListener('input', (e) => {
-                searchQuery = e.target.value.trim().toLowerCase();
-                document.getElementById('clearSearchBtn').classList.toggle('hidden', searchQuery.length === 0);
-                renderAlbums();
-            });
-        });
-
-        // Zoom Lock / Anti-Zoom ("Patch Zoom ka xir")
+        // Zoom Lock / Anti-Zoom ("Patch Zoom ka xir") while keeping smooth vertical & horizontal scroll
         function installZoomLockGuards() {
-            // Block Ctrl/Cmd + mouse wheel zoom
+            // Block Ctrl/Cmd + mouse wheel zoom, while allowing normal vertical/horizontal scroll
             window.addEventListener('wheel', (e) => {
                 if (e.ctrlKey || e.metaKey) {
                     e.preventDefault();
@@ -756,21 +760,109 @@
                 }
             });
 
-            // Block multi-touch pinch zoom and double-tap zoom
-            let lastTouchEnd = 0;
+            // Block multi-touch pinch zoom (>1 finger), while allowing single-finger vertical/horizontal scroll
             document.addEventListener('touchstart', (e) => {
                 if (e.touches && e.touches.length > 1) {
                     e.preventDefault();
                 }
             }, { passive: false });
 
+            // Block double-tap zoom without blocking normal vertical scroll
+            let lastTouchEnd = 0;
             document.addEventListener('touchend', (e) => {
+                if (e.touches && e.touches.length > 0) return;
                 const now = Date.now();
                 if (now - lastTouchEnd <= 300) {
                     e.preventDefault();
                 }
                 lastTouchEnd = now;
             }, { passive: false });
+        }
+
+        // Return cleanly to main TV home overview from active player or filtered views
+        function returnToTvOverview() {
+            const hadFilterOrList = selectedAlbumFilter !== 'all' || showOnlyMyList || searchQuery.length > 0;
+            const wasInActivePlayer = isViewingActiveChannel || isTheaterMode;
+
+            if (isTheaterMode) {
+                isTheaterMode = false;
+                const playerCol = document.getElementById('heroPlayerColumn');
+                const infoCol = document.getElementById('heroInfoColumn');
+                const btn = document.getElementById('theaterModeBtn');
+                playerCol.classList.remove('lg:col-span-12');
+                playerCol.classList.add('lg:col-span-8');
+                infoCol.classList.remove('lg:col-span-12');
+                infoCol.classList.add('lg:col-span-4');
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-expand"></i><span>Shaashad Weyn</span>`;
+            }
+
+            isViewingActiveChannel = false;
+            selectedAlbumFilter = 'all';
+            showOnlyMyList = false;
+            manualProgramBump = 0;
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = '';
+            searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+
+            updateMyListNavStyle();
+            updateTvModeBanner();
+            renderCategoryNav();
+
+            const homeChannel = findChannelById(defaultHomeChannelId) || albumsData[0].channels[0];
+            activeChannelId = homeChannel.id;
+            const prog = getResolvedProgram(homeChannel);
+            const iframe = document.getElementById('mainYoutubePlayer');
+            const liveChanId = prog.liveChannelId || homeChannel.liveChannelId;
+            if (liveChanId) {
+                iframe.src = `https://www.youtube.com/embed/live_stream?channel=${liveChanId}&autoplay=0&rel=0&modestbranding=1`;
+            } else {
+                iframe.src = `https://www.youtube.com/embed/${prog.youtubeId}?autoplay=0&rel=0&modestbranding=1`;
+            }
+
+            document.getElementById('heroHourSlotBadge').textContent = getFormattedHourSlot();
+            document.getElementById('heroAlbumBadge').textContent = homeChannel.albumTitle;
+            document.getElementById('heroVideoTitle').textContent = prog.title;
+            document.getElementById('heroChannelAvatar').textContent = homeChannel.initials;
+            document.getElementById('heroChannelName').innerHTML = `
+                ${homeChannel.channelName}
+                <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
+            `;
+            document.getElementById('heroSummary').textContent = homeChannel.summary;
+            updateHeroBookmarkBtn();
+
+            renderChannelQuickBar();
+            renderAlbums();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (wasInActivePlayer || hadFilterOrList) {
+                showToast('Waxaad ku soo noqotay muuqaalka guud ee Sahan TV.', 'info');
+            }
+        }
+
+        function updateTvModeBanner() {
+            const banner = document.getElementById('tvModeBanner');
+            const bannerText = document.getElementById('tvModeBannerText');
+            if (!banner || !bannerText) return;
+
+            if (isViewingActiveChannel || selectedAlbumFilter !== 'all' || showOnlyMyList || searchQuery.length > 0) {
+                banner.classList.remove('hidden');
+                const ch = findChannelById(activeChannelId);
+                if (isViewingActiveChannel && ch) {
+                    bannerText.textContent = `Waxaad daawanaysaa: ${ch.channelName}`;
+                } else if (showOnlyMyList) {
+                    bannerText.textContent = 'Waxaad eegaysaa: Liiskayga (Kanaallada keydsan)';
+                } else if (selectedAlbumFilter !== 'all') {
+                    const alb = albumsData.find(a => a.id === selectedAlbumFilter);
+                    bannerText.textContent = `Qaybta la doortay: ${alb ? alb.title : 'Album'}`;
+                } else {
+                    bannerText.textContent = `Natiijada raadinta: "${searchQuery}"`;
+                }
+            } else {
+                banner.classList.add('hidden');
+            }
         }
 
         // Real-Time Hourly Clock & Auto-Rotation Engine
@@ -1137,6 +1229,10 @@
             if (!channel) return;
 
             activeChannelId = channel.id;
+            if (autoplay || smoothScroll) {
+                isViewingActiveChannel = true;
+            }
+            updateTvModeBanner();
             const prog = getResolvedProgram(channel);
             const autoFlag = autoplay ? 1 : 0;
 
@@ -1247,12 +1343,7 @@
         }
 
         function resetFilters() {
-            selectedAlbumFilter = 'all';
-            showOnlyMyList = false;
-            clearSearch();
-            updateMyListNavStyle();
-            renderCategoryNav();
-            renderAlbums();
+            returnToTvOverview();
         }
 
         // Bookmark / My List Management
