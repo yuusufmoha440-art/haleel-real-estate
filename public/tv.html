@@ -23,10 +23,11 @@
                     },
                     colors: {
                         sahan: {
-                            bg: '#080b12',
-                            card: '#111622',
+                            bg: '#090b10',
+                            card: '#121620',
                             hover: '#1a2234',
-                            accent: '#0ea5e9', // Sky/Somali Blue
+                            accent: '#00d2ff',
+                            live: '#e50914',
                             gold: '#f59e0b',
                             border: '#1e293b'
                         }
@@ -37,7 +38,7 @@
     </script>
     <style>
         body {
-            background-color: #080b12;
+            background-color: #090b10;
             color: #f8fafc;
             overflow-x: hidden;
         }
@@ -87,18 +88,28 @@
                             <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">SAHAN</span>
                             <span class="px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-sky-500 text-slate-950 rounded-md">TV</span>
                         </div>
-                        <p class="text-[10px] text-slate-400 hidden sm:block tracking-wide">Muuqaallada & Kanaallada Soomaalida</p>
+                        <p class="text-[10px] text-slate-400 hidden sm:block tracking-wide">Live 24/7 & Is-bedel Saacad Walba</p>
                     </div>
                 </div>
 
+                <!-- Hourly Countdown & Shift Controls -->
+                <div class="hidden xl:flex items-center gap-2 bg-slate-900/95 border border-slate-800 rounded-full px-3.5 py-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-xs text-slate-300 font-medium">Barnaamijka Xiga:</span>
+                    <span id="hourlyCountdownText" class="text-xs font-mono font-bold text-sky-400">--:--</span>
+                    <button onclick="simulateNextHourShift()" title="Tijaabi saacadda xigta hadda" class="ml-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 hover:bg-sky-500 text-sky-400 hover:text-slate-950 text-[11px] font-bold transition-all">
+                        <i class="fa-solid fa-forward-step mr-1"></i>Beddel Saacadda
+                    </button>
+                </div>
+
                 <!-- Search Input -->
-                <div class="flex-1 max-w-md">
+                <div class="flex-1 max-w-sm">
                     <div class="relative group">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-sky-400 text-sm transition-colors"></i>
                         <input 
                             type="text" 
                             id="searchInput" 
-                            placeholder="Ka raadi kanaal, album ama muuqaal..." 
+                            placeholder="Ka raadi Al-Jazeera, SNTV, HCTV..." 
                             class="w-full bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-400 rounded-full pl-10 pr-9 py-2.5 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all"
                         >
                         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
@@ -108,7 +119,12 @@
                 </div>
 
                 <!-- Right Actions: My List & Add Channel -->
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <button onclick="simulateNextHourShift()" title="Beddel Saacadda Hadda" class="xl:hidden flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-sky-500 hover:text-slate-950 border border-slate-700 text-xs font-semibold text-sky-400 transition-all">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span id="mobileCountdownText" class="font-mono">--:--</span>
+                    </button>
+
                     <button onclick="toggleMyListFilter()" id="myListNavBtn" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition-all">
                         <i class="fa-solid fa-bookmark text-amber-400"></i>
                         <span class="hidden md:inline">Liiskayga</span>
@@ -135,15 +151,15 @@
         <!-- Featured Hero Cinema Player Section -->
         <section id="heroPlayerSection" class="hero-gradient border-b border-slate-800/70 pt-6 pb-8 sm:pt-8 sm:pb-10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                <div id="heroGridContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                     
                     <!-- Widescreen 16:9 YouTube Iframe Player -->
-                    <div class="lg:col-span-8">
+                    <div id="heroPlayerColumn" class="lg:col-span-8 transition-all duration-300">
                         <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl shadow-black/80 ring-1 ring-white/10">
                             <iframe 
                                 id="mainYoutubePlayer"
                                 class="w-full h-full"
-                                src="https://www.youtube.com/embed/XnFOFXmlIos?autoplay=0&rel=0&modestbranding=1" 
+                                src="https://www.youtube.com/embed/live_stream?channel=UCNye-wNBqNL5ZzHSJj3l8Bg&autoplay=0&rel=0&modestbranding=1" 
                                 title="Sahan TV Player"
                                 frameborder="0" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
@@ -154,73 +170,92 @@
                     </div>
 
                     <!-- Active Video & Channel Info Panel -->
-                    <div class="lg:col-span-4 flex flex-col justify-between space-y-5 bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6 backdrop-blur-md">
+                    <div id="heroInfoColumn" class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-5 sm:p-6 backdrop-blur-md">
                         <div class="space-y-3">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/15 text-red-400 border border-red-500/30">
+                                <span id="heroStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-400 border border-red-500/40">
                                     <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                                    HD LIVE / STREAM
+                                    ● TOOS / LIVE 24/7
+                                </span>
+                                <span id="heroHourSlotBadge" class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                    16:00 - 17:00
                                 </span>
                                 <span id="heroAlbumBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-400 border border-sky-500/30">
-                                    Wararka & Barnaamijyada
+                                    Kanaallada Tooska ah (Live)
                                 </span>
                             </div>
 
                             <h1 id="heroVideoTitle" class="text-xl sm:text-2xl font-bold text-white leading-snug">
-                                Warka Habeenimo ee HCTV
+                                Al-Jazeera English Live — Wararka Caalamka Toos
                             </h1>
 
                             <div class="flex items-center gap-3 pt-1">
                                 <div id="heroChannelAvatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-bold text-white text-sm shrink-0 shadow-md">
-                                    HC
+                                    AJ
                                 </div>
                                 <div>
                                     <p id="heroChannelName" class="text-sm font-semibold text-slate-100 flex items-center gap-1.5">
-                                        Horn Cable TV (HCTV)
+                                        Al-Jazeera English Live
                                         <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
                                     </p>
-                                    <p id="heroChannelDesc" class="text-xs text-slate-400">Kanaalka rasmiga ah • YouTube HD</p>
+                                    <p id="heroChannelDesc" class="text-xs text-slate-400">Baahin Toos ah & Barnaamij Saacadle ah</p>
                                 </div>
                             </div>
 
                             <p id="heroSummary" class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
-                                Kala soco wararkii ugu dambeeyay ee dalka iyo caalamka, barnaamijyo falanqayn ah iyo warbixino toos ah.
+                                Wararka caalamka oo toos ah 24 saacadood, falanqayn qoto dheer iyo warbixino degdeg ah oo ka imaanaya xarunta Al-Jazeera.
                             </p>
                         </div>
 
                         <!-- Interactive Action Buttons -->
-                        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-800">
-                            <button onclick="playCurrentHeroAutoplay()" class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-sky-500/20 active:scale-95">
-                                <i class="fa-solid fa-play"></i>
-                                <span>Daawo Hadda</span>
-                            </button>
+                        <div class="space-y-2.5 pt-2 border-t border-slate-800">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <button onclick="playCurrentHeroAutoplay()" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-sky-500/20 active:scale-95">
+                                    <i class="fa-solid fa-play"></i>
+                                    <span>Daawo Hadda</span>
+                                </button>
 
-                            <button id="heroBookmarkBtn" onclick="toggleCurrentBookmark()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm border border-slate-700 transition-all active:scale-95">
-                                <i class="fa-regular fa-bookmark"></i>
-                                <span>Ku dar Liiska</span>
-                            </button>
+                                <button onclick="switchChannelBackupStream()" title="U wareeg muuqaalka xiga ee kanaalkan" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-semibold text-xs border border-slate-700 transition-all active:scale-95">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    <span>Muuqaal Xiga</span>
+                                </button>
+                            </div>
 
-                            <button onclick="shareCurrentChannel()" title="La wadaag" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-all">
-                                <i class="fa-solid fa-share-nodes"></i>
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <button id="heroBookmarkBtn" onclick="toggleCurrentBookmark()" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-white font-medium text-xs border border-slate-700 transition-all">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                    <span>Ku dar Liiska</span>
+                                </button>
+
+                                <button onclick="toggleTheaterMode()" id="theaterModeBtn" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium border border-slate-700 transition-all">
+                                    <i class="fa-solid fa-expand"></i>
+                                    <span>Shaashad Weyn</span>
+                                </button>
+
+                                <button onclick="shareCurrentChannel()" title="La wadaag" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                                    <i class="fa-solid fa-share-nodes text-xs"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- 10 Channels Quick-Switcher Strip -->
+                <!-- Live & Hourly Channels Quick-Switcher Strip -->
                 <div class="mt-8 pt-6 border-t border-slate-800/70">
-                    <div class="flex items-center justify-between mb-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-tv text-sky-400 text-sm"></i>
-                            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300">
-                                Kanaalada Tooska ah (<span id="totalChannelsCount">10</span> Kanaal)
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200">
+                                Dhammaan Kanaallada (<span id="totalChannelsCount">18</span> Kanaal — Live & Saacadle)
                             </h2>
                         </div>
-                        <span class="text-xs text-slate-400 hidden sm:inline">Guji kanaal si aad u daawato</span>
+                        <div class="flex items-center gap-3 text-xs text-slate-400">
+                            <span id="autoSyncStatus" class="text-emerald-400 font-medium"><i class="fa-solid fa-rotate mr-1"></i>Is-bedelka Saacadda: Shidan</span>
+                        </div>
                     </div>
                     <div id="channelQuickBar" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
-                        <!-- 10 Channel Pills rendered dynamically -->
+                        <!-- Channel Pills rendered dynamically -->
                     </div>
                 </div>
             </div>
@@ -239,7 +274,7 @@
             <div class="flex items-center gap-2.5">
                 <span class="font-extrabold text-white text-sm tracking-wide">SAHAN <span class="text-sky-400">TV</span></span>
                 <span>•</span>
-                <span>5 Albums & 10 Kanaal oo Soomaali ah</span>
+                <span>Live 24/7 (Al-Jazeera, SNTV, Universal, HCTV) & Barnaamijyo Saacad Walba Is-beddelaya</span>
             </div>
             <p>Muuqaallada waxaa si toos ah looga soo qaadaa kanaallada rasmiga ah ee YouTube.</p>
         </div>
@@ -253,7 +288,7 @@
                     <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
                         <i class="fa-solid fa-plus"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white">Ku dar Kanaal / Muuqaal Cusub</h3>
+                    <h3 class="text-lg font-bold text-white">Ku dar Kanaal / Live Stream Cusub</h3>
                 </div>
                 <button onclick="closeAddModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -264,28 +299,28 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Dooro Album-ka (Qaybta)</label>
                     <select id="newAlbumId" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500">
-                        <option value="album-1">1. Wararka & Barnaamijyada</option>
-                        <option value="album-2">2. Fanka & Suugaanta</option>
+                        <option value="album-1">1. Kanaallada Tooska ah (Live TV 24/7)</option>
+                        <option value="album-2">2. Wararka & Siyaasadda</option>
                         <option value="album-3">3. Madadaalada & Riwaayadaha</option>
-                        <option value="album-4">4. Taariikhda & Dhaqanka</option>
-                        <option value="album-5">5. Ciyaaraha & Isboortiga</option>
+                        <option value="album-4">4. Fanka & Suugaanta</option>
+                        <option value="album-5">5. Ciyaaraha & Taariikhda</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Magaca Kanaalka (Channel Name)</label>
-                    <input type="text" id="newChannelName" required placeholder="Tusaale: Goobjoog TV" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                    <input type="text" id="newChannelName" required placeholder="Tusaale: BBC Somali Live" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Cinwaanka Muuqaalka (Video Title)</label>
-                    <input type="text" id="newVideoTitle" required placeholder="Tusaale: Barnaamijka Gaarka ah" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                    <input type="text" id="newVideoTitle" required placeholder="Tusaale: Baahinta Tooska ah" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">YouTube Link ama Video ID</label>
                     <input type="text" id="newYoutubeUrl" required placeholder="https://www.youtube.com/watch?v=... ama ID-ga" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
-                    <p class="text-[11px] text-slate-400 mt-1">Ku dheji link-ga YouTube-ka oo dhammaystiran ama 11-ka xaraf ee Video ID.</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Ku dheji link-ga YouTube Live ama muuqaal caadi ah.</p>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
@@ -302,150 +337,302 @@
 
     <!-- Application Logic -->
     <script>
-        // 1. Default 5 Albums with 10 Distinct Somali YouTube Channels & Videos
+        // 1. 5 Albums containing Live 24/7 Channels (Al-Jazeera English, Al-Jazeera Arabic, Somali Live TVs)
+        // + Hourly Rotating Pools (each channel rotates videos automatically every hour!)
         const DEFAULT_ALBUMS = [
             {
                 id: 'album-1',
-                title: 'Wararka & Barnaamijyada',
-                subtitle: 'News & Current Affairs',
-                icon: 'fa-newspaper',
-                accent: 'from-sky-500 to-blue-600',
+                title: 'Kanaallada Tooska ah (Live TV 24/7)',
+                subtitle: 'Al-Jazeera, SNTV, Universal, HCTV & Sky News Live',
+                icon: 'fa-tower-broadcast',
+                accent: 'from-red-600 to-rose-600',
                 channels: [
                     {
-                        id: 'ch-1',
-                        channelName: 'Horn Cable TV (HCTV)',
-                        initials: 'HC',
-                        title: 'Warka Habeenimo ee HCTV',
-                        youtubeId: 'XnFOFXmlIos',
-                        duration: 'LIVE / HD',
-                        badge: 'WARARKA',
-                        summary: 'Kala soco wararkii ugu dambeeyay ee Soomaaliya, Geeska Afrika iyo caalamka oo toos uga imaanaya xarunta Horn Cable TV.'
+                        id: 'live-aje',
+                        channelName: 'Al-Jazeera English Live',
+                        initials: 'AJ',
+                        isLive: true,
+                        liveChannelId: 'UCNye-wNBqNL5ZzHSJj3l8Bg',
+                        badge: '● LIVE 24/7',
+                        duration: 'TOOS / HD',
+                        summary: 'Baahinta tooska ah ee 24-ka saac ee Al-Jazeera English — Wararka caalamka, warbixino degdeg ah iyo falanqayn.',
+                        programs: [
+                            { title: 'Al-Jazeera English Live — Wararka Caalamka Toos', youtubeId: 'gCNeDWCI0vo', liveChannelId: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
+                            { title: 'Al-Jazeera English — Inside Story & News Live', youtubeId: 'gCNeDWCI0vo', liveChannelId: 'UCNye-wNBqNL5ZzHSJj3l8Bg' }
+                        ]
                     },
                     {
-                        id: 'ch-2',
-                        channelName: 'Universal Somali TV',
+                        id: 'live-aja',
+                        channelName: 'Al-Jazeera Arabic (الجزيرة مباشر)',
+                        initials: 'الجزيرة',
+                        isLive: true,
+                        liveChannelId: 'UCfiwzLy-8yKzIbsmZTzxDgw',
+                        badge: '● مباشر LIVE',
+                        duration: '24/7 LIVE',
+                        summary: 'البث الحي المباشر لقناة الجزيرة الإخبارية على مدار الساعة — أخبار العالم العربي والعالم لحظة بلحظة.',
+                        programs: [
+                            { title: 'قناة الجزيرة مباشر — البث الحي 24/7', youtubeId: 'bNyUyrR0PHo', liveChannelId: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
+                            { title: 'الجزيرة مباشر — تغطية إخبارية مستمرة', youtubeId: 'N8xxOD0nT1Y', liveChannelId: 'UCfiwzLy-8yKzIbsmZTzxDgw' }
+                        ]
+                    },
+                    {
+                        id: 'live-ajm',
+                        channelName: 'Al-Jazeera Mubasher (الجزيرة 2)',
+                        initials: 'مباشر',
+                        isLive: true,
+                        badge: '● LIVE STREAM',
+                        duration: '24/7 HD',
+                        summary: 'قناة الجزيرة مباشر لنقل المؤتمرات والأحداث والفعاليات العالمية مباشرة دون انقطاع.',
+                        programs: [
+                            { title: 'Al-Jazeera Mubasher Live Stream (الجزيرة مباشر)', youtubeId: 'N8xxOD0nT1Y' },
+                            { title: 'Al-Jazeera Live Feed — Special Coverage', youtubeId: 'bNyUyrR0PHo' }
+                        ]
+                    },
+                    {
+                        id: 'live-sntv',
+                        channelName: 'SNTV Live (Telefishinka Qaranka)',
+                        initials: 'SN',
+                        isLive: true,
+                        badge: '● SOOMAALI LIVE',
+                        duration: 'TOOS / HD',
+                        summary: 'Baahinta tooska ah iyo wararkii ugu dambeeyay ee Telefishinka Qaranka Soomaaliyeed (SNTV).',
+                        programs: [
+                            { title: 'SNTV Toos — Warka & Barnaamijyada Qaranka', youtubeId: 'oX7Vif_xL4A' },
+                            { title: 'SNTV Live — Wararka Fiidnimo & Xogta Dalka', youtubeId: 'Zd7AWoV8AdM' },
+                            { title: 'SNTV — Barnaamijka Gaarka ah ee Horumarka', youtubeId: 'oX7Vif_xL4A' }
+                        ]
+                    },
+                    {
+                        id: 'live-universal',
+                        channelName: 'Universal Somali TV Live',
                         initials: 'UT',
-                        title: 'Warka Universal TV',
-                        youtubeId: '3lreHok1j3g',
-                        duration: 'HD STREAM',
-                        badge: 'TOOS',
-                        summary: 'Wararka caalamiga ah, doodaha siyaasadda iyo barnaamijyada bulshada ee Universal Somali TV.'
+                        isLive: true,
+                        badge: '● SOOMAALI LIVE',
+                        duration: 'TOOS / HD',
+                        summary: 'Telefishinka caalamiga ah ee Universal Somali TV — Warar toos ah, doodo siyaasadeed iyo barnaamijyo bulsho.',
+                        programs: [
+                            { title: 'Universal TV Live — Warka Caalamka & Soomaaliya', youtubeId: '3lreHok1j3g' },
+                            { title: 'Universal TV — Doodda Todobaadka & Falanqayn', youtubeId: '_jNllD4vLZI' },
+                            { title: 'Universal TV — Barnaamijka Subaxnimo', youtubeId: '3lreHok1j3g' }
+                        ]
+                    },
+                    {
+                        id: 'live-hctv',
+                        channelName: 'Horn Cable TV (HCTV) Live',
+                        initials: 'HC',
+                        isLive: true,
+                        badge: '● SOOMAALI LIVE',
+                        duration: 'TOOS / HD',
+                        summary: 'Kanaalka Horn Cable TV (HCTV) oo si toos ah kuugu soo gudbinaya wararka Geeska Afrika iyo Soomaaliya.',
+                        programs: [
+                            { title: 'HCTV Live — Warka Habeenimo ee Horn Cable TV', youtubeId: 'XnFOFXmlIos' },
+                            { title: 'HCTV Toos — Barnaamijka Xog-warran & Siyaasadda', youtubeId: 'b8Qm3U97RIo' },
+                            { title: 'HCTV Live — Warbixinada Gobollada Dalka', youtubeId: 'XnFOFXmlIos' }
+                        ]
+                    },
+                    {
+                        id: 'live-sky',
+                        channelName: 'Sky News Live 24/7',
+                        initials: 'SK',
+                        isLive: true,
+                        liveChannelId: 'UCoMdktPbSTixAyNGwb-UYkQ',
+                        badge: '● LIVE 24/7',
+                        duration: '24/7 HD',
+                        summary: 'Wararka caalamka oo toos ah 24 saacadood — Sky News International Live Stream.',
+                        programs: [
+                            { title: 'Sky News Live — Breaking World News 24/7', youtubeId: '9Auq9mYxFEE', liveChannelId: 'UCoMdktPbSTixAyNGwb-UYkQ' }
+                        ]
                     }
                 ]
             },
             {
                 id: 'album-2',
-                title: 'Fanka & Suugaanta',
-                subtitle: 'Music & Dhaanto',
-                icon: 'fa-music',
-                accent: 'from-amber-500 to-orange-600',
+                title: 'Wararka & Siyaasadda (Saacadle)',
+                subtitle: 'Is-beddelaya Saacad Walba',
+                icon: 'fa-newspaper',
+                accent: 'from-sky-500 to-blue-600',
                 channels: [
                     {
-                        id: 'ch-3',
-                        channelName: 'Axmed Eesh Calaa',
-                        initials: 'AE',
-                        title: 'Dhaanto Cusub - Loolan (Official Video)',
-                        youtubeId: '2JP-SZhG9uQ',
-                        duration: '06:45',
-                        badge: 'DHAANTO',
-                        summary: 'Dhaanto casri ah oo xambaarsan hidaha iyo dhaqanka suugaanta Soomaaliyeed oo muuqaal tayo sare leh lagu duubay.'
+                        id: 'ch-news-1',
+                        channelName: 'BRIT Somali TV',
+                        initials: 'BS',
+                        isLive: false,
+                        badge: 'SAACADLE',
+                        duration: 'HD',
+                        summary: 'Wararka iyo barnaamijyada siyaasadda ee ku baxa afka Soomaaliga oo saacad walba is-beddelaya.',
+                        programs: [
+                            { title: 'Wararka Caalamka & Falanqaynta Siyaasadda', youtubeId: 'XnFOFXmlIos' },
+                            { title: 'Barnaamijka Gaarka ah ee Arrimaha Bulshada', youtubeId: '3lreHok1j3g' },
+                            { title: 'Xogta Dahsoon & Dhacdooyinka Todobaadka', youtubeId: 'oX7Vif_xL4A' },
+                            { title: 'Warbixinada Dhaqaalaha & Ganacsiga', youtubeId: '_jNllD4vLZI' }
+                        ]
                     },
                     {
-                        id: 'ch-4',
-                        channelName: 'Shakiib Production',
-                        initials: 'SP',
-                        title: 'Idil Ayruush - Saacadi Soo Gashaba',
-                        youtubeId: 'yyVHBOxJf10',
-                        duration: '05:18',
-                        badge: 'HEES CUSUB',
-                        summary: 'Hees macaan iyo laxan deggan oo ay ku luuqaynayso fannaanadda Idil Ayruush, soo saaristii Shakiib Production.'
+                        id: 'ch-news-2',
+                        channelName: 'HMC Somali TV',
+                        initials: 'HM',
+                        isLive: false,
+                        badge: 'SAACADLE',
+                        duration: 'HD',
+                        summary: 'Barnaamijyo wacyigelin ah, wareysiyo iyo warbixino xiiso leh oo saacad kasta cusub.',
+                        programs: [
+                            { title: 'Wareysiga Gaarka ah ee Todobaadka', youtubeId: 'b8Qm3U97RIo' },
+                            { title: 'Horumarka Dalka & Kaabayaasha Dhaqaalaha', youtubeId: 'Zd7AWoV8AdM' },
+                            { title: 'Falanqaynta Geeska Afrika', youtubeId: 'XnFOFXmlIos' },
+                            { title: 'Barnaamijka Dhalinyarada & Hal-abuurka', youtubeId: '3lreHok1j3g' }
+                        ]
+                    },
+                    {
+                        id: 'ch-news-3',
+                        channelName: 'Goobjoog & Dalmar News',
+                        initials: 'GD',
+                        isLive: false,
+                        badge: 'SAACADLE',
+                        duration: 'HD',
+                        summary: 'Warar sugan iyo barnaamijyo falanqayn ah oo si toos ah uga imaanaya gudaha dalka.',
+                        programs: [
+                            { title: 'Warka Subaxnimo & Dhacdooyinka Dalka', youtubeId: 'oX7Vif_xL4A' },
+                            { title: 'Doodda Furan ee Siyaasadda', youtubeId: 'XnFOFXmlIos' },
+                            { title: 'Warbixinada Gobollada Soomaaliya', youtubeId: 'Zd7AWoV8AdM' },
+                            { title: 'Xogta & Aragtida Dadweynaha', youtubeId: '_jNllD4vLZI' }
+                        ]
                     }
                 ]
             },
             {
                 id: 'album-3',
                 title: 'Madadaalada & Riwaayadaha',
-                subtitle: 'Comedy & Drama',
+                subtitle: 'Is-beddelaya Saacad Walba',
                 icon: 'fa-masks-theater',
                 accent: 'from-purple-500 to-pink-600',
                 channels: [
                     {
-                        id: 'ch-5',
-                        channelName: 'Qarri Jiqood',
+                        id: 'ch-comedy-1',
+                        channelName: 'Qarri Jiqood (Sooraan & Jawaan)',
                         initials: 'QJ',
-                        title: 'Filmkii Laxda Sooraan oo Dhamaystiran',
-                        youtubeId: 'PixtbKsIYQg',
-                        duration: '42:10',
+                        isLive: false,
                         badge: 'RIWAAYAD',
-                        summary: 'Qosol iyo madadaalo aan dhammaad lahayn oo ay jilayaan hal-abuurradii caanka ahaa ee Sooraan iyo Jawaan.'
+                        duration: '42:10',
+                        summary: 'Riwaayado qosol iyo xikmad leh oo ay jilayaan Sooraan iyo Jawaan — saacad kasta riwaayad cusub.',
+                        programs: [
+                            { title: 'Filmkii Laxda Sooraan oo Dhamaystiran', youtubeId: 'PixtbKsIYQg' },
+                            { title: 'Sheekadii Waxbarasho - Awkuuku & Jeyte', youtubeId: 'BBl0DChmbb8' },
+                            { title: 'Riwaayad Qosol Badan - Qarri Jiqood Special', youtubeId: 'PixtbKsIYQg' },
+                            { title: 'Majaajilo & Murti Soomaaliyeed', youtubeId: 'BBl0DChmbb8' }
+                        ]
                     },
                     {
-                        id: 'ch-6',
-                        channelName: 'Said Nabadon',
+                        id: 'ch-comedy-2',
+                        channelName: 'Said Nabadon (Awkuuku & Jeyte)',
                         initials: 'SN',
-                        title: 'Sheekadii Waxbarasho - Awkuuku & Jeyte',
-                        youtubeId: 'BBl0DChmbb8',
-                        duration: '18:30',
+                        isLive: false,
                         badge: 'MAAD & MURTI',
-                        summary: 'Majaajilo xikmad iyo wacyigelin bulsho huwan oo ay soo bandhigayaan Awkuuku iyo Jeyte.'
+                        duration: '18:30',
+                        summary: 'Majaajilooyinka ugu qosolka badan ee Awkuuku iyo Jeyte oo saacad walba is-beddelaya.',
+                        programs: [
+                            { title: 'Sheekadii Waxbarasho - Awkuuku & Jeyte', youtubeId: 'BBl0DChmbb8' },
+                            { title: 'Qosolka Sooraan & Jawaan — Qaybtii 2aad', youtubeId: 'PixtbKsIYQg' },
+                            { title: 'Majaajilada Maanta — Said Nabadon', youtubeId: 'BBl0DChmbb8' }
+                        ]
                     }
                 ]
             },
             {
                 id: 'album-4',
-                title: 'Taariikhda & Dhaqanka',
-                subtitle: 'History & Documentaries',
-                icon: 'fa-landmark',
-                accent: 'from-emerald-500 to-teal-600',
+                title: 'Fanka & Suugaanta',
+                subtitle: 'Heeso & Dhaanto Saacadle ah',
+                icon: 'fa-music',
+                accent: 'from-amber-500 to-orange-600',
                 channels: [
                     {
-                        id: 'ch-7',
-                        channelName: 'Waaberi Media',
-                        initials: 'WM',
-                        title: 'Asalka Dadka Soomaaliyeed & Geeska Afrika',
-                        youtubeId: 'CiGKIQmcF8U',
-                        duration: '24:15',
-                        badge: 'TAARIIKH',
-                        summary: 'Barnaamij taariikhi ah oo si qoto dheer u eegaya ilbaxnimada, hiddaha iyo sooyaalka faca weyn ee dadka Soomaaliyeed.'
+                        id: 'ch-music-1',
+                        channelName: 'Axmed Eesh Calaa (Dhaanto)',
+                        initials: 'AE',
+                        isLive: false,
+                        badge: 'DHAANTO',
+                        duration: '06:45',
+                        summary: 'Dhaantooyin cusub iyo suugaan hidde iyo dhaqan ah oo saacad walba is-beddelaya.',
+                        programs: [
+                            { title: 'Dhaanto Cusub - Loolan (Official Video)', youtubeId: '2JP-SZhG9uQ' },
+                            { title: 'Idil Ayruush - Saacadi Soo Gashaba', youtubeId: 'yyVHBOxJf10' },
+                            { title: 'Xulashada Dhaantooyinka Xiddigaha', youtubeId: '2JP-SZhG9uQ' }
+                        ]
                     },
                     {
-                        id: 'ch-8',
-                        channelName: 'Somali Enterprise',
-                        initials: 'SE',
-                        title: 'This is Somalia - A Rich Heritage',
-                        youtubeId: 'dI_lNFMpgzQ',
-                        duration: '14:50',
-                        badge: 'DHAQAN',
-                        summary: 'Muuqaal qurux badan oo soo bandhigaya bilicda dalka, xeebaha dhaadheer, iyo horumarka ka socda Soomaaliya.'
+                        id: 'ch-music-2',
+                        channelName: 'Shakiib Production (Heeso Cusub)',
+                        initials: 'SP',
+                        isLive: false,
+                        badge: 'FANKA',
+                        duration: '05:18',
+                        summary: 'Heesaha ugu macaan ee fannaaniinta Soomaaliyeed — saacad kasta hees cusub.',
+                        programs: [
+                            { title: 'Idil Ayruush - Saacadi Soo Gashaba', youtubeId: 'yyVHBOxJf10' },
+                            { title: 'Axmed Eesh Calaa - Dhaanto Loolan', youtubeId: '2JP-SZhG9uQ' },
+                            { title: 'Caweyska Fanka & Suugaanta', youtubeId: 'yyVHBOxJf10' }
+                        ]
                     }
                 ]
             },
             {
                 id: 'album-5',
-                title: 'Ciyaaraha & Isboortiga',
-                subtitle: 'Sports & Highlights',
+                title: 'Ciyaaraha & Taariikhda',
+                subtitle: 'Isboortiga & Sooyaalka Soomaalida',
                 icon: 'fa-futbol',
-                accent: 'from-rose-500 to-red-600',
+                accent: 'from-emerald-500 to-teal-600',
                 channels: [
                     {
-                        id: 'ch-9',
+                        id: 'ch-sports-1',
                         channelName: 'Astaan Sports',
                         initials: 'AS',
-                        title: 'Goos Goos: Soomaaliya vs South Sudan',
-                        youtubeId: 'inmi5Iii7ro',
-                        duration: '08:40',
+                        isLive: false,
                         badge: 'CIYAARAHA',
-                        summary: 'Goos-gooska kulankii xiisaha badnaa ee dhexmaray xulka qaranka Soomaaliya iyo South Sudan.'
+                        duration: '08:40',
+                        summary: 'Ciyaaraha xulka qaranka Soomaaliya iyo koobabka caalamiga ah — saacad walba kulan cusub.',
+                        programs: [
+                            { title: 'Goos Goos: Soomaaliya vs South Sudan', youtubeId: 'inmi5Iii7ro' },
+                            { title: 'Somalia U17 vs Ethiopia U17 - CECAFA Cup', youtubeId: 'TsrkxK2n0kw' },
+                            { title: 'Xulka Qaranka Soomaaliya — Kulamadii Ugu Dambeeyay', youtubeId: 'inmi5Iii7ro' }
+                        ]
                     },
                     {
-                        id: 'ch-10',
+                        id: 'ch-sports-2',
                         channelName: 'Asal Sports',
                         initials: 'AL',
-                        title: 'Somalia U17 vs Ethiopia U17 - CECAFA Cup',
-                        youtubeId: 'TsrkxK2n0kw',
-                        duration: '11:20',
+                        isLive: false,
                         badge: 'CECAFA CUP',
-                        summary: 'Guushii taariikhiga ahayd iyo ciyaartii xulka da’yarta Soomaaliya ee koobka bariga iyo bartamaha Afrika.'
+                        duration: '11:20',
+                        summary: 'Guulihii xulka da’yarta Soomaaliya iyo ciyaaraha horyaalka dalka.',
+                        programs: [
+                            { title: 'Somalia U17 vs Ethiopia U17 - CECAFA Cup', youtubeId: 'TsrkxK2n0kw' },
+                            { title: 'Soomaaliya vs South Sudan - Highlights', youtubeId: 'inmi5Iii7ro' }
+                        ]
+                    },
+                    {
+                        id: 'ch-history-1',
+                        channelName: 'Waaberi Media (Taariikhda)',
+                        initials: 'WM',
+                        isLive: false,
+                        badge: 'TAARIIKH',
+                        duration: '24:15',
+                        summary: 'Barnaamijyo taariikhi ah iyo bilicda dalka Soomaaliya oo saacad kasta is-beddelaya.',
+                        programs: [
+                            { title: 'Asalka Dadka Soomaaliyeed & Geeska Afrika', youtubeId: 'CiGKIQmcF8U' },
+                            { title: 'This is Somalia - A Rich Heritage', youtubeId: 'dI_lNFMpgzQ' }
+                        ]
+                    },
+                    {
+                        id: 'ch-history-2',
+                        channelName: 'Somali Enterprise (Dhaqanka)',
+                        initials: 'SE',
+                        isLive: false,
+                        badge: 'DHAQAN',
+                        duration: '14:50',
+                        summary: 'Muuqaallo qurux badan oo soo bandhigaya horumarka, xeebaha iyo dhaqanka Soomaaliya.',
+                        programs: [
+                            { title: 'This is Somalia - A Rich Heritage', youtubeId: 'dI_lNFMpgzQ' },
+                            { title: 'Sooyaalka & Ilbaxnimada Geeska Afrika', youtubeId: 'CiGKIQmcF8U' }
+                        ]
                     }
                 ]
             }
@@ -453,11 +640,17 @@
 
         // State Management
         let albumsData = [];
-        let activeChannelId = 'ch-1';
+        let activeChannelId = 'live-aje';
         let selectedAlbumFilter = 'all';
         let searchQuery = '';
         let showOnlyMyList = false;
         let myListIds = [];
+        let isTheaterMode = false;
+
+        // Hourly Scheduler State
+        let currentHourIndex = new Date().getHours();
+        let manualHourOffset = 0; // Allows user to preview/advance hours anytime
+        let manualProgramBump = 0; // Allows switching backup stream on current channel
 
         // Initialize App on Window Load
         window.addEventListener('DOMContentLoaded', () => {
@@ -466,8 +659,9 @@
             renderChannelQuickBar();
             renderAlbums();
             updateMyListBadge();
+            startHourlyClockEngine();
 
-            // Set initial hero video without forcing autoplay on initial load
+            // Load initial hero channel (Al-Jazeera English Live)
             const initialChannel = findChannelById(activeChannelId) || albumsData[0].channels[0];
             selectChannel(initialChannel.id, false, false);
 
@@ -480,17 +674,94 @@
             });
         });
 
+        // Real-Time Hourly Clock & Auto-Rotation Engine
+        function startHourlyClockEngine() {
+            updateCountdownDisplay();
+            setInterval(() => {
+                const now = new Date();
+                const realHour = now.getHours();
+
+                // Detect natural top-of-the-hour change (e.g., 16:59 -> 17:00)
+                if (realHour !== currentHourIndex) {
+                    currentHourIndex = realHour;
+                    manualProgramBump = 0;
+                    onHourChanged(true);
+                }
+
+                updateCountdownDisplay();
+            }, 1000);
+        }
+
+        function updateCountdownDisplay() {
+            const now = new Date();
+            const minsLeft = 59 - now.getMinutes();
+            const secsLeft = 59 - now.getSeconds();
+            const formatted = `${String(minsLeft).padStart(2, '0')}:${String(secsLeft).padStart(2, '0')}`;
+
+            const desktopEl = document.getElementById('hourlyCountdownText');
+            const mobileEl = document.getElementById('mobileCountdownText');
+            if (desktopEl) desktopEl.textContent = formatted;
+            if (mobileEl) mobileEl.textContent = formatted;
+        }
+
+        function getEffectiveHour() {
+            return (currentHourIndex + manualHourOffset) % 24;
+        }
+
+        function getFormattedHourSlot() {
+            const h = getEffectiveHour();
+            const nextH = (h + 1) % 24;
+            return `${String(h).padStart(2, '0')}:00 - ${String(nextH).padStart(2, '0')}:00`;
+        }
+
+        // Resolves the active video program for any channel based on the current hour
+        function getResolvedProgram(channel) {
+            const programs = channel.programs && channel.programs.length > 0
+                ? channel.programs
+                : [{ title: channel.title || channel.channelName, youtubeId: channel.youtubeId }];
+
+            const effectiveHour = getEffectiveHour();
+            const extraOffset = (channel.id === activeChannelId) ? manualProgramBump : 0;
+            const index = (effectiveHour + extraOffset) % programs.length;
+            return programs[index];
+        }
+
+        // Triggered automatically every new hour or when user clicks "Beddel Saacadda"
+        function onHourChanged(isAutomatic = false) {
+            renderChannelQuickBar();
+            renderAlbums();
+            selectChannel(activeChannelId, isAutomatic, false);
+
+            const slot = getFormattedHourSlot();
+            showToast(
+                `Saacad cusub (${slot})! Dhammaan kanaallada waa la cusboonaysiiyay.`,
+                'success'
+            );
+        }
+
+        function simulateNextHourShift() {
+            manualHourOffset = (manualHourOffset + 1) % 24;
+            manualProgramBump = 0;
+            onHourChanged(true);
+        }
+
+        function switchChannelBackupStream() {
+            manualProgramBump += 1;
+            selectChannel(activeChannelId, true, false);
+            showToast('Waxaa loo wareegay muuqaalka xiga ee kanaalkan!', 'info');
+        }
+
         // Load saved custom channels & bookmarks from localStorage
         function loadStateFromStorage() {
             try {
-                const savedAlbums = localStorage.getItem('sahan_tv_albums_v1');
+                const savedAlbums = localStorage.getItem('sahan_tv_albums_v2');
                 if (savedAlbums) {
                     albumsData = JSON.parse(savedAlbums);
                 } else {
                     albumsData = JSON.parse(JSON.stringify(DEFAULT_ALBUMS));
                 }
 
-                const savedBookmarks = localStorage.getItem('sahan_tv_mylist_v1');
+                const savedBookmarks = localStorage.getItem('sahan_tv_mylist_v2');
                 if (savedBookmarks) {
                     myListIds = JSON.parse(savedBookmarks);
                 }
@@ -503,7 +774,7 @@
 
         function saveAlbumsToStorage() {
             try {
-                localStorage.setItem('sahan_tv_albums_v1', JSON.stringify(albumsData));
+                localStorage.setItem('sahan_tv_albums_v2', JSON.stringify(albumsData));
             } catch (err) {
                 console.error('Failed to save albums:', err);
             }
@@ -511,7 +782,7 @@
 
         function saveBookmarksToStorage() {
             try {
-                localStorage.setItem('sahan_tv_mylist_v1', JSON.stringify(myListIds));
+                localStorage.setItem('sahan_tv_mylist_v2', JSON.stringify(myListIds));
             } catch (err) {
                 console.error('Failed to save bookmarks:', err);
             }
@@ -540,10 +811,13 @@
 
             albumsData.forEach((album, idx) => {
                 const isActive = selectedAlbumFilter === album.id && !showOnlyMyList;
+                const isLiveAlbum = album.id === 'album-1';
                 html += `
                     <button onclick="filterByAlbum('${album.id}')" 
-                        class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${isActive ? 'bg-sky-500 text-slate-950 font-semibold shadow-md shadow-sky-500/25' : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
-                        <i class="fa-solid ${album.icon} mr-1.5 ${isActive ? 'text-slate-950' : 'text-sky-400'}"></i>${idx + 1}. ${album.title}
+                        class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${isActive 
+                            ? (isLiveAlbum ? 'bg-red-600 text-white font-bold shadow-md shadow-red-600/30' : 'bg-sky-500 text-slate-950 font-semibold shadow-md shadow-sky-500/25') 
+                            : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
+                        <i class="fa-solid ${album.icon} mr-1.5 ${isActive ? 'text-white' : (isLiveAlbum ? 'text-red-500' : 'text-sky-400')}"></i>${idx + 1}. ${album.title}
                     </button>
                 `;
             });
@@ -551,7 +825,7 @@
             nav.innerHTML = html;
         }
 
-        // Render 10 Channels Quick-Switcher Strip
+        // Render Quick-Switcher Strip for All Channels
         function renderChannelQuickBar() {
             const bar = document.getElementById('channelQuickBar');
             const allChannels = albumsData.flatMap(a => a.channels);
@@ -564,12 +838,17 @@
                         class="group flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left shrink-0 transition-all ${isActive 
                             ? 'bg-sky-500/15 border-sky-500 text-white shadow-md shadow-sky-500/10' 
                             : 'bg-slate-900/90 border-slate-800 text-slate-300 hover:bg-slate-800 hover:border-slate-700'}">
-                        <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isActive ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-sky-400 group-hover:bg-slate-700'}">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-bold shrink-0 ${isActive 
+                            ? 'bg-sky-500 text-slate-950' 
+                            : (ch.isLive ? 'bg-red-500/15 text-red-400 border border-red-500/30' : 'bg-slate-800 text-sky-400')}">
                             ${ch.initials}
                         </div>
                         <div class="pr-1">
-                            <p class="text-xs font-semibold leading-tight whitespace-nowrap">${ch.channelName}</p>
-                            <p class="text-[10px] ${isActive ? 'text-sky-400' : 'text-slate-500'}">
+                            <p class="text-xs font-semibold leading-tight whitespace-nowrap flex items-center gap-1.5">
+                                ${ch.channelName}
+                                ${ch.isLive ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>' : ''}
+                            </p>
+                            <p class="text-[10px] ${isActive ? 'text-sky-400 font-semibold' : (ch.isLive ? 'text-red-400' : 'text-slate-500')}">
                                 ${isActive ? '● Hadda Daawanaya' : ch.badge}
                             </p>
                         </div>
@@ -583,18 +862,18 @@
             const container = document.getElementById('albumsContainer');
             let html = '';
             let totalMatchedVideos = 0;
+            const currentSlot = getFormattedHourSlot();
 
             albumsData.forEach((album, index) => {
-                // Filter by selected album tab
                 if (selectedAlbumFilter !== 'all' && album.id !== selectedAlbumFilter) {
                     return;
                 }
 
-                // Filter channels inside album by search query & My List toggle
                 const filteredChannels = album.channels.filter(ch => {
+                    const prog = getResolvedProgram(ch);
                     const matchesSearch = !searchQuery || 
                         ch.channelName.toLowerCase().includes(searchQuery) ||
-                        ch.title.toLowerCase().includes(searchQuery) ||
+                        prog.title.toLowerCase().includes(searchQuery) ||
                         album.title.toLowerCase().includes(searchQuery);
                     const matchesMyList = !showOnlyMyList || myListIds.includes(ch.id);
                     return matchesSearch && matchesMyList;
@@ -604,6 +883,7 @@
                 totalMatchedVideos += filteredChannels.length;
 
                 const rowId = `scroll-row-${album.id}`;
+                const isLiveRow = album.id === 'album-1';
 
                 html += `
                     <div class="album-section space-y-4">
@@ -614,12 +894,16 @@
                                     <i class="fa-solid ${album.icon}"></i>
                                 </div>
                                 <div>
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Album ${index + 1}</span>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="text-xs font-bold uppercase tracking-wider ${isLiveRow ? 'text-red-400' : 'text-sky-400'}">Album ${index + 1}</span>
                                         <span class="text-slate-600">•</span>
                                         <span class="text-xs text-slate-400">${filteredChannels.length} Kanaal</span>
+                                        <span class="text-slate-600">•</span>
+                                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
+                                            <i class="fa-regular fa-clock mr-1"></i>${currentSlot}
+                                        </span>
                                     </div>
-                                    <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">
+                                    <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
                                         ${album.title}
                                     </h2>
                                 </div>
@@ -638,7 +922,7 @@
 
                         <!-- Horizontal Scrolling Row (16:9 Widescreen Video Cards) -->
                         <div id="${rowId}" class="flex items-stretch gap-5 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1">
-                            ${filteredChannels.map(ch => renderHorizontalVideoCard(ch, album.title)).join('')}
+                            ${filteredChannels.map(ch => renderHorizontalVideoCard(ch, currentSlot)).join('')}
                         </div>
                     </div>
                 `;
@@ -665,20 +949,21 @@
         }
 
         // Render Single Horizontal Widescreen Video Card
-        function renderHorizontalVideoCard(ch, albumTitle) {
+        function renderHorizontalVideoCard(ch, currentSlot) {
             const isPlaying = ch.id === activeChannelId;
             const isBookmarked = myListIds.includes(ch.id);
-            const thumbUrl = `https://img.youtube.com/vi/${ch.youtubeId}/hqdefault.jpg`;
+            const currentProg = getResolvedProgram(ch);
+            const thumbUrl = `https://img.youtube.com/vi/${currentProg.youtubeId}/hqdefault.jpg`;
 
             return `
                 <article onclick="selectChannel('${ch.id}', true, true)" 
-                    class="video-card-hover group relative flex-none w-[290px] sm:w-[340px] md:w-[370px] bg-slate-900/90 rounded-2xl overflow-hidden border ${isPlaying ? 'border-sky-500 ring-2 ring-sky-500/30' : 'border-slate-800/90 hover:border-slate-700'} cursor-pointer flex flex-col justify-between">
+                    class="video-card-hover group relative flex-none w-[295px] sm:w-[345px] md:w-[375px] bg-slate-900/90 rounded-2xl overflow-hidden border ${isPlaying ? 'border-sky-500 ring-2 ring-sky-500/30' : (ch.isLive ? 'border-red-500/30 hover:border-red-500/60' : 'border-slate-800/90 hover:border-slate-700')} cursor-pointer flex flex-col justify-between">
                     
                     <!-- 16:9 Widescreen Thumbnail -->
                     <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
                         <img 
                             src="${thumbUrl}" 
-                            alt="${ch.title}" 
+                            alt="${currentProg.title}" 
                             loading="lazy"
                             onerror="this.onerror=null; this.src='https://placehold.co/640x360/0f172a/38bdf8?text=${encodeURIComponent(ch.channelName)}';"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -688,7 +973,9 @@
 
                         <!-- Top Badges -->
                         <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase ${isPlaying ? 'bg-sky-500 text-slate-950' : 'bg-black/75 text-white backdrop-blur-md border border-white/10'}">
+                            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase ${isPlaying 
+                                ? 'bg-sky-500 text-slate-950' 
+                                : (ch.isLive ? 'bg-red-600 text-white shadow-md shadow-red-600/40' : 'bg-black/75 text-white backdrop-blur-md border border-white/10')}">
                                 ${isPlaying ? '● DAADAWASHADA' : ch.badge}
                             </span>
 
@@ -705,8 +992,11 @@
                             </div>
                         </div>
 
-                        <!-- Bottom Duration / HD Tag -->
-                        <div class="absolute bottom-2.5 right-3">
+                        <!-- Bottom Hour Slot & Duration Tag -->
+                        <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-amber-300 border border-white/10">
+                                ${ch.isLive ? 'LIVE 24/7' : currentSlot}
+                            </span>
                             <span class="px-2 py-0.5 rounded bg-black/80 text-[11px] font-semibold text-slate-200 border border-white/10">
                                 ${ch.duration}
                             </span>
@@ -717,7 +1007,7 @@
                     <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div>
                             <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-sky-400 transition-colors line-clamp-1">
-                                ${ch.title}
+                                ${currentProg.title}
                             </h3>
                             <p class="text-xs text-slate-400 line-clamp-2 mt-1 leading-relaxed">
                                 ${ch.summary}
@@ -726,7 +1016,7 @@
 
                         <div class="flex items-center justify-between pt-2.5 border-t border-slate-800/80">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0">
+                                <div class="w-7 h-7 rounded-full ${ch.isLive ? 'bg-red-500/20 border-red-500/40 text-red-400' : 'bg-slate-800 border-slate-700 text-sky-400'} border flex items-center justify-center text-[10px] font-bold shrink-0">
                                     ${ch.initials}
                                 </div>
                                 <span class="text-xs font-semibold text-slate-200 truncate">
@@ -748,15 +1038,31 @@
             if (!channel) return;
 
             activeChannelId = channel.id;
-
-            // Update YouTube Iframe src
-            const iframe = document.getElementById('mainYoutubePlayer');
+            const prog = getResolvedProgram(channel);
             const autoFlag = autoplay ? 1 : 0;
-            iframe.src = `https://www.youtube.com/embed/${channel.youtubeId}?autoplay=${autoFlag}&rel=0&modestbranding=1`;
+
+            // Use official YouTube live_stream channel embed when available (and not manually bumped to backup), else video ID
+            const iframe = document.getElementById('mainYoutubePlayer');
+            const liveChanId = prog.liveChannelId || channel.liveChannelId;
+            if (liveChanId && manualProgramBump % 2 === 0) {
+                iframe.src = `https://www.youtube.com/embed/live_stream?channel=${liveChanId}&autoplay=${autoFlag}&rel=0&modestbranding=1`;
+            } else {
+                iframe.src = `https://www.youtube.com/embed/${prog.youtubeId}?autoplay=${autoFlag}&rel=0&modestbranding=1`;
+            }
 
             // Update Hero Info Panel
+            const statusBadge = document.getElementById('heroStatusBadge');
+            if (channel.isLive) {
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-400 border border-red-500/40';
+                statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>● TOOS / LIVE 24/7`;
+            } else {
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span>BARNAAMIJ SAACADLE AH`;
+            }
+
+            document.getElementById('heroHourSlotBadge').textContent = getFormattedHourSlot();
             document.getElementById('heroAlbumBadge').textContent = channel.albumTitle;
-            document.getElementById('heroVideoTitle').textContent = channel.title;
+            document.getElementById('heroVideoTitle').textContent = prog.title;
             document.getElementById('heroChannelAvatar').textContent = channel.initials;
             document.getElementById('heroChannelName').innerHTML = `
                 ${channel.channelName}
@@ -776,6 +1082,28 @@
         function playCurrentHeroAutoplay() {
             selectChannel(activeChannelId, true, false);
             showToast('Muuqaalka waa la bilaabay...', 'info');
+        }
+
+        // Toggle Wide Cinema / Theater Mode
+        function toggleTheaterMode() {
+            isTheaterMode = !isTheaterMode;
+            const playerCol = document.getElementById('heroPlayerColumn');
+            const infoCol = document.getElementById('heroInfoColumn');
+            const btn = document.getElementById('theaterModeBtn');
+
+            if (isTheaterMode) {
+                playerCol.classList.remove('lg:col-span-8');
+                playerCol.classList.add('lg:col-span-12');
+                infoCol.classList.remove('lg:col-span-4');
+                infoCol.classList.add('lg:col-span-12');
+                btn.innerHTML = `<i class="fa-solid fa-compress"></i><span>Caadi</span>`;
+            } else {
+                playerCol.classList.remove('lg:col-span-12');
+                playerCol.classList.add('lg:col-span-8');
+                infoCol.classList.remove('lg:col-span-12');
+                infoCol.classList.add('lg:col-span-4');
+                btn.innerHTML = `<i class="fa-solid fa-expand"></i><span>Shaashad Weyn</span>`;
+            }
         }
 
         // Horizontal Row Smooth Scroll Handler
@@ -868,7 +1196,8 @@
         function shareCurrentChannel() {
             const ch = findChannelById(activeChannelId);
             if (!ch) return;
-            const shareText = `Daawo ${ch.channelName} - ${ch.title} barta Sahan TV: https://www.youtube.com/watch?v=${ch.youtubeId}`;
+            const prog = getResolvedProgram(ch);
+            const shareText = `Daawo ${ch.channelName} - ${prog.title} barta Sahan TV: https://www.youtube.com/watch?v=${prog.youtubeId}`;
             
             const tempInput = document.createElement('textarea');
             tempInput.value = shareText;
@@ -923,6 +1252,7 @@
             const targetAlbum = albumsData.find(a => a.id === albumId);
             if (!targetAlbum) return;
 
+            const isLiveAlbum = albumId === 'album-1';
             const initials = channelName
                 .split(' ')
                 .map(w => w[0])
@@ -934,14 +1264,16 @@
                 id: 'ch-custom-' + Date.now(),
                 channelName: channelName,
                 initials: initials,
-                title: videoTitle,
-                youtubeId: youtubeId,
-                duration: 'HD CUSUB',
-                badge: 'CUSUB',
-                summary: `Kanaalka ${channelName} oo si gaar ah loogu daray qaybta ${targetAlbum.title} ee Sahan TV.`
+                isLive: isLiveAlbum,
+                duration: isLiveAlbum ? 'TOOS / HD' : 'HD CUSUB',
+                badge: isLiveAlbum ? '● LIVE CUSUB' : 'CUSUB',
+                summary: `Kanaalka ${channelName} oo si gaar ah loogu daray qaybta ${targetAlbum.title} ee Sahan TV.`,
+                programs: [
+                    { title: videoTitle, youtubeId: youtubeId }
+                ]
             };
 
-            targetAlbum.channels.push(newChannel);
+            targetAlbum.channels.unshift(newChannel);
             saveAlbumsToStorage();
             closeAddModal();
             renderChannelQuickBar();
@@ -975,7 +1307,7 @@
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, 3500);
         }
     </script>
 </body>
