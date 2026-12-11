@@ -6599,7 +6599,26 @@ window.addEventListener("pageshow", function () {
     loading.classList.remove("show");
   }
 });
-<script>
+
+ /* Hide loading when returning to Haleel website */
+window.addEventListener("pageshow", function () {
+  const loading = document.getElementById("weatherLoading");
+
+  if (loading) {
+    loading.classList.remove("show");
+    loading.style.display = "none";
+  }
+});
+
+window.addEventListener("pagehide", function () {
+  const loading = document.getElementById("weatherLoading");
+
+  if (loading) {
+    loading.classList.remove("show");
+    loading.style.display = "none";
+  }
+});
+</script>
 
 </body>
 </html>
