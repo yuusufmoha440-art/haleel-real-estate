@@ -6589,6 +6589,15 @@ async function sendHaleelNotification() {
   to { transform: translateX(310%); }
 }
 </style>
+ <script>
+/* Hide loading when returning to Haleel website */
+window.addEventListener("pageshow", function () {
+  const loading = document.getElementById("weatherLoading");
+
+  if (loading) {
+    loading.classList.remove("show");
+  }
+});
 </script>
 
 </body>
