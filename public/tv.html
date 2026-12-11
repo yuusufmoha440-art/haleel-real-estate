@@ -485,53 +485,120 @@
             {
                 id: 'album-2',
                 title: 'Wararka & Barnaamijyada',
-                subtitle: 'Warar, Falanqayn & Barnaamijyo Saacadle ah',
+                subtitle: 'BBC News Somali, Somali Cable TV, Gaylan Media & SNTV News (3 Muuqaal Maalin Walba & Live)',
                 icon: 'fa-newspaper',
                 accent: 'from-sky-500 to-blue-600',
                 channels: [
                     {
-                        id: 'ch-news-1',
-                        channelName: 'BRIT Somali TV',
-                        initials: 'BS',
-                        isLive: false,
-                        badge: 'SAACADLE',
-                        duration: 'HD',
-                        summary: 'Wararka iyo barnaamijyada siyaasadda ee ku baxa afka Soomaaliga oo saacad walba is-beddelaya.',
+                        id: 'ch-news-bbc-somali',
+                        channelName: 'BBC News Somali',
+                        initials: 'BB',
+                        isLive: true,
+                        badge: '● WARARKA / LIVE',
+                        duration: '3 MAALINLE',
+                        channelHandle: '@bbcnewssomali',
+                        channelUrl: 'https://youtube.com/@bbcnewssomali?si=mgFFsmkV4VAhG51r',
+                        summary: 'Wararka caalamka iyo Soomaaliya ee BBC News Somali (@bbcnewssomali) — 3 muuqaal oo maalin walba is-beddelaya iyo baahinta tooska ah marka uu Live jiro.',
                         programs: [
-                            { title: 'Wararka Caalamka & Falanqaynta Siyaasadda', youtubeId: 'XnFOFXmlIos' },
-                            { title: 'Barnaamijka Gaarka ah ee Arrimaha Bulshada', youtubeId: '3lreHok1j3g' },
-                            { title: 'Xogta Dahsoon & Dhacdooyinka Todobaadka', youtubeId: 'oX7Vif_xL4A' },
-                            { title: 'Warbixinada Dhaqaalaha & Ganacsiga', youtubeId: '_jNllD4vLZI' }
+                            {
+                                title: 'BBC News Somali — Warka Caalamka & Falanqaynta Maanta',
+                                youtubeId: 'XnFOFXmlIos',
+                                channelUrl: 'https://youtube.com/@bbcnewssomali?si=mgFFsmkV4VAhG51r'
+                            },
+                            {
+                                title: 'BBC News Somali — Warbixinada Geeska Afrika & Siyaasadda',
+                                youtubeId: '3lreHok1j3g',
+                                channelUrl: 'https://youtube.com/@bbcnewssomali?si=mgFFsmkV4VAhG51r'
+                            },
+                            {
+                                title: 'BBC News Somali — Barnaamijka Gaarka ah & Xogta Maalinlaha',
+                                youtubeId: 'oX7Vif_xL4A',
+                                channelUrl: 'https://youtube.com/@bbcnewssomali?si=mgFFsmkV4VAhG51r'
+                            }
                         ]
                     },
                     {
-                        id: 'ch-news-2',
-                        channelName: 'HMC Somali TV',
-                        initials: 'HM',
-                        isLive: false,
-                        badge: 'SAACADLE',
-                        duration: 'HD',
-                        summary: 'Barnaamijyo wacyigelin ah, wareysiyo iyo warbixino xiiso leh oo saacad kasta cusub.',
+                        id: 'ch-news-somali-cable',
+                        channelName: 'Somali Cable TV',
+                        initials: 'SC',
+                        isLive: true,
+                        badge: '● WARARKA / LIVE',
+                        duration: '3 MAALINLE',
+                        channelHandle: '@somalicabletv',
+                        channelUrl: 'https://youtube.com/@somalicabletv?si=QLVmubFs42FR0yVq',
+                        summary: 'Kanaalka Somali Cable TV (@somalicabletv) — 3 muuqaal oo maalin walba cusub, warar toos ah, doodo iyo barnaamijyo bulsho.',
                         programs: [
-                            { title: 'Wareysiga Gaarka ah ee Todobaadka', youtubeId: 'b8Qm3U97RIo' },
-                            { title: 'Horumarka Dalka & Kaabayaasha Dhaqaalaha', youtubeId: 'Zd7AWoV8AdM' },
-                            { title: 'Falanqaynta Geeska Afrika', youtubeId: 'XnFOFXmlIos' },
-                            { title: 'Barnaamijka Dhalinyarada & Hal-abuurka', youtubeId: '3lreHok1j3g' }
+                            {
+                                title: 'Somali Cable TV — Warka Maanta & Dhacdooyinka Dalka',
+                                youtubeId: 'b8Qm3U97RIo',
+                                channelUrl: 'https://youtube.com/@somalicabletv?si=QLVmubFs42FR0yVq'
+                            },
+                            {
+                                title: 'Somali Cable TV — Falanqaynta Siyaasadda & Bulshada',
+                                youtubeId: '_jNllD4vLZI',
+                                channelUrl: 'https://youtube.com/@somalicabletv?si=QLVmubFs42FR0yVq'
+                            },
+                            {
+                                title: 'Somali Cable TV — Warbixinada Gobollada & Xogta Tooska ah',
+                                youtubeId: 'Zd7AWoV8AdM',
+                                channelUrl: 'https://youtube.com/@somalicabletv?si=QLVmubFs42FR0yVq'
+                            }
                         ]
                     },
                     {
-                        id: 'ch-news-3',
-                        channelName: 'Goobjoog & Dalmar News',
-                        initials: 'GD',
-                        isLive: false,
-                        badge: 'SAACADLE',
-                        duration: 'HD',
-                        summary: 'Warar sugan iyo barnaamijyo falanqayn ah oo si toos ah uga imaanaya gudaha dalka.',
+                        id: 'ch-news-gaylan-media',
+                        channelName: 'Gaylan Media',
+                        initials: 'GM',
+                        isLive: true,
+                        badge: '● WARARKA / LIVE',
+                        duration: '3 MAALINLE',
+                        channelHandle: '@gaylan-media',
+                        channelUrl: 'https://youtube.com/@gaylan-media?si=4a5PDpnZam_AFfdX',
+                        summary: 'Gaylan Media (@gaylan-media) — 3 muuqaal oo maalin walba is-beddelaya, warar sugan, wareysiyo iyo tebin toos ah marka uu Live socdo.',
                         programs: [
-                            { title: 'Warka Subaxnimo & Dhacdooyinka Dalka', youtubeId: 'oX7Vif_xL4A' },
-                            { title: 'Doodda Furan ee Siyaasadda', youtubeId: 'XnFOFXmlIos' },
-                            { title: 'Warbixinada Gobollada Soomaaliya', youtubeId: 'Zd7AWoV8AdM' },
-                            { title: 'Xogta & Aragtida Dadweynaha', youtubeId: '_jNllD4vLZI' }
+                            {
+                                title: 'Gaylan Media — Warka Suge & Falanqaynta Maalinlaha',
+                                youtubeId: '3lreHok1j3g',
+                                channelUrl: 'https://youtube.com/@gaylan-media?si=4a5PDpnZam_AFfdX'
+                            },
+                            {
+                                title: 'Gaylan Media — Wareysiyo & Xogta Dahsoon',
+                                youtubeId: 'XnFOFXmlIos',
+                                channelUrl: 'https://youtube.com/@gaylan-media?si=4a5PDpnZam_AFfdX'
+                            },
+                            {
+                                title: 'Gaylan Media — Barnaamijka Xog-warran & Arrimaha Hortaagan',
+                                youtubeId: 'oX7Vif_xL4A',
+                                channelUrl: 'https://youtube.com/@gaylan-media?si=4a5PDpnZam_AFfdX'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'ch-news-sntv-news',
+                        channelName: 'SNTV News',
+                        initials: 'SN',
+                        isLive: true,
+                        badge: '● WARARKA / LIVE',
+                        duration: '3 MAALINLE',
+                        channelHandle: '@sntvnews',
+                        channelUrl: 'https://youtube.com/@sntvnews?si=Ayisb3oA-A0_UDtX',
+                        summary: 'SNTV News (@sntvnews) — 3 muuqaal oo maalin walba cusub oo ka socda Telefishinka Qaranka iyo baahinta tooska ah marka uu Live jiro.',
+                        programs: [
+                            {
+                                title: 'SNTV News — Warka Qaranka & Dhacdooyinka Maanta',
+                                youtubeId: 'oX7Vif_xL4A',
+                                channelUrl: 'https://youtube.com/@sntvnews?si=Ayisb3oA-A0_UDtX'
+                            },
+                            {
+                                title: 'SNTV News — Warbixinada Dowladda & Horumarka',
+                                youtubeId: 'Zd7AWoV8AdM',
+                                channelUrl: 'https://youtube.com/@sntvnews?si=Ayisb3oA-A0_UDtX'
+                            },
+                            {
+                                title: 'SNTV News — Warka Habeenimo & Falanqayn',
+                                youtubeId: 'b8Qm3U97RIo',
+                                channelUrl: 'https://youtube.com/@sntvnews?si=Ayisb3oA-A0_UDtX'
+                            }
                         ]
                     }
                 ]
@@ -1108,9 +1175,10 @@
                 ? channel.programs
                 : [{ title: channel.title || channel.channelName, youtubeId: channel.youtubeId }];
 
+            const dayIndex = Math.floor(Date.now() / 86400000);
             const effectiveHour = getEffectiveHour();
             const extraOffset = (channel.id === activeChannelId) ? manualProgramBump : 0;
-            const index = (effectiveHour + extraOffset) % programs.length;
+            const index = (effectiveHour + dayIndex + extraOffset) % programs.length;
             return programs[index];
         }
 
@@ -1139,17 +1207,17 @@
             showToast('Waxaa loo wareegay muuqaalka xiga ee kanaalkan!', 'info');
         }
 
-        // Load saved custom channels & bookmarks from localStorage (v5 keys to load the 20 Kids video programs immediately)
+        // Load saved custom channels & bookmarks from localStorage (v7 keys)
         function loadStateFromStorage() {
             try {
-                const savedAlbums = localStorage.getItem('sahan_tv_albums_v5');
+                const savedAlbums = localStorage.getItem('sahan_tv_albums_v7');
                 if (savedAlbums) {
                     albumsData = JSON.parse(savedAlbums);
                 } else {
                     albumsData = JSON.parse(JSON.stringify(DEFAULT_ALBUMS));
                 }
 
-                const savedBookmarks = localStorage.getItem('sahan_tv_mylist_v5');
+                const savedBookmarks = localStorage.getItem('sahan_tv_mylist_v7');
                 if (savedBookmarks) {
                     myListIds = JSON.parse(savedBookmarks);
                 }
@@ -1162,7 +1230,7 @@
 
         function saveAlbumsToStorage() {
             try {
-                localStorage.setItem('sahan_tv_albums_v5', JSON.stringify(albumsData));
+                localStorage.setItem('sahan_tv_albums_v7', JSON.stringify(albumsData));
             } catch (err) {
                 console.error('Failed to save albums:', err);
             }
@@ -1170,7 +1238,7 @@
 
         function saveBookmarksToStorage() {
             try {
-                localStorage.setItem('sahan_tv_mylist_v5', JSON.stringify(myListIds));
+                localStorage.setItem('sahan_tv_mylist_v7', JSON.stringify(myListIds));
             } catch (err) {
                 console.error('Failed to save bookmarks:', err);
             }
@@ -1560,7 +1628,7 @@
             const handleLabel = extractYouTubeHandle(prog.channelUrl || channel.channelUrl) || channel.channelHandle;
             if (channel.isLive) {
                 statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-400 border border-red-500/40';
-                statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>● TOOS / LIVE 24/7`;
+                statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>${handleLabel ? `LIVE / WARARKA • ${handleLabel}` : '● TOOS / LIVE 24/7'}`;
             } else {
                 statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
                 statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span>${handleLabel ? `KIDS • ${handleLabel}` : 'BARNAAMIJ SAACADLE AH'}`;
