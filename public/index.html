@@ -6411,161 +6411,92 @@ async function sendHaleelNotification() {
 
 }
 </script>
-<!-- ============================= -->
-<!-- HALEEL WEATHER LOADING -->
-<!-- ============================= -->
+<!--=============================-->
+<!--HALEEL WEATHER LOADING-->
+<!--=============================-->
 
 <div id="weatherLoading" class="weather-loading">
-
-  <div class="weather-loading-content">
-
-    <div class="weather-loader"></div>
-
-    <h2>Haleel Weather</h2>
-
-    <p>Diyaarinaya xogta cimilada...</p>
-
-  </div>
-
+<div class="weather-loading-content">
+<div class="weather-loader"></div>
+<h2>Haleel Weather</h2>
+<p>Diyaarinaya xogta cimilada...</p>
+</div>
 </div>
 
 <style>
-
-/* ===========================
-   HALEEL WEATHER LOADING
-=========================== */
-
 .weather-loading{
-    position:fixed;
-    inset:0;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:999999;
-    transition:.35s ease;
-    animation:fadeIn .25s ease;
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999999;
+transition:.35s ease;
+animation:fadeIn .25s ease;
+background:#f7f9fc;
 }
 
-/* Show */
 .weather-loading.show{
-    display:flex;
-}
-
-/* -----------------------------
-   LIGHT MODE
-------------------------------*/
-
-.weather-loading{
-    background:#f7f9fc;
+display:flex;
 }
 
 .weather-loading-content{
-
-    text-align:center;
-
+text-align:center;
 }
 
 .weather-loader{
-
-    width:58px;
-    height:58px;
-
-    border-radius:50%;
-
-    border:4px solid rgba(0,108,194,.15);
-    border-top:4px solid #006CC2;
-
-    animation:spin .75s linear infinite;
-
-    margin:auto;
-
+width:58px;
+height:58px;
+border-radius:50%;
+border:4px solid rgba(0,108,194,.15);
+border-top:4px solid #006CC2;
+animation:spin .75s linear infinite;
+margin:auto;
 }
 
 .weather-loading h2{
-
-    margin-top:28px;
-    margin-bottom:8px;
-
-    font-size:24px;
-    font-weight:700;
-
-    color:#173B5E;
-
+margin:28px 0 8px;
+font-size:24px;
+font-weight:700;
+color:#173B5E;
 }
 
 .weather-loading p{
-
-    margin:0;
-
-    font-size:15px;
-
-    color:#6C7A89;
-
+margin:0;
+font-size:15px;
+color:#6C7A89;
 }
 
-/* -----------------------------
-   DARK MODE
-------------------------------*/
-
-@media (prefers-color-scheme:dark){
-
+@media(prefers-color-scheme:dark){
 .weather-loading{
-
-    background:#081828;
-
+background:#081828;
 }
-
 .weather-loader{
-
-    border:4px solid rgba(255,255,255,.12);
-    border-top:4px solid #4DA3FF;
-
+border:4px solid rgba(255,255,255,.12);
+border-top:4px solid #4DA3FF;
 }
-
 .weather-loading h2{
-
-    color:#FFFFFF;
-
+color:#FFF;
 }
-
 .weather-loading p{
-
-    color:#C7D6E6;
-
+color:#C7D6E6;
 }
-
 }
-
-/* -----------------------------
-   Animations
-------------------------------*/
 
 @keyframes spin{
-
-    to{
-
-        transform:rotate(360deg);
-
-    }
-
+to{
+transform:rotate(360deg);
+}
 }
 
 @keyframes fadeIn{
-
-    from{
-
-        opacity:0;
-
-    }
-
-    to{
-
-        opacity:1;
-
-    }
-
+from{
+opacity:0;
 }
-
+to{
+opacity:1;
+}
+}
 </style>
 
 <script>
