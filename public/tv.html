@@ -1,681 +1,550 @@
 <!DOCTYPE html>
-<html lang="so" class="dark">
+<html lang="so">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sahan TV - Daawashada Tooska ah & Muuqaallada</title>
-    <!-- Soo dejinta Tailwind CSS -->
+    <title>Caawiye AI - Kaaliyahaaga Caqliga</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Soo dejinta Font-ka Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Soo dejinta FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        sahan: {
-                            dark: '#090d16',
-                            card: '#111827',
-                            surface: '#1f2937',
-                            gold: '#f59e0b',
-                            goldHover: '#d97706',
-                            blue: '#0284c7'
-                        }
-                    }
-                }
-            }
+    <style>
+        /* Dejinta Guud & Midabada Gaarka ah */
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent-emerald: #10b981;
+            --accent-teal: #14b8a6;
         }
-    </script>
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Naqshadaynta Scrollbar-ka */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Saamaynta Glassmorphism & Kaararka */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .album-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .album-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .album-card.active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(20, 184, 166, 0.08));
+            border-color: #10b981;
+            box-shadow: 0 8px 25px -5px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Animation-ka dhibcaha qoraalka AI */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
-<body class="bg-sahan-dark text-slate-100 font-sans antialiased selection:bg-sahan-gold selection:text-slate-950 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
 
-    <!-- Qaybta Sare (Header / Navigation) -->
-    <header class="sticky top-0 z-50 bg-sahan-dark/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between py-4 gap-4">
-                
-                <!-- Astaanta (Logo) Sahan TV -->
-                <div class="flex items-center justify-between w-full md:w-auto">
-                    <a href="#" onclick="resetFilter()" class="flex items-center gap-3 group">
-                        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-600 via-sahan-gold to-yellow-300 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
-                            <i class="fa-solid fa-satellite-dish text-slate-950 text-xl"></i>
-                        </div>
-                        <div>
-                            <h1 class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-1">
-                                SAHAN <span class="text-sahan-gold">TV</span>
-                            </h1>
-                            <p class="text-[11px] text-slate-400 tracking-wider uppercase font-medium">Isha Wararka & Madadaalada</p>
-                        </div>
-                    </a>
-
-                    <!-- Calaamad Live ah (Mobile) -->
-                    <span class="md:hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">
-                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> TOOS AH
-                    </span>
+    <!-- QAYBTA SARE (HEADER) -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80 px-4 sm:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Summadda (Logo & Brand) -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white text-xl">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
-
-                <!-- Sanduuqa Raadinta (Search Bar) -->
-                <div class="relative w-full md:w-96">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm"></i>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Caawiye <span class="text-emerald-400">AI</span></h1>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Pro</span>
                     </div>
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        onkeyup="handleSearch()"
-                        placeholder="Raadi kanaal, warar, ama barnaamij..." 
-                        class="w-full bg-sahan-card border border-slate-700/80 text-slate-100 text-sm rounded-xl pl-10 pr-10 py-2.5 focus:outline-none focus:border-sahan-gold focus:ring-1 focus:ring-sahan-gold transition-all placeholder-slate-500"
-                    >
-                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                    <p class="text-xs sm:text-sm text-slate-400">Kaaliyahaaga Caqliga Artificial-ka ah</p>
                 </div>
+            </div>
 
-                <!-- Badhamada Dheeraadka ah (Desktop) -->
-                <div class="hidden md:flex items-center gap-3">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">
-                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-                        <span>BAAHIN TOOS AH</span>
-                    </span>
-                    <button onclick="scrollToAlbums()" class="bg-sahan-gold hover:bg-sahan-goldHover text-slate-950 font-semibold text-sm px-4 py-2 rounded-xl transition-colors shadow-md shadow-amber-500/10">
-                        <i class="fa-solid fa-layer-group mr-1.5"></i> 5-ta Album
-                    </button>
-                </div>
-
+            <!-- Badhamada Dhanka Midig -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="clearChat()" title="Nadiifi Wadahadalka" class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition flex items-center gap-2 border border-slate-700/70">
+                    <i class="fa-solid fa-rotate-right text-emerald-400"></i>
+                    <span class="hidden sm:inline">Wadahadal Cusub</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Qaybta Dhexe (Main Content) -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
-
-        <!-- Shaashadda Weyn ee Muuqaalka (Main YouTube Theater Player) -->
-        <section id="theaterSection" class="bg-sahan-card rounded-2xl border border-slate-800/90 overflow-hidden shadow-2xl">
-            <div class="grid grid-cols-1 lg:grid-cols-3">
-                
-                <!-- Muuqaalka YouTube (2/3 ballaca shaashadda) -->
-                <div class="lg:col-span-2 bg-black relative aspect-video w-full">
-                    <iframe 
-                        id="youtubePlayer"
-                        class="w-full h-full absolute inset-0"
-                        src="" 
-                        title="Sahan TV Player" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-
-                <!-- Faahfaahinta Kanaalka Hadda Daaran (1/3 ballaca shaashadda) -->
-                <div class="p-6 flex flex-col justify-between bg-gradient-to-b from-sahan-card to-slate-900/90 border-t lg:border-t-0 lg:border-l border-slate-800">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="playerAlbumBadge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-sahan-gold border border-amber-500/30">
-                                Wararka
-                            </span>
-                            <span class="text-xs text-slate-400 flex items-center gap-1.5">
-                                <i class="fa-brands fa-youtube text-red-500 text-base"></i> YouTube Stream
-                            </span>
-                        </div>
-
-                        <h2 id="playerTitle" class="text-xl sm:text-2xl font-bold text-white leading-snug">
-                            Dooro Kanaal si aad u daawato
-                        </h2>
-
-                        <div class="flex items-center gap-3 pt-1">
-                            <div id="playerChannelAvatar" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-sahan-gold font-bold">
-                                STV
-                            </div>
-                            <div>
-                                <p id="playerChannelName" class="text-sm font-semibold text-slate-200">Sahan TV</p>
-                                <p class="text-xs text-slate-400">Tayada Sare (HD 1080p)</p>
-                            </div>
-                        </div>
-
-                        <p id="playerDescription" class="text-sm text-slate-400 leading-relaxed pt-2 border-t border-slate-800/80">
-                            Ku soo dhawaada madasha Sahan TV. Halkan waxaad ka daawan kartaa kanaallada ugu caansan ee ku baxaya afka Soomaaliga oo u habaysan 5 Album.
-                        </p>
-                    </div>
-
-                    <!-- Badhamada Xakamaynta Hoose -->
-                    <div class="pt-6 mt-6 border-t border-slate-800 flex items-center justify-between gap-3">
-                        <button onclick="playNextChannel()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 border border-slate-700">
-                            <i class="fa-solid fa-forward-step text-sahan-gold"></i> Kanaalka Xiga
-                        </button>
-                        <button onclick="copyShareLink()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-2.5 rounded-xl transition-colors border border-slate-700" title="La wadaag asxaabta">
-                            <i class="fa-solid fa-share-nodes"></i>
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Farriinta Ogeysiiska (Toast Notification) -->
-        <div id="toastMessage" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-sahan-gold text-slate-950 font-semibold px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5">
-            <i class="fa-solid fa-circle-check"></i>
-            <span id="toastText">Waa la koobiyeeyay!</span>
-        </div>
-
-        <!-- Qaybta 5-ta Album (Album Filter Tabs) -->
-        <section id="albumsSection" class="space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-folder-open text-sahan-gold"></i>
-                        <span>Albums-ka Sahan TV (5 Qaybood)</span>
-                    </h3>
-                    <p class="text-sm text-slate-400 mt-0.5">Dooro mid ka mid ah 5-ta Album si aad u aragto kanaallada ku jira</p>
-                </div>
-                <div id="channelCountBadge" class="text-xs font-medium text-slate-300 bg-sahan-card px-3.5 py-2 rounded-xl border border-slate-800 self-start sm:self-auto">
-                    Wadarta: 15 Kanaal
-                </div>
+    <!-- QAYBTA DHEXE (MAIN CONTENT) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- QAYBTA BIDIX: ALBUMS WAYDIIMO AH (CATEGORY ALBUMS) -->
+        <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-4">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-emerald-400"></i>
+                    Albums Waydiimo Ah
+                </h2>
+                <span class="text-xs text-slate-500">8 Qaybood</span>
             </div>
 
-            <!-- Badhamada 5-ta Album -->
-            <div id="albumTabsContainer" class="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
-                <!-- JavaScript ayaa halkan ku buuxin doona badhamada 5-ta Album -->
+            <!-- Liiska Kaararka Albums-ka -->
+            <div id="albumsGrid" class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+                <!-- Kaararka waxaa si toos ah u soo saaraya JavaScript -->
             </div>
+        </aside>
 
-            <!-- Meesha ay ka soo muuqanayaan Kanaallada (Channels Grid) -->
-            <div id="channelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <!-- JavaScript ayaa halkan ku soo bandhigaya kaararka kanaallada -->
-            </div>
-
-            <!-- Haddii wax la waayo marka wax la raadiyo -->
-            <div id="emptyState" class="hidden bg-sahan-card/50 border border-slate-800 rounded-2xl p-12 text-center space-y-3">
-                <div class="w-14 h-14 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto text-2xl">
-                    <i class="fa-solid fa-tv"></i>
-                </div>
-                <h4 class="text-lg font-semibold text-white">Kanaal lama helin</h4>
-                <p class="text-sm text-slate-400 max-w-md mx-auto">Waan ka xunnahay, ma jiro kanaal u dhigma erayga aad raadiseen. Fadlan isku day eray kale ama dib u eeg dhammaan Albums-ka.</p>
-                <button onclick="clearSearch()" class="mt-2 bg-sahan-gold text-slate-950 font-semibold text-sm px-5 py-2 rounded-xl hover:bg-sahan-goldHover transition-colors">
-                    Muuji Dhammaan Kanaallada
-                </button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Qaybta Hoose (Footer) -->
-    <footer class="bg-sahan-card border-t border-slate-800/80 mt-12 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-sahan-gold flex items-center justify-center text-slate-950 font-bold">
-                    <i class="fa-solid fa-satellite-dish text-sm"></i>
-                </div>
-                <span class="font-bold text-white tracking-wide">SAHAN <span class="text-sahan-gold">TV</span></span>
-            </div>
-            <p class="text-xs text-slate-400 text-center">
-                &copy; 2026 Sahan TV. Dhammaan xuquuqdu way dhowran tahay. Muuqaallada waxaa laga soo xigtay YouTube.
-            </p>
-            <div class="flex items-center gap-4 text-slate-400">
-                <a href="#theaterSection" class="hover:text-sahan-gold transition-colors text-xs font-medium">Kor u noqo <i class="fa-solid fa-arrow-up ml-1"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Xogta iyo Barnaamijka JavaScript -->
-    <script>
-        /**
-         * Xogta 5-ta Album iyo Kanaallada ku jira mid walba.
-         * Kanaal kasta wuxuu leeyahay YouTube Video ID sax ah si uu toos ugu shaqeeyo.
-         */
-        const sahanData = [
-            {
-                id: "wararka",
-                name: "1. Wararka & Siyaasadda",
-                icon: "fa-newspaper",
-                channels: [
-                    {
-                        id: "ch-1",
-                        title: "Wararka Caalamka iyo Soomaaliya - BBC News Somali",
-                        channelName: "BBC News Somali",
-                        youtubeId: "jNQXAC9IVRw", // Tusaale YouTube Embed ID oo shaqeynaya (waad beddeli kartaa ID-ga YouTube-kaaga)
-                        duration: "TOOS / LIVE",
-                        description: "Kala soco wararkii ugu dambeeyay ee Soomaaliya, Geeska Afrika iyo caalamka oo dhan oo ay kuu soo gudbinayaan weriyeyaasha BBC Somali."
-                    },
-                    {
-                        id: "ch-2",
-                        title: "Falanqaynta Siyaasadda & Xaaladda Dalka - VOA Somali",
-                        channelName: "VOA Somali TV",
-                        youtubeId: "aqz-KE-bpKQ",
-                        duration: "45:20",
-                        description: "Barnaamijyo gaar ah, waraysiyo qoto dheer iyo wararka maalinlaha ah ee VOA laanteeda afka Soomaaliga."
-                    },
-                    {
-                        id: "ch-3",
-                        title: "Warka Fiidnimo - Universal Somali TV",
-                        channelName: "Universal TV",
-                        youtubeId: "LXb3EKWsInQ",
-                        duration: "32:15",
-                        description: "Wararka gudaha iyo dibadda oo toos looga soo tebinayo xarumaha wararka ee Universal TV."
-                    }
-                ]
-            },
-            {
-                id: "madadaalo",
-                name: "2. Madadaalo & Riwaayado",
-                icon: "fa-masks-theater",
-                channels: [
-                    {
-                        id: "ch-4",
-                        title: "Riwaayad Qosol Badan & Maaweelo - Astaan TV",
-                        channelName: "Astaan Drama",
-                        youtubeId: "ysz5S6PUM-U",
-                        duration: "54:10",
-                        description: "Riwaayado cusub, musalsallo af-Soomaali ah iyo barnaamijyo qoyska oo dhan u bogi doonaan."
-                    },
-                    {
-                        id: "ch-5",
-                        title: "Heeso Xul ah & Fanka Cusub - Horn Cable TV",
-                        channelName: "HCTV Entertainment",
-                        youtubeId: "M7lc1UVf-VE",
-                        duration: "28:40",
-                        description: "Bandhig faneedkii ugu dambeeyay, heesaha hidaha iyo fanka casriga ah ee Soomaaliyeed."
-                    },
-                    {
-                        id: "ch-6",
-                        title: "Barnaamijka Tartanka & Maaweelada - Sahan Show",
-                        channelName: "Sahan Studio",
-                        youtubeId: "ScMzIvxBSi4",
-                        duration: "41:05",
-                        description: "Barnaamij xiiso badan oo su'aalo, abaalmarino iyo kaftan hufan isugu jira."
-                    }
-                ]
-            },
-            {
-                id: "dhaqanka",
-                name: "3. Dhaqanka & Suugaanta",
-                icon: "fa-feather-pointed",
-                channels: [
-                    {
-                        id: "ch-7",
-                        title: "Taariikhda Suugaanta & Gabayada Soomaaliyeed",
-                        channelName: "Dhaqan & Hidde TV",
-                        youtubeId: "eRsGyueVLvQ",
-                        duration: "38:50",
-                        description: "Ururinta gabayadii hore, geeraarrada iyo sheekooyinka dhaxal-galka ah ee suugaanta Soomaalida."
-                    },
-                    {
-                        id: "ch-8",
-                        title: "Dalxiiska & Quruxda Dhulka Soomaaliya (4K)",
-                        channelName: "Sahan Dalxiis",
-                        youtubeId: "LXb3EKWsInQ",
-                        duration: "19:22",
-                        description: "Muuqaallo tayo sare leh oo soo bandhigaya xeebaha, buuraha iyo deegaannada quruxda badan ee dalkeena."
-                    },
-                    {
-                        id: "ch-9",
-                        title: "Ciyaaraha Hidaha iyo Dhaqanka - Dhaanto & Wilisqo",
-                        channelName: "Hidde Raac",
-                        youtubeId: "aqz-KE-bpKQ",
-                        duration: "24:15",
-                        description: "Damaashaadka dhaqanka, ciyaaraha gobollada iyo dhiirrigelinta hiddaha Soomaaliyeed."
-                    }
-                ]
-            },
-            {
-                id: "ciyaaraha",
-                name: "4. Ciyaaraha",
-                icon: "fa-futbol",
-                channels: [
-                    {
-                        id: "ch-10",
-                        title: "Falanqaynta Kubadda Cagta & Horyaallada Yurub",
-                        channelName: "Sahan Sports",
-                        youtubeId: "ysz5S6PUM-U",
-                        duration: "50:00",
-                        description: "Warbixinada suuqa kala iibsiga ciyaartoyda, natiijooyinka kulamada iyo falanqaynta khubarada ciyaaraha."
-                    },
-                    {
-                        id: "ch-11",
-                        title: "Tartanka Kubadda Cagta Gobollada Soomaaliya",
-                        channelName: "Ciyaaraha Gudaha",
-                        youtubeId: "jNQXAC9IVRw",
-                        duration: "1:15:30",
-                        description: "Kulamada xamaasadda leh ee horyaalka gudaha iyo tartamada dhalinyarada Soomaaliyeed."
-                    },
-                    {
-                        id: "ch-12",
-                        title: "Goolashii Ugu Quruxda Badnaa Toddobaadka",
-                        channelName: "Goal Hub Somali",
-                        youtubeId: "ScMzIvxBSi4",
-                        duration: "14:45",
-                        description: "Soo koobidda goolasha iyo dhacdooyinkii ugu xiisaha badnaa garoomada caalamka."
-                    }
-                ]
-            },
-            {
-                id: "diiniga",
-                name: "5. Barnaamijyada Diiniga",
-                icon: "fa-mosque",
-                channels: [
-                    {
-                        id: "ch-13",
-                        title: "Tafsiirka Qur'aanka Kariimka ah - Culimada Soomaaliyeed",
-                        channelName: "Al-Hudaa TV",
-                        youtubeId: "M7lc1UVf-VE",
-                        duration: "58:10",
-                        description: "Casharro taxane ah oo ku saabsan tafsiirka Qur'aanka Kariimka iyo fahamka diinta Islaamka."
-                    },
-                    {
-                        id: "ch-14",
-                        title: "Muxaadarooyin & Wacdi Diini ah",
-                        channelName: "Nuurul Islaam",
-                        youtubeId: "eRsGyueVLvQ",
-                        duration: "42:30",
-                        description: "Wacdi ku saabsan akhlaaqda wanaagsan, tarbiyada ubadka iyo nolol maalmeedka qofka Muslimka ah."
-                    },
-                    {
-                        id: "ch-15",
-                        title: "Su'aalo iyo Jawaabo Diini ah (Fatwooyin)",
-                        channelName: "Sahan Diini",
-                        youtubeId: "LXb3EKWsInQ",
-                        duration: "36:00",
-                        description: "Culimada oo ka jawaabaya su'aalaha diiniga ah ee ay soo weydiiyaan daawadayaasha."
-                    }
-                ]
-            }
-        ];
-
-        // Xaaladda hadda jirta (State)
-        let activeAlbumId = "all"; // 'all' ama mid ka mid ah 5-ta album
-        let currentChannel = sahanData[0].channels[0];
-        let searchQuery = "";
-
-        /**
-         * Marka boggu furmo shaqooyinka la qabanayo
-         */
-        document.addEventListener("DOMContentLoaded", () => {
-            renderAlbumTabs();
-            playChannel(currentChannel, sahanData[0].name, false);
-            renderChannels();
-        });
-
-        /**
-         * Soo saarista badhamada 5-ta Album
-         */
-        function renderAlbumTabs() {
-            const container = document.getElementById("albumTabsContainer");
-            let html = `
-                <button onclick="selectAlbum('all')" 
-                    class="flex-shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 border ${
-                        activeAlbumId === 'all' 
-                        ? 'bg-sahan-gold text-slate-950 border-sahan-gold shadow-lg shadow-amber-500/20' 
-                        : 'bg-sahan-card text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white'
-                    }">
-                    <i class="fa-solid fa-border-all"></i>
-                    <span>Dhammaan (5 Albums)</span>
-                </button>
-            `;
-
-            sahanData.forEach(album => {
-                const isActive = activeAlbumId === album.id;
-                html += `
-                    <button onclick="selectAlbum('${album.id}')" 
-                        class="flex-shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 border ${
-                            isActive 
-                            ? 'bg-sahan-gold text-slate-950 border-sahan-gold shadow-lg shadow-amber-500/20' 
-                            : 'bg-sahan-card text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white'
-                        }">
-                        <i class="fa-solid ${album.icon}"></i>
-                        <span>${album.name}</span>
-                    </button>
-                `;
-            });
-
-            container.innerHTML = html;
-        }
-
-        /**
-         * Doorashada Album gaar ah
-         */
-        function selectAlbum(albumId) {
-            activeAlbumId = albumId;
-            renderAlbumTabs();
-            renderChannels();
-        }
-
-        /**
-         * Soo saarista Kanaallada iyadoo la eegayo Album-ka iyo Raadinta
-         */
-        function renderChannels() {
-            const grid = document.getElementById("channelsGrid");
-            const emptyState = document.getElementById("emptyState");
-            const countBadge = document.getElementById("channelCountBadge");
+        <!-- QAYBTA MIDIG: GOOBTA WADAHADALKA & SU'AALAHA (CHAT & PROMPT WORKSPACE) -->
+        <section class="lg:col-span-7 xl:col-span-8 flex flex-col glass-panel rounded-3xl overflow-hidden border border-slate-800 shadow-2xl min-h-[580px] max-h-[82vh]">
             
-            let filteredChannels = [];
+            <!-- Madaxa Qaybta la doortay (Active Album Banner) -->
+            <div id="activeCategoryHeader" class="px-5 py-4 bg-slate-900/60 border-b border-slate-800/90 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <div id="activeIconBox" class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg border border-emerald-500/25">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <div>
+                        <h3 id="activeTitle" class="font-bold text-base sm:text-lg text-white">Islaamic</h3>
+                        <p id="activeDesc" class="text-xs text-slate-400">Diinta Islaamka, Tafsiirka, Xadiiska & Su'aalaha Sharciyada</p>
+                    </div>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Diyaar u ah jawaabta
+                </span>
+            </div>
 
-            // Soo ururi kanaallada ku habboon
-            sahanData.forEach(album => {
-                if (activeAlbumId === "all" || activeAlbumId === album.id) {
-                    album.channels.forEach(ch => {
-                        const matchesSearch = 
-                            ch.title.toLowerCase().includes(searchQuery) ||
-                            ch.channelName.toLowerCase().includes(searchQuery) ||
-                            album.name.toLowerCase().includes(searchQuery);
-                        
-                        if (matchesSearch) {
-                            filteredChannels.push({ ...ch, albumName: album.name, albumId: album.id });
-                        }
-                    });
-                }
-            });
-
-            // Cusboonaysii tirada kanaallada
-            countBadge.textContent = `Waxaa muuqda: ${filteredChannels.length} Kanaal`;
-
-            // Haddii wax la waayo
-            if (filteredChannels.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            } else {
-                emptyState.classList.add("hidden");
-            }
-
-            // Dhis kaararka kanaal kasta
-            grid.innerHTML = filteredChannels.map(ch => {
-                const isPlaying = currentChannel && currentChannel.id === ch.id;
-                // Sawirka YouTube Thumbnail ee tooska ah
-                const thumbUrl = `https://img.youtube.com/vi/${ch.youtubeId}/hqdefault.jpg`;
-
-                return `
-                    <div onclick="handleChannelClick('${ch.id}')" 
-                        class="group cursor-pointer bg-sahan-card rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between ${
-                            isPlaying 
-                            ? 'border-sahan-gold ring-2 ring-sahan-gold/30 shadow-xl shadow-amber-500/10' 
-                            : 'border-slate-800/90 hover:border-slate-600 hover:-translate-y-1 hover:shadow-xl'
-                        }">
-                        <div>
-                            <!-- Sawirka Muuqaalka (Thumbnail) -->
-                            <div class="relative aspect-video bg-slate-900 overflow-hidden">
-                                <img 
-                                    src="${thumbUrl}" 
-                                    alt="${ch.title}" 
-                                    onerror="this.src='https://placehold.co/640x360/111827/f59e0b?text=Sahan+TV'"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                >
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
-                                
-                                <!-- Calaamad Play ah -->
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                                        isPlaying 
-                                        ? 'bg-sahan-gold text-slate-950 scale-110' 
-                                        : 'bg-slate-950/80 text-white group-hover:bg-sahan-gold group-hover:text-slate-950 group-hover:scale-110'
-                                    } shadow-lg">
-                                        <i class="fa-solid ${isPlaying ? 'fa-volume-high animate-pulse' : 'fa-play ml-0.5'}"></i>
-                                    </div>
-                                </div>
-
-                                <!-- Wakhtiga ama Live -->
-                                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                                    ch.duration.includes('LIVE') 
-                                    ? 'bg-red-600 text-white' 
-                                    : 'bg-slate-950/85 text-slate-200'
-                                }">
-                                    ${ch.duration}
-                                </span>
-
-                                <!-- Magaca Album-ka -->
-                                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-950/80 text-sahan-gold backdrop-blur-sm border border-slate-700/60">
-                                    ${ch.albumName.split('. ')[1] || ch.albumName}
-                                </span>
+            <!-- Aagga Farriimaha (Chat Messages Area) -->
+            <div id="chatContainer" class="flex-1 overflow-y-auto p-5 space-y-5">
+                <!-- Farriinta Soo Dhawaynta & Tusaalooyinka Su'aalaha -->
+                <div id="welcomeSection" class="space-y-5 fade-in">
+                    <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-5">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shrink-0 mt-0.5">
+                                <i class="fa-solid fa-robot text-sm"></i>
                             </div>
-
-                            <!-- Macluumaadka Kanaalka -->
-                            <div class="p-4 space-y-2">
-                                <h4 class="font-bold text-sm sm:text-base text-slate-100 line-clamp-2 group-hover:text-sahan-gold transition-colors">
-                                    ${ch.title}
-                                </h4>
-                                <p class="text-xs text-slate-400 line-clamp-2">
-                                    ${ch.description}
+                            <div class="space-y-1.5">
+                                <p class="font-semibold text-white text-sm sm:text-base">Asalaamu Calaykum! Ku soo dhawow Caawiye AI 👋</p>
+                                <p id="welcomeText" class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                    Waxaad hadda ku jirtaa qaybta <strong class="text-emerald-400">Islaamic</strong>. Dooro mid ka mid ah su'aalaha tusaalaha ah ee hoose ama qor su'aal kasta oo aad qabto.
                                 </p>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Qaybta Hoose ee Kaarka -->
-                        <div class="px-4 py-3 bg-slate-900/50 border-t border-slate-800/80 flex items-center justify-between">
-                            <span class="text-xs font-medium text-slate-300 flex items-center gap-1.5">
-                                <i class="fa-solid fa-tv text-sahan-gold text-[11px]"></i>
-                                ${ch.channelName}
-                            </span>
-                            <span class="text-[11px] font-semibold ${isPlaying ? 'text-sahan-gold' : 'text-slate-500 group-hover:text-slate-300'}">
-                                ${isPlaying ? 'Hadda Daaran' : 'Daawasho →'}
-                            </span>
+                    <!-- Su'aalaha Tusaalaha ah (Starter Prompts) -->
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5 px-1">
+                            <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Tusaalooyinka Su'aalaha Qaybtan:
+                        </p>
+                        <div id="starterPrompts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- Su'aalaha waxaa buuxinaya JavaScript -->
                         </div>
                     </div>
+                </div>
+
+                <!-- Halkan ayay ku soo dhacayaan fariimaha wadahadalka -->
+                <div id="messagesList" class="space-y-4"></div>
+            </div>
+
+            <!-- QAYBTA HOOSE: SANDUUQA QORAALKA SU'AASHA (INPUT BOX) -->
+            <div class="p-4 bg-slate-900/80 border-t border-slate-800/90">
+                <form id="chatForm" onsubmit="handleFormSubmit(event)" class="relative flex items-center gap-2.5">
+                    <div class="relative flex-1">
+                        <input 
+                            type="text" 
+                            id="userInput" 
+                            autocomplete="off"
+                            placeholder="Halkan ku qor waydiintaada..." 
+                            class="w-full bg-slate-800/90 text-white placeholder-slate-400 text-sm sm:text-base rounded-2xl pl-4 pr-12 py-3.5 border border-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+                        >
+                        <button 
+                            type="button" 
+                            onclick="document.getElementById('userInput').value = ''; document.getElementById('userInput').focus();"
+                            title="Tirtir qoraalka"
+                            class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 text-xs p-1"
+                        >
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <button 
+                        type="submit" 
+                        class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center gap-2 shrink-0"
+                    >
+                        <span>Dir</span>
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+                <p class="text-[11px] text-slate-500 text-center mt-2">
+                    Caawiye AI wuxuu kuu diyaariyay jawaabo degdeg ah oo ku salaysan qaybta aad dooratay.
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT: MAAMULKA ALBUMS-KA IYO WADAHADALKA -->
+    <script>
+        // Xogta 8-da Album ee Caawiye AI
+        const albumsData = [
+            {
+                id: 'islaamic',
+                title: 'Islaamic',
+                subtitle: 'Diinta & Su\'aalaha Islaamka',
+                description: 'Barashada Qur\'aanka, Axaadiista, Siirada Nabiga (NNKH) iyo axkaamta diinta.',
+                icon: 'fa-solid fa-mosque',
+                colorClass: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+                prompts: [
+                    'Waa maxay fadliga Soonka maalinta Caashuuraa?',
+                    'Ii sharax tiirarka Islaamka iyo tiirarka Iimaanka.',
+                    'Sidee loo tukadaa Salaadda Istikhaarada?',
+                    'Ii sheeg qiso kooban oo ku saabsan samirkii Nabiga (NNKH).'
+                ],
+                sampleReply: 'Waa su\'aal aad u wanaagsan oo ku saabsan Diinta Islaamka. Diinteena suubban waxay na faraysaa cibaado sugan, akhlaaq wanaagsan, iyo inaan raacno Qur\'aanka Kariimka ah iyo Sunnada Nabiga (NNKH). Haddii aad rabto faahfaahin dheeraad ah oo ku saabsan mawduucan, si gaar ah ii weydii aayadda ama xadiiska aad rabto.'
+            },
+            {
+                id: 'education',
+                title: 'Education',
+                subtitle: 'Waxbarashada & Cilmiga',
+                description: 'Caawinta casharrada, Sayniska, Xisaabta, Tiknoolajiyada iyo talooyinka waxbarashada.',
+                icon: 'fa-solid fa-graduation-cap',
+                colorClass: 'text-blue-400 bg-blue-500/15 border-blue-500/30',
+                prompts: [
+                    'Sidee baan u horumarin karaa xirfadayda wax-akhriska?',
+                    'Ii sharax sida uu u shaqeeyo Artificial Intelligence (AI).',
+                    'Ii samee jadwal waxbarasho oo maalinle ah arday jaamacadeed.',
+                    'Waa maxay farqiga u dhexeeya HTML, CSS iyo JavaScript?'
+                ],
+                sampleReply: 'Waxbarashadu waa furaha horumarka! Si aad u gaarto natiijo sare, waxaa muhiim ah inaad samaysato jadwal joogto ah, aad wax u akhrido si faham leh, isla markaana aad isticmaasho habka "Pomodoro" (25 daqiiqo oo waxbarasho ah iyo 5 daqiiqo oo nasasho ah).'
+            },
+            {
+                id: 'history',
+                title: 'History',
+                subtitle: 'Taariikhda Adduunka & Soomaalida',
+                description: 'Ilbaxnimooyinkii hore, halgankii gobanimodoonka Soomaaliyeed iyo dhacdooyinkii caalamka.',
+                icon: 'fa-solid fa-landmark',
+                colorClass: 'text-amber-400 bg-amber-500/15 border-amber-500/30',
+                prompts: [
+                    'Ii sheeg taariikhda halgankii Daraawiishta iyo Sayid Maxamed.',
+                    'Waa maxay ilbaxnimadii hore ee dhulka Punt (Dhulkii Udugga)?',
+                    'Goorma ayay Soomaaliya qaadatay xorriyadda iyo midowga?',
+                    'Ii soo koob sababihii dhaliyay Dagaalkii Labaad ee Adduunka.'
+                ],
+                sampleReply: 'Taariikhdu waa muraayadda laga daawado waayihii hore. Dhulka Soomaaliyeed wuxuu lahaa taariikh fac weyn oo ganacsi iyo ilbaxnimo ah tan iyo xilligii "Dhulkii Udugga" (Land of Punt), waxaana xigay halgamo gobanimodoon ah oo ay horseed u ahaayeen Daraawiishtii iyo ururkii SYL.'
+            },
+            {
+                id: 'political',
+                title: 'Political',
+                subtitle: 'Siyaasadda & Maamulka',
+                description: 'Nidaamyada dowladnimada, diblomaasiyadda, dastuurka iyo xiriirka caalamiga ah.',
+                icon: 'fa-solid fa-scale-balanced',
+                colorClass: 'text-purple-400 bg-purple-500/15 border-purple-500/30',
+                prompts: [
+                    'Waa maxay farqiga u dhexeeya nidaamka Federaalka iyo kan Dhexe?',
+                    'Sidee bay u shaqeysaa diblomaasiyadda caalamiga ah?',
+                    'Waa maxay awoodaha saddexda tiir ee dowladda?',
+                    'Maxaa lagu yaqaanaa hoggaamin wanaagsan (Good Governance)?'
+                ],
+                sampleReply: 'Siyaasadda iyo maamul-wanaaggu waxay ku dhisan yihiin sarreynta sharciga, isla xisaabtanka, iyo matalaadda shacabka. Nidaamka dowladnimo ee casriga ah wuxuu u qaybsamaa saddex hay\'adood oo kala madax-bannaan: Sharci-dejinta, Fulinta, iyo Garsoorka.'
+            },
+            {
+                id: 'world-news',
+                title: 'World News',
+                subtitle: 'Wararka Caalamka',
+                description: 'Isbeddellada dhaqaalaha adduunka, tiknoolajiyada cusub iyo wararka caalamiga ah.',
+                icon: 'fa-solid fa-earth-africa',
+                colorClass: 'text-cyan-400 bg-cyan-500/15 border-cyan-500/30',
+                prompts: [
+                    'Waa maxay isbeddellada ugu waaweyn ee tiknoolajiyada caalamka?',
+                    'Sidee buu isbeddelka cimiladu u saameeyaa Geeska Afrika?',
+                    'Ii soo koob xaaladda dhaqaalaha dijitaalka ah ee caalamka.',
+                    'Waa maxay tamarta la cusboonaysiin karo (Renewable Energy)?'
+                ],
+                sampleReply: 'Caalamku wuxuu maanta ku jiraa xilli isbeddel degdeg ah uu ka socdo dhinacyada tiknoolajiyada AI, tamarta cagaaran, iyo ganacsiga caalamiga ah. Geeska Afrika wuxuu leeyahay fursado badan oo dhinaca tamarta qorraxda iyo isku-xirka ganacsiga badda ah.'
+            },
+            {
+                id: 'entertainment',
+                title: 'Entertainment',
+                subtitle: 'Madadaalada & Farshaxanka',
+                description: 'Suugaanta Soomaalida, ciyaaraha, filimada, sheekooyinka iyo hal-abuurka.',
+                icon: 'fa-solid fa-masks-theater',
+                colorClass: 'text-pink-400 bg-pink-500/15 border-pink-500/30',
+                prompts: [
+                    'Ii sheeg sheeko xariiro Soomaali ah oo xikmad leh.',
+                    'Waa maxay kaalinta suugaanta iyo gabayadu ku leeyihiin dhaqanka?',
+                    'Ii soo jeedi 5 filim oo saynis ah (Sci-Fi) oo xiiso leh.',
+                    'Ii qor halxiraale Soomaali ah iyo jawaabtiisa.'
+                ],
+                sampleReply: 'Madadaalada iyo suugaantu waa qayb muhiim ah oo ka mid ah nololeheenna! Suugaanta Soomaalida sida gabayga, geeraarka, iyo sheeko-xariirooyinku waxay door weyn ka qaataan wacyigelinta, madadaalada, iyo ilaalinta dhaqanka hodanka ah.'
+            },
+            {
+                id: 'languages',
+                title: 'Languages',
+                subtitle: 'Barashada Luqadaha',
+                description: 'Turjumaadda, naxwaha, iyo barashada Af-Soomaaliga, Ingiriisiga, Carabiga iyo kuwo kale.',
+                icon: 'fa-solid fa-language',
+                colorClass: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
+                prompts: [
+                    'Ii turjun jumladdan Ingiriisiga ah: "Knowledge is power".',
+                    'Sidee baan si dhakhso ah ugu baran karaa ku hadalka Ingiriisiga?',
+                    'Ii sheeg 5 eray oo Carabi ah oo maalin walba la isticmaalo.',
+                    'Waa maxay farqiga u dhexeeya "Affect" iyo "Effect"?'
+                ],
+                sampleReply: 'Barashada luqadaha cusub waxay kuu furaysaa albaabo badan! Si aad si dhakhso ah ugu barato luqad sida Ingiriisiga ama Carabiga, ku celceli hadalka maalin walba 15 daqiiqo, dhagayso codadka asalka ah, oo qor 5 eray oo cusub maalin kasta.'
+            },
+            {
+                id: 'others-ask',
+                title: 'Others Ask',
+                subtitle: 'Waydiin Nooc Walba Ah',
+                description: 'Su\'aal kasta oo furan: caafimaadka, ganacsiga, talooyinka nolosha iyo wax kasta.',
+                icon: 'fa-solid fa-comments',
+                colorClass: 'text-teal-400 bg-teal-500/15 border-teal-500/30',
+                prompts: [
+                    'Ii sheeg fikrado ganacsi oo yar oo laga bilaabi karo Soomaaliya.',
+                    'Waa maxay talooyinka ugu fiican ee caafimaadka jirka iyo maskaxda?',
+                    'Ii qor email rasmi ah oo aan shaqo ku codsanayo.',
+                    'Sidee baan u maareyn karaa waqtigayga maalinlaha ah?'
+                ],
+                sampleReply: 'Halkan waa qaybta "Waydiin Nooc Walba Ah"! Waxaad i weydiin kartaa mawduuc kasta—ha ahaato fikrad ganacsi, qorista CV ama email, talooyinka caafimaadka guud, ama xallinta dhibaato kasta oo maalinle ah.'
+            }
+        ];
+
+        let currentAlbum = albumsData[0];
+
+        // Soo saarista kaararka Albums-ka marka boggu furmo
+        function renderAlbums() {
+            const grid = document.getElementById('albumsGrid');
+            grid.innerHTML = '';
+
+            albumsData.forEach(album => {
+                const isActive = album.id === currentAlbum.id;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => selectAlbum(album.id);
+                card.className = `album-card w-full text-left p-3.5 rounded-2xl glass-panel flex items-center gap-3.5 cursor-pointer ${isActive ? 'active' : ''}`;
+                
+                card.innerHTML = `
+                    <div class="w-11 h-11 rounded-xl ${album.colorClass} border flex items-center justify-center text-lg shrink-0">
+                        <i class="${album.icon}"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <h3 class="font-bold text-sm sm:text-base text-white truncate">${album.title}</h3>
+                            ${isActive ? '<i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>' : ''}
+                        </div>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">${album.subtitle}</p>
+                    </div>
                 `;
-            }).join("");
+                grid.appendChild(card);
+            });
         }
 
-        /**
-         * Marka la gujiyo kaar kanaal ah
-         */
-        function handleChannelClick(channelId) {
-            for (const album of sahanData) {
-                const found = album.channels.find(c => c.id === channelId);
-                if (found) {
-                    playChannel(found, album.name, true);
-                    break;
-                }
-            }
+        // Doorashada Album gaar ah
+        function selectAlbum(albumId) {
+            const found = albumsData.find(a => a.id === albumId);
+            if (!found) return;
+
+            currentAlbum = found;
+            renderAlbums();
+            updateWorkspaceHeader();
+            renderStarterPrompts();
         }
 
-        /**
-         * Daawashada Kanaalka ee Shaashadda Weyn (YouTube Embed)
-         */
-        function playChannel(channel, albumName, shouldScroll = true) {
-            currentChannel = channel;
+        // Cusboonaysiinta madaxa goobta wadahadalka
+        function updateWorkspaceHeader() {
+            const iconBox = document.getElementById('activeIconBox');
+            iconBox.className = `w-10 h-10 rounded-xl ${currentAlbum.colorClass} border flex items-center justify-center text-lg`;
+            iconBox.innerHTML = `<i class="${currentAlbum.icon}"></i>`;
+
+            document.getElementById('activeTitle').textContent = currentAlbum.title;
+            document.getElementById('activeDesc').textContent = currentAlbum.description;
             
-            const iframe = document.getElementById("youtubePlayer");
-            const titleEl = document.getElementById("playerTitle");
-            const channelNameEl = document.getElementById("playerChannelName");
-            const avatarEl = document.getElementById("playerChannelAvatar");
-            const descEl = document.getElementById("playerDescription");
-            const badgeEl = document.getElementById("playerAlbumBadge");
-
-            // Ku xir YouTube Embed URL
-            iframe.src = `https://www.youtube.com/embed/${channel.youtubeId}?autoplay=1&rel=0`;
-            
-            titleEl.textContent = channel.title;
-            channelNameEl.textContent = channel.channelName;
-            avatarEl.textContent = channel.channelName.substring(0, 2).toUpperCase();
-            descEl.textContent = channel.description;
-            badgeEl.textContent = albumName;
-
-            renderChannels();
-
-            if (shouldScroll) {
-                document.getElementById("theaterSection").scrollIntoView({ behavior: "smooth", block: "start" });
-            }
+            document.getElementById('welcomeText').innerHTML = `
+                Waxaad hadda ku jirtaa qaybta <strong class="text-emerald-400">${currentAlbum.title}</strong> (${currentAlbum.subtitle}). Dooro mid ka mid ah su'aalaha tusaalaha ah ee hoose ama qor su'aal kasta oo aad qabto.
+            `;
         }
 
-        /**
-         * U gudub kanaalka xiga
-         */
-        function playNextChannel() {
-            const allChannels = [];
-            sahanData.forEach(a => a.channels.forEach(c => allChannels.push({ channel: c, albumName: a.name })));
-            
-            const currentIndex = allChannels.findIndex(item => item.channel.id === currentChannel.id);
-            const nextIndex = (currentIndex + 1) % allChannels.length;
-            const nextItem = allChannels[nextIndex];
-            
-            playChannel(nextItem.channel, nextItem.albumName, false);
-            showToast(`Waxaa daarantay: ${nextItem.channel.channelName}`);
+        // Soo saarista su'aalaha tusaalaha ah ee qaybta la doortay
+        function renderStarterPrompts() {
+            const container = document.getElementById('starterPrompts');
+            container.innerHTML = '';
+
+            currentAlbum.prompts.forEach(promptText => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => sendQuestion(promptText);
+                btn.className = 'text-left p-3.5 rounded-xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700/70 hover:border-emerald-500/50 text-xs sm:text-sm text-slate-200 transition flex items-start justify-between gap-2.5 group';
+                btn.innerHTML = `
+                    <span class="leading-snug">${promptText}</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-500 group-hover:text-emerald-400 mt-1 shrink-0 transition"></i>
+                `;
+                container.appendChild(btn);
+            });
         }
 
-        /**
-         * Raadinta (Search)
-         */
-        function handleSearch() {
-            const input = document.getElementById("searchInput");
-            const clearBtn = document.getElementById("clearSearchBtn");
-            searchQuery = input.value.trim().toLowerCase();
+        // Dirista su'aasha marka foomka la diro
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('userInput');
+            const question = input.value.trim();
+            if (!question) return;
 
-            if (searchQuery.length > 0) {
-                clearBtn.classList.remove("hidden");
-            } else {
-                clearBtn.classList.add("hidden");
-            }
-
-            renderChannels();
+            input.value = '';
+            sendQuestion(question);
         }
 
-        function clearSearch() {
-            const input = document.getElementById("searchInput");
-            input.value = "";
-            searchQuery = "";
-            document.getElementById("clearSearchBtn").classList.add("hidden");
-            activeAlbumId = "all";
-            renderAlbumTabs();
-            renderChannels();
+        // Ku darista su'aasha iyo jawaabta AI ee shaashadda
+        function sendQuestion(text) {
+            const messagesList = document.getElementById('messagesList');
+            const chatContainer = document.getElementById('chatContainer');
+
+            // 1. Farriinta Isticmaalaha (User Bubble)
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex justify-end fade-in';
+            userMsg.innerHTML = `
+                <div class="max-w-[85%] sm:max-w-[75%] bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-md">
+                    <div class="flex items-center justify-end gap-1.5 mb-1 opacity-80 text-[11px]">
+                        <span>Adiga • ${currentAlbum.title}</span>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <p class="text-sm leading-relaxed">${escapeHTML(text)}</p>
+                </div>
+            `;
+            messagesList.appendChild(userMsg);
+
+            // 2. Calaamad muujinaysa in AI-gu qorayo (Typing Indicator)
+            const typingId = 'typing-' + Date.now();
+            const typingEl = document.createElement('div');
+            typingEl.id = typingId;
+            typingEl.className = 'flex items-start gap-3 fade-in';
+            typingEl.innerHTML = `
+                <div class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 shrink-0">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700/70 rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                </div>
+            `;
+            messagesList.appendChild(typingEl);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // 3. Jawaabta Caawiye AI ka dib 800ms
+            setTimeout(() => {
+                const indicator = document.getElementById(typingId);
+                if (indicator) indicator.remove();
+
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'flex items-start gap-3 fade-in';
+                aiMsg.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="max-w-[88%] sm:max-w-[80%] bg-slate-800/90 border border-slate-700/80 text-slate-200 rounded-2xl rounded-tl-sm px-4 py-3.5 shadow-md space-y-2">
+                        <div class="flex items-center justify-between gap-4 border-b border-slate-700/60 pb-1.5">
+                            <span class="text-xs font-bold text-emerald-400">Caawiye AI • ${currentAlbum.title}</span>
+                            <button onclick="copyText(this)" data-text="${escapeHTML(generateSmartResponse(text))}" class="text-[11px] text-slate-400 hover:text-white transition flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Nuqul
+                            </button>
+                        </div>
+                        <p class="text-sm leading-relaxed">${generateSmartResponse(text)}</p>
+                    </div>
+                `;
+                messagesList.appendChild(aiMsg);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 850);
         }
 
-        function resetFilter() {
-            clearSearch();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+        // Diyaarinta jawaab ku habboon qaybta iyo su'aasha
+        function generateSmartResponse(question) {
+            return `Ku saabsan waydiintaada: <em>"${escapeHTML(question)}"</em> — ${currentAlbum.sampleReply}`;
         }
 
-        function scrollToAlbums() {
-            document.getElementById("albumsSection").scrollIntoView({ behavior: "smooth" });
+        // Nadiifinta wadahadalka
+        function clearChat() {
+            document.getElementById('messagesList').innerHTML = '';
+            document.getElementById('userInput').value = '';
         }
 
-        /**
-         * Koobiyaynta linkiga wadaagga
-         */
-        function copyShareLink() {
-            const shareText = `Ka daawo "${currentChannel.title}" bogga Sahan TV: https://youtu.be/${currentChannel.youtubeId}`;
-            const tempInput = document.createElement("textarea");
-            tempInput.value = shareText;
+        // Koobiyaynta qoraalka jawaabta
+        function copyText(btn) {
+            const textToCopy = btn.getAttribute('data-text');
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
             document.body.appendChild(tempInput);
             tempInput.select();
-            document.execCommand("copy");
+            document.execCommand('copy');
             document.body.removeChild(tempInput);
-            
-            showToast("Link-ga muuqaalka waa la koobiyeeyay!");
+
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> La koobiyay';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 1800);
         }
 
-        function showToast(message) {
-            const toast = document.getElementById("toastMessage");
-            const toastText = document.getElementById("toastText");
-            toastText.textContent = message;
-            
-            toast.classList.remove("translate-y-20", "opacity-0");
-            setTimeout(() => {
-                toast.classList.add("translate-y-20", "opacity-0");
-            }, 3000);
+        // Ka ilaalinta qoraalka inuu jebiyo HTML-ka
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
         }
+
+        // Bilowga bogga
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAlbums();
+            updateWorkspaceHeader();
+            renderStarterPrompts();
+        });
     </script>
 </body>
 </html>
