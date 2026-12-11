@@ -2,17 +2,16 @@
 <html lang="so" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Haleel Weather — Saadaasha Cimilada Soomaaliya & Caalamka</title>
   <meta name="description" content="Haleel Weather: Saadaasha cimilada tooska ah ee 205 magaalo oo Soomaaliya iyo caalamka ah." />
   <meta name="theme-color" content="#006CC2" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Haleel Weather" />
 
-  <!-- Dynamic PWA Web App Manifest Link -->
-  <link id="pwa-manifest-link" rel="manifest" href='data:application/manifest+json,{"name":"Haleel Weather","short_name":"Haleel","start_url":".","scope":".","display":"standalone","orientation":"portrait-primary","background_color":"#006CC2","theme_color":"#006CC2","icons":[{"src":"https://placehold.co/192x192/006CC2/ffffff?text=HW","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"https://placehold.co/512x512/006CC2/ffffff?text=Haleel","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <!-- Inline PWA Web App Manifest -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Haleel Weather","short_name":"Haleel","start_url":".","display":"standalone","background_color":"#006CC2","theme_color":"#006CC2","icons":[{"src":"https://placehold.co/192x192/006CC2/ffffff?text=HW","sizes":"192x192","type":"image/png"},{"src":"https://placehold.co/512x512/006CC2/ffffff?text=Haleel","sizes":"512x512","type":"image/png"}]}' />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,44 +52,13 @@
       --haleel-blue: #006CC2;
     }
 
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      touch-action: manipulation;
-    }
-
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       margin: 0;
       padding: 0;
       min-height: 100vh;
       overflow-x: hidden;
-      touch-action: pan-x pan-y;
-      -webkit-tap-highlight-color: transparent;
       transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    /* Lock pinch and double-tap zoom strictly in PWA / standalone mode */
-    html.pwa-zoom-locked,
-    html.pwa-zoom-locked body,
-    html.pwa-zoom-locked main,
-    html.pwa-zoom-locked header,
-    html.pwa-zoom-locked section,
-    html.pwa-zoom-locked footer {
-      touch-action: pan-x pan-y !important;
-      -ms-touch-action: pan-x pan-y !important;
-    }
-
-    html.pwa-zoom-locked {
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    html.pwa-zoom-locked input,
-    html.pwa-zoom-locked textarea,
-    html.pwa-zoom-locked [contenteditable="true"] {
-      user-select: text;
-      -webkit-user-select: text;
     }
 
     /* Clean Google Weather inspired surfaces */
@@ -161,76 +129,9 @@
       background: rgba(100, 116, 139, 0.35);
       border-radius: 9999px;
     }
-
-    @keyframes modalPop {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .modal-pop {
-      animation: modalPop 0.2s ease-out forwards;
-    }
   </style>
 </head>
 <body class="bg-[#f4f7fa] text-slate-900 dark:bg-[#0d1117] dark:text-slate-100 antialiased">
-
-  <!-- ===================================================================== -->
-  <!-- LOCATION (GPS) ENTRY PROMPT MODAL                                     -->
-  <!-- ===================================================================== -->
-  <div
-    id="location-modal"
-    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="loc-modal-title"
-  >
-    <div class="gw-card modal-pop max-w-md w-full rounded-2xl p-6 shadow-2xl space-y-5">
-      <div class="flex items-start gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-[#006CC2]/12 dark:bg-sky-500/15 text-[#006CC2] dark:text-sky-400 flex items-center justify-center shrink-0">
-          <i data-lucide="map-pin" class="w-5 h-5"></i>
-        </div>
-        <div class="space-y-1">
-          <h2 id="loc-modal-title" class="text-lg font-bold tracking-tight" data-i18n="locPromptTitle">
-            Fur Location-kaaga (GPS)?
-          </h2>
-          <p id="loc-modal-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="locPromptDesc">
-            Ma rabtaa inaan helno goobtaada hadda si aan kuu tusno saadaasha cimilada ee deegaankaaga? Haddii aad diido, waxaan ku bilaabi doonaa Garowe.
-          </p>
-        </div>
-      </div>
-
-      <div id="loc-modal-status" class="hidden text-xs font-medium px-3 py-2 rounded-xl gw-subtle text-[#006CC2] dark:text-sky-300 flex items-center gap-2">
-        <i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0"></i>
-        <span id="loc-modal-status-text"></span>
-      </div>
-
-      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
-        <button
-          id="loc-decline-btn"
-          type="button"
-          onclick="declineInitialLocationPrompt()"
-          class="gw-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer active:scale-95"
-          data-i18n="locDeclineBtn"
-        >
-          Maya, isticmaal Garowe
-        </button>
-        <button
-          id="loc-allow-btn"
-          type="button"
-          onclick="acceptInitialLocationPrompt()"
-          class="px-4 py-2.5 rounded-xl bg-[#006CC2] hover:bg-[#0059a3] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm cursor-pointer active:scale-95 transition"
-        >
-          <i data-lucide="locate-fixed" class="w-4 h-4"></i>
-          <span data-i18n="locAllowBtn">Haa, fur Location-ka</span>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-14">
 
@@ -1018,12 +919,6 @@
         now: "Hadda",
         today: "Maanta",
         lastUpdatedPrefix: "Xogta Open-Meteo • La cusboonaysiiyay:",
-        locPromptTitle: "Fur Location-kaaga (GPS)?",
-        locPromptDesc: "Ma rabtaa inaan helno goobtaada hadda si aan kuu tusno saadaasha cimilada ee deegaankaaga? Haddii aad diido, waxaan ku bilaabi doonaa Garowe.",
-        locAllowBtn: "Haa, fur Location-ka",
-        locDeclineBtn: "Maya, isticmaal Garowe",
-        locChecking: "Waa la hubinayaa goobtaada GPS...",
-        locFallbackGarowe: "Location-ka lama furin. Waxaa la soo bandhigay saadaasha Garowe.",
         days: ["Axad", "Isniin", "Talaado", "Arbaco", "Khamiis", "Jimco", "Sabti"],
         aqiLevels: [
           { max: 50, label: "Wanaagsan", desc: "Hawadu waa nadiif oo caafimaad qabta.", cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" },
@@ -1095,12 +990,6 @@
         now: "Now",
         today: "Today",
         lastUpdatedPrefix: "Open-Meteo Live • Updated:",
-        locPromptTitle: "Turn On Your Location (GPS)?",
-        locPromptDesc: "Would you like us to access your current location to show live local weather? If declined or unavailable, we will load Garowe by default.",
-        locAllowBtn: "Yes, Turn On Location",
-        locDeclineBtn: "No, Use Garowe",
-        locChecking: "Detecting your GPS location...",
-        locFallbackGarowe: "Location access was not enabled. Showing weather for Garowe.",
         days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
         aqiLevels: [
           { max: 50, label: "Good", desc: "Air quality is clean and poses little or no risk.", cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" },
@@ -1143,93 +1032,554 @@
     };
 
     // =========================================================================
-    // 9. GPS LOCATION DETECTION & ENTRY LOCATION PROMPT
+    // 3. STATE & THEME MANAGEMENT
     // =========================================================================
-    function showLocationModal() {
-      const modal = document.getElementById("location-modal");
-      const statusBox = document.getElementById("loc-modal-status");
-      if (statusBox) statusBox.classList.add("hidden");
-      if (modal) {
-        modal.classList.remove("hidden");
-        lucide.createIcons();
+    const DEFAULT_FAVORITES = [
+      "Garowe",
+      "Muqdisho (Mogadishu)",
+      "Hargeysa",
+      "Boosaaso (Bosaso)",
+      "Kismaayo (Kismayo)",
+      "Baydhabo (Baidoa)",
+      "Gaalkacyo (Galkayo)"
+    ];
+
+    const state = {
+      lang: localStorage.getItem("haleel_lang") || "so",
+      unit: localStorage.getItem("haleel_unit") || "C",
+      theme: localStorage.getItem("haleel_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+      currentCity: CITIES_DB[0], // Garowe default
+      cityHistory: [],
+      favorites: JSON.parse(localStorage.getItem("haleel_favs") || "null") || DEFAULT_FAVORITES,
+      directoryArea: "Somalia",
+      weatherData: null,
+      aqiData: null,
+      lastFetchDate: null
+    };
+
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.theme === "dark") {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+      const iconName = state.theme === "dark" ? "sun" : "moon";
+      const dIcon = document.getElementById("theme-icon-desktop");
+      const mIcon = document.getElementById("theme-icon-mobile");
+      if (dIcon) dIcon.setAttribute("data-lucide", iconName);
+      if (mIcon) mIcon.setAttribute("data-lucide", iconName);
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("haleel_theme", state.theme);
+      applyTheme();
+    }
+
+    // =========================================================================
+    // 4. BACK NAVIGATION HANDLER
+    // =========================================================================
+    function handleBackNavigation() {
+      if (state.cityHistory.length > 0) {
+        const previousCity = state.cityHistory.pop();
+        loadCityWeather(previousCity, true);
+        return;
+      }
+      if (window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+      window.location.href = "index.html";
+    }
+
+    // =========================================================================
+    // 5. FORMATTERS & WEATHER ICONS
+    // =========================================================================
+    function formatTemp(celsius) {
+      if (celsius === null || celsius === undefined || Number.isNaN(celsius)) return "--°";
+      const val = state.unit === "F" ? (celsius * 9) / 5 + 32 : celsius;
+      return `${Math.round(val)}°`;
+    }
+
+    function formatSpeed(kmh) {
+      if (kmh === null || kmh === undefined || Number.isNaN(kmh)) return "--";
+      if (state.unit === "F") {
+        return `${Math.round(kmh * 0.621371)} mph`;
+      }
+      return `${Math.round(kmh)} km/h`;
+    }
+
+    function getWindDirectionLabel(deg) {
+      if (deg === null || deg === undefined || Number.isNaN(deg)) return "--";
+      const dirsSO = ["Waqooyi (N)", "Waqooyi-Bari (NE)", "Bari (E)", "Koonfur-Bari (SE)", "Koonfur (S)", "Koonfur-Galbeed (SW)", "Galbeed (W)", "Waqooyi-Galbeed (NW)"];
+      const dirsEN = ["North (N)", "Northeast (NE)", "East (E)", "Southeast (SE)", "South (S)", "Southwest (SW)", "West (W)", "Northwest (NW)"];
+      const idx = Math.round(deg / 45) % 8;
+      return state.lang === "so" ? dirsSO[idx] : dirsEN[idx];
+    }
+
+    function getWmoText(code) {
+      const dict = I18N[state.lang].wmo;
+      if (dict[code]) return dict[code];
+      if (code <= 3) return dict[2];
+      if (code <= 48) return dict[45];
+      if (code <= 67) return dict[61];
+      if (code <= 77) return dict[71];
+      if (code <= 82) return dict[80];
+      return dict[95];
+    }
+
+    function getConditionIconSVG(code, isDay = 1, sizeClass = "w-8 h-8") {
+      if (code === 0 || code === 1) {
+        if (!isDay) {
+          return `<svg class="${sizeClass} text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+        }
+        return `<svg class="${sizeClass} text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+      }
+      if (code === 2) {
+        return `<svg class="${sizeClass} text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>`;
+      }
+      if (code === 3 || code === 45 || code === 48) {
+        return `<svg class="${sizeClass} text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`;
+      }
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+        return `<svg class="${sizeClass} text-[#006CC2] dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>`;
+      }
+      if (code >= 95) {
+        return `<svg class="${sizeClass} text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>`;
+      }
+      return `<svg class="${sizeClass} text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`;
+    }
+
+    function showBanner(msg, showRetry = false) {
+      const banner = document.getElementById("status-banner");
+      const retryBtn = document.getElementById("retry-btn");
+      document.getElementById("status-text").textContent = msg;
+      retryBtn.classList.toggle("hidden", !showRetry);
+      banner.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      document.getElementById("status-banner").classList.add("hidden");
+    }
+
+    function retryCurrentCity() {
+      loadCityWeather(state.currentCity, true);
+    }
+
+    // =========================================================================
+    // 6. STRICTLY REAL-TIME OPEN-METEO FORECAST & AIR QUALITY API
+    // =========================================================================
+    async function loadCityWeather(city, isBackAction = false) {
+      if (!isBackAction && state.currentCity && state.currentCity.name !== city.name) {
+        state.cityHistory.push(state.currentCity);
+      }
+      state.currentCity = city;
+      hideBanner();
+
+      document.getElementById("city-name").textContent = city.name;
+      document.getElementById("city-region").textContent = `${city.region}, ${city.country}`;
+      document.getElementById("weather-desc").textContent =
+        state.lang === "so" ? "Soo dejinaya xogta..." : "Loading live data...";
+
+      updateFavoriteUI();
+
+      const forecastUrl =
+        `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}` +
+        `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m` +
+        `&hourly=temperature_2m,precipitation_probability,weather_code,visibility,dew_point_2m,is_day` +
+        `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max` +
+        `&timezone=auto&forecast_days=7`;
+
+      const aqiUrl =
+        `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${city.lat}&longitude=${city.lon}` +
+        `&current=us_aqi,pm10,pm2_5,ozone`;
+
+      try {
+        const [wRes, aqiRes] = await Promise.all([
+          fetch(forecastUrl),
+          fetch(aqiUrl).catch(() => null)
+        ]);
+
+        if (!wRes.ok) {
+          throw new Error(`Forecast API error: ${wRes.status}`);
+        }
+
+        const wJson = await wRes.json();
+        if (!wJson || !wJson.current || !wJson.daily || !wJson.hourly) {
+          throw new Error("Incomplete forecast payload");
+        }
+
+        state.weatherData = wJson;
+        state.aqiData = aqiRes && aqiRes.ok ? await aqiRes.json() : null;
+        state.lastFetchDate = new Date();
+
+        renderAll();
+      } catch (err) {
+        console.error("Failed to fetch Open-Meteo data:", err);
+        showBanner(
+          state.lang === "so"
+            ? "Xogta cimilada lama soo degsan karin. Fadlan hubi xiriirka internet-ka oo isku day mar kale."
+            : "Unable to load live weather data. Please check your connection and retry.",
+          true
+        );
       }
     }
 
-    function hideLocationModal() {
-      const modal = document.getElementById("location-modal");
-      if (modal) modal.classList.add("hidden");
+    // =========================================================================
+    // 7. RENDERING REAL-TIME METRICS
+    // =========================================================================
+    function renderAll() {
+      const data = state.weatherData;
+      if (!data) return;
+
+      const cur = data.current;
+      const daily = data.daily;
+      const hourly = data.hourly;
+      const t = I18N[state.lang];
+
+      // Local clock in city timezone
+      try {
+        const cityClock = new Date().toLocaleTimeString([], {
+          timeZone: data.timezone,
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        document.getElementById("local-time").textContent = cityClock;
+      } catch {
+        document.getElementById("local-time").textContent = cur.time ? cur.time.slice(11, 16) : "--:--";
+      }
+
+      // Last updated timestamp
+      if (state.lastFetchDate) {
+        const updatedTime = state.lastFetchDate.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        document.getElementById("last-updated-text").textContent = `${t.lastUpdatedPrefix} ${updatedTime}`;
+      }
+
+      // Hero card
+      document.getElementById("current-temp").textContent = formatTemp(cur.temperature_2m);
+      document.getElementById("weather-desc").textContent = getWmoText(cur.weather_code);
+      document.getElementById("temp-high").textContent = formatTemp(daily.temperature_2m_max[0]);
+      document.getElementById("temp-low").textContent = formatTemp(daily.temperature_2m_min[0]);
+      document.getElementById("temp-feels").textContent = formatTemp(cur.apparent_temperature);
+      const popToday = daily.precipitation_probability_max[0];
+      document.getElementById("precip-summary").textContent =
+        popToday !== null && popToday !== undefined ? `${popToday}%` : "--%";
+      document.getElementById("hero-weather-icon").innerHTML =
+        getConditionIconSVG(cur.weather_code, cur.is_day, "w-16 h-16 sm:w-20 sm:h-20");
+
+      // Locate current hour index in hourly series
+      const hourKey = (cur.time || "").slice(0, 13);
+      let startIdx = hourly.time.findIndex((ts) => ts.startsWith(hourKey));
+      if (startIdx < 0) startIdx = 0;
+
+      // 24-Hour forecast cards
+      const hourlyEl = document.getElementById("hourly-container");
+      hourlyEl.innerHTML = "";
+      const endIdx = Math.min(startIdx + 24, hourly.time.length);
+      for (let i = startIdx; i < endIdx; i++) {
+        const isNow = i === startIdx;
+        const label = isNow ? t.now : hourly.time[i].slice(11, 16);
+        const pop = hourly.precipitation_probability?.[i];
+        const card = document.createElement("div");
+        card.className = isNow
+          ? "flex flex-col items-center justify-between min-w-[74px] py-3 px-2.5 rounded-xl bg-[#006CC2] text-white shrink-0"
+          : "flex flex-col items-center justify-between min-w-[74px] py-3 px-2.5 rounded-xl gw-subtle shrink-0";
+
+        card.innerHTML = `
+          <span class="text-xs font-semibold ${isNow ? "text-white" : "text-slate-600 dark:text-slate-300"}">${label}</span>
+          <div class="my-2">${getConditionIconSVG(hourly.weather_code[i], hourly.is_day[i], "w-7 h-7")}</div>
+          <span class="text-[11px] font-bold h-4 ${isNow ? "text-sky-100" : "text-[#006CC2] dark:text-sky-400"}">
+            ${pop !== null && pop !== undefined && pop > 0 ? `${pop}%` : ""}
+          </span>
+          <span class="text-sm font-extrabold mt-0.5">${formatTemp(hourly.temperature_2m[i])}</span>
+        `;
+        hourlyEl.appendChild(card);
+      }
+
+      // 7-Day forecast with high/low range bars
+      const dailyEl = document.getElementById("daily-container");
+      dailyEl.innerHTML = "";
+      const weekMin = Math.min(...daily.temperature_2m_min);
+      const weekMax = Math.max(...daily.temperature_2m_max);
+      const span = Math.max(weekMax - weekMin, 1);
+
+      for (let d = 0; d < daily.time.length; d++) {
+        const dateObj = new Date(`${daily.time[d]}T12:00:00`);
+        const dayLabel = d === 0 ? t.today : t.days[dateObj.getDay()];
+        const dMin = daily.temperature_2m_min[d];
+        const dMax = daily.temperature_2m_max[d];
+        const dPop = daily.precipitation_probability_max?.[d];
+        const leftPct = ((dMin - weekMin) / span) * 100;
+        const widthPct = Math.max(((dMax - dMin) / span) * 100, 8);
+
+        const row = document.createElement("div");
+        row.className = "py-3 flex items-center justify-between gap-3";
+        row.innerHTML = `
+          <div class="w-24 sm:w-28 text-xs sm:text-sm font-semibold truncate">${dayLabel}</div>
+          <div class="flex items-center gap-1.5 w-20 justify-center">
+            ${getConditionIconSVG(daily.weather_code[d], 1, "w-6 h-6")}
+            <span class="text-[11px] font-bold text-[#006CC2] dark:text-sky-400 w-8 text-left">
+              ${dPop !== null && dPop !== undefined && dPop > 0 ? `${dPop}%` : ""}
+            </span>
+          </div>
+          <div class="flex items-center gap-2.5 flex-1 max-w-xs">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 w-9 text-right">${formatTemp(dMin)}</span>
+            <div class="flex-1 h-2 rounded-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+              <div
+                class="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-sky-400 to-[#006CC2]"
+                style="left: ${leftPct}%; width: ${widthPct}%;"
+              ></div>
+            </div>
+            <span class="text-xs sm:text-sm font-bold w-9">${formatTemp(dMax)}</span>
+          </div>
+        `;
+        dailyEl.appendChild(row);
+      }
+
+      // Wind & Compass
+      document.getElementById("wind-speed").textContent = formatSpeed(cur.wind_speed_10m);
+      document.getElementById("wind-gusts").textContent = formatSpeed(cur.wind_gusts_10m);
+      const windDeg = cur.wind_direction_10m ?? 0;
+      document.getElementById("wind-dir-text").textContent = `${getWindDirectionLabel(windDeg)} • ${Math.round(windDeg)}°`;
+      document.getElementById("wind-arrow").setAttribute("transform", `rotate(${windDeg} 50 50)`);
+
+      // Humidity & Dew Point
+      const hum = cur.relative_humidity_2m;
+      document.getElementById("humidity-value").textContent = hum !== null && hum !== undefined ? `${hum}%` : "--%";
+      const dew = hourly.dew_point_2m?.[startIdx];
+      document.getElementById("dewpoint-value").textContent = formatTemp(dew);
+      document.getElementById("humidity-desc").textContent =
+        hum === null || hum === undefined
+          ? "--"
+          : state.lang === "so"
+          ? hum > 70
+            ? "Qoyaan sare"
+            : hum < 35
+            ? "Hawo qallalan"
+            : "Qoyaan dhexdhexaad ah"
+          : hum > 70
+          ? "High humidity"
+          : hum < 35
+          ? "Dry air"
+          : "Comfortable humidity";
+
+      // UV Index
+      const uvMax = daily.uv_index_max?.[0];
+      if (uvMax !== null && uvMax !== undefined) {
+        document.getElementById("uv-value").textContent = uvMax.toFixed(1);
+        const uvInfo = t.uvLevels.find((u) => uvMax <= u.max) || t.uvLevels[t.uvLevels.length - 1];
+        document.getElementById("uv-level").textContent = uvInfo.label;
+        document.getElementById("uv-advice").textContent = uvInfo.advice;
+        document.getElementById("uv-marker").style.left = `${Math.min((uvMax / 11) * 100, 96)}%`;
+      } else {
+        document.getElementById("uv-value").textContent = "--";
+        document.getElementById("uv-level").textContent = "--";
+        document.getElementById("uv-advice").textContent = "--";
+      }
+
+      // Sunrise & Sunset
+      document.getElementById("sunrise-time").textContent = daily.sunrise?.[0]?.slice(11, 16) || "--:--";
+      document.getElementById("sunset-time").textContent = daily.sunset?.[0]?.slice(11, 16) || "--:--";
+
+      // Pressure & Visibility
+      const press = cur.surface_pressure;
+      document.getElementById("pressure-value").textContent =
+        press !== null && press !== undefined ? `${Math.round(press)} hPa` : "-- hPa";
+
+      const visM = hourly.visibility?.[startIdx];
+      if (visM !== null && visM !== undefined) {
+        const km = visM / 1000;
+        document.getElementById("visibility-value").textContent =
+          state.unit === "F" ? `${(km * 0.621371).toFixed(1)} mi` : `${km.toFixed(1)} km`;
+      } else {
+        document.getElementById("visibility-value").textContent = "-- km";
+      }
+
+      // Air Quality (AQI)
+      renderAirQuality();
     }
 
-    function requestGPSCoords(onSuccess, onFailure) {
-      if (!navigator.geolocation) {
-        if (onFailure) onFailure("unsupported");
+    function renderAirQuality() {
+      const t = I18N[state.lang];
+      const aqiCur = state.aqiData?.current;
+      const badge = document.getElementById("aqi-badge");
+
+      if (!aqiCur || aqiCur.us_aqi === null || aqiCur.us_aqi === undefined) {
+        document.getElementById("aqi-value").textContent = "--";
+        badge.textContent = "--";
+        badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+        document.getElementById("aqi-desc").textContent =
+          state.lang === "so" ? "Xogta tayada hawada looma hayo goobtan." : "Air quality data unavailable for this location.";
+        document.getElementById("pm25-val").textContent = "--";
+        document.getElementById("pm10-val").textContent = "--";
+        document.getElementById("o3-val").textContent = "--";
+        document.getElementById("aqi-marker").style.left = "0%";
         return;
       }
 
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          let nearest = CITIES_DB[0];
-          let minDist = Infinity;
+      const aqi = Math.round(aqiCur.us_aqi);
+      const lvl = t.aqiLevels.find((l) => aqi <= l.max) || t.aqiLevels[t.aqiLevels.length - 1];
+      document.getElementById("aqi-value").textContent = aqi;
+      badge.textContent = lvl.label;
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${lvl.cls}`;
+      document.getElementById("aqi-desc").textContent = lvl.desc;
 
-          for (const c of CITIES_DB) {
-            const d = Math.hypot(c.lat - latitude, c.lon - longitude);
-            if (d < minDist) {
-              minDist = d;
-              nearest = c;
-            }
-          }
+      document.getElementById("pm25-val").textContent =
+        aqiCur.pm2_5 !== null && aqiCur.pm2_5 !== undefined ? `${aqiCur.pm2_5.toFixed(1)} µg/m³` : "--";
+      document.getElementById("pm10-val").textContent =
+        aqiCur.pm10 !== null && aqiCur.pm10 !== undefined ? `${aqiCur.pm10.toFixed(1)} µg/m³` : "--";
+      document.getElementById("o3-val").textContent =
+        aqiCur.ozone !== null && aqiCur.ozone !== undefined ? `${Math.round(aqiCur.ozone)} µg/m³` : "--";
 
-          if (minDist < 0.35) {
-            onSuccess(nearest);
-          } else {
-            onSuccess({
-              name: state.lang === "so" ? "Goobtaada Hadda (GPS)" : "Current Location (GPS)",
-              region: `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`,
-              country: "GPS",
-              area: "Somalia",
-              lat: latitude,
-              lon: longitude
-            });
-          }
-        },
-        (err) => {
-          if (onFailure) onFailure(err?.code === 1 ? "denied" : "unavailable");
-        },
-        { enableHighAccuracy: true, timeout: 9000, maximumAge: 0 }
-      );
+      document.getElementById("aqi-marker").style.left = `${Math.min((aqi / 200) * 100, 96)}%`;
     }
 
-    function acceptInitialLocationPrompt() {
-      const t = I18N[state.lang];
-      const statusBox = document.getElementById("loc-modal-status");
-      const statusText = document.getElementById("loc-modal-status-text");
-      if (statusBox && statusText) {
-        statusText.textContent = t.locChecking;
-        statusBox.classList.remove("hidden");
-        lucide.createIcons();
+    // =========================================================================
+    // 8. SEARCH, FAVORITES & 205-CITY DIRECTORY
+    // =========================================================================
+    const searchInput = document.getElementById("city-search");
+    const searchResults = document.getElementById("search-results");
+    const clearSearchBtn = document.getElementById("clear-search");
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", q.length === 0);
+
+      if (!q) {
+        searchResults.classList.add("hidden");
+        return;
       }
 
-      requestGPSCoords(
-        (cityObj) => {
-          hideLocationModal();
-          loadCityWeather(cityObj);
-        },
-        () => {
-          hideLocationModal();
-          loadCityWeather(CITIES_DB[0]);
-          showBanner(t.locFallbackGarowe, false);
-        }
-      );
+      const matches = CITIES_DB.filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.region.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q)
+      ).slice(0, 20);
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="p-4 text-xs text-slate-500 dark:text-slate-400 text-center">${
+          state.lang === "so" ? "Magaalo lama helin." : "No matching city found."
+        }</div>`;
+      } else {
+        searchResults.innerHTML = matches
+          .map(
+            (c) => `
+            <button
+              type="button"
+              onclick='selectCityByName(${JSON.stringify(c.name)})'
+              class="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/70 flex items-center justify-between transition cursor-pointer"
+            >
+              <div>
+                <div class="text-sm font-semibold">${c.name}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${c.region}, ${c.country}</div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#006CC2]/12 text-[#006CC2] dark:bg-sky-500/15 dark:text-sky-300">
+                ${c.area}
+              </span>
+            </button>`
+          )
+          .join("");
+      }
+      searchResults.classList.remove("hidden");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.add("hidden");
+      }
+    });
+
+    function clearSearchInput() {
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      searchResults.classList.add("hidden");
+      searchInput.focus();
     }
 
-    function declineInitialLocationPrompt() {
+    function selectCityByName(name) {
+      const found = CITIES_DB.find((c) => c.name === name);
+      if (found) {
+        searchResults.classList.add("hidden");
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        loadCityWeather(found);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleFavoriteCurrent() {
+      const name = state.currentCity.name;
+      const idx = state.favorites.indexOf(name);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+      } else {
+        state.favorites.unshift(name);
+      }
+      localStorage.setItem("haleel_favs", JSON.stringify(state.favorites));
+      updateFavoriteUI();
+    }
+
+    function updateFavoriteUI() {
+      const isFav = state.favorites.includes(state.currentCity.name);
       const t = I18N[state.lang];
-      hideLocationModal();
-      loadCityWeather(CITIES_DB[0]);
-      showBanner(t.locFallbackGarowe, false);
+      const label = document.getElementById("fav-toggle-label");
+      const star = document.getElementById("fav-star-icon");
+      if (label) label.textContent = isFav ? t.saved : t.save;
+      if (star) {
+        star.setAttribute("fill", isFav ? "#006CC2" : "none");
+        star.style.color = isFav ? "#006CC2" : "currentColor";
+      }
+
+      const bar = document.getElementById("favorites-bar");
+      bar.innerHTML = state.favorites
+        .map((favName) => {
+          const active = favName === state.currentCity.name;
+          const shortName = favName.split(" (")[0];
+          return `
+            <button
+              type="button"
+              onclick='selectCityByName(${JSON.stringify(favName)})'
+              class="gw-pill ${active ? "active" : ""} px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              ${shortName}
+            </button>`;
+        })
+        .join("");
     }
 
+    function filterDirectory(area) {
+      state.directoryArea = area;
+      document.querySelectorAll(".dir-tab").forEach((btn) => btn.classList.remove("active"));
+      const tab = document.getElementById(`dir-tab-${area}`);
+      if (tab) tab.classList.add("active");
+
+      const list = CITIES_DB.filter((c) => c.area === area);
+      const grid = document.getElementById("city-directory-grid");
+      grid.innerHTML = list
+        .map(
+          (c) => `
+          <button
+            type="button"
+            onclick='selectCityByName(${JSON.stringify(c.name)})'
+            class="text-left p-3 rounded-xl gw-subtle hover:border-[#006CC2] dark:hover:border-sky-400 transition cursor-pointer"
+          >
+            <div class="text-xs font-bold truncate">${c.name}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${c.region}, ${c.country}</div>
+          </button>`
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // 9. GPS LOCATION DETECTION
+    // =========================================================================
     function detectGPSLocation() {
       if (!navigator.geolocation) {
         showBanner(
@@ -1246,9 +1596,32 @@
         false
       );
 
-      requestGPSCoords(
-        (cityObj) => {
-          loadCityWeather(cityObj);
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          let nearest = CITIES_DB[0];
+          let minDist = Infinity;
+
+          for (const c of CITIES_DB) {
+            const d = Math.hypot(c.lat - latitude, c.lon - longitude);
+            if (d < minDist) {
+              minDist = d;
+              nearest = c;
+            }
+          }
+
+          if (minDist < 0.35) {
+            loadCityWeather(nearest);
+          } else {
+            loadCityWeather({
+              name: state.lang === "so" ? "Goobtaada Hadda (GPS)" : "Current Location (GPS)",
+              region: `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`,
+              country: "GPS",
+              area: "Somalia",
+              lat: latitude,
+              lon: longitude
+            });
+          }
         },
         () => {
           showBanner(
@@ -1257,7 +1630,8 @@
               : "GPS permission denied or unavailable.",
             false
           );
-        }
+        },
+        { timeout: 8000 }
       );
     }
 
@@ -1302,246 +1676,14 @@
     // =========================================================================
     // 11. STARTUP
     // =========================================================================
-    // 11. PWA SUPPORT & STANDALONE ZOOM LOCK
-    // =========================================================================
-    function isRunningAsPWA() {
-      const standaloneDisplay =
-        window.matchMedia &&
-        (window.matchMedia("(display-mode: standalone)").matches ||
-          window.matchMedia("(display-mode: fullscreen)").matches);
-      const iosStandalone = window.navigator.standalone === true;
-      return Boolean(standaloneDisplay || iosStandalone);
-    }
-
-    function enforceViewportNoZoom() {
-      let vp = document.querySelector('meta[name="viewport"]');
-      if (!vp) {
-        vp = document.createElement("meta");
-        vp.name = "viewport";
-        document.head.appendChild(vp);
-      }
-      vp.setAttribute(
-        "content",
-        "width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
-      );
-    }
-
-    function lockZoomInPWAMode() {
-      enforceViewportNoZoom();
-      const pwaActive = isRunningAsPWA();
-      const mobileViewport = window.innerWidth <= 1024;
-
-      if (pwaActive) {
-        document.documentElement.classList.add("pwa-zoom-locked");
-      } else {
-        document.documentElement.classList.remove("pwa-zoom-locked");
-      }
-
-      // Block Safari/iOS pinch gesture events when running as PWA or on mobile view
-      ["gesturestart", "gesturechange", "gestureend"].forEach((evtName) => {
-        document.addEventListener(
-          evtName,
-          (e) => {
-            if (isRunningAsPWA() || window.innerWidth <= 1024) {
-              e.preventDefault();
-            }
-          },
-          { passive: false }
-        );
-      });
-
-      // Block multi-touch pinch zoom when running in PWA / standalone mode
-      document.addEventListener(
-        "touchstart",
-        (e) => {
-          if (isRunningAsPWA() && e.touches && e.touches.length > 1) {
-            e.preventDefault();
-          }
-        },
-        { passive: false }
-      );
-
-      document.addEventListener(
-        "touchmove",
-        (e) => {
-          if (isRunningAsPWA() && e.touches && e.touches.length > 1) {
-            e.preventDefault();
-          }
-        },
-        { passive: false }
-      );
-
-      // Block double-tap zoom in PWA / standalone mode
-      let lastTouchEnd = 0;
-      document.addEventListener(
-        "touchend",
-        (e) => {
-          if (!isRunningAsPWA()) return;
-          const now = Date.now();
-          if (now - lastTouchEnd <= 300) {
-            e.preventDefault();
-          }
-          lastTouchEnd = now;
-        },
-        { passive: false }
-      );
-
-      // Block Ctrl/Cmd + wheel zoom when running as PWA
-      window.addEventListener(
-        "wheel",
-        (e) => {
-          if ((isRunningAsPWA() || mobileViewport) && (e.ctrlKey || e.metaKey)) {
-            e.preventDefault();
-          }
-        },
-        { passive: false }
-      );
-
-      // Re-evaluate dynamically if display mode changes
-      if (window.matchMedia) {
-        const mq = window.matchMedia("(display-mode: standalone)");
-        const onModeChange = () => {
-          enforceViewportNoZoom();
-          document.documentElement.classList.toggle("pwa-zoom-locked", isRunningAsPWA());
-        };
-        if (typeof mq.addEventListener === "function") {
-          mq.addEventListener("change", onModeChange);
-        } else if (typeof mq.addListener === "function") {
-          mq.addListener(onModeChange);
-        }
-      }
-    }
-
-    function registerPWAServiceWorker() {
-      try {
-        const manifestObj = {
-          name: "Haleel Weather",
-          short_name: "Haleel",
-          start_url: window.location.pathname || "./weather.html",
-          scope: "./",
-          display: "standalone",
-          orientation: "portrait-primary",
-          background_color: "#006CC2",
-          theme_color: "#006CC2",
-          icons: [
-            {
-              src: "https://placehold.co/192x192/006CC2/ffffff?text=HW",
-              sizes: "192x192",
-              type: "image/png",
-              purpose: "any maskable"
-            },
-            {
-              src: "https://placehold.co/512x512/006CC2/ffffff?text=Haleel",
-              sizes: "512x512",
-              type: "image/png",
-              purpose: "any maskable"
-            }
-          ]
-        };
-        const manifestLink = document.getElementById("pwa-manifest-link");
-        if (manifestLink && typeof Blob !== "undefined" && typeof URL !== "undefined") {
-          const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-          manifestLink.setAttribute("href", URL.createObjectURL(blob));
-        }
-
-        if ("serviceWorker" in navigator && window.isSecureContext && typeof Blob !== "undefined") {
-          const swCode = `
-            const CACHE_NAME = 'haleel-weather-v1';
-            self.addEventListener('install', (event) => {
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (event) => {
-              event.waitUntil(self.clients.claim());
-            });
-            self.addEventListener('fetch', (event) => {
-              if (event.request.method !== 'GET') return;
-              event.respondWith(
-                fetch(event.request).catch(() => caches.match(event.request))
-              );
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: "application/javascript" });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {
-            // Fallback silently if running from a non-standard origin or file preview
-          });
-        }
-      } catch (err) {
-        console.warn("PWA setup notice:", err);
-      }
-    }
-
-    // =========================================================================
-    // 12. STARTUP & LOCATION PROMPT
-    // =========================================================================
-    function requestInitialLocationPrompt() {
-      try {
-        const promptDone = sessionStorage.getItem("haleel_gps_prompted");
-        if (promptDone) {
-          loadCityWeather(CITIES_DB[0]);
-          return;
-        }
-        sessionStorage.setItem("haleel_gps_prompted", "1");
-
-        if (!navigator.geolocation) {
-          loadCityWeather(CITIES_DB[0]);
-          return;
-        }
-
-        showBanner(
-          state.lang === "so"
-            ? "Codsanaya ogolaanshaha Location-ka (GPS)..."
-            : "Requesting Location (GPS) permission...",
-          false
-        );
-
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            hideBanner();
-            const { latitude, longitude } = pos.coords;
-            let nearest = CITIES_DB[0];
-            let minDist = Infinity;
-            for (const c of CITIES_DB) {
-              const d = Math.hypot(c.lat - latitude, c.lon - longitude);
-              if (d < minDist) {
-                minDist = d;
-                nearest = c;
-              }
-            }
-            if (minDist < 0.35) {
-              loadCityWeather(nearest);
-            } else {
-              loadCityWeather({
-                name: state.lang === "so" ? "Goobtaada Hadda (GPS)" : "Current Location (GPS)",
-                region: `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`,
-                country: "GPS",
-                area: "Somalia",
-                lat: latitude,
-                lon: longitude
-              });
-            }
-          },
-          () => {
-            hideBanner();
-            loadCityWeather(CITIES_DB[0]); // Fallback to Garowe
-          },
-          { timeout: 7000 }
-        );
-      } catch {
-        loadCityWeather(CITIES_DB[0]);
-      }
-    }
-
     window.addEventListener("DOMContentLoaded", () => {
-      lockZoomInPWAMode();
-      registerPWAServiceWorker();
       document.getElementById("btn-unit").textContent = `°${state.unit}`;
       document.getElementById("btn-unit-mobile").textContent = `°${state.unit}`;
       applyTheme();
       applyLanguageTexts();
       updateFavoriteUI();
       filterDirectory("Somalia");
-      requestInitialLocationPrompt();
+      loadCityWeather(CITIES_DB[0]); // Garowe, Somalia
     });
   </script>
 </body>
