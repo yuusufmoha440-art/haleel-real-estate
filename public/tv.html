@@ -299,7 +299,7 @@
 
         <!-- 5 Albums Horizontal Rows Container -->
         <section id="albumsContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
-            <!-- Albums and horizontal video rows injected via JS -->
+            <!-- Named Album Cards & Inside-Album Horizontal Channel Rows injected via JS -->
         </section>
 
     </main>
@@ -336,11 +336,12 @@
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Dooro Album-ka (Qaybta)</label>
                     <select id="newAlbumId" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500">
                         <option value="album-1">1. Kanaallada Tooska ah (Live TV 24/7)</option>
-                        <option value="album-2">2. Wararka & Siyaasadda</option>
-                        <option value="album-3">3. Madadaalada & Riwaayadaha</option>
-                        <option value="album-4">4. Fanka & Suugaanta</option>
-                        <option value="album-5">5. Ciyaaraha & Taariikhda</option>
-                        <option value="album-kids">6. Caruurta & Kids (Waxbarasho & Maad)</option>
+                        <option value="album-2">2. Wararka & Barnaamijyada</option>
+                        <option value="album-3">3. Fanka & Suugaanta</option>
+                        <option value="album-4">4. Madadaalada & Riwaayadaha</option>
+                        <option value="album-5">5. Taariikhda & Dhaqanka</option>
+                        <option value="album-6">6. Ciyaaraha & Isboortiga</option>
+                        <option value="album-kids">7. Caruurta & Kids (Waxbarasho & Maad)</option>
                     </select>
                 </div>
 
@@ -374,13 +375,14 @@
 
     <!-- Application Logic -->
     <script>
-        // 1. 5 Albums containing Live 24/7 Channels (Al-Jazeera English, Al-Jazeera Arabic, Somali Live TVs)
-        // + Hourly Rotating Pools (each channel rotates videos automatically every hour!)
+        // Named Albums containing Live 24/7 Channels & Somali/Global Channels
+        // Clicking an Album card enters inside that Album and reveals its Channels in horizontal rows
+        // + Hourly Rotating Pools (each channel rotates videos automatically every hour)
         const DEFAULT_ALBUMS = [
             {
                 id: 'album-1',
                 title: 'Kanaallada Tooska ah (Live TV 24/7)',
-                subtitle: 'Al-Jazeera, SNTV, Universal, HCTV & Sky News Live',
+                subtitle: 'Al-Jazeera English, Al-Jazeera Arabic, SNTV, Universal, HCTV & Sky News',
                 icon: 'fa-tower-broadcast',
                 accent: 'from-red-600 to-rose-600',
                 channels: [
@@ -484,8 +486,8 @@
             },
             {
                 id: 'album-2',
-                title: 'Wararka & Siyaasadda (Saacadle)',
-                subtitle: 'Is-beddelaya Saacad Walba',
+                title: 'Wararka & Barnaamijyada',
+                subtitle: 'Warar, Falanqayn & Barnaamijyo Saacadle ah',
                 icon: 'fa-newspaper',
                 accent: 'from-sky-500 to-blue-600',
                 channels: [
@@ -538,8 +540,45 @@
             },
             {
                 id: 'album-3',
+                title: 'Fanka & Suugaanta',
+                subtitle: 'Heeso, Dhaanto & Suugaan Saacadle ah',
+                icon: 'fa-music',
+                accent: 'from-amber-500 to-orange-600',
+                channels: [
+                    {
+                        id: 'ch-music-1',
+                        channelName: 'Axmed Eesh Calaa (Dhaanto)',
+                        initials: 'AE',
+                        isLive: false,
+                        badge: 'DHAANTO',
+                        duration: '06:45',
+                        summary: 'Dhaantooyin cusub iyo suugaan hidde iyo dhaqan ah oo saacad walba is-beddelaya.',
+                        programs: [
+                            { title: 'Dhaanto Cusub - Loolan (Official Video)', youtubeId: '2JP-SZhG9uQ' },
+                            { title: 'Idil Ayruush - Saacadi Soo Gashaba', youtubeId: 'yyVHBOxJf10' },
+                            { title: 'Xulashada Dhaantooyinka Xiddigaha', youtubeId: '2JP-SZhG9uQ' }
+                        ]
+                    },
+                    {
+                        id: 'ch-music-2',
+                        channelName: 'Shakiib Production (Heeso Cusub)',
+                        initials: 'SP',
+                        isLive: false,
+                        badge: 'FANKA',
+                        duration: '05:18',
+                        summary: 'Heesaha ugu macaan ee fannaaniinta Soomaaliyeed — saacad kasta hees cusub.',
+                        programs: [
+                            { title: 'Idil Ayruush - Saacadi Soo Gashaba', youtubeId: 'yyVHBOxJf10' },
+                            { title: 'Axmed Eesh Calaa - Dhaanto Loolan', youtubeId: '2JP-SZhG9uQ' },
+                            { title: 'Caweyska Fanka & Suugaanta', youtubeId: 'yyVHBOxJf10' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'album-4',
                 title: 'Madadaalada & Riwaayadaha',
-                subtitle: 'Is-beddelaya Saacad Walba',
+                subtitle: 'Riwaayado, Majaajilo & Maad Saacadle ah',
                 icon: 'fa-masks-theater',
                 accent: 'from-purple-500 to-pink-600',
                 channels: [
@@ -575,46 +614,44 @@
                 ]
             },
             {
-                id: 'album-4',
-                title: 'Fanka & Suugaanta',
-                subtitle: 'Heeso & Dhaanto Saacadle ah',
-                icon: 'fa-music',
-                accent: 'from-amber-500 to-orange-600',
+                id: 'album-5',
+                title: 'Taariikhda & Dhaqanka',
+                subtitle: 'Sooyaalka, Xeebaha & Dhaqanka Soomaalida',
+                icon: 'fa-landmark',
+                accent: 'from-indigo-500 to-cyan-600',
                 channels: [
                     {
-                        id: 'ch-music-1',
-                        channelName: 'Axmed Eesh Calaa (Dhaanto)',
-                        initials: 'AE',
+                        id: 'ch-history-1',
+                        channelName: 'Waaberi Media (Taariikhda)',
+                        initials: 'WM',
                         isLive: false,
-                        badge: 'DHAANTO',
-                        duration: '06:45',
-                        summary: 'Dhaantooyin cusub iyo suugaan hidde iyo dhaqan ah oo saacad walba is-beddelaya.',
+                        badge: 'TAARIIKH',
+                        duration: '24:15',
+                        summary: 'Barnaamijyo taariikhi ah iyo bilicda dalka Soomaaliya oo saacad kasta is-beddelaya.',
                         programs: [
-                            { title: 'Dhaanto Cusub - Loolan (Official Video)', youtubeId: '2JP-SZhG9uQ' },
-                            { title: 'Idil Ayruush - Saacadi Soo Gashaba', youtubeId: 'yyVHBOxJf10' },
-                            { title: 'Xulashada Dhaantooyinka Xiddigaha', youtubeId: '2JP-SZhG9uQ' }
+                            { title: 'Asalka Dadka Soomaaliyeed & Geeska Afrika', youtubeId: 'CiGKIQmcF8U' },
+                            { title: 'This is Somalia - A Rich Heritage', youtubeId: 'dI_lNFMpgzQ' }
                         ]
                     },
                     {
-                        id: 'ch-music-2',
-                        channelName: 'Shakiib Production (Heeso Cusub)',
-                        initials: 'SP',
+                        id: 'ch-history-2',
+                        channelName: 'Somali Enterprise (Dhaqanka)',
+                        initials: 'SE',
                         isLive: false,
-                        badge: 'FANKA',
-                        duration: '05:18',
-                        summary: 'Heesaha ugu macaan ee fannaaniinta Soomaaliyeed — saacad kasta hees cusub.',
+                        badge: 'DHAQAN',
+                        duration: '14:50',
+                        summary: 'Muuqaallo qurux badan oo soo bandhigaya horumarka, xeebaha iyo dhaqanka Soomaaliya.',
                         programs: [
-                            { title: 'Idil Ayruush - Saacadi Soo Gashaba', youtubeId: 'yyVHBOxJf10' },
-                            { title: 'Axmed Eesh Calaa - Dhaanto Loolan', youtubeId: '2JP-SZhG9uQ' },
-                            { title: 'Caweyska Fanka & Suugaanta', youtubeId: 'yyVHBOxJf10' }
+                            { title: 'This is Somalia - A Rich Heritage', youtubeId: 'dI_lNFMpgzQ' },
+                            { title: 'Sooyaalka & Ilbaxnimada Geeska Afrika', youtubeId: 'CiGKIQmcF8U' }
                         ]
                     }
                 ]
             },
             {
-                id: 'album-5',
-                title: 'Ciyaaraha & Taariikhda',
-                subtitle: 'Isboortiga & Sooyaalka Soomaalida',
+                id: 'album-6',
+                title: 'Ciyaaraha & Isboortiga',
+                subtitle: 'Xulka Qaranka, CECAFA & Kubadda Cagta',
                 icon: 'fa-futbol',
                 accent: 'from-emerald-500 to-teal-600',
                 channels: [
@@ -643,32 +680,6 @@
                         programs: [
                             { title: 'Somalia U17 vs Ethiopia U17 - CECAFA Cup', youtubeId: 'TsrkxK2n0kw' },
                             { title: 'Soomaaliya vs South Sudan - Highlights', youtubeId: 'inmi5Iii7ro' }
-                        ]
-                    },
-                    {
-                        id: 'ch-history-1',
-                        channelName: 'Waaberi Media (Taariikhda)',
-                        initials: 'WM',
-                        isLive: false,
-                        badge: 'TAARIIKH',
-                        duration: '24:15',
-                        summary: 'Barnaamijyo taariikhi ah iyo bilicda dalka Soomaaliya oo saacad kasta is-beddelaya.',
-                        programs: [
-                            { title: 'Asalka Dadka Soomaaliyeed & Geeska Afrika', youtubeId: 'CiGKIQmcF8U' },
-                            { title: 'This is Somalia - A Rich Heritage', youtubeId: 'dI_lNFMpgzQ' }
-                        ]
-                    },
-                    {
-                        id: 'ch-history-2',
-                        channelName: 'Somali Enterprise (Dhaqanka)',
-                        initials: 'SE',
-                        isLive: false,
-                        badge: 'DHAQAN',
-                        duration: '14:50',
-                        summary: 'Muuqaallo qurux badan oo soo bandhigaya horumarka, xeebaha iyo dhaqanka Soomaaliya.',
-                        programs: [
-                            { title: 'This is Somalia - A Rich Heritage', youtubeId: 'dI_lNFMpgzQ' },
-                            { title: 'Sooyaalka & Ilbaxnimada Geeska Afrika', youtubeId: 'CiGKIQmcF8U' }
                         ]
                     }
                 ]
@@ -737,6 +748,10 @@
         let isTheaterMode = false;
 
         // Hourly Scheduler State
+        let currentHourIndex = new Date().getHours();
+        let manualHourOffset = 0;
+        let manualProgramBump = 0;
+
         // Zoom Lock / Anti-Zoom ("Patch Zoom ka xir") while keeping smooth vertical & horizontal scroll
         function installZoomLockGuards() {
             // Block Ctrl/Cmd + mouse wheel zoom, while allowing normal vertical/horizontal scroll
@@ -856,7 +871,7 @@
                     bannerText.textContent = 'Waxaad eegaysaa: Liiskayga (Kanaallada keydsan)';
                 } else if (selectedAlbumFilter !== 'all') {
                     const alb = albumsData.find(a => a.id === selectedAlbumFilter);
-                    bannerText.textContent = `Qaybta la doortay: ${alb ? alb.title : 'Album'}`;
+                    bannerText.textContent = `Album-ka gudihiisa: ${alb ? alb.title : 'Album'}`;
                 } else {
                     bannerText.textContent = `Natiijada raadinta: "${searchQuery}"`;
                 }
@@ -945,14 +960,14 @@
         // Load saved custom channels & bookmarks from localStorage
         function loadStateFromStorage() {
             try {
-                const savedAlbums = localStorage.getItem('sahan_tv_albums_v2');
+                const savedAlbums = localStorage.getItem('sahan_tv_albums_v3');
                 if (savedAlbums) {
                     albumsData = JSON.parse(savedAlbums);
                 } else {
                     albumsData = JSON.parse(JSON.stringify(DEFAULT_ALBUMS));
                 }
 
-                const savedBookmarks = localStorage.getItem('sahan_tv_mylist_v2');
+                const savedBookmarks = localStorage.getItem('sahan_tv_mylist_v3');
                 if (savedBookmarks) {
                     myListIds = JSON.parse(savedBookmarks);
                 }
@@ -965,7 +980,7 @@
 
         function saveAlbumsToStorage() {
             try {
-                localStorage.setItem('sahan_tv_albums_v2', JSON.stringify(albumsData));
+                localStorage.setItem('sahan_tv_albums_v3', JSON.stringify(albumsData));
             } catch (err) {
                 console.error('Failed to save albums:', err);
             }
@@ -973,7 +988,7 @@
 
         function saveBookmarksToStorage() {
             try {
-                localStorage.setItem('sahan_tv_mylist_v2', JSON.stringify(myListIds));
+                localStorage.setItem('sahan_tv_mylist_v3', JSON.stringify(myListIds));
             } catch (err) {
                 console.error('Failed to save bookmarks:', err);
             }
@@ -990,6 +1005,28 @@
             return null;
         }
 
+        // Enter inside a specific Album to view its Channels
+        function enterAlbum(albumId, scrollToContainer = true) {
+            selectedAlbumFilter = albumId;
+            showOnlyMyList = false;
+            updateMyListNavStyle();
+            updateTvModeBanner();
+            renderCategoryNav();
+            renderAlbums();
+
+            const alb = albumsData.find(a => a.id === albumId);
+            if (alb) {
+                showToast(`Waxaad gashay Album-ka: ${alb.title}`, 'info');
+            }
+
+            if (scrollToContainer) {
+                const target = document.getElementById('albumsContainer');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
         // Render Category Quick-Links Bar
         function renderCategoryNav() {
             const nav = document.getElementById('categoryNav');
@@ -1004,7 +1041,7 @@
                 const isActive = selectedAlbumFilter === album.id && !showOnlyMyList;
                 const isLiveAlbum = album.id === 'album-1';
                 html += `
-                    <button onclick="filterByAlbum('${album.id}')" 
+                    <button onclick="enterAlbum('${album.id}', true)" 
                         class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${isActive 
                             ? (isLiveAlbum ? 'bg-red-600 text-white font-bold shadow-md shadow-red-600/30' : 'bg-sky-500 text-slate-950 font-semibold shadow-md shadow-sky-500/25') 
                             : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
@@ -1048,95 +1085,178 @@
             }).join('');
         }
 
-        // Render 5 Albums with Horizontal Scrolling Rows
+        // Render Named Album Cards on Home Overview, OR Enter Inside Album to view its Horizontal Channel Rows
         function renderAlbums() {
             const container = document.getElementById('albumsContainer');
-            let html = '';
-            let totalMatchedVideos = 0;
             const currentSlot = getFormattedHourSlot();
+            const isSearchingOrFiltering = searchQuery.length > 0 || showOnlyMyList;
 
-            albumsData.forEach((album, index) => {
-                if (selectedAlbumFilter !== 'all' && album.id !== selectedAlbumFilter) {
-                    return;
-                }
+            // 1. Inside-Album View (when a specific Album is selected, or when searching / viewing My List)
+            if (selectedAlbumFilter !== 'all' || isSearchingOrFiltering) {
+                let html = '';
+                let totalMatchedChannels = 0;
 
-                const filteredChannels = album.channels.filter(ch => {
-                    const prog = getResolvedProgram(ch);
-                    const matchesSearch = !searchQuery || 
-                        ch.channelName.toLowerCase().includes(searchQuery) ||
-                        prog.title.toLowerCase().includes(searchQuery) ||
-                        album.title.toLowerCase().includes(searchQuery);
-                    const matchesMyList = !showOnlyMyList || myListIds.includes(ch.id);
-                    return matchesSearch && matchesMyList;
+                albumsData.forEach((album, index) => {
+                    if (!isSearchingOrFiltering && album.id !== selectedAlbumFilter) {
+                        return;
+                    }
+
+                    const filteredChannels = album.channels.filter(ch => {
+                        const prog = getResolvedProgram(ch);
+                        const matchesSearch = !searchQuery || 
+                            ch.channelName.toLowerCase().includes(searchQuery) ||
+                            prog.title.toLowerCase().includes(searchQuery) ||
+                            album.title.toLowerCase().includes(searchQuery);
+                        const matchesMyList = !showOnlyMyList || myListIds.includes(ch.id);
+                        return matchesSearch && matchesMyList;
+                    });
+
+                    if (filteredChannels.length === 0) return;
+                    totalMatchedChannels += filteredChannels.length;
+
+                    const rowId = `scroll-row-${album.id}`;
+                    const isLiveRow = album.id === 'album-1';
+
+                    html += `
+                        <div class="album-section space-y-4">
+                            <!-- Inside-Album Header with Back to Albums & Horizontal Scroll Controls -->
+                            <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/60 border border-slate-800/90 rounded-2xl p-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${album.accent} flex items-center justify-center text-white shadow-lg shrink-0">
+                                        <i class="fa-solid ${album.icon} text-base"></i>
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="text-xs font-bold uppercase tracking-wider ${isLiveRow ? 'text-red-400' : 'text-sky-400'}">Album ${index + 1}</span>
+                                            <span class="text-slate-600">•</span>
+                                            <span class="text-xs text-slate-300 font-semibold">${filteredChannels.length} Channels</span>
+                                            <span class="text-slate-600">•</span>
+                                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
+                                                <i class="fa-regular fa-clock mr-1"></i>${currentSlot}
+                                            </span>
+                                        </div>
+                                        <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
+                                            ${album.title}
+                                        </h2>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <button onclick="filterByAlbum('all')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-sky-500 text-slate-200 hover:text-slate-950 border border-slate-700 text-xs font-bold transition-all active:scale-95">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                        <span>Dhammaan Albums-ka</span>
+                                    </button>
+                                    <button onclick="scrollAlbumRow('${rowId}', -420)" aria-label="Bidix u soco" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-90">
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <button onclick="scrollAlbumRow('${rowId}', 420)" aria-label="Midig u soco" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-90">
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Horizontal Scrolling Row of Channels (16:9 Widescreen Cards) -->
+                            <div id="${rowId}" class="flex items-stretch gap-5 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1">
+                                ${filteredChannels.map(ch => renderHorizontalVideoCard(ch, currentSlot)).join('')}
+                            </div>
+                        </div>
+                    `;
                 });
 
-                if (filteredChannels.length === 0) return;
-                totalMatchedVideos += filteredChannels.length;
-
-                const rowId = `scroll-row-${album.id}`;
-                const isLiveRow = album.id === 'album-1';
-
-                html += `
-                    <div class="album-section space-y-4">
-                        <!-- Album Header with Horizontal Scroll Controls -->
-                        <div class="flex items-end justify-between gap-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${album.accent} flex items-center justify-center text-white shadow-lg shrink-0">
-                                    <i class="fa-solid ${album.icon}"></i>
-                                </div>
-                                <div>
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <span class="text-xs font-bold uppercase tracking-wider ${isLiveRow ? 'text-red-400' : 'text-sky-400'}">Album ${index + 1}</span>
-                                        <span class="text-slate-600">•</span>
-                                        <span class="text-xs text-slate-400">${filteredChannels.length} Kanaal</span>
-                                        <span class="text-slate-600">•</span>
-                                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
-                                            <i class="fa-regular fa-clock mr-1"></i>${currentSlot}
-                                        </span>
-                                    </div>
-                                    <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
-                                        ${album.title}
-                                    </h2>
-                                </div>
+                if (totalMatchedChannels === 0) {
+                    html = `
+                        <div class="text-center py-16 px-4 bg-slate-900/50 border border-slate-800 rounded-2xl">
+                            <div class="w-14 h-14 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-film text-xl"></i>
                             </div>
-
-                            <!-- Left / Right Horizontal Scroll Buttons -->
-                            <div class="flex items-center gap-2">
-                                <button onclick="scrollAlbumRow('${rowId}', -420)" aria-label="Bidix u soco" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-90">
-                                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                                </button>
-                                <button onclick="scrollAlbumRow('${rowId}', 420)" aria-label="Midig u soco" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-90">
-                                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                                </button>
-                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">Kanaal lama helin</h3>
+                            <p class="text-sm text-slate-400 max-w-md mx-auto mb-5">
+                                Ma jiro kanaal u dhigma raadintaada. Isku day eray kale ama ku noqo Albums-ka Sahan TV.
+                            </p>
+                            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm">
+                                Muuji Dhammaan Albums-ka
+                            </button>
                         </div>
+                    `;
+                }
 
-                        <!-- Horizontal Scrolling Row (16:9 Widescreen Video Cards) -->
-                        <div id="${rowId}" class="flex items-stretch gap-5 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1">
-                            ${filteredChannels.map(ch => renderHorizontalVideoCard(ch, currentSlot)).join('')}
-                        </div>
-                    </div>
-                `;
-            });
-
-            if (totalMatchedVideos === 0) {
-                html = `
-                    <div class="text-center py-16 px-4 bg-slate-900/50 border border-slate-800 rounded-2xl">
-                        <div class="w-14 h-14 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
-                            <i class="fa-solid fa-film text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-1">Muuqaal lama helin</h3>
-                        <p class="text-sm text-slate-400 max-w-md mx-auto mb-5">
-                            Ma jiro kanaal ama muuqaal u dhigma raadintaada. Isku day eray kale ama ku noqo dhammaan kanaallada.
-                        </p>
-                        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm">
-                            Muuji Dhammaan Kanaallada
-                        </button>
-                    </div>
-                `;
+                container.innerHTML = html;
+                return;
             }
 
-            container.innerHTML = html;
+            // 2. Named Albums Directory View (Show Named Album Cards first; clicking one enters inside to see Channels)
+            const albumCardsHtml = albumsData.map((album, index) => {
+                const leadChannel = album.channels[0];
+                const leadProg = leadChannel ? getResolvedProgram(leadChannel) : null;
+                const thumbUrl = leadProg
+                    ? `https://img.youtube.com/vi/${leadProg.youtubeId}/hqdefault.jpg`
+                    : `https://placehold.co/640x360/0f172a/38bdf8?text=${encodeURIComponent(album.title)}`;
+                const isLiveAlbum = album.id === 'album-1';
+
+                return `
+                    <article onclick="enterAlbum('${album.id}', true)"
+                        class="video-card-hover group relative bg-slate-900/90 rounded-2xl overflow-hidden border ${isLiveAlbum ? 'border-red-500/35 hover:border-red-500/70' : 'border-slate-800/90 hover:border-sky-500/60'} cursor-pointer flex flex-col justify-between">
+                        
+                        <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
+                            <img 
+                                src="${thumbUrl}" 
+                                alt="${album.title}" 
+                                loading="lazy"
+                                onerror="this.onerror=null; this.src='https://placehold.co/640x360/0f172a/38bdf8?text=${encodeURIComponent(album.title)}';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent opacity-90"></div>
+
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase ${isLiveAlbum ? 'bg-red-600 text-white shadow-md shadow-red-600/40' : 'bg-slate-950/80 text-sky-400 border border-sky-500/30 backdrop-blur-md'}">
+                                    ALBUM ${index + 1} • ${album.channels.length} CHANNELS
+                                </span>
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${album.accent} text-white flex items-center justify-center shadow-lg">
+                                    <i class="fa-solid ${album.icon} text-xs"></i>
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg bg-black/75 text-[11px] font-mono text-amber-300 border border-white/10">
+                                    <i class="fa-regular fa-clock mr-1"></i>${currentSlot}
+                                </span>
+                                <span class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-extrabold shadow-md group-hover:bg-sky-400 transition-colors">
+                                    Gal Gudaha <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 space-y-2">
+                            <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-sky-400 transition-colors">
+                                ${album.title}
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                ${album.subtitle}
+                            </p>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Qaybaha Sahan TV</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">
+                                Albums-ka (${albumsData.length} Albums) — Dooro mid si aad u aragto Channels-ka
+                            </h2>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono text-amber-300">
+                            <i class="fa-regular fa-clock mr-1.5"></i>${currentSlot}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                        ${albumCardsHtml}
+                    </div>
+                </div>
+            `;
         }
 
         // Render Single Horizontal Widescreen Video Card
@@ -1314,6 +1434,7 @@
             selectedAlbumFilter = albumId;
             showOnlyMyList = false;
             updateMyListNavStyle();
+            updateTvModeBanner();
             renderCategoryNav();
             renderAlbums();
         }
@@ -1321,6 +1442,7 @@
         function toggleMyListFilter() {
             showOnlyMyList = !showOnlyMyList;
             updateMyListNavStyle();
+            updateTvModeBanner();
             renderCategoryNav();
             renderAlbums();
         }
