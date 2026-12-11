@@ -1,1939 +1,1826 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="so" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahan TV — Haleel Streaming</title>
+  <title>Sahan TV — Warar, Live TV, Muuqaalo &amp; Sawirro</title>
+  <!-- Load Tailwind CSS for responsive layout & utility styling -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & Plus Jakarta Sans for clean broadcast typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
           },
           colors: {
-            haleel: {
-              DEFAULT: '#006CC2',
-              50: '#e8f4fc',
-              100: '#cce6f8',
-              200: '#99cdf1',
-              300: '#5cb0e8',
-              400: '#2991dc',
-              500: '#006CC2',
-              600: '#00569c',
-              700: '#004278',
-              800: '#043661',
-              900: '#092e50',
-              950: '#051c33',
-            },
-            obsidian: {
-              950: '#070a0f',
-              900: '#0c1118',
-              850: '#111822',
-              800: '#16202d',
-              700: '#1e2b3c',
+            sahan: {
+              bg: '#090d16',
+              surface: '#111827',
+              card: '#162033',
+              border: '#24324d',
+              accent: '#ef4444',
+              accentHover: '#dc2626',
+              gold: '#f59e0b',
+              cyan: '#06b6d4',
             },
           },
           keyframes: {
-            fadeInUp: {
-              '0%': { opacity: '0', transform: 'translateY(12px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
             pulseLive: {
               '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-              '50%': { opacity: '0.45', transform: 'scale(0.85)' },
+              '50%': { opacity: '0.45', transform: 'scale(1.15)' },
             },
-            shimmer: {
-              '0%': { backgroundPosition: '-200% 0' },
-              '100%': { backgroundPosition: '200% 0' },
-            },
-            eqBar: {
-              '0%, 100%': { height: '25%' },
-              '50%': { height: '100%' },
+            tickerMove: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
             },
           },
           animation: {
-            'fade-in-up': 'fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-            'pulse-live': 'pulseLive 1.5s ease-in-out infinite',
-            'eq-1': 'eqBar 0.7s ease-in-out infinite',
-            'eq-2': 'eqBar 0.5s ease-in-out 0.15s infinite',
-            'eq-3': 'eqBar 0.8s ease-in-out 0.3s infinite',
+            pulseLive: 'pulseLive 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            tickerMove: 'tickerMove 36s linear infinite',
           },
         },
       },
     };
   </script>
+
   <style>
-    /* Custom scrollbar & smooth horizontal rail styling */
+    /* Custom broadcast scrollbar & subtle visual polish */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0c1118;
+      background: #090d16;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1e2b3c;
+      background: #24324d;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #006CC2;
+      background: #384d75;
     }
 
-    .horizontal-rail {
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      scrollbar-color: #1e2b3c transparent;
-    }
-    .horizontal-rail::-webkit-scrollbar {
-      height: 6px;
-    }
-    .horizontal-rail::-webkit-scrollbar-thumb {
-      background: #1e2b3c;
-      border-radius: 9999px;
-    }
-    .horizontal-rail:hover::-webkit-scrollbar-thumb {
-      background: #006CC2;
+    .ticker-wrapper:hover .ticker-track {
+      animation-play-state: paused;
     }
 
-    .channel-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease;
-    }
-    .channel-card:hover {
-      transform: translateY(-5px) scale(1.015);
-      box-shadow: 0 16px 32px -10px rgba(0, 108, 194, 0.28), 0 8px 16px -8px rgba(0, 0, 0, 0.65);
-      border-color: rgba(0, 108, 194, 0.65);
-    }
-
-    .glass-panel {
-      background: rgba(17, 24, 34, 0.82);
+    .glass-nav {
+      background: rgba(9, 13, 22, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
 
-    .hero-vignette {
-      background: linear-gradient(90deg, rgba(7, 10, 15, 0.96) 0%, rgba(7, 10, 15, 0.82) 48%, rgba(7, 10, 15, 0.35) 100%),
-                  linear-gradient(0deg, rgba(7, 10, 15, 0.98) 0%, rgba(7, 10, 15, 0.15) 55%, rgba(7, 10, 15, 0.45) 100%);
-    }
-
-    /* Animated canvas/stage visualizers for interactive live & VOD playback */
-    @keyframes driftSlow {
-      0% { transform: translate(-4%, -4%) scale(1.04); }
-      50% { transform: translate(4%, 3%) scale(1.1); }
-      100% { transform: translate(-4%, -4%) scale(1.04); }
-    }
-    .stage-bg-motion {
-      animation: driftSlow 14s ease-in-out infinite;
+    .broadcast-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
     }
   </style>
 </head>
-<body class="bg-obsidian-950 text-slate-100 font-sans antialiased selection:bg-haleel selection:text-white min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- Toast / Notification Banner (replaces alert/confirm) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+<body class="bg-sahan-bg text-slate-100 font-sans antialiased selection:bg-red-500/30 selection:text-red-200 overflow-x-hidden">
 
   <!-- Top Navigation Bar -->
-  <header id="top-nav" class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 transition-all duration-300">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Primary Bar -->
-      <div class="h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-4 py-2">
-        <!-- Haleel + Sahan TV Brand -->
-        <button id="brand-home-btn" type="button" class="flex items-center gap-3 text-left group focus:outline-none shrink-0" title="Sahan TV Home">
-          <!-- Custom Haleel + Sahan TV SVG Mark -->
-          <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-haleel to-haleel-800 flex items-center justify-center shadow-lg shadow-haleel/25 ring-1 ring-white/15 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6 text-white" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 9.5C5 7.84315 6.34315 6.5 8 6.5H20C21.6569 6.5 23 7.84315 23 9.5V17.5C23 19.1569 21.6569 20.5 20 20.5H8C6.34315 20.5 5 19.1569 5 17.5V9.5Z" stroke="currentColor" stroke-width="2.2"/>
-              <path d="M12 10.8L17.5 13.5L12 16.2V10.8Z" fill="currentColor"/>
-              <path d="M9.5 23.2H18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-            <span class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-obsidian-950"></span>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Sahan <span class="text-haleel-400">TV</span></span>
-              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-haleel/20 text-haleel-300 border border-haleel/40">
-                Haleel
-              </span>
+  <header class="sticky top-0 z-40 glass-nav border-b border-sahan-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+        <!-- Sahan TV Brand & Live Indicator -->
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="#top" onclick="setActiveTab('all', true)" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 via-red-500 to-amber-500 flex items-center justify-center shadow-lg shadow-red-600/25 shrink-0">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 7.15l-4.5 2.7V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2h9.5a2 2 0 002-2v-1.85l4.5 2.7a.75.75 0 001.13-.65V7.8a.75.75 0 00-1.13-.65z" />
+              </svg>
             </div>
-            <p class="text-[11px] text-slate-400 leading-none mt-0.5 hidden sm:block">
-              140+ Channels • Live &amp; On Demand
-            </p>
-          </div>
-        </button>
-
-        <!-- Search Input (Desktop & Tablet) -->
-        <div class="flex-1 max-w-xl mx-1 sm:mx-4">
-          <div class="relative flex items-center">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
-            </svg>
-            <input
-              id="search-input"
-              type="search"
-              autocomplete="off"
-              placeholder="Search 140+ channels, albums, or tags (Raadi kanaalada)..."
-              aria-label="Search channels, albums, or tags"
-              class="w-full bg-obsidian-850/90 hover:bg-obsidian-800 focus:bg-obsidian-800 text-sm text-white placeholder-slate-400 pl-10 pr-20 py-2.5 rounded-xl border border-slate-700/80 focus:border-haleel focus:ring-2 focus:ring-haleel/30 outline-none transition-all"
-            />
-            <button
-              id="clear-search-btn"
-              type="button"
-              class="hidden absolute right-2.5 px-2 py-1 text-xs font-medium text-slate-300 hover:text-white bg-slate-800/90 hover:bg-slate-700 rounded-lg transition"
-            >
-              Clear
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Action Controls: Continue Watching Status & Favorites Drawer Toggle -->
-        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <!-- Continue Watching Status Button -->
-          <button
-            id="continue-status-btn"
-            type="button"
-            class="flex items-center gap-2 px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700/80 hover:border-haleel/50 text-xs sm:text-sm font-medium text-slate-200 transition active:scale-95"
-            title="Jump to Continue Watching (Sii wad daawashada)"
-          >
-            <span class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-haleel-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-haleel"></span>
-            </span>
-            <span class="hidden lg:inline">Continue</span>
-            <span id="continue-count-badge" class="px-1.5 py-0.5 rounded-md bg-haleel/20 text-haleel-300 font-bold text-xs">0</span>
-          </button>
-
-          <!-- Favorites Drawer Toggle -->
-          <button
-            id="favorites-toggle-btn"
-            type="button"
-            class="flex items-center gap-2 px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700/80 hover:border-rose-500/50 text-xs sm:text-sm font-medium text-slate-200 transition active:scale-95"
-            title="Open Favorites (Kanaalada aad jeceshahay)"
-          >
-            <svg class="w-4 h-4 text-rose-400 fill-rose-400" viewBox="0 0 24 24">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span class="hidden sm:inline">Favorites</span>
-            <span id="favorites-count-badge" class="px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-bold text-xs">0</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Album Navigation Strip (Sahan TV Home + 7 Albums) -->
-      <nav id="album-nav" aria-label="TV Albums" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto horizontal-rail pb-2.5 pt-0.5 -mx-1 px-1">
-        <!-- Populated dynamically via JS -->
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main id="app-main" class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
-
-    <!-- Hero Banner + Interactive Video Player Section -->
-    <section id="hero-player-section" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch animate-fade-in-up">
-      <!-- Featured Hero Banner (5 cols on XL) -->
-      <div class="xl:col-span-5 relative rounded-2xl overflow-hidden border border-slate-800/90 bg-obsidian-900 min-h-[290px] sm:min-h-[340px] flex flex-col justify-between p-6 sm:p-7 shadow-2xl">
-        <!-- Animated Visual Backdrop -->
-        <div id="hero-backdrop" class="stage-bg-motion absolute inset-0 bg-gradient-to-br from-haleel-700 via-obsidian-800 to-obsidian-950 opacity-90"></div>
-        <div class="hero-vignette absolute inset-0"></div>
-
-        <!-- Decorative Glow Orbs -->
-        <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-haleel/25 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-16 -left-12 w-48 h-48 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
-
-        <!-- Top Hero Badges -->
-        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-600 text-white shadow-md shadow-rose-950/60">
-              <span class="w-2 h-2 rounded-full bg-white animate-pulse-live"></span>
-              LIVE
-            </span>
-            <span id="hero-album-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-100 border border-white/15 backdrop-blur-sm">
-              News • Wararka
-            </span>
-          </div>
-          <span class="text-xs font-medium text-haleel-200 bg-haleel/20 border border-haleel/40 px-2.5 py-1 rounded-full">
-            Haleel HD Stream
-          </span>
-        </div>
-
-        <!-- Hero Content -->
-        <div class="relative z-10 my-auto pt-5">
-          <div class="flex items-center gap-3 mb-3">
-            <img id="hero-channel-logo" src="" alt="Featured Channel Logo" class="w-11 h-11 rounded-xl border border-white/20 shadow-lg bg-obsidian-900 object-cover shrink-0" />
-            <div>
-              <p id="hero-channel-name" class="text-xs uppercase tracking-wider font-bold text-haleel-300">Sahan News Live</p>
-              <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                Sahan TV &amp; Haleel Live Hub
-              </h1>
-            </div>
-          </div>
-          <p id="hero-description" class="text-sm text-slate-300 line-clamp-2 max-w-xl leading-relaxed">
-            Stream 140+ curated channels across Islaamic, News, Kids, Entertainment, Sports, Economic, and Film &amp; Movies with instant live switching and progress tracking.
-          </p>
-        </div>
-
-        <!-- Hero CTAs -->
-        <div class="relative z-10 flex flex-wrap items-center gap-3 pt-4">
-          <button
-            id="hero-watch-btn"
-            type="button"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-haleel hover:bg-haleel-400 text-white font-semibold text-sm shadow-lg shadow-haleel/30 transition active:scale-95"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-            <span>Watch Live Now</span>
-          </button>
-          <button
-            id="hero-fav-btn"
-            type="button"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/15 backdrop-blur-sm transition active:scale-95"
-          >
-            <svg id="hero-fav-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span id="hero-fav-text">Add to Favorites</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Interactive Video Player Panel (7 cols on XL) -->
-      <div class="xl:col-span-7 rounded-2xl overflow-hidden border border-slate-800/90 bg-obsidian-900 flex flex-col shadow-2xl">
-        <!-- Player Viewport -->
-        <div id="player-viewport" class="relative w-full aspect-video bg-obsidian-950 overflow-hidden flex flex-col justify-between select-none">
-          <!-- Dynamic Animated Broadcast Stage -->
-          <div id="player-stage-bg" class="stage-bg-motion absolute inset-0 bg-gradient-to-tr from-obsidian-950 via-haleel-950 to-haleel-800/70 transition-all duration-700"></div>
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,108,194,0.22)_0%,rgba(7,10,15,0.88)_100%)]"></div>
-
-          <!-- Subtle Broadcast Grid Pattern -->
-          <div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 32px 32px;"></div>
-
-          <!-- Top Player Overlay Bar -->
-          <div class="relative z-10 flex items-center justify-between gap-2 p-3.5 sm:p-5 bg-gradient-to-b from-black/75 via-black/35 to-transparent">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span id="player-live-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-rose-600 text-white shadow">
-                <span class="w-2 h-2 rounded-full bg-white animate-pulse-live"></span>
-                LIVE
-              </span>
-              <img id="player-logo" src="" alt="" class="w-7 h-7 rounded-lg border border-white/20 bg-obsidian-900 object-cover shrink-0" />
-              <div class="truncate">
-                <span id="player-channel-title" class="text-sm sm:text-base font-bold text-white truncate">Sahan News 1</span>
-                <span id="player-album-label" class="hidden sm:inline-block ml-2 text-xs text-haleel-300 font-medium">• News</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="player-mode-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 text-slate-200 border border-white/10">
-                Interactive Demo Stream
-              </span>
-              <button
-                id="player-fav-btn"
-                type="button"
-                aria-label="Toggle Favorite for Current Channel"
-                class="p-2 rounded-lg bg-black/50 hover:bg-black/75 border border-white/15 text-slate-200 hover:text-rose-400 transition"
-              >
-                <svg id="player-fav-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Center Stage Visual / Status -->
-          <div class="relative z-10 my-auto flex flex-col items-center justify-center text-center px-4">
-            <!-- Audio / Broadcast Equalizer Bars -->
-            <div id="player-equalizer" class="flex items-end justify-center gap-1.5 h-10 mb-3">
-              <span class="w-1.5 bg-haleel-400 rounded-full animate-eq-1"></span>
-              <span class="w-1.5 bg-sky-300 rounded-full animate-eq-2"></span>
-              <span class="w-1.5 bg-haleel-400 rounded-full animate-eq-3"></span>
-              <span class="w-1.5 bg-sky-300 rounded-full animate-eq-2"></span>
-              <span class="w-1.5 bg-haleel-400 rounded-full animate-eq-1"></span>
-            </div>
-
-            <p id="player-show-title" class="text-lg sm:text-2xl font-extrabold text-white drop-shadow max-w-xl">
-              Morning Headlines &amp; Horn of Africa Briefing
-            </p>
-            <p id="player-stream-url" class="text-[11px] sm:text-xs font-mono text-slate-300/80 bg-black/45 border border-white/10 px-3 py-1 rounded-full mt-2 max-w-full truncate">
-              hls://stream.haleeltv.so/live/news-01/master.m3u8
-            </p>
-
-            <div id="player-paused-overlay" class="hidden mt-3 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-semibold">
-              Stream Paused — Click Play to Resume
-            </div>
-          </div>
-
-          <!-- Bottom Controls Bar -->
-          <div class="relative z-10 bg-gradient-to-t from-black/90 via-black/65 to-transparent px-3.5 sm:px-5 pb-3.5 pt-6">
-            <!-- Progress / Timeline Bar -->
-            <div class="mb-3">
-              <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1.5 font-mono">
-                <span id="player-time-elapsed">00:00</span>
-                <span id="player-progress-label" class="text-haleel-300 font-sans font-semibold">0% Watched</span>
-                <span id="player-time-total">45:00</span>
-              </div>
-              <div id="player-scrubber" class="relative h-2 w-full bg-white/15 hover:h-2.5 rounded-full overflow-hidden cursor-pointer transition-all group" title="Seek progress">
-                <div id="player-progress-bar" class="h-full bg-gradient-to-r from-haleel to-sky-400 rounded-full transition-all duration-200" style="width: 15%;"></div>
-              </div>
-            </div>
-
-            <!-- Action Buttons Row -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="leading-tight">
               <div class="flex items-center gap-2">
-                <!-- Play / Pause -->
+                <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white group-hover:text-red-400 transition-colors">
+                  SAHAN <span class="text-red-500">TV</span>
+                </span>
                 <button
-                  id="player-play-btn"
                   type="button"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-haleel hover:bg-haleel-400 text-white text-xs sm:text-sm font-semibold shadow transition active:scale-95"
+                  onclick="jumpToLive()"
+                  class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/40 hover:bg-red-600 hover:text-white transition-all cursor-pointer"
+                  title="Daawo Tooska / Live TV"
                 >
-                  <svg id="play-icon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  <svg id="pause-icon" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                  <span id="play-btn-label">Pause</span>
-                </button>
-
-                <!-- Mute / Unmute -->
-                <button
-                  id="player-mute-btn"
-                  type="button"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium border border-white/10 transition active:scale-95"
-                  title="Mute / Unmute"
-                >
-                  <svg id="unmute-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                  </svg>
-                  <svg id="mute-icon" class="w-4 h-4 text-rose-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-                    <line x1="23" y1="9" x2="17" y2="15"/>
-                    <line x1="17" y1="9" x2="23" y2="15"/>
-                  </svg>
-                  <span id="mute-btn-label" class="hidden sm:inline">Sound On</span>
-                </button>
-
-                <!-- Live vs VOD Mode Toggle -->
-                <button
-                  id="player-mode-toggle-btn"
-                  type="button"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold border border-white/10 transition"
-                >
-                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                  <span id="mode-toggle-text">Switch to VOD</span>
+                  <span class="w-2 h-2 rounded-full bg-red-500 animate-pulseLive"></span>
+                  LIVE
                 </button>
               </div>
-
-              <!-- Quick Live Stream Switcher -->
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] text-slate-300 hidden md:inline">Live Feed:</span>
-                <select
-                  id="live-switcher-select"
-                  aria-label="Quick Live Stream Switcher"
-                  class="bg-obsidian-900/95 hover:bg-obsidian-800 text-xs text-white border border-slate-700 focus:border-haleel rounded-xl px-2.5 py-1.5 outline-none max-w-[190px] sm:max-w-[230px]"
-                ></select>
-              </div>
+              <p class="text-[11px] text-slate-400 hidden sm:block">Codka Xogta &amp; Wararka Sugan</p>
             </div>
-          </div>
+          </a>
         </div>
 
-        <!-- Quick Live Channels Strip inside Player Card -->
-        <div class="bg-obsidian-850/90 border-t border-slate-800/80 px-4 py-3">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse-live"></span>
-              Quick Live Switcher (Kanaalada Tooska ah)
-            </span>
-            <span class="text-[11px] text-haleel-300 font-medium">Click any feed to tune in</span>
+        <!-- Desktop Navigation Links / Tabs -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-sahan-surface/90 p-1 rounded-2xl border border-sahan-border" aria-label="Qaybaha Sahan TV">
+          <button type="button" data-nav="all" onclick="setActiveTab('all', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-red-600 text-white shadow-sm">
+            Dhammaan
+          </button>
+          <button type="button" data-nav="live" onclick="setActiveTab('live', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-sahan-card flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            Live TV
+          </button>
+          <button type="button" data-nav="warar" onclick="setActiveTab('warar', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-sahan-card">
+            Warar
+          </button>
+          <button type="button" data-nav="muuqaalo" onclick="setActiveTab('muuqaalo', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-sahan-card">
+            Muuqaalo
+          </button>
+          <button type="button" data-nav="albums" onclick="setActiveTab('albums', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-sahan-card">
+            Albums
+          </button>
+        </nav>
+
+        <!-- Right Controls: Current Time & Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <div id="live-clock" class="hidden lg:flex flex-col items-end text-right px-3 py-1 rounded-xl bg-sahan-surface border border-sahan-border">
+            <span id="clock-time" class="text-xs font-bold text-white tabular-nums">--:--:--</span>
+            <span id="clock-date" class="text-[10px] text-slate-400">Garoowe / EAT</span>
           </div>
-          <div id="quick-live-strip" class="flex items-center gap-2 overflow-x-auto horizontal-rail pb-1">
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 rounded-xl bg-sahan-surface border border-sahan-border text-slate-200 hover:text-white hover:border-slate-600 transition-colors cursor-pointer"
+            aria-label="Fur ama xir liiska"
+            aria-expanded="false"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-sahan-border/80">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-nav="all" onclick="setActiveTab('all', true); toggleMobileMenu(false)" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-red-600 text-white cursor-pointer">
+            Dhammaan
+          </button>
+          <button type="button" data-nav="live" onclick="setActiveTab('live', true); toggleMobileMenu(false)" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-sahan-surface text-slate-200 border border-sahan-border flex items-center gap-2 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulseLive"></span>
+            Live TV
+          </button>
+          <button type="button" data-nav="warar" onclick="setActiveTab('warar', true); toggleMobileMenu(false)" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-sahan-surface text-slate-200 border border-sahan-border cursor-pointer">
+            Warar
+          </button>
+          <button type="button" data-nav="muuqaalo" onclick="setActiveTab('muuqaalo', true); toggleMobileMenu(false)" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-sahan-surface text-slate-200 border border-sahan-border cursor-pointer">
+            Muuqaalo
+          </button>
+          <button type="button" data-nav="albums" onclick="setActiveTab('albums', true); toggleMobileMenu(false)" class="nav-btn col-span-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-sahan-surface text-slate-200 border border-sahan-border cursor-pointer">
+            Albums (Sawirro)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breaking News Ticker Strip -->
+    <div class="bg-red-950/60 border-t border-red-500/25 overflow-hidden ticker-wrapper">
+      <div class="max-w-7xl mx-auto flex items-center">
+        <div class="shrink-0 bg-red-600 text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 sm:px-4 py-1.5 flex items-center gap-1.5 z-10">
+          <span>DEGDEG</span>
+        </div>
+        <div class="overflow-hidden flex-1 py-1.5">
+          <div id="breaking-ticker" class="ticker-track flex whitespace-nowrap gap-10 text-xs sm:text-[13px] text-red-100/95 font-medium">
             <!-- Populated via JS -->
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </header>
 
-    <!-- Continue Watching Section (Persisted in localStorage) -->
-    <section id="continue-watching-section" class="space-y-3.5 animate-fade-in-up">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-1.5 h-6 rounded-full bg-haleel"></div>
+  <!-- Main Content Container -->
+  <main id="top" class="broadcast-grid min-h-screen pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-14">
+
+      <!-- ========================================================= -->
+      <!-- 1. LIVE TV SECTION                                        -->
+      <!-- ========================================================= -->
+      <section id="section-live" data-section="live" class="scroll-mt-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-              <span>Continue Watching</span>
-              <span class="text-xs font-medium text-slate-400 bg-obsidian-850 px-2 py-0.5 rounded-full border border-slate-800">Sii wad daawashada</span>
-            </h2>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 mb-1">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulseLive"></span>
+              Baahinta Tooska ah — Sahan TV
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Daawo Live TV &amp; Barnaamijyada Socda
+            </h1>
+          </div>
+
+          <!-- Stream / Channel Switcher Pills -->
+          <div id="channel-switcher" class="flex flex-wrap items-center gap-2">
+            <!-- Populated via JS -->
           </div>
         </div>
-        <button
-          id="clear-continue-btn"
-          type="button"
-          class="hidden text-xs font-medium text-slate-400 hover:text-rose-400 px-2.5 py-1 rounded-lg hover:bg-obsidian-850 transition"
-        >
-          Clear History
-        </button>
-      </div>
-      <div id="continue-watching-rail" class="flex gap-4 overflow-x-auto horizontal-rail pb-3">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </section>
 
-    <!-- Search Results Banner / Grid (Shown when searching) -->
-    <section id="search-results-section" class="hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-obsidian-900 border border-slate-800 rounded-2xl p-4">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">
-            Search Results for <span id="search-query-display" class="text-haleel-400">""</span>
-          </h2>
-          <p id="search-count-display" class="text-xs sm:text-sm text-slate-400 mt-0.5">0 channels found</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Main Video Player Stage (8 cols) -->
+          <div class="lg:col-span-8 bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden shadow-2xl shadow-black/40">
+            <!-- Player Viewport -->
+            <div id="live-player-stage" class="relative aspect-video bg-slate-950 flex flex-col justify-between overflow-hidden select-none">
+              <!-- Background Visual Layer -->
+              <img
+                id="live-poster-img"
+                src="https://placehold.co/1280x720/0f172a/f8fafc?text=SAHAN+TV+LIVE+STUDIO"
+                alt="Muqaalka Live TV"
+                class="absolute inset-0 w-full h-full object-cover opacity-55 transition-all duration-500"
+                onerror="this.src='https://placehold.co/1280x720/0f172a/f8fafc?text=SAHAN+TV+LIVE'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-slate-950/70"></div>
+
+              <!-- Animated Signal Wave Overlay when Playing -->
+              <div id="live-signal-bars" class="relative z-10 flex items-center justify-between p-4 sm:p-5">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-red-600 text-white shadow-lg shadow-red-600/40">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulseLive"></span>
+                    LIVE HD
+                  </span>
+                  <span id="live-channel-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/60 text-slate-200 border border-white/15">
+                    Sahan 1 — Wararka
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-black/65 border border-white/15 text-xs font-semibold text-slate-200">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span id="live-viewers" class="tabular-nums">14,820</span>
+                  <span class="text-slate-400 hidden sm:inline">daawade</span>
+                </div>
+              </div>
+
+              <!-- Center Play / Pause Action & Status -->
+              <div class="relative z-10 flex flex-col items-center justify-center text-center px-4 my-auto">
+                <button
+                  type="button"
+                  id="live-play-btn"
+                  onclick="toggleLivePlayback()"
+                  class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-2xl shadow-red-600/50 transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
+                  aria-label="Daar ama jooji baahinta tooska ah"
+                >
+                  <!-- Pause icon shown when playing -->
+                  <svg id="live-icon-pause" class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+                  </svg>
+                  <!-- Play icon shown when paused -->
+                  <svg id="live-icon-play" class="w-8 h-8 hidden ml-1" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <p id="live-status-text" class="mt-3 text-xs sm:text-sm font-semibold text-white/90 bg-black/55 px-3.5 py-1 rounded-full border border-white/10">
+                  Baahinta Tooska ah ayaa socota • 1080p HD
+                </p>
+              </div>
+
+              <!-- Bottom Program Lower-Third & Controls -->
+              <div class="relative z-10 p-4 sm:p-5 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <p id="live-program-time" class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                      14:00 — 15:30 EAT
+                    </p>
+                    <h2 id="live-program-title" class="font-display text-lg sm:text-xl font-bold text-white">
+                      Faallada Galabta &amp; Wararka Gobollada
+                    </h2>
+                    <p id="live-program-desc" class="text-xs sm:text-sm text-slate-300 mt-0.5 line-clamp-1">
+                      Weriyaasheenna ku sugan gudaha iyo dibadda ayaa soo gudbinaya xogta ugu dambeysa.
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      id="live-mute-btn"
+                      onclick="toggleLiveMute()"
+                      class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition-colors cursor-pointer"
+                    >
+                      <span id="live-audio-label">Codka: Fur</span>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="toggleFullscreenLive()"
+                      class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors cursor-pointer"
+                    >
+                      Shaashad Buuxda
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Info Bar Below Player -->
+            <div class="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border-t border-sahan-border bg-sahan-surface">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs sm:text-sm text-slate-300">
+                  Xiga: <strong id="live-next-show" class="text-white">Doodda Sahan — 16:00 EAT</strong>
+                </span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-400">
+                <span>Tayada Muuqaalka:</span>
+                <select id="quality-select" onchange="changeQuality(this.value)" class="bg-sahan-card text-white border border-sahan-border rounded-lg px-2.5 py-1 text-xs font-medium focus:outline-none focus:border-red-500 cursor-pointer">
+                  <option value="1080p HD">1080p HD</option>
+                  <option value="720p">720p</option>
+                  <option value="480p (Xog Yar)">480p (Xog Yar)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Program Schedule Sidebar (4 cols) -->
+          <div class="lg:col-span-4 bg-sahan-surface rounded-2xl border border-sahan-border p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-sahan-border pb-3">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-bold text-white">Jadwalka Maanta</h3>
+                <p class="text-xs text-slate-400">Waqtiga Bariga Afrika (EAT)</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Maanta
+              </span>
+            </div>
+
+            <div id="schedule-list" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
         </div>
-        <button
-          id="reset-search-btn"
-          type="button"
-          class="px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-xs font-semibold text-white border border-slate-700 transition"
-        >
-          Back to Browse
-        </button>
-      </div>
-      <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </section>
+      </section>
 
-    <!-- Dynamic Albums & Channels Content Area -->
-    <section id="albums-content-section" class="space-y-10">
-      <!-- Populated dynamically via JS (either Home rails across all 7 albums or full 20+ channel grid for a selected album) -->
-    </section>
+      <!-- ========================================================= -->
+      <!-- 2. WARAR (NEWS) SECTION                                   -->
+      <!-- ========================================================= -->
+      <section id="section-warar" data-section="warar" class="scroll-mt-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Xogta &amp; Dhacdooyinka</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Wararka Ugu Dambeeya
+            </h2>
+          </div>
+
+          <!-- News Category Filters -->
+          <div id="news-categories" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Featured / Breaking Hero Article + Side Top Stories -->
+        <div id="news-featured-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-7">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Additional News Cards Grid -->
+        <div id="news-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 3. MUUQAALO (VIDEOS) SECTION                              -->
+      <!-- ========================================================= -->
+      <section id="section-muuqaalo" data-section="muuqaalo" class="scroll-mt-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Muuqaallo &amp; Warbixinno</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Muuqaallada Sahan TV
+            </h2>
+          </div>
+
+          <!-- Video Category Filters -->
+          <div id="video-categories" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4. ALBUMS (SAWIRRO / PHOTO ALBUMS) SECTION                -->
+      <!-- ========================================================= -->
+      <section id="section-albums" data-section="albums" class="scroll-mt-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sawirro &amp; Xusuus-qor</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Albums-ka Sawirrada
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Guji Album kasta si aad u daawato sawirrada ku jira.
+          </p>
+        </div>
+
+        <div id="albums-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+    </div>
   </main>
 
-  <!-- Slide-Over Favorites Drawer -->
-  <div id="favorites-drawer-backdrop" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden transition-opacity"></div>
-  <aside
-    id="favorites-drawer"
-    aria-label="Favorites Drawer"
-    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-obsidian-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
-  >
-    <div class="p-5 border-b border-slate-800 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </span>
+  <!-- Footer -->
+  <footer class="bg-sahan-surface border-t border-sahan-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="font-display font-extrabold text-xl text-white">SAHAN <span class="text-red-500">TV</span></span>
+            <span class="text-xs px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30 font-semibold">24/7</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            Sahan TV waa warbaahin casri ah oo ka warrantaa arrimaha bulshada, siyaasadda, dhaqaalaha, isboortiga iyo dhaqanka iyadoo adeegsanaysa muuqaallo tayo sare leh iyo warar sugan.
+          </p>
+        </div>
+
         <div>
-          <h2 class="text-base font-bold text-white">My Favorites (Jecel)</h2>
-          <p class="text-xs text-slate-400">Saved channels persisted locally</p>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Qaybaha</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><button type="button" onclick="setActiveTab('live', true)" class="hover:text-white transition-colors cursor-pointer">Live TV</button></li>
+            <li><button type="button" onclick="setActiveTab('warar', true)" class="hover:text-white transition-colors cursor-pointer">Warar</button></li>
+            <li><button type="button" onclick="setActiveTab('muuqaalo', true)" class="hover:text-white transition-colors cursor-pointer">Muuqaalo</button></li>
+            <li><button type="button" onclick="setActiveTab('albums', true)" class="hover:text-white transition-colors cursor-pointer">Albums (Sawirro)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Xiriirka &amp; Xafiiska</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li>Garoowe, Puntland • Soomaaliya</li>
+            <li>xogta@sahantv.example</li>
+            <li>Baahinta Tooska ah: 24 Saacadood</li>
+          </ul>
         </div>
       </div>
-      <button
-        id="close-favorites-btn"
-        type="button"
-        aria-label="Close Favorites Drawer"
-        class="p-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 hover:text-white transition"
-      >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
 
-    <div id="favorites-drawer-list" class="flex-1 overflow-y-auto p-4 space-y-3">
-      <!-- Populated dynamically via JS -->
-    </div>
-
-    <div class="p-4 border-t border-slate-800 bg-obsidian-950/60 flex items-center justify-between">
-      <span id="favorites-drawer-count" class="text-xs text-slate-400">0 channels saved</span>
-      <button
-        id="clear-favorites-btn"
-        type="button"
-        class="text-xs font-semibold text-rose-400 hover:text-rose-300 px-3 py-1.5 rounded-lg hover:bg-rose-500/10 transition"
-      >
-        Clear All
-      </button>
-    </div>
-  </aside>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-obsidian-900/70 mt-12">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-haleel"></span>
-        <span class="font-semibold text-slate-200">Sahan TV</span>
-        <span>• Powered by <strong class="text-haleel-400">Haleel</strong> (#006CC2)</span>
+      <div class="mt-8 pt-6 border-t border-sahan-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© <span id="footer-year">2026</span> Sahan TV. Xuquuqda oo dhan way dhowran tahay.</p>
+        <p>Naqshad &amp; Farsamo Casri ah</p>
       </div>
-      <p class="text-center sm:text-right">
-        7 Curated Albums • 140+ Channels • Interactive Live &amp; On-Demand Player
-      </p>
     </div>
   </footer>
 
-  <!-- Complete Application Logic -->
-  <script>
-    (function () {
-      'use strict';
+  <!-- ========================================================= -->
+  <!-- MODAL 1: NEWS ARTICLE READER MODAL                        -->
+  <!-- ========================================================= -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+    <div class="bg-sahan-surface border border-sahan-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative">
+        <img id="article-modal-img" src="" alt="" class="w-full h-56 sm:h-64 object-cover" onerror="this.src='https://placehold.co/800x450/162033/f8fafc?text=Sahan+TV+Warar'" />
+        <button
+          type="button"
+          onclick="closeArticleModal()"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 hover:bg-red-600 text-white flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Xir warka"
+        >
+          ✕
+        </button>
+        <span id="article-modal-cat" class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white"></span>
+      </div>
 
-      // =========================================================================
-      // 1. ALBUM DEFINITIONS (Sahan TV Home + 7 Core Albums)
-      // =========================================================================
-      const ALBUMS = [
-        {
-          id: 'islaamic',
-          name: 'Islaamic',
-          somaliName: 'Diinta & Wacyiga',
-          tagline: 'Quran recitation, khutbahs, tafsir & sacred reflections',
-          accentFrom: '#059669',
-          accentTo: '#064e3b',
-          badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-          icon: '🕌',
-        },
-        {
-          id: 'news',
-          name: 'News',
-          somaliName: 'Wararka',
-          tagline: '24/7 Horn of Africa dispatches, global bulletins & live debates',
-          accentFrom: '#006CC2',
-          accentTo: '#092e50',
-          badgeClass: 'bg-haleel/20 text-haleel-300 border-haleel/40',
-          icon: '📰',
-        },
-        {
-          id: 'kids',
-          name: 'Kids',
-          somaliName: 'Carruurta',
-          tagline: 'Safe cartoons, Somali storytelling, science & learning fun',
-          accentFrom: '#ec4899',
-          accentTo: '#831843',
-          badgeClass: 'bg-pink-500/15 text-pink-300 border-pink-500/30',
-          icon: '👶',
-        },
-        {
-          id: 'entertainment',
-          name: 'Entertainment',
-          somaliName: 'Maaweelada',
-          tagline: 'Variety shows, cultural music, comedy & weekend specials',
-          accentFrom: '#8b5cf6',
-          accentTo: '#4c1d95',
-          badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
-          icon: '🎭',
-        },
-        {
-          id: 'sports',
-          name: 'Sports',
-          somaliName: 'Ciyaaraha',
-          tagline: 'Football matches, athletics, analysis & championship highlights',
-          accentFrom: '#f59e0b',
-          accentTo: '#78350f',
-          badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-          icon: '⚽',
-        },
-        {
-          id: 'economic',
-          name: 'Economic',
-          somaliName: 'Dhaqaalaha',
-          tagline: 'Markets, trade ports, fintech, entrepreneurship & policy',
-          accentFrom: '#0ea5e9',
-          accentTo: '#0c4a6e',
-          badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-          icon: '💹',
-        },
-        {
-          id: 'movies',
-          name: 'Film & Movies',
-          somaliName: 'Aflaamta',
-          tagline: 'Drama features, documentaries, cinema classics & series',
-          accentFrom: '#e11d48',
-          accentTo: '#881337',
-          badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-          icon: '🎬',
-        },
-      ];
+      <div class="p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+          <span id="article-modal-author" class="font-semibold text-slate-200"></span>
+          <span>•</span>
+          <span id="article-modal-time"></span>
+          <span>•</span>
+          <span id="article-modal-read"></span>
+        </div>
 
-      // Curated channel titles & show names per album (22 channels each = 154 total channels)
-      const CHANNEL_TEMPLATES = {
-        islaamic: [
-          ['Nuur Al-Quran HD', '24/7 Tilawa & Tafsir'],
-          ['Sahan Islaam Live', 'Friday Khutbah & Guidance'],
-          ['Makkah & Madinah Feed', 'Sacred Sanctuary Broadcast'],
-          ['Huda Somali Dawah', 'Aqoon & Wacyi Diini ah'],
-          ['Al-Hikma Tafsir', 'Verse by Verse Reflection'],
-          ['Qalbi Saliim TV', 'Spiritual Reminders & Adhkar'],
-          ['Sunnah & Seerah Channel', 'Prophetic History & Lessons'],
-          ['Fajr Reflection HD', 'Dawn Recitation & Duas'],
-          ['Baraka Family Islamic', 'Qoyska Islaamka ah'],
-          ['Tariq Al-Jannah', 'Youth Faith & Ethics'],
-          ['Al-Furqan Reciters', 'Global Qari Showcase'],
-          ['Masjid Al-Haleel Live', 'Daily Prayers & Lectures'],
-          ['Riyad Al-Salihin', 'Virtues & Character'],
-          ['Noor Al-Ilm Academy', 'Arabic & Fiqh Lessons'],
-          ['Ramadan & Eid Special', 'Festive Night Prayers'],
-          ['Sadaqah & Mercy TV', 'Humanitarian Reflections'],
-          ['Al-Bayan Quranic', 'Tajweed & Memorization'],
-          ['Hidayah Somali', 'Muxaadarooyin Cusub'],
-          ['Peace & Wisdom HD', 'Interfaith & Moral Wisdom'],
-          ['Ummah Heritage Islamic', 'Islamic Golden Age Docs'],
-          ['Tahajjud Night Stream', 'Quiet Night Recitation'],
-          ['Arafat & Hajj Broadcast', 'Pilgrimage Specials'],
-        ],
-        news: [
-          ['Sahan News 1', 'Breaking Horn & World News'],
-          ['Haleel Global Desk', 'International Headlines'],
-          ['Garowe & Nugaal Wire', 'Regional Dispatches Live'],
-          ['Mogadishu Capital News', 'Parliament & Policy Report'],
-          ['Hargeisa & Berbera Feed', 'Northern Corridor Updates'],
-          ['Kismayo & Jubba Dispatch', 'Coastal & Trade Reports'],
-          ['Baidoa & Southwest News', 'Community & Civic Coverage'],
-          ['East Africa Briefing', 'Regional Diplomacy Today'],
-          ['World Tonight HD', 'Evening News Roundup'],
-          ['FactCheck & Insight', 'Deep Dive Investigations'],
-          ['Parliament Live TV', 'Legislative Sessions'],
-          ['Sahan Weather & Climate', 'Forecasts & Monsoon Watch'],
-          ['Diplomatic Wire', 'Summits & Treaties'],
-          ['Evening Debate Arena', 'Panel Discussions'],
-          ['Morning Wire Somali', 'Subaxnimo Wararka'],
-          ['Gulf & Red Sea Watch', 'Maritime & Regional News'],
-          ['Civic Voices Live', 'Townhalls & Interviews'],
-          ['Archives & Timeline', 'Historical Newsreels'],
-          ['Midday Bulletin HD', 'Duhurnimo Wararka'],
-          ['Press Room Live', 'Official Briefings'],
-          ['Border & Corridor News', 'Cross-Border Reporting'],
-          ['Late Night Dispatch', 'Overnight World Wrap'],
-        ],
-        kids: [
-          ['Sahan Kids Club', 'Morning Cartoons & Songs'],
-          ['Haleel Junior', 'Playful Learning Adventures'],
-          ['Sheeko Carruureed TV', 'Somali Folk Tales Animated'],
-          ['RoboLab Kids', 'Junior Science & Coding'],
-          ['Dino & Jungle Friends', 'Wild Animal Adventures'],
-          ['Little Explorers HD', 'Map & Nature Discovery'],
-          ['ABC & Somali Alphabet', 'Early Phonics & Letters'],
-          ['WonderToon Classics', 'Family-Friendly Animation'],
-          ['Math Magic Kids', 'Fun Numbers & Puzzles'],
-          ['Creative Hands Studio', 'Drawing, Craft & Clay'],
-          ['Mini Athletes Kids', 'Movement & Healthy Play'],
-          ['Bedtime Stories TV', 'Calm Evening Tales'],
-          ['Space Cadet Junior', 'Planets, Stars & Rockets'],
-          ['Ocean Buddies HD', 'Coral Reef Adventures'],
-          ['Junior Chef Kids', 'Simple Snacks & Fun'],
-          ['Music Box Carruurta', 'Rhymes & Rhythm'],
-          ['Puzzle Island TV', 'Riddles & Brain Games'],
-          ['Eco Kids Planet', 'Recycling & Trees'],
-          ['Super Helpers Squad', 'Kindness & Teamwork'],
-          ['Weekend Kids Marathon', 'Non-Stop Cartoons'],
-          ['Tiny Inventors', 'Build & Imagine'],
-          ['Goodnight Haleel Kids', 'Gentle Lullabies'],
-        ],
-        entertainment: [
-          ['Haleel Showtime', 'Flagship Variety & Stars'],
-          ['Sahan Stage Live', 'Music, Comedy & Arts'],
-          ['Kaban & Oud Sessions', 'Acoustic & Classic Melodies'],
-          ['Comedy Lounge HD', 'Stand-Up & Sketch Laughs'],
-          ['Weekend Gala TV', 'Saturday Night Specials'],
-          ['Culture & Dance Showcase', 'Traditional & Modern Beat'],
-          ['Celebrity Talk Lounge', 'Conversations with Creators'],
-          ['Street Style & Pop', 'Youth Culture & Trends'],
-          ['Acoustic Nights', 'Unplugged Live Sessions'],
-          ['Laugh Factory Somali', 'Hilarious Skits & Banter'],
-          ['Festival Hub Live', 'Concerts & Cultural Fests'],
-          ['Late Show with Sahan', 'Monologue & Guest Interviews'],
-          ['Art & Design Spotlight', 'Visual Artists & Galleries'],
-          ['Retro Hits TV', 'Golden Era Music Vault'],
-          ['Talent Hunt Arena', 'Rising Performers'],
-          ['Behind The Curtain', 'Stagecraft & Production'],
-          ['Sunday Chill Lounge', 'Relaxed Variety & Music'],
-          ['Poets & Spoken Word', 'Maanso & Gabay Stage'],
-          ['Urban Pulse HD', 'Contemporary Beats'],
-          ['Starlight Awards', 'Red Carpet & Highlights'],
-          ['Trivia & Game Night', 'Interactive Studio Fun'],
-          ['Midnight Lounge', 'Smooth Late-Night Vibes'],
-        ],
-        sports: [
-          ['Sahan Sports 1', 'Live Matchday & Analysis'],
-          ['Haleel Arena HD', 'Championships & Finals'],
-          ['Premier Pitch Live', 'Top Football Action'],
-          ['Athletics & Track TV', 'Sprints, Marathon & Field'],
-          ['Basket & Court Hub', 'Hoops & Fast Breaks'],
-          ['GoalZone Highlights', 'Best Goals & Replays'],
-          ['Combat & Boxing Ring', 'Bout Night & Weigh-Ins'],
-          ['Somali Cup & Leagues', 'National Football Coverage'],
-          ['Tactics & Studio', 'Post-Match Breakdown'],
-          ['Motorsport & Rally', 'Circuit & Desert Speed'],
-          ['Volleyball & Netball', 'Fast Court Action'],
-          ['Youth Academy Pitch', 'Next-Gen Football Stars'],
-          ['Olympic Spirit HD', 'Multi-Sport Highlights'],
-          ['Training Ground Access', 'Inside Squad Prep'],
-          ['World Cup Vault', 'Iconic Matches Rewind'],
-          ['Sports Wire 24/7', 'Scores, Transfers & News'],
-          ['Fitness & Pro Conditioning', 'Athletic Performance'],
-          ['Aquatics & Swimming', 'Pool & Open Water'],
-          ['Tennis & Racket Club', 'Court Highlights'],
-          ['Fan Zone Live', 'Matchday Reactions'],
-          ['Weekend Sports Wrap', 'All Scores & Standings'],
-          ['Legend Profiles', 'Great Athletes Documentary'],
-        ],
-        economic: [
-          ['Haleel Business TV', 'Markets, Trade & Growth'],
-          ['Sahan Economy Live', 'Macroeconomics & Policy'],
-          ['Port & Maritime Trade', 'Shipping, Logistics & Customs'],
-          ['Horn Fintech & Digital', 'Mobile Money & Tech'],
-          ['SME & Enterprise Hub', 'Growing Local Businesses'],
-          ['Livestock & Agro Markets', 'Commodities & Exports'],
-          ['Banking & Capital Watch', 'Interest, Credit & Investment'],
-          ['Startup Founders Lounge', 'Pitching & Venture Stories'],
-          ['Energy & Infrastructure', 'Power, Roads & Telecom'],
-          ['Real Estate & Urban', 'City Development & Housing'],
-          ['Global Markets Desk', 'Currencies, Gold & Indices'],
-          ['Tax & Fiscal Briefing', 'Budgets & Public Finance'],
-          ['Women in Commerce', 'Enterprise Leadership'],
-          ['Supply Chain Pulse', 'Imports, Ports & Freight'],
-          ['AgriTech & Blue Economy', 'Farming & Fisheries'],
-          ['Investor Insights', 'Portfolio & Risk Analysis'],
-          ['Chamber & Trade Fairs', 'Business Forums'],
-          ['Jobs & Skills Economy', 'Workforce & Innovation'],
-          ['Weekly Market Wrap', '5-Day Economic Summary'],
-          ['Policy & Reform Talk', 'Economic Modernization'],
-          ['Somali Shilling & FX', 'Exchange & Monetary Notes'],
-          ['Future Economy HD', 'Green & Digital Transition'],
-        ],
-        movies: [
-          ['Sahan Cinema 1', 'Featured Drama & Thriller'],
-          ['Haleel Box Office', 'Blockbuster Nightly Picks'],
-          ['Horn Cinema Classics', 'Restored Drama & Stories'],
-          ['Documentary Vault HD', 'Real-Life Feature Docs'],
-          ['Mystery & Suspense TV', 'Edge-of-Seat Thrillers'],
-          ['Family Movie Night', 'Heartwarming Feature Films'],
-          ['Action & Adventure HD', 'High-Stakes Cinema'],
-          ['Indie & Festival Films', 'Award-Winning Shorts & Features'],
-          ['History & Biopic Cinema', 'True Stories on Screen'],
-          ['Sci-Fi & Future World', 'Imaginative Cinema'],
-          ['Drama Series Marathon', 'Multi-Episode Story Arcs'],
-          ['World Cinema Showcase', 'Subtitled Global Gems'],
-          ['Crime & Investigation', 'Detective & Noir Films'],
-          ['Comedy Cinema', 'Feature Comedies'],
-          ['Nature & Expedition Docs', 'Wilderness Feature Films'],
-          ['Short Film Showcase', 'Emerging Filmmakers'],
-          ['Director’s Cut HD', 'Extended & Commentary Editions'],
-          ['Weekend Premiere', 'New Library Additions'],
-          ['Archive Film Club', 'Classic Cinema Treasures'],
-          ['Cultural Heritage Docs', 'Living Traditions on Film'],
-          ['Late Night Thriller', 'After-Hours Cinema'],
-          ['Sunday Matinee', 'Afternoon Feature Picks'],
-        ],
-      };
+        <h3 id="article-modal-title" class="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug"></h3>
 
-      // =========================================================================
-      // 2. DATA-URI SVG LOGO GENERATOR (Zero external broken image risk)
-      // =========================================================================
-      function createChannelLogoDataUri(initials, bgHex, accentHex) {
-        const cleanInitials = String(initials).slice(0, 2).toUpperCase();
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${bgHex}"/>
-              <stop offset="100%" stop-color="${accentHex}"/>
-            </linearGradient>
-          </defs>
-          <rect width="96" height="96" rx="22" fill="url(#g)"/>
-          <circle cx="78" cy="18" r="14" fill="rgba(255,255,255,0.12)"/>
-          <text x="48" y="56" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="32" letter-spacing="-1">${cleanInitials}</text>
-        </svg>`;
-        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-      }
+        <div id="article-modal-body" class="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed"></div>
 
-      // Generate 154 channels (22 per album across 7 albums)
-      function buildChannelsCatalog() {
-        const catalog = [];
-        ALBUMS.forEach((album) => {
-          const items = CHANNEL_TEMPLATES[album.id] || [];
-          items.forEach(([name, showTitle], index) => {
-            const num = String(index + 1).padStart(2, '0');
-            const id = `${album.id}-ch-${num}`;
-            const words = name.replace(/[^a-zA-Z0-9\s]/g, '').trim().split(/\s+/);
-            const initials = words.length >= 2 ? words[0][0] + words[1][0] : name.slice(0, 2);
-            const isLive = index % 3 === 0 || index < 3; // Rich live presence across every album
-            const durationMinutes = 25 + ((index * 7) % 65); // 25m to 90m
-            const durationSeconds = durationMinutes * 60;
-            const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        <div class="pt-4 border-t border-sahan-border flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="copyShareLink('Warkan waxaan ka akhriyay Sahan TV!')"
+            class="px-4 py-2 rounded-xl bg-sahan-card hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold border border-sahan-border transition-colors cursor-pointer"
+          >
+            Koobi Link-ga Warka
+          </button>
+          <button
+            type="button"
+            onclick="closeArticleModal()"
+            class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            Xir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            catalog.push({
-              id,
-              number: num,
-              name,
-              showTitle,
-              albumId: album.id,
-              albumName: album.name,
-              somaliAlbumName: album.somaliName,
-              isLive,
-              durationSeconds,
-              durationLabel: `${durationMinutes}:00`,
-              streamUrl: isLive
-                ? `hls://live.haleeltv.so/${album.id}/${slug}-${num}/index.m3u8`
-                : `vod://cdn.haleeltv.so/${album.id}/${slug}-${num}/1080p.mp4`,
-              logo: createChannelLogoDataUri(initials, album.accentFrom, album.accentTo),
-              accentFrom: album.accentFrom,
-              accentTo: album.accentTo,
-              badgeClass: album.badgeClass,
-              tags: [
-                album.name.toLowerCase(),
-                album.somaliName.toLowerCase(),
-                isLive ? 'live' : 'vod',
-                'haleel',
-                'sahan tv',
-                ...words.map((w) => w.toLowerCase()),
-              ],
-            });
-          });
-        });
-        return catalog;
-      }
+  <!-- ========================================================= -->
+  <!-- MODAL 2: VIDEO PREVIEW PLAYER MODAL                       -->
+  <!-- ========================================================= -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="bg-sahan-surface border border-sahan-border rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="relative aspect-video bg-slate-950 flex flex-col justify-between overflow-hidden">
+        <img id="video-modal-poster" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-55" onerror="this.src='https://placehold.co/1280x720/0f172a/f8fafc?text=Sahan+TV+Muuqaal'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-slate-950/60"></div>
 
-      const CHANNELS = buildChannelsCatalog();
-      const CHANNEL_MAP = new Map(CHANNELS.map((ch) => [ch.id, ch]));
+        <div class="relative z-10 flex items-center justify-between p-4">
+          <span id="video-modal-cat" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"></span>
+          <button
+            type="button"
+            onclick="closeVideoModal()"
+            class="w-9 h-9 rounded-full bg-black/70 hover:bg-red-600 text-white flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Xir muuqaalka"
+          >
+            ✕
+          </button>
+        </div>
 
-      // =========================================================================
-      // 3. LOCALSTORAGE PERSISTENCE (Favorites & Continue Watching)
-      // =========================================================================
-      const STORAGE_KEYS = {
-        FAVORITES: 'sahan_tv_haleel_favorites_v1',
-        CONTINUE: 'sahan_tv_haleel_continue_v1',
-      };
+        <div class="relative z-10 flex flex-col items-center justify-center my-auto px-4 text-center">
+          <button
+            type="button"
+            id="sim-video-toggle"
+            onclick="toggleSimVideo()"
+            class="w-16 h-16 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-xl transition-transform hover:scale-105 cursor-pointer"
+          >
+            <svg id="sim-play-svg" class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="sim-pause-svg" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+            </svg>
+          </button>
+          <p id="sim-video-status" class="mt-2.5 text-xs font-semibold text-slate-200 bg-black/60 px-3 py-1 rounded-full">
+            Riix Play si aad u bilowdo daawashada muuqaalka
+          </p>
+        </div>
 
-      function loadFromStorage(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          return parsed ?? fallback;
-        } catch (err) {
-          console.warn('Storage read error:', err);
-          return fallback;
-        }
-      }
-
-      function saveToStorage(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch (err) {
-          console.warn('Storage write error:', err);
-        }
-      }
-
-      // Seed realistic initial Continue Watching if user has no history yet
-      function getInitialContinueWatching() {
-        const saved = loadFromStorage(STORAGE_KEYS.CONTINUE, null);
-        if (Array.isArray(saved) && saved.length > 0) {
-          return saved.filter((item) => CHANNEL_MAP.has(item.channelId));
-        }
-        const defaults = [
-          { channelId: 'news-ch-01', progressPct: 68, elapsedSec: 1836, updatedAt: Date.now() - 1000 * 60 * 12 },
-          { channelId: 'islaamic-ch-01', progressPct: 42, elapsedSec: 1260, updatedAt: Date.now() - 1000 * 60 * 35 },
-          { channelId: 'sports-ch-01', progressPct: 81, elapsedSec: 2916, updatedAt: Date.now() - 1000 * 60 * 60 },
-          { channelId: 'movies-ch-01', progressPct: 27, elapsedSec: 1458, updatedAt: Date.now() - 1000 * 60 * 120 },
-        ].filter((item) => CHANNEL_MAP.has(item.channelId));
-        saveToStorage(STORAGE_KEYS.CONTINUE, defaults);
-        return defaults;
-      }
-
-      function getInitialFavorites() {
-        const saved = loadFromStorage(STORAGE_KEYS.FAVORITES, null);
-        if (Array.isArray(saved)) {
-          return saved.filter((id) => CHANNEL_MAP.has(id));
-        }
-        const defaults = ['news-ch-01', 'islaamic-ch-01', 'sports-ch-02', 'economic-ch-01'];
-        saveToStorage(STORAGE_KEYS.FAVORITES, defaults);
-        return defaults;
-      }
-
-      // =========================================================================
-      // 4. APPLICATION STATE
-      // =========================================================================
-      const state = {
-        activeAlbum: 'home', // 'home' or one of ALBUMS[i].id
-        searchQuery: '',
-        favorites: new Set(getInitialFavorites()),
-        continueWatching: getInitialContinueWatching(), // Array of { channelId, progressPct, elapsedSec, updatedAt }
-        activeChannelId: 'news-ch-01',
-        isPlaying: true,
-        isMuted: false,
-        isVodMode: false,
-        progressPct: 34,
-      };
-
-      // Sync active channel's initial progress if present in continueWatching
-      (() => {
-        const existing = state.continueWatching.find((c) => c.channelId === state.activeChannelId);
-        if (existing) {
-          state.progressPct = existing.progressPct;
-        }
-      })();
-
-      // =========================================================================
-      // 5. TOAST NOTIFICATION SYSTEM
-      // =========================================================================
-      function showToast(message, tone = 'info') {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-
-        const toneStyles = {
-          info: 'bg-obsidian-850 border-haleel/50 text-white',
-          success: 'bg-obsidian-850 border-emerald-500/50 text-emerald-100',
-          fav: 'bg-obsidian-850 border-rose-500/50 text-rose-100',
-        };
-
-        const el = document.createElement('div');
-        el.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl border shadow-2xl text-xs sm:text-sm font-medium animate-fade-in-up ${toneStyles[tone] || toneStyles.info}`;
-        el.innerHTML = `
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full ${tone === 'fav' ? 'bg-rose-400' : tone === 'success' ? 'bg-emerald-400' : 'bg-haleel-400'}"></span>
-            <span>${escapeHtml(message)}</span>
+        <!-- Progress Bar -->
+        <div class="relative z-10 px-4 pb-3">
+          <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+            <div id="sim-video-progress" class="h-full bg-red-500 w-0 transition-all duration-300"></div>
           </div>
-        `;
-        container.appendChild(el);
+          <div class="flex justify-between text-[11px] text-slate-300 mt-1 tabular-nums">
+            <span id="sim-video-elapsed">00:00</span>
+            <span id="video-modal-duration">04:15</span>
+          </div>
+        </div>
+      </div>
 
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transform = 'translateY(8px)';
-          el.style.transition = 'all 0.25s ease';
-          setTimeout(() => el.remove(), 260);
-        }, 2600);
+      <div class="p-5 sm:p-6 space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span id="video-modal-date"></span>
+          <span id="video-modal-views"></span>
+        </div>
+        <h3 id="video-modal-title" class="font-display text-lg sm:text-xl font-bold text-white"></h3>
+        <p id="video-modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: PHOTO ALBUM LIGHTBOX MODAL                       -->
+  <!-- ========================================================= -->
+  <div id="album-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="album-modal-title">
+    <div class="bg-sahan-surface border border-sahan-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-sahan-border">
+        <div>
+          <h3 id="album-modal-title" class="font-display text-lg sm:text-xl font-bold text-white"></h3>
+          <p id="album-modal-counter" class="text-xs text-emerald-400 font-semibold mt-0.5"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closeAlbumModal()"
+          class="w-9 h-9 rounded-full bg-sahan-card hover:bg-red-600 text-white flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Xir Album-ka"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Main Lightbox Image Stage -->
+      <div class="relative bg-slate-950 flex items-center justify-center aspect-video sm:aspect-[16/9] overflow-hidden">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="w-full h-full object-cover transition-opacity duration-300"
+          onerror="this.src='https://placehold.co/1200x700/0f172a/f8fafc?text=Sawirka+Sahan+TV'"
+        />
+
+        <!-- Prev / Next Buttons -->
+        <button
+          type="button"
+          onclick="prevPhoto()"
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-red-600 text-white flex items-center justify-center border border-white/15 transition-colors cursor-pointer"
+          aria-label="Sawirka hore"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          onclick="nextPhoto()"
+          class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-red-600 text-white flex items-center justify-center border border-white/15 transition-colors cursor-pointer"
+          aria-label="Sawirka xiga"
+        >
+          ›
+        </button>
+      </div>
+
+      <!-- Caption & Thumbnails -->
+      <div class="p-4 sm:p-5 space-y-4">
+        <p id="lightbox-caption" class="text-sm sm:text-base text-slate-200 font-medium"></p>
+
+        <div id="lightbox-thumbnails" class="flex items-center gap-2.5 overflow-x-auto pb-1">
+          <!-- Thumbnails populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-sahan-card border border-emerald-500/40 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    /* =====================================================================
+       SAHAN TV — DATA & INTERACTIVE APPLICATION LOGIC
+       ===================================================================== */
+
+    const BREAKING_NEWS = [
+      "DEGDEG: Shirka horumarinta kaabayaasha iyo ganacsiga gobollada oo maanta si rasmi ah u furmay.",
+      "SAHAN LIVE: Barnaamijka Faallada Galabta ayaa toos uga socda Sahan 1 — 14:00 EAT.",
+      "DHAQAALE: Mashruuc cusub oo korontada qorraxda ku shaqeysa oo laga hirgeliyay magaalooyin dhowr ah.",
+      "ISBOORTI: Xulalka kubadda cagta ee gobollada oo diyaargarowgii ugu dambeeyay ku jira.",
+      "WAXBARASHO: Jaamacadaha dalka oo kordhiyay deeqaha waxbarasho ee cilmiga farsamada iyo IT-ga."
+    ];
+
+    const CHANNELS = [
+      {
+        id: "sahan-1",
+        name: "Sahan 1 — Wararka",
+        shortName: "Sahan 1",
+        viewers: 14820,
+        poster: "https://placehold.co/1280x720/111827/ef4444?text=SAHAN+1+LIVE+%7C+WARARKA+TOOSKA",
+        time: "14:00 — 15:30 EAT",
+        program: "Faallada Galabta & Wararka Gobollada",
+        desc: "Weriyaasheenna ku sugan gudaha iyo dibadda ayaa soo gudbinaya xogta ugu dambeysa iyo falanqeyn qoto dheer.",
+        nextShow: "Doodda Sahan — 16:00 EAT",
+        schedule: [
+          { time: "12:00", title: "Warka Duhur & Xogta Suuqyada", status: "Dhammaaday" },
+          { time: "14:00", title: "Faallada Galabta & Wararka Gobollada", status: "Hadda Socda" },
+          { time: "16:00", title: "Doodda Sahan: Ganacsiga & Maalgashiga", status: "Xiga" },
+          { time: "18:30", title: "Xog-waranka Maqribnimo", status: "Xiga" },
+          { time: "21:00", title: "Warka Habeennimo ee Weyn", status: "Xiga" }
+        ]
+      },
+      {
+        id: "sahan-2",
+        name: "Sahan 2 — Muuqaal & Dood",
+        shortName: "Sahan 2",
+        viewers: 8940,
+        poster: "https://placehold.co/1280x720/0f172a/06b6d4?text=SAHAN+2+LIVE+%7C+DOODDA+%26+MUQAALKA",
+        time: "14:30 — 16:00 EAT",
+        program: "Hal-abuurka Dhallinyarada & Tiknoolajiyada",
+        desc: "Barnaamij gaar ah oo lagu waraysanayo dhallinyaro hindisay mashruucyo dhijitaal ah iyo ganacsi cusub.",
+        nextShow: "Barnaamijka Dhaqanka — 16:30 EAT",
+        schedule: [
+          { time: "13:00", title: "Dukumiinti: Nolosha Xeebaha", status: "Dhammaaday" },
+          { time: "14:30", title: "Hal-abuurka Dhallinyarada & Tiknoolajiyada", status: "Hadda Socda" },
+          { time: "16:30", title: "Barnaamijka Dhaqanka & Suugaanta", status: "Xiga" },
+          { time: "19:30", title: "Wareysiga Gaarka ah ee Sahan", status: "Xiga" }
+        ]
+      },
+      {
+        id: "sahan-sport",
+        name: "Sahan Sport",
+        shortName: "Sahan Sport",
+        viewers: 11260,
+        poster: "https://placehold.co/1280x720/1e1b4b/f59e0b?text=SAHAN+SPORT+LIVE+%7C+ISBOORTIGA",
+        time: "14:00 — 16:00 EAT",
+        program: "Falanqeynta Horyaalka & Ciyaaraha",
+        desc: "Wararkii ugu dambeeyay ee ciyaaraha, natiijooyinka kooxaha iyo wareysiyo lala yeeshay macallimiin.",
+        nextShow: "Kulanka Tooska ah — 16:15 EAT",
+        schedule: [
+          { time: "13:15", title: "Barnaamijka Subaxda Isboortiga", status: "Dhammaaday" },
+          { time: "14:00", title: "Falanqeynta Horyaalka & Ciyaaraha", status: "Hadda Socda" },
+          { time: "16:15", title: "Kulanka Tooska ah ee Galabta", status: "Xiga" },
+          { time: "20:00", title: "Goolasha & Xulashada Toddobaadka", status: "Xiga" }
+        ]
       }
+    ];
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+    const NEWS_ARTICLES = [
+      {
+        id: "w-1",
+        category: "Siyaasad",
+        breaking: true,
+        title: "Madasha Wadatashiga Horumarinta Gobollada oo Soo Saartay Qodobo Muhiim ah",
+        excerpt: "Ka qaybgalayaasha shirka ayaa isku raacay dardargelinta mashaariicda isku-xirka waddooyinka, adeegyada caafimaadka iyo ilaalinta deegaanka.",
+        author: "Axmed Cabdi Nuur",
+        time: "35 daqiiqo ka hor",
+        readTime: "4 daqiiqo akhris",
+        image: "https://placehold.co/900x520/1e293b/f8fafc?text=Shirka+Horumarinta+Gobollada",
+        body: [
+          "Wufuud ka socota gobollada kala duwan iyo khubaro ku xeel dheer maamulka iyo horumarinta ayaa maanta soo gabagabeeyay kulan wadatashi ahaa oo diiradda lagu saaray sidii loo mideyn lahaa qorshayaasha horumarineed ee sanadka soo socda.",
+          "War-murtiyeedka shirka laga soo saaray ayaa lagu xusay muhiimadda ay leedahay in la xoojiyo iskaashiga dawladda, ganacsatada iyo hay'adaha maxalliga ah si adeegyada aasaasiga ah loo gaarsiiyo bulshada ku nool degmooyinka fogfog.",
+          "Sahan TV ayaa la socday kulammada maanta, waxaana weriyaasheennu ay warbixinno dheeri ah ka soo gudbin doonaan fulinta qodobada lagu heshiiyay."
+        ]
+      },
+      {
+        id: "w-2",
+        category: "Dhaqaale",
+        breaking: false,
+        title: "Ganacsiga Badda iyo Dekedaha oo Koboc Muuqda Sameeyay Bilihii Ugu Dambeeyay",
+        excerpt: "Xogta ganacsiga ayaa muujinaysa koror ku yimid badeecadaha la dhoofiyo iyo kuwa la soo dejiyo, taas oo shaqo abuur u samaysay boqollaal qoys.",
+        author: "Fadumo Xasan Warsame",
+        time: "2 saacadood ka hor",
+        readTime: "3 daqiiqo akhris",
+        image: "https://placehold.co/900x520/0f172a/38bdf8?text=Koboca+Ganacsiga+%26+Dekedaha",
+        body: [
+          "Khubarada dhaqaalaha ayaa sheegay in horumarinta adeegyada dekadaha iyo fududeynta nidaamka canshuuraha iyo raridda badeecadaha ay sababeen in ganacsigu si muuqda u kaco.",
+          "Ganacsato la hadashay Sahan TV ayaa tilmaamay in adeegyada lacag-bixinta casriga ah iyo isku-xirka gobollada ay yareeyeen kharashka gaadiidka iyo waqtiga ay qaadanayso in alaabtu gaarto suuqyada.",
+          "Waxaa sidoo kale la filayaa in sanadka cusub la furo suuqyo cusub oo loogu talagalay kalluumeysiga, xoolaha iyo waxsoosaarka beeraha."
+        ]
+      },
+      {
+        id: "w-3",
+        category: "Bulsho",
+        breaking: false,
+        title: "Mashruuc Biyo-gelin iyo Nadaafad ah oo laga Hirgeliyay Xaafado Dhowr ah",
+        excerpt: "Bulshada deegaanka ayaa si diirran u soo dhaweysay ceelasha cusub iyo nidaamka biyo-siinta nadiifta ah ee la gaarsiiyay qoysaska.",
+        author: "Cumar Maxamed Geelle",
+        time: "4 saacadood ka hor",
+        readTime: "3 daqiiqo akhris",
+        image: "https://placehold.co/900x520/134e4a/a7f3d0?text=Mashruuca+Biyaha+%26+Bulshada",
+        body: [
+          "Boqollaal qoys oo ku nool xaafado dhowr ah ayaa ka faa'iideysan doona mashruuc cusub oo biyo nadiif ah lagu gaarsiinayo guryaha iyo goobaha waxbarashada.",
+          "Mas'uuliyiinta deegaanka iyo guddiga horumarinta xaafadaha ayaa sheegay in mashruucani uu wax badan ka tari doono xaaladda caafimaadka iyo yareynta dhibaatada biyo-yarida xilliyada jiilaalka."
+        ]
+      },
+      {
+        id: "w-4",
+        category: "Isboorti",
+        breaking: false,
+        title: "Tartanka Kubadda Cagta Gobollada oo Galay Wareegga Kala-baxa",
+        excerpt: "Kooxaha ka qaybgalaya tartanka ayaa ku tartamaya boosaska semi-finalka iyadoo garoomada ay buux dhaafeen taageerayaal.",
+        author: "Khaalid Yaasiin Shire",
+        time: "5 saacadood ka hor",
+        readTime: "2 daqiiqo akhris",
+        image: "https://placehold.co/900x520/311042/fde047?text=Tartanka+Kubadda+Cagta",
+        body: [
+          "Jawiga isboortiga ayaa aad u kacsanaa maalmihii la soo dhaafay kadib markii ay soo idlaadeen kulammada guruubyada ee tartanka kubadda cagta gobollada.",
+          "Sahan Sport ayaa baahin doona kulammada xiga ee wareegga kala-baxa isagoo la socodsiinaya taageerayaasha falanqeyn iyo wareysiyo toos ah."
+        ]
+      },
+      {
+        id: "w-5",
+        category: "Tiknoolajiyad",
+        breaking: false,
+        title: "Dhallinyaro Abuurtay Xarun Tababar oo Barata Barnaamijyada iyo AI-ga",
+        excerpt: "Xarunta cusub ayaa ardayda iyo dhallinyarada shaqo-doonka ah ku tababaraysa dhisidda web-yada, abka mobilka iyo xirfadaha dhijitaalka ah.",
+        author: "Sahra Cali Maxamuud",
+        time: "7 saacadood ka hor",
+        readTime: "4 daqiiqo akhris",
+        image: "https://placehold.co/900x520/1e1b4b/67e8f9?text=Xarunta+Tiknoolajiyada+%26+IT",
+        body: [
+          "Aqoonyahanno iyo dhallinyaro ku xeel dheer cilmiga kombiyuutarka ayaa daahfuray xarun tababar oo loogu talagalay in lagu kobciyo xirfadaha tiknoolajiyada ee jiilka cusub.",
+          "Barnaamijka tababarka ayaa ka kooban qorshayaal gacanta laga qabanayo oo ay ardaydu ku dhisayaan mashaariic dhab ah oo xalliya baahiyaha ganacsiga iyo adeegyada bulshada."
+        ]
+      },
+      {
+        id: "w-6",
+        category: "Bulsho",
+        breaking: false,
+        title: "Bandhig Buugaag iyo Suugaan Soomaaliyeed oo Lagu Qabtay Magaalada",
+        excerpt: "Qorayaal, abwaanno iyo akhristayaal badan ayaa isugu yimid bandhig looga hadlayay muhiimadda akhriska iyo ilaalinta afka hooyo.",
+        author: "Hodan Daahir Cilmi",
+        time: "1 maalin ka hor",
+        readTime: "3 daqiiqo akhris",
+        image: "https://placehold.co/900x520/27272a/fca5a5?text=Bandhigga+Buugaagta+%26+Suugaanta",
+        body: [
+          "Bandhigga buugaagta oo socday muddo saddex maalmood ah ayaa lagu soo bandhigay buugaag cusub oo qoran af-Soomaali, gabayo iyo dood-cilmiyeedyo ku saabsan qoraalka casriga ah.",
+          "Ka qaybgalayaashu waxay bogaadiyeen dadaalka ay dhallinyaradu ku qorayaan buugaagta taariikhda, dhaqanka, sayniska iyo sheekooyinka waayo-aragnimada leh."
+        ]
       }
+    ];
 
-      function formatSeconds(sec) {
-        const total = Math.max(0, Math.floor(sec));
-        const hrs = Math.floor(total / 3600);
-        const mins = Math.floor((total % 3600) / 60);
-        const secs = total % 60;
-        if (hrs > 0) {
-          return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-        }
-        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    const VIDEOS = [
+      {
+        id: "v-1",
+        category: "Warbixinno",
+        title: "Warbixin Gaar ah: Isbeddelka Magaalooyinka iyo Kaabayaasha",
+        duration: "05:42",
+        date: "Maanta",
+        views: "24.3K daawasho",
+        poster: "https://placehold.co/800x450/0f172a/ef4444?text=WARBIXIN+%7C+KAAYAHA+MAGAALADA",
+        desc: "Warbixin muuqaal ah oo muujinaysa waddooyinka cusub, iftiinka waddooyinka iyo isbeddelka muuqaalka magaalada."
+      },
+      {
+        id: "v-2",
+        category: "Wareysiyo",
+        title: "Wareysi: Mustaqbalka Tamarta Nadiifta ah iyo Qorraxda",
+        duration: "08:15",
+        date: "Shalay",
+        views: "18.9K daawasho",
+        poster: "https://placehold.co/800x450/1e293b/f59e0b?text=WAREYSI+%7C+TAMARTA+QORRAXDA",
+        desc: "Khibrad-wadaag ku saabsan sidii loo ballaarin karo isticmaalka tamarta qorraxda si loo yareeyo qiimaha korontada."
+      },
+      {
+        id: "v-3",
+        category: "Doodo",
+        title: "Doodda Sahan: Sidee Shaqooyin Loogu Abuurin Karaa Dhallinyarada?",
+        duration: "14:20",
+        date: "2 maalmood ka hor",
+        views: "31.6K daawasho",
+        poster: "https://placehold.co/800x450/172554/38bdf8?text=DOODDA+SAHAN+%7C+SHAQO+ABUUR",
+        desc: "Aqoonyahanno iyo ganacsato ayaa ka dooday fursadaha shaqo ee ka jira ganacsiga yar-yar, beeraha iyo adeegyada dhijitaalka."
+      },
+      {
+        id: "v-4",
+        category: "Isboorti",
+        title: "Xulashada Goolashii Ugu Quruxda Badnaa & Falanqeynta Ciyaaraha",
+        duration: "06:50",
+        date: "2 maalmood ka hor",
+        views: "15.4K daawasho",
+        poster: "https://placehold.co/800x450/3b0764/facc15?text=SAHAN+SPORT+%7C+GOOLASHA",
+        desc: "Muqaallo kooban oo laga soo xulay kulammadii ugu xiisaha badnaa iyo falanqeynta qaab-ciyaareedka kooxaha."
+      },
+      {
+        id: "v-5",
+        category: "Warbixinno",
+        title: "Beeraha & Waxsoosaarka Maxalliga ah: Xilli-roobaadka Cusub",
+        duration: "04:38",
+        date: "3 maalmood ka hor",
+        views: "12.1K daawasho",
+        poster: "https://placehold.co/800x450/064e3b/6ee7b7?text=WARBIXIN+%7C+BEERAHA",
+        desc: "Beeraleyda ayaa ka hadlaya diyaargarowga waxsoosaarka dalagga iyo ilaalinta biyaha roobka."
+      },
+      {
+        id: "v-6",
+        category: "Wareysiyo",
+        title: "Wareysi: Haweenka Ganacsatada ah iyo Hoggaaminta Ganacsiga",
+        duration: "07:12",
+        date: "4 maalmood ka hor",
+        views: "19.8K daawasho",
+        poster: "https://placehold.co/800x450/4c0519/fda4af?text=WAREYSI+%7C+GANACSIGA+HAWEENKA",
+        desc: "Haween ganacsato ah oo ka sheekaynaya caqabadihii ay ka gudbeen iyo guulaha ay ka gaareen ganacsigooda."
+      },
+      {
+        id: "v-7",
+        category: "Doodo",
+        title: "Tayada Waxbarashada & Xirfadaha Mihnadda Farsamada",
+        duration: "11:05",
+        date: "5 maalmood ka hor",
+        views: "10.7K daawasho",
+        poster: "https://placehold.co/800x450/1e1b4b/a5b4fc?text=DOOD+%7C+WAXBARASHADA",
+        desc: "Macallimiin iyo maamulayaal dugsiyo ayaa ka hadlay muhiimadda isku-xirka waxbarashada iyo suuqa shaqada."
+      },
+      {
+        id: "v-8",
+        category: "Isboorti",
+        title: "Diyaargarowga Kooxaha & Wareysi Lala Yeeshay Tababarayaasha",
+        duration: "05:19",
+        date: "6 maalmood ka hor",
+        views: "9.5K daawasho",
+        poster: "https://placehold.co/800x450/1c1917/fb923c?text=ISBOORTI+%7C+TABABARAYAASHA",
+        desc: "Tababarayaasha kooxaha ayaa ka hadlay taatikada iyo diyaargarowga jireed ee ciyaartoyda."
       }
+    ];
 
-      // =========================================================================
-      // 6. FAVORITES & CONTINUE WATCHING ACTIONS
-      // =========================================================================
-      function toggleFavorite(channelId) {
-        const ch = CHANNEL_MAP.get(channelId);
-        if (!ch) return;
+    const ALBUMS = [
+      {
+        id: "alb-1",
+        title: "Shirweynaha Horumarinta & Kaabayaasha",
+        date: "11 Diseembar 2026",
+        cover: "https://placehold.co/800x520/1e293b/f8fafc?text=Album+1+%7C+Shirweynaha",
+        photos: [
+          {
+            url: "https://placehold.co/1200x750/1e293b/f8fafc?text=Sawirka+1+%7C+Furitaanka+Shirka",
+            caption: "Furitaanka rasmiga ah ee shirweynaha horumarinta iyo kaabayaasha dhaqaalaha."
+          },
+          {
+            url: "https://placehold.co/1200x750/0f172a/38bdf8?text=Sawirka+2+%7C+Kalfadhiga+Falanqeynta",
+            caption: "Khubaro iyo mas'uuliyiin ka doodaya qorshayaasha horumarinta waddooyinka iyo dekedaha."
+          },
+          {
+            url: "https://placehold.co/1200x750/172554/fde047?text=Sawirka+3+%7C+Saxiixa+Heshiisyada",
+            caption: "Muuqaalka kulammada iskaashiga iyo wadatashiga gobollada ee madasha."
+          },
+          {
+            url: "https://placehold.co/1200x750/1e1b4b/a5b4fc?text=Sawirka+4+%7C+Kooxda+Sahan+TV",
+            caption: "Weriyaasha iyo sawir-qaadayaasha Sahan TV oo tebinaya dhacdooyinka madasha."
+          }
+        ]
+      },
+      {
+        id: "alb-2",
+        title: "Bandhigga Buugaagta & Dhaqanka",
+        date: "08 Diseembar 2026",
+        cover: "https://placehold.co/800x520/311042/fde047?text=Album+2+%7C+Buugaagta+%26+Dhaqanka",
+        photos: [
+          {
+            url: "https://placehold.co/1200x750/311042/fde047?text=Sawirka+1+%7C+Miisaska+Buugaagta",
+            caption: "Buugaag cusub oo qoran af-Soomaali oo lagu soo bandhigay goobta bandhigga."
+          },
+          {
+            url: "https://placehold.co/1200x750/4c0519/fda4af?text=Sawirka+2+%7C+Madasha+Suugaanta",
+            caption: "Abwaanno iyo qorayaal oo jeedinaya gabayo iyo sheekooyin dhaqameed."
+          },
+          {
+            url: "https://placehold.co/1200x750/1e293b/67e8f9?text=Sawirka+3+%7C+Akhristayaasha",
+            caption: "Arday iyo dhallinyaro si xiiso leh uga qaybgalaya dooddaha bandhigga."
+          }
+        ]
+      },
+      {
+        id: "alb-3",
+        title: "Muuqaallada Isboortiga & Garoomada",
+        date: "05 Diseembar 2026",
+        cover: "https://placehold.co/800x520/064e3b/6ee7b7?text=Album+3+%7C+Garoomada+%26+Isboortiga",
+        photos: [
+          {
+            url: "https://placehold.co/1200x750/064e3b/6ee7b7?text=Sawirka+1+%7C+Bilowga+Kulanka",
+            caption: "Ciyaartoyda labada kooxood oo safan ka hor bilowga ciyaarta xiisaha leh."
+          },
+          {
+            url: "https://placehold.co/1200x750/14532d/fde047?text=Sawirka+2+%7C+Taageerayaasha+Garoonka",
+            caption: "Taageerayaal ku labisan midabka kooxahooda oo dhiirrigelinaya ciyaartoyda."
+          },
+          {
+            url: "https://placehold.co/1200x750/0f172a/f87171?text=Sawirka+3+%7C+Dhaqdhaqaaqa+Garoonka",
+            caption: "Xilli ciyaareedkii labaad oo ay labada kooxood soo bandhigeen ciyaar adag."
+          }
+        ]
+      }
+    ];
 
-        if (state.favorites.has(channelId)) {
-          state.favorites.delete(channelId);
-          showToast(`Removed "${ch.name}" from Favorites`, 'info');
+    /* =====================================================================
+       APPLICATION STATE
+       ===================================================================== */
+    let currentTab = "all";
+    let activeChannelId = CHANNELS[0].id;
+    let isLivePlaying = true;
+    let isLiveMuted = false;
+    let currentQuality = "1080p HD";
+    let viewerInterval = null;
+
+    let selectedNewsCategory = "Dhammaan";
+    let selectedVideoCategory = "Dhammaan";
+
+    let simVideoInterval = null;
+    let simVideoPlaying = false;
+    let simVideoSeconds = 0;
+
+    let currentAlbum = null;
+    let currentPhotoIndex = 0;
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderBreakingTicker();
+      renderChannelSwitcher();
+      renderLiveChannel(activeChannelId);
+      startViewerSimulation();
+
+      renderNewsCategories();
+      renderNewsSections();
+
+      renderVideoCategories();
+      renderVideosGrid();
+
+      renderAlbumsGrid();
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      // Close modals on Escape key & navigate album photos with arrow keys
+      document.addEventListener("keydown", handleKeyboardShortcuts);
+    });
+
+    /* =====================================================================
+       CLOCK & BREAKING TICKER
+       ===================================================================== */
+    function updateClock() {
+      const now = new Date();
+      const timeEl = document.getElementById("clock-time");
+      const dateEl = document.getElementById("clock-date");
+      if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString("so-SO", { hour12: false });
+      }
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + " • EAT";
+      }
+    }
+
+    function renderBreakingTicker() {
+      const track = document.getElementById("breaking-ticker");
+      if (!track) return;
+      const items = [...BREAKING_NEWS, ...BREAKING_NEWS];
+      track.innerHTML = items
+        .map(
+          (item) =>
+            `<span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>${escapeHtml(item)}</span>`
+        )
+        .join("");
+    }
+
+    /* =====================================================================
+       NAVIGATION & SECTION FILTERING
+       ===================================================================== */
+    function setActiveTab(tab, shouldScroll = false) {
+      currentTab = tab;
+
+      // Update active styling on nav buttons
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-nav") === tab;
+        if (isSelected) {
+          btn.classList.remove("text-slate-300", "bg-sahan-surface", "text-slate-200");
+          btn.classList.add("bg-red-600", "text-white");
         } else {
-          state.favorites.add(channelId);
-          showToast(`Added "${ch.name}" to Favorites`, 'fav');
-        }
-        saveToStorage(STORAGE_KEYS.FAVORITES, Array.from(state.favorites));
-        updateBadges();
-        renderFavoritesDrawer();
-        syncPlayerFavButtons();
-        refreshCardFavoriteIcons(channelId);
-      }
-
-      function recordContinueWatching(channelId, pct) {
-        const ch = CHANNEL_MAP.get(channelId);
-        if (!ch) return;
-        const clampedPct = Math.max(3, Math.min(98, Math.round(pct)));
-        const elapsedSec = Math.round((clampedPct / 100) * ch.durationSeconds);
-
-        const filtered = state.continueWatching.filter((item) => item.channelId !== channelId);
-        filtered.unshift({
-          channelId,
-          progressPct: clampedPct,
-          elapsedSec,
-          updatedAt: Date.now(),
-        });
-
-        state.continueWatching = filtered.slice(0, 16);
-        saveToStorage(STORAGE_KEYS.CONTINUE, state.continueWatching);
-        updateBadges();
-        renderContinueWatching();
-      }
-
-      function clearContinueWatching() {
-        state.continueWatching = [];
-        saveToStorage(STORAGE_KEYS.CONTINUE, []);
-        updateBadges();
-        renderContinueWatching();
-        showToast('Continue Watching history cleared', 'info');
-      }
-
-      function clearFavorites() {
-        state.favorites.clear();
-        saveToStorage(STORAGE_KEYS.FAVORITES, []);
-        updateBadges();
-        renderFavoritesDrawer();
-        syncPlayerFavButtons();
-        refreshAllCardFavoriteIcons();
-        showToast('All favorites cleared', 'info');
-      }
-
-      function updateBadges() {
-        const favBadge = document.getElementById('favorites-count-badge');
-        const contBadge = document.getElementById('continue-count-badge');
-        if (favBadge) favBadge.textContent = String(state.favorites.size);
-        if (contBadge) contBadge.textContent = String(state.continueWatching.length);
-      }
-
-      // =========================================================================
-      // 7. PLAYER & HERO SYNCHRONIZATION
-      // =========================================================================
-      function selectChannel(channelId, options = {}) {
-        const ch = CHANNEL_MAP.get(channelId);
-        if (!ch) return;
-
-        state.activeChannelId = ch.id;
-        if (typeof options.progressPct === 'number') {
-          state.progressPct = Math.max(0, Math.min(100, options.progressPct));
-        } else {
-          const existing = state.continueWatching.find((c) => c.channelId === ch.id);
-          state.progressPct = existing ? existing.progressPct : 18;
-        }
-
-        if (typeof options.forceLive === 'boolean') {
-          state.isVodMode = !options.forceLive;
-        } else {
-          state.isVodMode = !ch.isLive;
-        }
-
-        state.isPlaying = true;
-        recordContinueWatching(ch.id, state.progressPct);
-        renderHeroAndPlayer();
-        renderQuickLiveStrip();
-
-        if (options.scrollToPlayer) {
-          document.getElementById('hero-player-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      function renderHeroAndPlayer() {
-        const ch = CHANNEL_MAP.get(state.activeChannelId) || CHANNELS[0];
-        const album = ALBUMS.find((a) => a.id === ch.albumId) || ALBUMS[1];
-
-        // Hero updates
-        const heroBackdrop = document.getElementById('hero-backdrop');
-        if (heroBackdrop) {
-          heroBackdrop.style.background = `linear-gradient(135deg, ${ch.accentFrom} 0%, #111822 55%, #070a0f 100%)`;
-        }
-        document.getElementById('hero-album-pill').textContent = `${album.name} • ${album.somaliName}`;
-        const heroLogo = document.getElementById('hero-channel-logo');
-        heroLogo.src = ch.logo;
-        heroLogo.alt = `${ch.name} logo`;
-        document.getElementById('hero-channel-name').textContent = ch.name;
-        document.getElementById('hero-title').textContent = ch.showTitle;
-        document.getElementById('hero-description').textContent =
-          `${ch.name} (${ch.albumName} / ${ch.somaliAlbumName}) — ${album.tagline}. Stream live or resume anytime on Sahan TV.`;
-
-        // Player updates
-        const playerStageBg = document.getElementById('player-stage-bg');
-        if (playerStageBg) {
-          playerStageBg.style.background = `linear-gradient(135deg, #070a0f 0%, ${ch.accentTo} 55%, ${ch.accentFrom} 100%)`;
-        }
-
-        const isActuallyLive = ch.isLive && !state.isVodMode;
-        const liveBadge = document.getElementById('player-live-badge');
-        if (liveBadge) {
-          if (isActuallyLive) {
-            liveBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-rose-600 text-white shadow';
-            liveBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-white animate-pulse-live"></span>LIVE`;
+          btn.classList.remove("bg-red-600", "text-white");
+          if (btn.closest("#mobile-menu")) {
+            btn.classList.add("bg-sahan-surface", "text-slate-200");
           } else {
-            liveBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-haleel text-white shadow';
-            liveBadge.innerHTML = `ON DEMAND`;
+            btn.classList.add("text-slate-300");
           }
         }
+      });
 
-        const playerLogo = document.getElementById('player-logo');
-        playerLogo.src = ch.logo;
-        playerLogo.alt = ch.name;
-
-        document.getElementById('player-channel-title').textContent = ch.name;
-        document.getElementById('player-album-label').textContent = `• ${ch.albumName} (${ch.somaliAlbumName})`;
-        document.getElementById('player-show-title').textContent = ch.showTitle;
-        document.getElementById('player-stream-url').textContent = isActuallyLive
-          ? ch.streamUrl
-          : `vod://cdn.haleeltv.so/${ch.albumId}/${ch.id}/hd-stream.mp4`;
-
-        document.getElementById('player-mode-badge').textContent = isActuallyLive
-          ? 'Live Broadcast Feed'
-          : 'On-Demand Episode';
-        document.getElementById('mode-toggle-text').textContent = state.isVodMode
-          ? 'Switch to Live'
-          : 'Switch to VOD';
-
-        // Play / Pause state
-        const playIcon = document.getElementById('play-icon');
-        const pauseIcon = document.getElementById('pause-icon');
-        const playLabel = document.getElementById('play-btn-label');
-        const pausedOverlay = document.getElementById('player-paused-overlay');
-        const equalizer = document.getElementById('player-equalizer');
-
-        if (state.isPlaying) {
-          playIcon.classList.add('hidden');
-          pauseIcon.classList.remove('hidden');
-          playLabel.textContent = 'Pause';
-          pausedOverlay.classList.add('hidden');
-          equalizer.classList.remove('opacity-30');
+      // Show or hide sections
+      const sections = document.querySelectorAll("[data-section]");
+      sections.forEach((sec) => {
+        const secKey = sec.getAttribute("data-section");
+        if (tab === "all" || tab === secKey) {
+          sec.classList.remove("hidden");
         } else {
-          playIcon.classList.remove('hidden');
-          pauseIcon.classList.add('hidden');
-          playLabel.textContent = 'Play';
-          pausedOverlay.classList.remove('hidden');
-          equalizer.classList.add('opacity-30');
+          sec.classList.add("hidden");
         }
+      });
 
-        // Mute state
-        const unmuteIcon = document.getElementById('unmute-icon');
-        const muteIcon = document.getElementById('mute-icon');
-        const muteLabel = document.getElementById('mute-btn-label');
-        if (state.isMuted) {
-          unmuteIcon.classList.add('hidden');
-          muteIcon.classList.remove('hidden');
-          muteLabel.textContent = 'Muted';
-        } else {
-          unmuteIcon.classList.remove('hidden');
-          muteIcon.classList.add('hidden');
-          muteLabel.textContent = 'Sound On';
-        }
-
-        // Progress bar & time readouts
-        const pct = Math.max(0, Math.min(100, state.progressPct));
-        const elapsedSec = Math.round((pct / 100) * ch.durationSeconds);
-        document.getElementById('player-progress-bar').style.width = `${pct}%`;
-        document.getElementById('player-progress-label').textContent = `${Math.round(pct)}% Watched`;
-        document.getElementById('player-time-elapsed').textContent = formatSeconds(elapsedSec);
-        document.getElementById('player-time-total').textContent = ch.durationLabel;
-
-        // Sync select dropdown
-        const switcherSelect = document.getElementById('live-switcher-select');
-        if (switcherSelect && switcherSelect.value !== ch.id) {
-          switcherSelect.value = ch.id;
-        }
-
-        syncPlayerFavButtons();
+      if (shouldScroll) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
+    }
 
-      function syncPlayerFavButtons() {
-        const isFav = state.favorites.has(state.activeChannelId);
-        const heroIcon = document.getElementById('hero-fav-icon');
-        const heroText = document.getElementById('hero-fav-text');
-        const playerIcon = document.getElementById('player-fav-icon');
+    function jumpToLive() {
+      setActiveTab("live", false);
+      const el = document.getElementById("section-live");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
 
-        if (heroIcon) {
-          heroIcon.setAttribute('fill', isFav ? 'currentColor' : 'none');
-          heroIcon.classList.toggle('text-rose-400', isFav);
-        }
-        if (heroText) {
-          heroText.textContent = isFav ? 'Favorited' : 'Add to Favorites';
-        }
-        if (playerIcon) {
-          playerIcon.setAttribute('fill', isFav ? 'currentColor' : 'none');
-          playerIcon.classList.toggle('text-rose-400', isFav);
-        }
-      }
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById("mobile-menu");
+      const btn = document.getElementById("mobile-menu-btn");
+      const openIcon = document.getElementById("menu-icon-open");
+      const closeIcon = document.getElementById("menu-icon-close");
+      if (!menu) return;
 
-      // =========================================================================
-      // 8. NAVIGATION, LIVE SWITCHER & CARD BUILDERS
-      // =========================================================================
-      function renderAlbumNav() {
-        const nav = document.getElementById('album-nav');
-        if (!nav) return;
+      const willOpen = typeof forceState === "boolean" ? forceState : menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !willOpen);
+      openIcon?.classList.toggle("hidden", willOpen);
+      closeIcon?.classList.toggle("hidden", !willOpen);
+      btn?.setAttribute("aria-expanded", String(willOpen));
+    }
 
-        const tabs = [
-          { id: 'home', label: 'Sahan TV Home', somali: 'Bogga Hore', icon: '📺', count: CHANNELS.length },
-          ...ALBUMS.map((a) => ({
-            id: a.id,
-            label: a.name,
-            somali: a.somaliName,
-            icon: a.icon,
-            count: CHANNELS.filter((c) => c.albumId === a.id).length,
-          })),
-        ];
+    /* =====================================================================
+       1. LIVE TV LOGIC
+       ===================================================================== */
+    function renderChannelSwitcher() {
+      const container = document.getElementById("channel-switcher");
+      if (!container) return;
 
-        nav.innerHTML = tabs
-          .map((tab) => {
-            const active = state.activeAlbum === tab.id && !state.searchQuery.trim();
-            return `
-              <button
-                type="button"
-                data-album-id="${escapeHtml(tab.id)}"
-                class="album-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
-                  active
-                    ? 'bg-haleel text-white border-haleel-400 shadow-lg shadow-haleel/25'
-                    : 'bg-obsidian-850/80 hover:bg-obsidian-800 text-slate-300 hover:text-white border-slate-800 hover:border-slate-700'
-                }"
-              >
-                <span>${tab.icon}</span>
-                <span>${escapeHtml(tab.label)}</span>
-                <span class="hidden md:inline text-[11px] opacity-75">(${tab.count})</span>
-              </button>
-            `;
-          })
-          .join('');
-
-        nav.querySelectorAll('.album-tab').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const albumId = btn.getAttribute('data-album-id');
-            setActiveAlbum(albumId);
-          });
-        });
-      }
-
-      function setActiveAlbum(albumId) {
-        state.activeAlbum = albumId || 'home';
-        if (state.searchQuery.trim()) {
-          state.searchQuery = '';
-          const input = document.getElementById('search-input');
-          if (input) input.value = '';
-          document.getElementById('clear-search-btn')?.classList.add('hidden');
-        }
-        renderAlbumNav();
-        renderMainSections();
-        document.getElementById('albums-content-section')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-
-      function renderQuickLiveStrip() {
-        const select = document.getElementById('live-switcher-select');
-        const strip = document.getElementById('quick-live-strip');
-        const liveChannels = CHANNELS.filter((c) => c.isLive);
-
-        if (select) {
-          select.innerHTML = liveChannels
-            .map((ch) => `<option value="${escapeHtml(ch.id)}">🔴 ${escapeHtml(ch.name)} (${escapeHtml(ch.albumName)})</option>`)
-            .join('');
-          select.value = state.activeChannelId;
-        }
-
-        if (strip) {
-          // Show 12 featured live channels across albums for fast switching
-          const featuredLive = [];
-          ALBUMS.forEach((alb) => {
-            const matches = liveChannels.filter((c) => c.albumId === alb.id).slice(0, 2);
-            featuredLive.push(...matches);
-          });
-
-          strip.innerHTML = featuredLive
-            .map((ch) => {
-              const isCurrent = ch.id === state.activeChannelId;
-              return `
-                <button
-                  type="button"
-                  data-quick-live="${escapeHtml(ch.id)}"
-                  class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium transition ${
-                    isCurrent
-                      ? 'bg-haleel/20 border-haleel text-white shadow-sm'
-                      : 'bg-obsidian-900/90 hover:bg-obsidian-800 border-slate-800 text-slate-300 hover:text-white'
-                  }"
-                >
-                  <img src="${ch.logo}" alt="" class="w-5 h-5 rounded-md object-cover" />
-                  <span class="truncate max-w-[120px]">${escapeHtml(ch.name)}</span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500 ${isCurrent ? 'animate-pulse-live' : ''}"></span>
-                </button>
-              `;
-            })
-            .join('');
-
-          strip.querySelectorAll('[data-quick-live]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const id = btn.getAttribute('data-quick-live');
-              selectChannel(id, { forceLive: true });
-              showToast(`Tuned into ${CHANNEL_MAP.get(id)?.name || 'Live Feed'}`, 'info');
-            });
-          });
-        }
-      }
-
-      // Reusable horizontal channel/video card HTML
-      function createChannelCardHtml(ch, options = {}) {
-        const isFav = state.favorites.has(ch.id);
-        const contItem = state.continueWatching.find((c) => c.channelId === ch.id);
-        const progressPct = typeof options.progressPct === 'number'
-          ? options.progressPct
-          : contItem
-          ? contItem.progressPct
-          : 0;
-        const widthClass = options.railCard
-          ? 'shrink-0 w-[265px] sm:w-[295px] md:w-[310px]'
-          : 'w-full';
-
+      container.innerHTML = CHANNELS.map((ch) => {
+        const active = ch.id === activeChannelId;
         return `
-          <article
-            data-channel-card="${escapeHtml(ch.id)}"
-            class="channel-card group relative rounded-2xl bg-obsidian-900 border border-slate-800/90 overflow-hidden flex flex-col justify-between ${widthClass}"
+          <button
+            type="button"
+            onclick="selectChannel('${ch.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+              active
+                ? "bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/25"
+                : "bg-sahan-surface text-slate-300 border-sahan-border hover:text-white hover:border-slate-500"
+            }"
           >
-            <!-- Thumbnail / Broadcast Preview Header -->
-            <div
-              data-play-channel="${escapeHtml(ch.id)}"
-              class="relative h-36 sm:h-40 w-full cursor-pointer overflow-hidden flex flex-col justify-between p-3.5"
-              style="background: linear-gradient(135deg, ${ch.accentTo} 0%, #101722 65%, ${ch.accentFrom} 140%);"
+            ${escapeHtml(ch.shortName)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectChannel(channelId) {
+      activeChannelId = channelId;
+      isLivePlaying = true;
+      renderChannelSwitcher();
+      renderLiveChannel(channelId);
+      showToast(`Waxaad u wareegtay ${CHANNELS.find((c) => c.id === channelId)?.name || "Channel-ka"}`);
+    }
+
+    function renderLiveChannel(channelId) {
+      const ch = CHANNELS.find((c) => c.id === channelId) || CHANNELS[0];
+
+      document.getElementById("live-poster-img").src = ch.poster;
+      document.getElementById("live-channel-badge").textContent = ch.name;
+      document.getElementById("live-viewers").textContent = ch.viewers.toLocaleString();
+      document.getElementById("live-program-time").textContent = ch.time;
+      document.getElementById("live-program-title").textContent = ch.program;
+      document.getElementById("live-program-desc").textContent = ch.desc;
+      document.getElementById("live-next-show").textContent = ch.nextShow;
+
+      syncLivePlayUI();
+
+      // Render schedule list
+      const scheduleEl = document.getElementById("schedule-list");
+      scheduleEl.innerHTML = ch.schedule
+        .map((item) => {
+          const isCurrent = item.status === "Hadda Socda";
+          const isDone = item.status === "Dhammaaday";
+          return `
+            <div class="p-3 rounded-xl border transition-colors ${
+              isCurrent
+                ? "bg-red-600/15 border-red-500/40"
+                : "bg-sahan-card/70 border-sahan-border/80"
+            }">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-extrabold tabular-nums ${isCurrent ? "text-red-400" : "text-slate-300"}">
+                  ${escapeHtml(item.time)} EAT
+                </span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                  isCurrent
+                    ? "bg-red-600 text-white"
+                    : isDone
+                    ? "bg-slate-700/70 text-slate-400"
+                    : "bg-cyan-500/15 text-cyan-300"
+                }">
+                  ${escapeHtml(item.status)}
+                </span>
+              </div>
+              <p class="text-sm font-semibold ${isDone ? "text-slate-400" : "text-white"}">
+                ${escapeHtml(item.title)}
+              </p>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleLivePlayback() {
+      isLivePlaying = !isLivePlaying;
+      syncLivePlayUI();
+      showToast(isLivePlaying ? "Baahinta tooska ah way socotaa" : "Baahinta waa la hakiyay");
+    }
+
+    function syncLivePlayUI() {
+      const pauseIcon = document.getElementById("live-icon-pause");
+      const playIcon = document.getElementById("live-icon-play");
+      const statusText = document.getElementById("live-status-text");
+      const poster = document.getElementById("live-poster-img");
+
+      if (isLivePlaying) {
+        pauseIcon?.classList.remove("hidden");
+        playIcon?.classList.add("hidden");
+        poster?.classList.remove("grayscale");
+        if (statusText) {
+          statusText.textContent = `Baahinta Tooska ah ayaa socota • ${currentQuality}`;
+        }
+      } else {
+        pauseIcon?.classList.add("hidden");
+        playIcon?.classList.remove("hidden");
+        poster?.classList.add("grayscale");
+        if (statusText) {
+          statusText.textContent = "La hakiyay — Riix Play si aad u sii wadato";
+        }
+      }
+    }
+
+    function toggleLiveMute() {
+      isLiveMuted = !isLiveMuted;
+      const label = document.getElementById("live-audio-label");
+      if (label) {
+        label.textContent = isLiveMuted ? "Codka: Xiran" : "Codka: Fur";
+      }
+      showToast(isLiveMuted ? "Codka waa la xiray" : "Codka waa la furay");
+    }
+
+    function changeQuality(q) {
+      currentQuality = q;
+      syncLivePlayUI();
+      showToast(`Tayada muuqaalka waxaa loo beddelay ${q}`);
+    }
+
+    function toggleFullscreenLive() {
+      const stage = document.getElementById("live-player-stage");
+      if (!stage) return;
+      try {
+        if (!document.fullscreenElement) {
+          stage.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      } catch (err) {
+        showToast("Shaashad buuxda halkan lagama heli karo");
+      }
+    }
+
+    function startViewerSimulation() {
+      if (viewerInterval) clearInterval(viewerInterval);
+      viewerInterval = setInterval(() => {
+        const ch = CHANNELS.find((c) => c.id === activeChannelId);
+        if (!ch || !isLivePlaying) return;
+        const delta = Math.floor(Math.random() * 140) - 60;
+        ch.viewers = Math.max(2500, ch.viewers + delta);
+        const viewerEl = document.getElementById("live-viewers");
+        if (viewerEl) {
+          viewerEl.textContent = ch.viewers.toLocaleString();
+        }
+      }, 3500);
+    }
+
+    /* =====================================================================
+       2. WARAR (NEWS) LOGIC & READER MODAL
+       ===================================================================== */
+    function renderNewsCategories() {
+      const cats = ["Dhammaan", ...new Set(NEWS_ARTICLES.map((a) => a.category))];
+      const container = document.getElementById("news-categories");
+      if (!container) return;
+
+      container.innerHTML = cats
+        .map((cat) => {
+          const active = cat === selectedNewsCategory;
+          return `
+            <button
+              type="button"
+              onclick="filterNews('${escapeAttr(cat)}')"
+              class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
+                active
+                  ? "bg-amber-500 text-slate-950 border-amber-400 font-bold"
+                  : "bg-sahan-surface text-slate-300 border-sahan-border hover:text-white"
+              }"
             >
-              <!-- Decorative subtle circle -->
-              <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/5 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        })
+        .join("");
+    }
 
-              <!-- Top Badges: LIVE + Album -->
-              <div class="relative z-10 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                  ${
-                    ch.isLive
-                      ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-rose-600 text-white shadow">
-                           <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse-live"></span>LIVE
-                         </span>`
-                      : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-black/55 text-slate-200 border border-white/15">
-                           VOD
-                         </span>`
-                  }
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border ${ch.badgeClass} backdrop-blur-xs">
-                    ${escapeHtml(ch.albumName)}
-                  </span>
-                </div>
-                <span class="text-[11px] font-mono text-white/80 bg-black/45 px-2 py-0.5 rounded-md">
-                  CH ${escapeHtml(ch.number)}
+    function filterNews(cat) {
+      selectedNewsCategory = cat;
+      renderNewsCategories();
+      renderNewsSections();
+    }
+
+    function renderNewsSections() {
+      const filtered =
+        selectedNewsCategory === "Dhammaan"
+          ? NEWS_ARTICLES
+          : NEWS_ARTICLES.filter((a) => a.category === selectedNewsCategory);
+
+      const featuredGrid = document.getElementById("news-featured-grid");
+      const listGrid = document.getElementById("news-list-grid");
+      if (!featuredGrid || !listGrid) return;
+
+      if (filtered.length === 0) {
+        featuredGrid.innerHTML = "";
+        listGrid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-8">Ma jiraan warar qaybtan ku jira.</p>`;
+        return;
+      }
+
+      const lead = filtered[0];
+      const sideStories = filtered.slice(1, 3);
+      const restStories = filtered.slice(sideStories.length + 1);
+
+      featuredGrid.innerHTML = `
+        <!-- Main Lead Article (7 cols) -->
+        <article
+          onclick="openArticleModal('${lead.id}')"
+          class="lg:col-span-7 group bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden hover:border-amber-500/50 transition-all cursor-pointer flex flex-col justify-between shadow-lg"
+        >
+          <div>
+            <div class="relative aspect-video overflow-hidden">
+              <img
+                src="${lead.image}"
+                alt="${escapeAttr(lead.title)}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/900x520/1e293b/f8fafc?text=Sahan+TV+Warar'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-sahan-surface via-transparent to-black/30"></div>
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                ${
+                  lead.breaking
+                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase bg-red-600 text-white">Degdeg</span>`
+                    : ""
+                }
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sahan-card/90 text-amber-300 border border-amber-500/30">
+                  ${escapeHtml(lead.category)}
                 </span>
               </div>
-
-              <!-- Center Play Affordance -->
-              <div class="relative z-10 my-auto flex items-center justify-center">
-                <span class="w-11 h-11 rounded-full bg-black/55 group-hover:bg-haleel text-white flex items-center justify-center border border-white/20 shadow-lg transition-all duration-200 group-hover:scale-110">
-                  <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-              </div>
-
-              <!-- Bottom Show Title & Duration -->
-              <div class="relative z-10 flex items-end justify-between gap-2">
-                <p class="text-xs font-semibold text-white/95 line-clamp-1 drop-shadow">
-                  ${escapeHtml(ch.showTitle)}
-                </p>
-                <span class="text-[10px] font-mono text-slate-200 bg-black/50 px-1.5 py-0.5 rounded shrink-0">
-                  ${escapeHtml(ch.durationLabel)}
-                </span>
-              </div>
-
-              <!-- Continue Watching Progress Bar along bottom edge -->
-              ${
-                progressPct > 0
-                  ? `<div class="absolute bottom-0 left-0 right-0 h-1.5 bg-black/60 z-20">
-                       <div class="h-full bg-gradient-to-r from-haleel to-sky-400" style="width: ${Math.min(100, Math.max(4, progressPct))}%;"></div>
-                     </div>`
-                  : ''
-              }
             </div>
 
-            <!-- Card Footer: Channel Logo, Name, Somali Album & Favorite Button -->
-            <div class="p-3.5 flex items-center justify-between gap-2.5 bg-obsidian-900">
-              <button
-                type="button"
-                data-play-channel="${escapeHtml(ch.id)}"
-                class="flex items-center gap-2.5 min-w-0 text-left flex-1 group/title focus:outline-none"
-              >
-                <img
-                  src="${ch.logo}"
-                  alt="${escapeHtml(ch.name)} logo"
-                  class="w-9 h-9 rounded-xl border border-slate-700/80 object-cover shrink-0 bg-obsidian-850"
-                />
-                <div class="min-w-0">
-                  <h3 class="text-sm font-bold text-white group-hover/title:text-haleel-400 truncate transition-colors">
-                    ${escapeHtml(ch.name)}
-                  </h3>
-                  <p class="text-[11px] text-slate-400 truncate">
-                    ${progressPct > 0 ? `${Math.round(progressPct)}% watched • ` : ''}${escapeHtml(ch.somaliAlbumName)}
-                  </p>
-                </div>
-              </button>
+            <div class="p-5 sm:p-6 space-y-2.5">
+              <div class="flex items-center gap-2 text-xs text-slate-400">
+                <span class="font-semibold text-slate-200">${escapeHtml(lead.author)}</span>
+                <span>•</span>
+                <span>${escapeHtml(lead.time)}</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white group-hover:text-amber-400 transition-colors leading-snug">
+                ${escapeHtml(lead.title)}
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed line-clamp-3">
+                ${escapeHtml(lead.excerpt)}
+              </p>
+            </div>
+          </div>
 
-              <!-- Favorite Heart Toggle -->
-              <button
-                type="button"
-                data-fav-toggle="${escapeHtml(ch.id)}"
-                aria-label="Toggle favorite for ${escapeHtml(ch.name)}"
-                class="p-2 rounded-xl border transition shrink-0 active:scale-90 ${
-                  isFav
-                    ? 'bg-rose-500/15 border-rose-500/40 text-rose-400'
-                    : 'bg-obsidian-850 hover:bg-obsidian-800 border-slate-800 text-slate-400 hover:text-rose-400'
-                }"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </button>
+          <div class="px-5 sm:px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span>Akhri warka oo dhan →</span>
+            <span class="text-slate-400">${escapeHtml(lead.readTime)}</span>
+          </div>
+        </article>
+
+        <!-- Side Top Stories (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          ${sideStories
+            .map(
+              (story) => `
+            <article
+              onclick="openArticleModal('${story.id}')"
+              class="group bg-sahan-surface rounded-2xl border border-sahan-border p-4 hover:border-amber-500/50 transition-all cursor-pointer flex gap-4 items-center flex-1"
+            >
+              <img
+                src="${story.image}"
+                alt="${escapeAttr(story.title)}"
+                class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform duration-300"
+                onerror="this.src='https://placehold.co/300x300/1e293b/f8fafc?text=War'"
+              />
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex items-center gap-2 text-[11px]">
+                  <span class="font-bold text-amber-400">${escapeHtml(story.category)}</span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-slate-400">${escapeHtml(story.time)}</span>
+                </div>
+                <h4 class="font-display text-sm sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 leading-snug">
+                  ${escapeHtml(story.title)}
+                </h4>
+                <p class="text-xs text-slate-400 line-clamp-2">
+                  ${escapeHtml(story.excerpt)}
+                </p>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+
+      listGrid.innerHTML = restStories
+        .map(
+          (item) => `
+          <article
+            onclick="openArticleModal('${item.id}')"
+            class="group bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden hover:border-amber-500/50 transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div class="aspect-video overflow-hidden relative">
+                <img
+                  src="${item.image}"
+                  alt="${escapeAttr(item.title)}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/600x340/1e293b/f8fafc?text=Sahan+TV'"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/70 text-amber-300 border border-white/10">
+                  ${escapeHtml(item.category)}
+                </span>
+              </div>
+              <div class="p-4 sm:p-5 space-y-2">
+                <div class="text-xs text-slate-400 flex items-center justify-between">
+                  <span>${escapeHtml(item.time)}</span>
+                  <span>${escapeHtml(item.readTime)}</span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-bold text-white group-hover:text-amber-400 transition-colors leading-snug">
+                  ${escapeHtml(item.title)}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 line-clamp-2">
+                  ${escapeHtml(item.excerpt)}
+                </p>
+              </div>
+            </div>
+            <div class="px-4 sm:px-5 pb-4 text-xs font-bold text-amber-400">
+              Akhri faahfaahinta →
             </div>
           </article>
-        `;
-      }
+        `
+        )
+        .join("");
+    }
 
-      function bindCardEvents(container) {
-        if (!container) return;
-        container.querySelectorAll('[data-play-channel]').forEach((el) => {
-          el.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = el.getAttribute('data-play-channel');
-            selectChannel(id, { scrollToPlayer: true });
-          });
-        });
+    function openArticleModal(id) {
+      const article = NEWS_ARTICLES.find((a) => a.id === id);
+      if (!article) return;
 
-        container.querySelectorAll('[data-fav-toggle]').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = btn.getAttribute('data-fav-toggle');
-            toggleFavorite(id);
-          });
-        });
-      }
+      document.getElementById("article-modal-img").src = article.image;
+      document.getElementById("article-modal-cat").textContent = article.category;
+      document.getElementById("article-modal-author").textContent = `Wariye: ${article.author}`;
+      document.getElementById("article-modal-time").textContent = article.time;
+      document.getElementById("article-modal-read").textContent = article.readTime;
+      document.getElementById("article-modal-title").textContent = article.title;
+      document.getElementById("article-modal-body").innerHTML = article.body
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join("");
 
-      function refreshCardFavoriteIcons(channelId) {
-        const isFav = state.favorites.has(channelId);
-        document.querySelectorAll(`[data-fav-toggle="${channelId}"]`).forEach((btn) => {
-          btn.className = `p-2 rounded-xl border transition shrink-0 active:scale-90 ${
-            isFav
-              ? 'bg-rose-500/15 border-rose-500/40 text-rose-400'
-              : 'bg-obsidian-850 hover:bg-obsidian-800 border-slate-800 text-slate-400 hover:text-rose-400'
-          }`;
-          const svg = btn.querySelector('svg');
-          if (svg) {
-            svg.setAttribute('fill', isFav ? 'currentColor' : 'none');
-          }
-        });
-      }
+      const modal = document.getElementById("article-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
 
-      function refreshAllCardFavoriteIcons() {
-        CHANNELS.forEach((ch) => refreshCardFavoriteIcons(ch.id));
-      }
+    function closeArticleModal() {
+      const modal = document.getElementById("article-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
 
-      // =========================================================================
-      // 9. CONTINUE WATCHING & FAVORITES DRAWER RENDERERS
-      // =========================================================================
-      function renderContinueWatching() {
-        const section = document.getElementById('continue-watching-section');
-        const rail = document.getElementById('continue-watching-rail');
-        const clearBtn = document.getElementById('clear-continue-btn');
-        if (!section || !rail) return;
+    /* =====================================================================
+       3. MUUQAALO (VIDEOS) LOGIC & PREVIEW MODAL
+       ===================================================================== */
+    function renderVideoCategories() {
+      const cats = ["Dhammaan", ...new Set(VIDEOS.map((v) => v.category))];
+      const container = document.getElementById("video-categories");
+      if (!container) return;
 
-        if (!state.continueWatching.length) {
-          clearBtn?.classList.add('hidden');
-          rail.innerHTML = `
-            <div class="w-full rounded-2xl bg-obsidian-900/70 border border-dashed border-slate-800 p-6 text-center text-sm text-slate-400">
-              No recent streams yet. Select any channel below to start watching and save your progress automatically.
-            </div>
+      container.innerHTML = cats
+        .map((cat) => {
+          const active = cat === selectedVideoCategory;
+          return `
+            <button
+              type="button"
+              onclick="filterVideos('${escapeAttr(cat)}')"
+              class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
+                active
+                  ? "bg-cyan-500 text-slate-950 border-cyan-400 font-bold"
+                  : "bg-sahan-surface text-slate-300 border-sahan-border hover:text-white"
+              }"
+            >
+              ${escapeHtml(cat)}
+            </button>
           `;
-          return;
-        }
+        })
+        .join("");
+    }
 
-        clearBtn?.classList.remove('hidden');
-        const cardsHtml = state.continueWatching
-          .map((entry) => {
-            const ch = CHANNEL_MAP.get(entry.channelId);
-            if (!ch) return '';
-            return createChannelCardHtml(ch, { railCard: true, progressPct: entry.progressPct });
-          })
-          .join('');
+    function filterVideos(cat) {
+      selectedVideoCategory = cat;
+      renderVideoCategories();
+      renderVideosGrid();
+    }
 
-        rail.innerHTML = cardsHtml;
-        bindCardEvents(rail);
-      }
+    function renderVideosGrid() {
+      const grid = document.getElementById("videos-grid");
+      if (!grid) return;
 
-      function renderFavoritesDrawer() {
-        const list = document.getElementById('favorites-drawer-list');
-        const countEl = document.getElementById('favorites-drawer-count');
-        if (!list) return;
+      const list =
+        selectedVideoCategory === "Dhammaan"
+          ? VIDEOS
+          : VIDEOS.filter((v) => v.category === selectedVideoCategory);
 
-        const favIds = Array.from(state.favorites);
-        if (countEl) {
-          countEl.textContent = `${favIds.length} ${favIds.length === 1 ? 'channel' : 'channels'} saved`;
-        }
-
-        if (!favIds.length) {
-          list.innerHTML = `
-            <div class="h-full flex flex-col items-center justify-center text-center px-6 py-12">
-              <div class="w-12 h-12 rounded-2xl bg-obsidian-850 border border-slate-800 flex items-center justify-center text-slate-500 mb-3">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </div>
-              <p class="text-sm font-semibold text-slate-200">No favorites yet</p>
-              <p class="text-xs text-slate-400 mt-1">Tap the heart icon on any channel card or player to pin it here.</p>
-            </div>
-          `;
-          return;
-        }
-
-        list.innerHTML = favIds
-          .map((id) => {
-            const ch = CHANNEL_MAP.get(id);
-            if (!ch) return '';
-            return `
-              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian-850/90 border border-slate-800 hover:border-haleel/50 transition">
-                <button
-                  type="button"
-                  data-fav-play="${escapeHtml(ch.id)}"
-                  class="flex items-center gap-3 min-w-0 text-left flex-1"
-                >
-                  <img src="${ch.logo}" alt="${escapeHtml(ch.name)}" class="w-11 h-11 rounded-xl object-cover border border-slate-700 shrink-0" />
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-sm font-bold text-white truncate">${escapeHtml(ch.name)}</span>
-                      ${ch.isLive ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-600 text-white">LIVE</span>' : ''}
-                    </div>
-                    <p class="text-xs text-slate-400 truncate">${escapeHtml(ch.albumName)} • ${escapeHtml(ch.showTitle)}</p>
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  data-fav-remove="${escapeHtml(ch.id)}"
-                  aria-label="Remove ${escapeHtml(ch.name)} from favorites"
-                  class="p-2 rounded-lg text-rose-400 hover:bg-rose-500/15 transition shrink-0"
-                >
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                  </svg>
-                </button>
-              </div>
-            `;
-          })
-          .join('');
-
-        list.querySelectorAll('[data-fav-play]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-fav-play');
-            closeFavoritesDrawer();
-            selectChannel(id, { scrollToPlayer: true });
-          });
-        });
-
-        list.querySelectorAll('[data-fav-remove]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-fav-remove');
-            toggleFavorite(id);
-          });
-        });
-      }
-
-      function openFavoritesDrawer() {
-        renderFavoritesDrawer();
-        document.getElementById('favorites-drawer-backdrop')?.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          document.getElementById('favorites-drawer')?.classList.remove('translate-x-full');
-        });
-      }
-
-      function closeFavoritesDrawer() {
-        document.getElementById('favorites-drawer')?.classList.add('translate-x-full');
-        setTimeout(() => {
-          document.getElementById('favorites-drawer-backdrop')?.classList.add('hidden');
-        }, 280);
-      }
-
-      // =========================================================================
-      // 10. MAIN ALBUMS & SEARCH RENDERER
-      // =========================================================================
-      function renderMainSections() {
-        const searchSec = document.getElementById('search-results-section');
-        const albumsSec = document.getElementById('albums-content-section');
-        const query = state.searchQuery.trim().toLowerCase();
-
-        if (query) {
-          searchSec.classList.remove('hidden');
-          albumsSec.classList.add('hidden');
-
-          document.getElementById('search-query-display').textContent = `"${state.searchQuery.trim()}"`;
-          const matches = CHANNELS.filter(
-            (ch) =>
-              ch.name.toLowerCase().includes(query) ||
-              ch.showTitle.toLowerCase().includes(query) ||
-              ch.albumName.toLowerCase().includes(query) ||
-              ch.somaliAlbumName.toLowerCase().includes(query) ||
-              ch.tags.some((t) => t.includes(query))
-          );
-
-          document.getElementById('search-count-display').textContent =
-            `${matches.length} ${matches.length === 1 ? 'channel' : 'channels'} matched across 7 albums`;
-
-          const grid = document.getElementById('search-results-grid');
-          if (!matches.length) {
-            grid.innerHTML = `
-              <div class="col-span-full rounded-2xl bg-obsidian-900 border border-slate-800 p-10 text-center">
-                <p class="text-base font-bold text-white">No channels found matching "${escapeHtml(state.searchQuery.trim())}"</p>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Try searching for "News", "Islaamic", "Kids", "Sports", "Economic", "Movies", or a channel name.</p>
-              </div>
-            `;
-          } else {
-            grid.innerHTML = matches.map((ch) => createChannelCardHtml(ch, { railCard: false })).join('');
-            bindCardEvents(grid);
-          }
-          return;
-        }
-
-        searchSec.classList.add('hidden');
-        albumsSec.classList.remove('hidden');
-
-        if (state.activeAlbum === 'home') {
-          // Sahan TV Home: Horizontal rails for all 7 albums
-          albumsSec.innerHTML = ALBUMS.map((album) => {
-            const albumChannels = CHANNELS.filter((c) => c.albumId === album.id);
-            const railId = `rail-${album.id}`;
-            return `
-              <div class="space-y-3.5 animate-fade-in-up">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2.5">
-                    <span class="text-xl">${album.icon}</span>
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <h2 class="text-lg sm:text-xl font-bold text-white">${escapeHtml(album.name)}</h2>
-                        <span class="text-xs font-medium text-haleel-300 bg-haleel/15 border border-haleel/30 px-2 py-0.5 rounded-full">
-                          ${escapeHtml(album.somaliName)}
-                        </span>
-                        <span class="text-xs text-slate-400 hidden sm:inline">• ${albumChannels.length} channels</span>
-                      </div>
-                      <p class="text-xs text-slate-400 hidden sm:block">${escapeHtml(album.tagline)}</p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    data-view-all-album="${escapeHtml(album.id)}"
-                    class="inline-flex items-center gap-1 text-xs font-semibold text-haleel-400 hover:text-haleel-300 px-3 py-1.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-800 transition"
-                  >
-                    <span>View All (${albumChannels.length})</span>
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      grid.innerHTML = list
+        .map(
+          (vid) => `
+          <article
+            onclick="openVideoModal('${vid.id}')"
+            class="group bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden hover:border-cyan-400/50 transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div class="relative aspect-video overflow-hidden bg-slate-950">
+                <img
+                  src="${vid.poster}"
+                  alt="${escapeAttr(vid.title)}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/800x450/0f172a/f8fafc?text=Muuqaal'"
+                />
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-red-600/95 group-hover:bg-red-500 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
                     </svg>
-                  </button>
-                </div>
-
-                <div id="${railId}" class="flex gap-4 overflow-x-auto horizontal-rail pb-3">
-                  ${albumChannels.map((ch) => createChannelCardHtml(ch, { railCard: true })).join('')}
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          albumsSec.querySelectorAll('[data-view-all-album]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              setActiveAlbum(btn.getAttribute('data-view-all-album'));
-            });
-          });
-
-          ALBUMS.forEach((album) => {
-            bindCardEvents(document.getElementById(`rail-${album.id}`));
-          });
-        } else {
-          // Single Album View: Full grid of 20+ channels + horizontal featured row
-          const album = ALBUMS.find((a) => a.id === state.activeAlbum) || ALBUMS[0];
-          const albumChannels = CHANNELS.filter((c) => c.albumId === album.id);
-
-          albumsSec.innerHTML = `
-            <div class="space-y-6 animate-fade-in-up">
-              <div class="rounded-2xl bg-obsidian-900 border border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-2xl bg-haleel/15 border border-haleel/30 flex items-center justify-center text-2xl shrink-0">
-                    ${album.icon}
-                  </div>
-                  <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h2 class="text-xl sm:text-2xl font-extrabold text-white">${escapeHtml(album.name)}</h2>
-                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-haleel/20 text-haleel-300 border border-haleel/40">
-                        ${escapeHtml(album.somaliName)}
-                      </span>
-                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-obsidian-800 text-slate-300">
-                        ${albumChannels.length} Channels
-                      </span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-1">${escapeHtml(album.tagline)}</p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  id="back-to-home-album-btn"
-                  class="self-start sm:self-center px-4 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-xs font-semibold text-white border border-slate-700 transition"
-                >
-                  ← Sahan TV Home
-                </button>
+                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 text-white text-[11px] font-bold tabular-nums">
+                  ${escapeHtml(vid.duration)}
+                </span>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-sahan-surface/90 text-cyan-300 text-[11px] font-bold border border-cyan-500/25">
+                  ${escapeHtml(vid.category)}
+                </span>
               </div>
 
-              <!-- Horizontal Spotlight Strip -->
-              <div class="space-y-2.5">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Featured ${escapeHtml(album.name)} Lineup</h3>
-                <div id="album-spotlight-rail" class="flex gap-4 overflow-x-auto horizontal-rail pb-3">
-                  ${albumChannels.slice(0, 8).map((ch) => createChannelCardHtml(ch, { railCard: true })).join('')}
-                </div>
-              </div>
-
-              <!-- Complete 22-Channel Grid -->
-              <div class="space-y-3">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">All ${albumChannels.length} ${escapeHtml(album.name)} Channels</h3>
-                <div id="album-full-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                  ${albumChannels.map((ch) => createChannelCardHtml(ch, { railCard: false })).join('')}
-                </div>
+              <div class="p-4 space-y-1.5">
+                <h3 class="font-display text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">
+                  ${escapeHtml(vid.title)}
+                </h3>
+                <p class="text-xs text-slate-400 line-clamp-2">
+                  ${escapeHtml(vid.desc)}
+                </p>
               </div>
             </div>
-          `;
 
-          document.getElementById('back-to-home-album-btn')?.addEventListener('click', () => setActiveAlbum('home'));
-          bindCardEvents(document.getElementById('album-spotlight-rail'));
-          bindCardEvents(document.getElementById('album-full-grid'));
-        }
-      }
+            <div class="px-4 pb-3.5 pt-1 flex items-center justify-between text-[11px] text-slate-400">
+              <span>${escapeHtml(vid.views)}</span>
+              <span>${escapeHtml(vid.date)}</span>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
 
-      // =========================================================================
-      // 11. EVENT LISTENERS & LIVE PLAYBACK TICKER
-      // =========================================================================
-      function attachEventListeners() {
-        // Brand home click
-        document.getElementById('brand-home-btn')?.addEventListener('click', () => {
-          setActiveAlbum('home');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+    function openVideoModal(id) {
+      const vid = VIDEOS.find((v) => v.id === id);
+      if (!vid) return;
 
-        // Search input
-        const searchInput = document.getElementById('search-input');
-        const clearSearchBtn = document.getElementById('clear-search-btn');
+      stopSimVideo();
+      simVideoSeconds = 0;
+      updateSimVideoProgressUI(vid.duration);
 
-        searchInput?.addEventListener('input', (e) => {
-          state.searchQuery = e.target.value || '';
-          if (state.searchQuery.trim()) {
-            clearSearchBtn?.classList.remove('hidden');
-          } else {
-            clearSearchBtn?.classList.add('hidden');
-          }
-          renderAlbumNav();
-          renderMainSections();
-        });
+      document.getElementById("video-modal-poster").src = vid.poster;
+      document.getElementById("video-modal-cat").textContent = vid.category;
+      document.getElementById("video-modal-date").textContent = vid.date;
+      document.getElementById("video-modal-views").textContent = vid.views;
+      document.getElementById("video-modal-duration").textContent = vid.duration;
+      document.getElementById("video-modal-title").textContent = vid.title;
+      document.getElementById("video-modal-desc").textContent = vid.desc;
 
-        clearSearchBtn?.addEventListener('click', () => {
-          state.searchQuery = '';
-          if (searchInput) searchInput.value = '';
-          clearSearchBtn.classList.add('hidden');
-          renderAlbumNav();
-          renderMainSections();
-        });
+      const modal = document.getElementById("video-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
 
-        document.getElementById('reset-search-btn')?.addEventListener('click', () => {
-          state.searchQuery = '';
-          if (searchInput) searchInput.value = '';
-          clearSearchBtn?.classList.add('hidden');
-          renderAlbumNav();
-          renderMainSections();
-        });
+    function closeVideoModal() {
+      stopSimVideo();
+      const modal = document.getElementById("video-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
 
-        // Continue Watching status button
-        document.getElementById('continue-status-btn')?.addEventListener('click', () => {
-          document.getElementById('continue-watching-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-
-        document.getElementById('clear-continue-btn')?.addEventListener('click', clearContinueWatching);
-
-        // Favorites drawer controls
-        document.getElementById('favorites-toggle-btn')?.addEventListener('click', openFavoritesDrawer);
-        document.getElementById('close-favorites-btn')?.addEventListener('click', closeFavoritesDrawer);
-        document.getElementById('favorites-drawer-backdrop')?.addEventListener('click', closeFavoritesDrawer);
-        document.getElementById('clear-favorites-btn')?.addEventListener('click', clearFavorites);
-
-        // Hero buttons
-        document.getElementById('hero-watch-btn')?.addEventListener('click', () => {
-          state.isPlaying = true;
-          renderHeroAndPlayer();
-          document.getElementById('player-viewport')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-
-        document.getElementById('hero-fav-btn')?.addEventListener('click', () => {
-          toggleFavorite(state.activeChannelId);
-        });
-
-        // Player controls
-        document.getElementById('player-fav-btn')?.addEventListener('click', () => {
-          toggleFavorite(state.activeChannelId);
-        });
-
-        document.getElementById('player-play-btn')?.addEventListener('click', () => {
-          state.isPlaying = !state.isPlaying;
-          renderHeroAndPlayer();
-        });
-
-        document.getElementById('player-mute-btn')?.addEventListener('click', () => {
-          state.isMuted = !state.isMuted;
-          renderHeroAndPlayer();
-          showToast(state.isMuted ? 'Audio muted' : 'Audio unmuted', 'info');
-        });
-
-        document.getElementById('player-mode-toggle-btn')?.addEventListener('click', () => {
-          state.isVodMode = !state.isVodMode;
-          renderHeroAndPlayer();
-        });
-
-        document.getElementById('live-switcher-select')?.addEventListener('change', (e) => {
-          const val = e.target.value;
-          if (val) {
-            selectChannel(val, { forceLive: true });
-          }
-        });
-
-        // Scrubber click-to-seek
-        document.getElementById('player-scrubber')?.addEventListener('click', (e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          if (!rect.width) return;
-          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-          state.progressPct = Math.round(ratio * 100);
-          renderHeroAndPlayer();
-          recordContinueWatching(state.activeChannelId, state.progressPct);
-        });
-
-        // Escape key closes favorites drawer
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeFavoritesDrawer();
-          }
-        });
-
-        // Periodic playback simulation & progress persistence (every 4 seconds while playing)
-        setInterval(() => {
-          if (!state.isPlaying) return;
-          state.progressPct = state.progressPct >= 98 ? 6 : state.progressPct + 0.5;
-          const ch = CHANNEL_MAP.get(state.activeChannelId);
-          if (ch) {
-            const pctRounded = Math.round(state.progressPct);
-            const elapsedSec = Math.round((pctRounded / 100) * ch.durationSeconds);
-            document.getElementById('player-progress-bar').style.width = `${state.progressPct}%`;
-            document.getElementById('player-progress-label').textContent = `${pctRounded}% Watched`;
-            document.getElementById('player-time-elapsed').textContent = formatSeconds(elapsedSec);
-          }
-        }, 4000);
-
-        // Save progress to Continue Watching every 12 seconds when playing
-        setInterval(() => {
-          if (!state.isPlaying) return;
-          recordContinueWatching(state.activeChannelId, state.progressPct);
-        }, 12000);
-      }
-
-      // =========================================================================
-      // 12. INITIALIZATION
-      // =========================================================================
-      function init() {
-        updateBadges();
-        renderAlbumNav();
-        renderHeroAndPlayer();
-        renderQuickLiveStrip();
-        renderContinueWatching();
-        renderFavoritesDrawer();
-        renderMainSections();
-        attachEventListeners();
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+    function toggleSimVideo() {
+      if (simVideoPlaying) {
+        stopSimVideo();
       } else {
-        init();
+        startSimVideo();
       }
-    })();
+    }
+
+    function startSimVideo() {
+      simVideoPlaying = true;
+      document.getElementById("sim-play-svg")?.classList.add("hidden");
+      document.getElementById("sim-pause-svg")?.classList.remove("hidden");
+      document.getElementById("sim-video-status").textContent = "Muuqaalku wuu socdaa...";
+
+      const totalLabel = document.getElementById("video-modal-duration")?.textContent || "05:00";
+      const totalSec = parseDurationToSeconds(totalLabel);
+
+      simVideoInterval = setInterval(() => {
+        simVideoSeconds += 1;
+        if (simVideoSeconds >= totalSec) {
+          simVideoSeconds = totalSec;
+          stopSimVideo();
+          document.getElementById("sim-video-status").textContent = "Muuqaalku wuu dhammaaday";
+        }
+        updateSimVideoProgressUI(totalLabel, totalSec);
+      }, 1000);
+    }
+
+    function stopSimVideo() {
+      simVideoPlaying = false;
+      if (simVideoInterval) {
+        clearInterval(simVideoInterval);
+        simVideoInterval = null;
+      }
+      document.getElementById("sim-play-svg")?.classList.remove("hidden");
+      document.getElementById("sim-pause-svg")?.classList.add("hidden");
+      const statusEl = document.getElementById("sim-video-status");
+      if (statusEl && simVideoSeconds > 0 && simVideoSeconds < parseDurationToSeconds(document.getElementById("video-modal-duration")?.textContent || "05:00")) {
+        statusEl.textContent = "Waa la hakiyay — Riix Play si aad u sii wadato";
+      }
+    }
+
+    function updateSimVideoProgressUI(totalLabel, totalSecOverride) {
+      const totalSec = totalSecOverride || parseDurationToSeconds(totalLabel);
+      const pct = totalSec > 0 ? Math.min(100, (simVideoSeconds / totalSec) * 100) : 0;
+      const bar = document.getElementById("sim-video-progress");
+      const elapsed = document.getElementById("sim-video-elapsed");
+      if (bar) bar.style.width = `${pct}%`;
+      if (elapsed) elapsed.textContent = formatSecondsToMMSS(simVideoSeconds);
+    }
+
+    function parseDurationToSeconds(str) {
+      const parts = str.split(":").map(Number);
+      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        return parts[0] * 60 + parts[1];
+      }
+      return 240;
+    }
+
+    function formatSecondsToMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    /* =====================================================================
+       4. ALBUMS (SAWIRRO) LOGIC & LIGHTBOX MODAL
+       ===================================================================== */
+    function renderAlbumsGrid() {
+      const grid = document.getElementById("albums-grid");
+      if (!grid) return;
+
+      grid.innerHTML = ALBUMS.map(
+        (alb) => `
+          <article
+            onclick="openAlbumModal('${alb.id}')"
+            class="group bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden hover:border-emerald-400/50 transition-all cursor-pointer flex flex-col justify-between shadow-md"
+          >
+            <div>
+              <div class="relative aspect-[16/10] overflow-hidden bg-slate-950">
+                <img
+                  src="${alb.cover}"
+                  alt="${escapeAttr(alb.title)}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/800x520/0f172a/f8fafc?text=Album'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-sahan-surface/90 via-transparent to-transparent"></div>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 backdrop-blur-sm">
+                  ${alb.photos.length} Sawir
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <p class="text-xs text-slate-400">${escapeHtml(alb.date)}</p>
+                <h3 class="font-display text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  ${escapeHtml(alb.title)}
+                </h3>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 pb-4 text-xs font-bold text-emerald-400">
+              Fur Album-ka Sawirrada →
+            </div>
+          </article>
+        `
+      ).join("");
+    }
+
+    function openAlbumModal(albumId) {
+      const alb = ALBUMS.find((a) => a.id === albumId);
+      if (!alb || !alb.photos.length) return;
+
+      currentAlbum = alb;
+      currentPhotoIndex = 0;
+      renderLightboxPhoto();
+
+      const modal = document.getElementById("album-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAlbumModal() {
+      currentAlbum = null;
+      const modal = document.getElementById("album-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function nextPhoto() {
+      if (!currentAlbum) return;
+      currentPhotoIndex = (currentPhotoIndex + 1) % currentAlbum.photos.length;
+      renderLightboxPhoto();
+    }
+
+    function prevPhoto() {
+      if (!currentAlbum) return;
+      currentPhotoIndex = (currentPhotoIndex - 1 + currentAlbum.photos.length) % currentAlbum.photos.length;
+      renderLightboxPhoto();
+    }
+
+    function selectPhoto(index) {
+      if (!currentAlbum) return;
+      currentPhotoIndex = index;
+      renderLightboxPhoto();
+    }
+
+    function renderLightboxPhoto() {
+      if (!currentAlbum) return;
+      const photo = currentAlbum.photos[currentPhotoIndex];
+
+      document.getElementById("album-modal-title").textContent = currentAlbum.title;
+      document.getElementById("album-modal-counter").textContent =
+        `Sawirka ${currentPhotoIndex + 1} ee ${currentAlbum.photos.length}`;
+
+      const imgEl = document.getElementById("lightbox-img");
+      imgEl.src = photo.url;
+      imgEl.alt = photo.caption;
+
+      document.getElementById("lightbox-caption").textContent = photo.caption;
+
+      const thumbsEl = document.getElementById("lightbox-thumbnails");
+      thumbsEl.innerHTML = currentAlbum.photos
+        .map((p, idx) => {
+          const active = idx === currentPhotoIndex;
+          return `
+            <button
+              type="button"
+              onclick="selectPhoto(${idx})"
+              class="w-20 h-14 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                active ? "border-emerald-400 scale-105" : "border-transparent opacity-60 hover:opacity-100"
+              }"
+            >
+              <img src="${p.url}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/160x100/0f172a/f8fafc?text=Sawir'" />
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    /* =====================================================================
+       KEYBOARD SHORTCUTS & UTILITIES
+       ===================================================================== */
+    function handleKeyboardShortcuts(e) {
+      const albumOpen = !document.getElementById("album-modal")?.classList.contains("hidden");
+      const videoOpen = !document.getElementById("video-modal")?.classList.contains("hidden");
+      const articleOpen = !document.getElementById("article-modal")?.classList.contains("hidden");
+
+      if (e.key === "Escape") {
+        if (albumOpen) closeAlbumModal();
+        if (videoOpen) closeVideoModal();
+        if (articleOpen) closeArticleModal();
+      } else if (albumOpen && e.key === "ArrowRight") {
+        nextPhoto();
+      } else if (albumOpen && e.key === "ArrowLeft") {
+        prevPhoto();
+      }
+    }
+
+    function copyShareLink(text) {
+      const dummy = document.createElement("textarea");
+      dummy.value = text;
+      document.body.appendChild(dummy);
+      dummy.select();
+      try {
+        document.execCommand("copy");
+        showToast("Link-ga warka waa la koobiyeeyay");
+      } catch (err) {
+        showToast("Lama koobiyeen karin");
+      }
+      document.body.removeChild(dummy);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      const textEl = document.getElementById("toast-message");
+      if (!banner || !textEl) return;
+
+      textEl.textContent = msg;
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
   </script>
 </body>
 </html>
