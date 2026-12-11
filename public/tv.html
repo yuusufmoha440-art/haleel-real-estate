@@ -1,1826 +1,338 @@
 <!DOCTYPE html>
-<html lang="so" class="dark scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahan TV — Warar, Live TV, Muuqaalo &amp; Sawirro</title>
-  <!-- Load Tailwind CSS for responsive layout & utility styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter & Plus Jakarta Sans for clean broadcast typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            sahan: {
-              bg: '#090d16',
-              surface: '#111827',
-              card: '#162033',
-              border: '#24324d',
-              accent: '#ef4444',
-              accentHover: '#dc2626',
-              gold: '#f59e0b',
-              cyan: '#06b6d4',
-            },
-          },
-          keyframes: {
-            pulseLive: {
-              '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-              '50%': { opacity: '0.45', transform: 'scale(1.15)' },
-            },
-            tickerMove: {
-              '0%': { transform: 'translateX(0%)' },
-              '100%': { transform: 'translateX(-50%)' },
-            },
-          },
-          animation: {
-            pulseLive: 'pulseLive 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            tickerMove: 'tickerMove 36s linear infinite',
-          },
-        },
-      },
-    };
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-  <style>
-    /* Custom broadcast scrollbar & subtle visual polish */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090d16;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #24324d;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #384d75;
-    }
+<title>Sahan TV</title>
 
-    .ticker-wrapper:hover .ticker-track {
-      animation-play-state: paused;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    .glass-nav {
-      background: rgba(9, 13, 22, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
+<style>
 
-    .broadcast-grid {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 22px 22px;
-    }
-  </style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#07131f;
+color:#fff;
+overflow-x:hidden;
+
+}
+
+header{
+
+width:100%;
+padding:20px;
+background:#006CC2;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:999;
+
+}
+
+.logo{
+
+font-size:28px;
+font-weight:700;
+
+}
+
+.search{
+
+width:320px;
+max-width:90%;
+
+}
+
+.search input{
+
+width:100%;
+padding:12px;
+border:none;
+outline:none;
+border-radius:40px;
+font-size:15px;
+
+}
+
+.container{
+
+display:flex;
+height:calc(100vh - 82px);
+
+}
+
+.sidebar{
+
+width:280px;
+background:#0f2233;
+overflow:auto;
+padding:20px;
+
+}
+
+.sidebar h2{
+
+margin-bottom:15px;
+color:#38bdf8;
+
+}
+
+.album{
+
+margin-bottom:15px;
+background:#152b3d;
+border-radius:14px;
+overflow:hidden;
+
+}
+
+.album-title{
+
+padding:15px;
+cursor:pointer;
+font-weight:600;
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+.album-title:hover{
+
+background:#1d3a55;
+
+}
+
+.channel-list{
+
+display:none;
+
+}
+
+.channel{
+
+display:flex;
+align-items:center;
+gap:12px;
+padding:10px 15px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.channel:hover{
+
+background:#21445f;
+
+}
+
+.channel img{
+
+width:45px;
+height:45px;
+border-radius:50%;
+object-fit:cover;
+
+}
+
+.main{
+
+flex:1;
+display:flex;
+flex-direction:column;
+
+}
+
+.player{
+
+width:100%;
+height:65vh;
+background:#000;
+
+}
+
+.player iframe{
+
+width:100%;
+height:100%;
+border:none;
+
+}
+
+.info{
+
+padding:18px;
+
+}
+
+.info h1{
+
+font-size:28px;
+
+}
+
+.info p{
+
+margin-top:10px;
+color:#cbd5e1;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:18px;
+padding:20px;
+
+}
+
+.card{
+
+background:#102436;
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+
+}
+
+.card img{
+
+width:100%;
+height:140px;
+object-fit:cover;
+
+}
+
+.card h3{
+
+padding:15px;
+
+}
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#006CC2;
+border-radius:20px;
+
+}
+
+@media(max-width:900px){
+
+.container{
+
+flex-direction:column;
+
+}
+
+.sidebar{
+
+width:100%;
+height:250px;
+
+}
+
+.player{
+
+height:300px;
+
+}
+
+}
+
+</style>
+
 </head>
 
-<body class="bg-sahan-bg text-slate-100 font-sans antialiased selection:bg-red-500/30 selection:text-red-200 overflow-x-hidden">
+<body>
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-sahan-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
-        <!-- Sahan TV Brand & Live Indicator -->
-        <div class="flex items-center gap-3 min-w-0">
-          <a href="#top" onclick="setActiveTab('all', true)" class="flex items-center gap-2.5 group focus:outline-none">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 via-red-500 to-amber-500 flex items-center justify-center shadow-lg shadow-red-600/25 shrink-0">
-              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 7.15l-4.5 2.7V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2h9.5a2 2 0 002-2v-1.85l4.5 2.7a.75.75 0 001.13-.65V7.8a.75.75 0 00-1.13-.65z" />
-              </svg>
-            </div>
-            <div class="leading-tight">
-              <div class="flex items-center gap-2">
-                <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white group-hover:text-red-400 transition-colors">
-                  SAHAN <span class="text-red-500">TV</span>
-                </span>
-                <button
-                  type="button"
-                  onclick="jumpToLive()"
-                  class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/40 hover:bg-red-600 hover:text-white transition-all cursor-pointer"
-                  title="Daawo Tooska / Live TV"
-                >
-                  <span class="w-2 h-2 rounded-full bg-red-500 animate-pulseLive"></span>
-                  LIVE
-                </button>
-              </div>
-              <p class="text-[11px] text-slate-400 hidden sm:block">Codka Xogta &amp; Wararka Sugan</p>
-            </div>
-          </a>
-        </div>
+<header>
 
-        <!-- Desktop Navigation Links / Tabs -->
-        <nav class="hidden md:flex items-center gap-1.5 bg-sahan-surface/90 p-1 rounded-2xl border border-sahan-border" aria-label="Qaybaha Sahan TV">
-          <button type="button" data-nav="all" onclick="setActiveTab('all', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-red-600 text-white shadow-sm">
-            Dhammaan
-          </button>
-          <button type="button" data-nav="live" onclick="setActiveTab('live', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-sahan-card flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-red-500"></span>
-            Live TV
-          </button>
-          <button type="button" data-nav="warar" onclick="setActiveTab('warar', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-sahan-card">
-            Warar
-          </button>
-          <button type="button" data-nav="muuqaalo" onclick="setActiveTab('muuqaalo', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-sahan-card">
-            Muuqaalo
-          </button>
-          <button type="button" data-nav="albums" onclick="setActiveTab('albums', true)" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-sahan-card">
-            Albums
-          </button>
-        </nav>
+<div class="logo">
 
-        <!-- Right Controls: Current Time & Mobile Menu Button -->
-        <div class="flex items-center gap-2.5">
-          <div id="live-clock" class="hidden lg:flex flex-col items-end text-right px-3 py-1 rounded-xl bg-sahan-surface border border-sahan-border">
-            <span id="clock-time" class="text-xs font-bold text-white tabular-nums">--:--:--</span>
-            <span id="clock-date" class="text-[10px] text-slate-400">Garoowe / EAT</span>
-          </div>
+📺 SAHAN TV
 
-          <button
-            type="button"
-            id="mobile-menu-btn"
-            onclick="toggleMobileMenu()"
-            class="md:hidden p-2.5 rounded-xl bg-sahan-surface border border-sahan-border text-slate-200 hover:text-white hover:border-slate-600 transition-colors cursor-pointer"
-            aria-label="Fur ama xir liiska"
-            aria-expanded="false"
-          >
-            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
+</div>
 
-      <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-sahan-border/80">
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-nav="all" onclick="setActiveTab('all', true); toggleMobileMenu(false)" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-red-600 text-white cursor-pointer">
-            Dhammaan
-          </button>
-          <button type="button" data-nav="live" onclick="setActiveTab('live', true); toggleMobileMenu(false)" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-sahan-surface text-slate-200 border border-sahan-border flex items-center gap-2 cursor-pointer">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulseLive"></span>
-            Live TV
-          </button>
-          <button type="button" data-nav="warar" onclick="setActiveTab('warar', true); toggleMobileMenu(false)" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-sahan-surface text-slate-200 border border-sahan-border cursor-pointer">
-            Warar
-          </button>
-          <button type="button" data-nav="muuqaalo" onclick="setActiveTab('muuqaalo', true); toggleMobileMenu(false)" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-sahan-surface text-slate-200 border border-sahan-border cursor-pointer">
-            Muuqaalo
-          </button>
-          <button type="button" data-nav="albums" onclick="setActiveTab('albums', true); toggleMobileMenu(false)" class="nav-btn col-span-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-left bg-sahan-surface text-slate-200 border border-sahan-border cursor-pointer">
-            Albums (Sawirro)
-          </button>
-        </div>
-      </div>
-    </div>
+<div class="search">
 
-    <!-- Breaking News Ticker Strip -->
-    <div class="bg-red-950/60 border-t border-red-500/25 overflow-hidden ticker-wrapper">
-      <div class="max-w-7xl mx-auto flex items-center">
-        <div class="shrink-0 bg-red-600 text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 sm:px-4 py-1.5 flex items-center gap-1.5 z-10">
-          <span>DEGDEG</span>
-        </div>
-        <div class="overflow-hidden flex-1 py-1.5">
-          <div id="breaking-ticker" class="ticker-track flex whitespace-nowrap gap-10 text-xs sm:text-[13px] text-red-100/95 font-medium">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
+<input
+type="text"
+id="search"
+placeholder="Search Channel...">
 
-  <!-- Main Content Container -->
-  <main id="top" class="broadcast-grid min-h-screen pb-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-14">
+</div>
 
-      <!-- ========================================================= -->
-      <!-- 1. LIVE TV SECTION                                        -->
-      <!-- ========================================================= -->
-      <section id="section-live" data-section="live" class="scroll-mt-28">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
-          <div>
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 mb-1">
-              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulseLive"></span>
-              Baahinta Tooska ah — Sahan TV
-            </div>
-            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Daawo Live TV &amp; Barnaamijyada Socda
-            </h1>
-          </div>
+</header>
 
-          <!-- Stream / Channel Switcher Pills -->
-          <div id="channel-switcher" class="flex flex-wrap items-center gap-2">
-            <!-- Populated via JS -->
-          </div>
-        </div>
+<div class="container">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Main Video Player Stage (8 cols) -->
-          <div class="lg:col-span-8 bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden shadow-2xl shadow-black/40">
-            <!-- Player Viewport -->
-            <div id="live-player-stage" class="relative aspect-video bg-slate-950 flex flex-col justify-between overflow-hidden select-none">
-              <!-- Background Visual Layer -->
-              <img
-                id="live-poster-img"
-                src="https://placehold.co/1280x720/0f172a/f8fafc?text=SAHAN+TV+LIVE+STUDIO"
-                alt="Muqaalka Live TV"
-                class="absolute inset-0 w-full h-full object-cover opacity-55 transition-all duration-500"
-                onerror="this.src='https://placehold.co/1280x720/0f172a/f8fafc?text=SAHAN+TV+LIVE'"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-slate-950/70"></div>
+<div class="sidebar">
 
-              <!-- Animated Signal Wave Overlay when Playing -->
-              <div id="live-signal-bars" class="relative z-10 flex items-center justify-between p-4 sm:p-5">
-                <div class="flex items-center gap-2.5">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-red-600 text-white shadow-lg shadow-red-600/40">
-                    <span class="w-2 h-2 rounded-full bg-white animate-pulseLive"></span>
-                    LIVE HD
-                  </span>
-                  <span id="live-channel-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/60 text-slate-200 border border-white/15">
-                    Sahan 1 — Wararka
-                  </span>
-                </div>
+<h2>Albums</h2>
 
-                <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-black/65 border border-white/15 text-xs font-semibold text-slate-200">
-                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                  <span id="live-viewers" class="tabular-nums">14,820</span>
-                  <span class="text-slate-400 hidden sm:inline">daawade</span>
-                </div>
-              </div>
+<!-- Albums waxaa lagu dari doonaa qaybta xigta -->
 
-              <!-- Center Play / Pause Action & Status -->
-              <div class="relative z-10 flex flex-col items-center justify-center text-center px-4 my-auto">
-                <button
-                  type="button"
-                  id="live-play-btn"
-                  onclick="toggleLivePlayback()"
-                  class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-2xl shadow-red-600/50 transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
-                  aria-label="Daar ama jooji baahinta tooska ah"
-                >
-                  <!-- Pause icon shown when playing -->
-                  <svg id="live-icon-pause" class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
-                  </svg>
-                  <!-- Play icon shown when paused -->
-                  <svg id="live-icon-play" class="w-8 h-8 hidden ml-1" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-                <p id="live-status-text" class="mt-3 text-xs sm:text-sm font-semibold text-white/90 bg-black/55 px-3.5 py-1 rounded-full border border-white/10">
-                  Baahinta Tooska ah ayaa socota • 1080p HD
-                </p>
-              </div>
+</div>
 
-              <!-- Bottom Program Lower-Third & Controls -->
-              <div class="relative z-10 p-4 sm:p-5 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                  <div>
-                    <p id="live-program-time" class="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                      14:00 — 15:30 EAT
-                    </p>
-                    <h2 id="live-program-title" class="font-display text-lg sm:text-xl font-bold text-white">
-                      Faallada Galabta &amp; Wararka Gobollada
-                    </h2>
-                    <p id="live-program-desc" class="text-xs sm:text-sm text-slate-300 mt-0.5 line-clamp-1">
-                      Weriyaasheenna ku sugan gudaha iyo dibadda ayaa soo gudbinaya xogta ugu dambeysa.
-                    </p>
-                  </div>
+<div class="main">
 
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      id="live-mute-btn"
-                      onclick="toggleLiveMute()"
-                      class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition-colors cursor-pointer"
-                    >
-                      <span id="live-audio-label">Codka: Fur</span>
-                    </button>
-                    <button
-                      type="button"
-                      onclick="toggleFullscreenLive()"
-                      class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors cursor-pointer"
-                    >
-                      Shaashad Buuxda
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
+<div class="player">
 
-            <!-- Live Info Bar Below Player -->
-            <div class="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border-t border-sahan-border bg-sahan-surface">
-              <div class="flex items-center gap-3">
-                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                <span class="text-xs sm:text-sm text-slate-300">
-                  Xiga: <strong id="live-next-show" class="text-white">Doodda Sahan — 16:00 EAT</strong>
-                </span>
-              </div>
-              <div class="flex items-center gap-2 text-xs text-slate-400">
-                <span>Tayada Muuqaalka:</span>
-                <select id="quality-select" onchange="changeQuality(this.value)" class="bg-sahan-card text-white border border-sahan-border rounded-lg px-2.5 py-1 text-xs font-medium focus:outline-none focus:border-red-500 cursor-pointer">
-                  <option value="1080p HD">1080p HD</option>
-                  <option value="720p">720p</option>
-                  <option value="480p (Xog Yar)">480p (Xog Yar)</option>
-                </select>
-              </div>
-            </div>
-          </div>
+<iframe
+id="player"
+src="https://www.youtube.com/embed/jfKfPfyJRdk"
+allowfullscreen>
+</iframe>
 
-          <!-- Program Schedule Sidebar (4 cols) -->
-          <div class="lg:col-span-4 bg-sahan-surface rounded-2xl border border-sahan-border p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-sahan-border pb-3">
-              <div>
-                <h3 class="font-display text-base sm:text-lg font-bold text-white">Jadwalka Maanta</h3>
-                <p class="text-xs text-slate-400">Waqtiga Bariga Afrika (EAT)</p>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                Maanta
-              </span>
-            </div>
+</div>
 
-            <div id="schedule-list" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
-              <!-- Populated via JS -->
-            </div>
-          </div>
-        </div>
-      </section>
+<div class="info">
 
-      <!-- ========================================================= -->
-      <!-- 2. WARAR (NEWS) SECTION                                   -->
-      <!-- ========================================================= -->
-      <section id="section-warar" data-section="warar" class="scroll-mt-28">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Xogta &amp; Dhacdooyinka</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Wararka Ugu Dambeeya
-            </h2>
-          </div>
+<h1 id="title">
 
-          <!-- News Category Filters -->
-          <div id="news-categories" class="flex flex-wrap gap-2">
-            <!-- Populated via JS -->
-          </div>
-        </div>
+Welcome To Sahan TV
 
-        <!-- Featured / Breaking Hero Article + Side Top Stories -->
-        <div id="news-featured-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-7">
-          <!-- Populated via JS -->
-        </div>
+</h1>
 
-        <!-- Additional News Cards Grid -->
-        <div id="news-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated via JS -->
-        </div>
-      </section>
+<p>
 
-      <!-- ========================================================= -->
-      <!-- 3. MUUQAALO (VIDEOS) SECTION                              -->
-      <!-- ========================================================= -->
-      <section id="section-muuqaalo" data-section="muuqaalo" class="scroll-mt-28">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Muuqaallo &amp; Warbixinno</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Muuqaallada Sahan TV
-            </h2>
-          </div>
+Choose a channel from the left side.
 
-          <!-- Video Category Filters -->
-          <div id="video-categories" class="flex flex-wrap gap-2">
-            <!-- Populated via JS -->
-          </div>
-        </div>
+</p>
 
-        <div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Populated via JS -->
-        </div>
-      </section>
+</div>
 
-      <!-- ========================================================= -->
-      <!-- 4. ALBUMS (SAWIRRO / PHOTO ALBUMS) SECTION                -->
-      <!-- ========================================================= -->
-      <section id="section-albums" data-section="albums" class="scroll-mt-28">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sawirro &amp; Xusuus-qor</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Albums-ka Sawirrada
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-400">
-            Guji Album kasta si aad u daawato sawirrada ku jira.
-          </p>
-        </div>
+<div class="cards" id="cards">
 
-        <div id="albums-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated via JS -->
-        </div>
-      </section>
+<!-- Trending Channels -->
 
-    </div>
-  </main>
+</div>
 
-  <!-- Footer -->
-  <footer class="bg-sahan-surface border-t border-sahan-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div class="md:col-span-2 space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="font-display font-extrabold text-xl text-white">SAHAN <span class="text-red-500">TV</span></span>
-            <span class="text-xs px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30 font-semibold">24/7</span>
-          </div>
-          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
-            Sahan TV waa warbaahin casri ah oo ka warrantaa arrimaha bulshada, siyaasadda, dhaqaalaha, isboortiga iyo dhaqanka iyadoo adeegsanaysa muuqaallo tayo sare leh iyo warar sugan.
-          </p>
-        </div>
+</div>
 
-        <div>
-          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Qaybaha</h4>
-          <ul class="space-y-2 text-sm text-slate-400">
-            <li><button type="button" onclick="setActiveTab('live', true)" class="hover:text-white transition-colors cursor-pointer">Live TV</button></li>
-            <li><button type="button" onclick="setActiveTab('warar', true)" class="hover:text-white transition-colors cursor-pointer">Warar</button></li>
-            <li><button type="button" onclick="setActiveTab('muuqaalo', true)" class="hover:text-white transition-colors cursor-pointer">Muuqaalo</button></li>
-            <li><button type="button" onclick="setActiveTab('albums', true)" class="hover:text-white transition-colors cursor-pointer">Albums (Sawirro)</button></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Xiriirka &amp; Xafiiska</h4>
-          <ul class="space-y-2 text-sm text-slate-400">
-            <li>Garoowe, Puntland • Soomaaliya</li>
-            <li>xogta@sahantv.example</li>
-            <li>Baahinta Tooska ah: 24 Saacadood</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mt-8 pt-6 border-t border-sahan-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p>© <span id="footer-year">2026</span> Sahan TV. Xuquuqda oo dhan way dhowran tahay.</p>
-        <p>Naqshad &amp; Farsamo Casri ah</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 1: NEWS ARTICLE READER MODAL                        -->
-  <!-- ========================================================= -->
-  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
-    <div class="bg-sahan-surface border border-sahan-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="relative">
-        <img id="article-modal-img" src="" alt="" class="w-full h-56 sm:h-64 object-cover" onerror="this.src='https://placehold.co/800x450/162033/f8fafc?text=Sahan+TV+Warar'" />
-        <button
-          type="button"
-          onclick="closeArticleModal()"
-          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 hover:bg-red-600 text-white flex items-center justify-center transition-colors cursor-pointer"
-          aria-label="Xir warka"
-        >
-          ✕
-        </button>
-        <span id="article-modal-cat" class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white"></span>
-      </div>
-
-      <div class="p-5 sm:p-7 space-y-4">
-        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-          <span id="article-modal-author" class="font-semibold text-slate-200"></span>
-          <span>•</span>
-          <span id="article-modal-time"></span>
-          <span>•</span>
-          <span id="article-modal-read"></span>
-        </div>
-
-        <h3 id="article-modal-title" class="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug"></h3>
-
-        <div id="article-modal-body" class="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed"></div>
-
-        <div class="pt-4 border-t border-sahan-border flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onclick="copyShareLink('Warkan waxaan ka akhriyay Sahan TV!')"
-            class="px-4 py-2 rounded-xl bg-sahan-card hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold border border-sahan-border transition-colors cursor-pointer"
-          >
-            Koobi Link-ga Warka
-          </button>
-          <button
-            type="button"
-            onclick="closeArticleModal()"
-            class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-          >
-            Xir
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 2: VIDEO PREVIEW PLAYER MODAL                       -->
-  <!-- ========================================================= -->
-  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
-    <div class="bg-sahan-surface border border-sahan-border rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
-      <div class="relative aspect-video bg-slate-950 flex flex-col justify-between overflow-hidden">
-        <img id="video-modal-poster" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-55" onerror="this.src='https://placehold.co/1280x720/0f172a/f8fafc?text=Sahan+TV+Muuqaal'" />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-slate-950/60"></div>
-
-        <div class="relative z-10 flex items-center justify-between p-4">
-          <span id="video-modal-cat" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"></span>
-          <button
-            type="button"
-            onclick="closeVideoModal()"
-            class="w-9 h-9 rounded-full bg-black/70 hover:bg-red-600 text-white flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Xir muuqaalka"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div class="relative z-10 flex flex-col items-center justify-center my-auto px-4 text-center">
-          <button
-            type="button"
-            id="sim-video-toggle"
-            onclick="toggleSimVideo()"
-            class="w-16 h-16 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-xl transition-transform hover:scale-105 cursor-pointer"
-          >
-            <svg id="sim-play-svg" class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <svg id="sim-pause-svg" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
-            </svg>
-          </button>
-          <p id="sim-video-status" class="mt-2.5 text-xs font-semibold text-slate-200 bg-black/60 px-3 py-1 rounded-full">
-            Riix Play si aad u bilowdo daawashada muuqaalka
-          </p>
-        </div>
-
-        <!-- Progress Bar -->
-        <div class="relative z-10 px-4 pb-3">
-          <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
-            <div id="sim-video-progress" class="h-full bg-red-500 w-0 transition-all duration-300"></div>
-          </div>
-          <div class="flex justify-between text-[11px] text-slate-300 mt-1 tabular-nums">
-            <span id="sim-video-elapsed">00:00</span>
-            <span id="video-modal-duration">04:15</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-2">
-        <div class="flex items-center justify-between text-xs text-slate-400">
-          <span id="video-modal-date"></span>
-          <span id="video-modal-views"></span>
-        </div>
-        <h3 id="video-modal-title" class="font-display text-lg sm:text-xl font-bold text-white"></h3>
-        <p id="video-modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 3: PHOTO ALBUM LIGHTBOX MODAL                       -->
-  <!-- ========================================================= -->
-  <div id="album-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="album-modal-title">
-    <div class="bg-sahan-surface border border-sahan-border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-sahan-border">
-        <div>
-          <h3 id="album-modal-title" class="font-display text-lg sm:text-xl font-bold text-white"></h3>
-          <p id="album-modal-counter" class="text-xs text-emerald-400 font-semibold mt-0.5"></p>
-        </div>
-        <button
-          type="button"
-          onclick="closeAlbumModal()"
-          class="w-9 h-9 rounded-full bg-sahan-card hover:bg-red-600 text-white flex items-center justify-center transition-colors cursor-pointer"
-          aria-label="Xir Album-ka"
-        >
-          ✕
-        </button>
-      </div>
-
-      <!-- Main Lightbox Image Stage -->
-      <div class="relative bg-slate-950 flex items-center justify-center aspect-video sm:aspect-[16/9] overflow-hidden">
-        <img
-          id="lightbox-img"
-          src=""
-          alt=""
-          class="w-full h-full object-cover transition-opacity duration-300"
-          onerror="this.src='https://placehold.co/1200x700/0f172a/f8fafc?text=Sawirka+Sahan+TV'"
-        />
-
-        <!-- Prev / Next Buttons -->
-        <button
-          type="button"
-          onclick="prevPhoto()"
-          class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-red-600 text-white flex items-center justify-center border border-white/15 transition-colors cursor-pointer"
-          aria-label="Sawirka hore"
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          onclick="nextPhoto()"
-          class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-red-600 text-white flex items-center justify-center border border-white/15 transition-colors cursor-pointer"
-          aria-label="Sawirka xiga"
-        >
-          ›
-        </button>
-      </div>
-
-      <!-- Caption & Thumbnails -->
-      <div class="p-4 sm:p-5 space-y-4">
-        <p id="lightbox-caption" class="text-sm sm:text-base text-slate-200 font-medium"></p>
-
-        <div id="lightbox-thumbnails" class="flex items-center gap-2.5 overflow-x-auto pb-1">
-          <!-- Thumbnails populated via JS -->
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Non-blocking Toast Notification Banner -->
-  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-sahan-card border border-emerald-500/40 text-white text-xs sm:text-sm font-semibold shadow-2xl">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-message"></span>
-  </div>
-
-  <script>
-    /* =====================================================================
-       SAHAN TV — DATA & INTERACTIVE APPLICATION LOGIC
-       ===================================================================== */
-
-    const BREAKING_NEWS = [
-      "DEGDEG: Shirka horumarinta kaabayaasha iyo ganacsiga gobollada oo maanta si rasmi ah u furmay.",
-      "SAHAN LIVE: Barnaamijka Faallada Galabta ayaa toos uga socda Sahan 1 — 14:00 EAT.",
-      "DHAQAALE: Mashruuc cusub oo korontada qorraxda ku shaqeysa oo laga hirgeliyay magaalooyin dhowr ah.",
-      "ISBOORTI: Xulalka kubadda cagta ee gobollada oo diyaargarowgii ugu dambeeyay ku jira.",
-      "WAXBARASHO: Jaamacadaha dalka oo kordhiyay deeqaha waxbarasho ee cilmiga farsamada iyo IT-ga."
-    ];
-
-    const CHANNELS = [
-      {
-        id: "sahan-1",
-        name: "Sahan 1 — Wararka",
-        shortName: "Sahan 1",
-        viewers: 14820,
-        poster: "https://placehold.co/1280x720/111827/ef4444?text=SAHAN+1+LIVE+%7C+WARARKA+TOOSKA",
-        time: "14:00 — 15:30 EAT",
-        program: "Faallada Galabta & Wararka Gobollada",
-        desc: "Weriyaasheenna ku sugan gudaha iyo dibadda ayaa soo gudbinaya xogta ugu dambeysa iyo falanqeyn qoto dheer.",
-        nextShow: "Doodda Sahan — 16:00 EAT",
-        schedule: [
-          { time: "12:00", title: "Warka Duhur & Xogta Suuqyada", status: "Dhammaaday" },
-          { time: "14:00", title: "Faallada Galabta & Wararka Gobollada", status: "Hadda Socda" },
-          { time: "16:00", title: "Doodda Sahan: Ganacsiga & Maalgashiga", status: "Xiga" },
-          { time: "18:30", title: "Xog-waranka Maqribnimo", status: "Xiga" },
-          { time: "21:00", title: "Warka Habeennimo ee Weyn", status: "Xiga" }
-        ]
-      },
-      {
-        id: "sahan-2",
-        name: "Sahan 2 — Muuqaal & Dood",
-        shortName: "Sahan 2",
-        viewers: 8940,
-        poster: "https://placehold.co/1280x720/0f172a/06b6d4?text=SAHAN+2+LIVE+%7C+DOODDA+%26+MUQAALKA",
-        time: "14:30 — 16:00 EAT",
-        program: "Hal-abuurka Dhallinyarada & Tiknoolajiyada",
-        desc: "Barnaamij gaar ah oo lagu waraysanayo dhallinyaro hindisay mashruucyo dhijitaal ah iyo ganacsi cusub.",
-        nextShow: "Barnaamijka Dhaqanka — 16:30 EAT",
-        schedule: [
-          { time: "13:00", title: "Dukumiinti: Nolosha Xeebaha", status: "Dhammaaday" },
-          { time: "14:30", title: "Hal-abuurka Dhallinyarada & Tiknoolajiyada", status: "Hadda Socda" },
-          { time: "16:30", title: "Barnaamijka Dhaqanka & Suugaanta", status: "Xiga" },
-          { time: "19:30", title: "Wareysiga Gaarka ah ee Sahan", status: "Xiga" }
-        ]
-      },
-      {
-        id: "sahan-sport",
-        name: "Sahan Sport",
-        shortName: "Sahan Sport",
-        viewers: 11260,
-        poster: "https://placehold.co/1280x720/1e1b4b/f59e0b?text=SAHAN+SPORT+LIVE+%7C+ISBOORTIGA",
-        time: "14:00 — 16:00 EAT",
-        program: "Falanqeynta Horyaalka & Ciyaaraha",
-        desc: "Wararkii ugu dambeeyay ee ciyaaraha, natiijooyinka kooxaha iyo wareysiyo lala yeeshay macallimiin.",
-        nextShow: "Kulanka Tooska ah — 16:15 EAT",
-        schedule: [
-          { time: "13:15", title: "Barnaamijka Subaxda Isboortiga", status: "Dhammaaday" },
-          { time: "14:00", title: "Falanqeynta Horyaalka & Ciyaaraha", status: "Hadda Socda" },
-          { time: "16:15", title: "Kulanka Tooska ah ee Galabta", status: "Xiga" },
-          { time: "20:00", title: "Goolasha & Xulashada Toddobaadka", status: "Xiga" }
-        ]
-      }
-    ];
-
-    const NEWS_ARTICLES = [
-      {
-        id: "w-1",
-        category: "Siyaasad",
-        breaking: true,
-        title: "Madasha Wadatashiga Horumarinta Gobollada oo Soo Saartay Qodobo Muhiim ah",
-        excerpt: "Ka qaybgalayaasha shirka ayaa isku raacay dardargelinta mashaariicda isku-xirka waddooyinka, adeegyada caafimaadka iyo ilaalinta deegaanka.",
-        author: "Axmed Cabdi Nuur",
-        time: "35 daqiiqo ka hor",
-        readTime: "4 daqiiqo akhris",
-        image: "https://placehold.co/900x520/1e293b/f8fafc?text=Shirka+Horumarinta+Gobollada",
-        body: [
-          "Wufuud ka socota gobollada kala duwan iyo khubaro ku xeel dheer maamulka iyo horumarinta ayaa maanta soo gabagabeeyay kulan wadatashi ahaa oo diiradda lagu saaray sidii loo mideyn lahaa qorshayaasha horumarineed ee sanadka soo socda.",
-          "War-murtiyeedka shirka laga soo saaray ayaa lagu xusay muhiimadda ay leedahay in la xoojiyo iskaashiga dawladda, ganacsatada iyo hay'adaha maxalliga ah si adeegyada aasaasiga ah loo gaarsiiyo bulshada ku nool degmooyinka fogfog.",
-          "Sahan TV ayaa la socday kulammada maanta, waxaana weriyaasheennu ay warbixinno dheeri ah ka soo gudbin doonaan fulinta qodobada lagu heshiiyay."
-        ]
-      },
-      {
-        id: "w-2",
-        category: "Dhaqaale",
-        breaking: false,
-        title: "Ganacsiga Badda iyo Dekedaha oo Koboc Muuqda Sameeyay Bilihii Ugu Dambeeyay",
-        excerpt: "Xogta ganacsiga ayaa muujinaysa koror ku yimid badeecadaha la dhoofiyo iyo kuwa la soo dejiyo, taas oo shaqo abuur u samaysay boqollaal qoys.",
-        author: "Fadumo Xasan Warsame",
-        time: "2 saacadood ka hor",
-        readTime: "3 daqiiqo akhris",
-        image: "https://placehold.co/900x520/0f172a/38bdf8?text=Koboca+Ganacsiga+%26+Dekedaha",
-        body: [
-          "Khubarada dhaqaalaha ayaa sheegay in horumarinta adeegyada dekadaha iyo fududeynta nidaamka canshuuraha iyo raridda badeecadaha ay sababeen in ganacsigu si muuqda u kaco.",
-          "Ganacsato la hadashay Sahan TV ayaa tilmaamay in adeegyada lacag-bixinta casriga ah iyo isku-xirka gobollada ay yareeyeen kharashka gaadiidka iyo waqtiga ay qaadanayso in alaabtu gaarto suuqyada.",
-          "Waxaa sidoo kale la filayaa in sanadka cusub la furo suuqyo cusub oo loogu talagalay kalluumeysiga, xoolaha iyo waxsoosaarka beeraha."
-        ]
-      },
-      {
-        id: "w-3",
-        category: "Bulsho",
-        breaking: false,
-        title: "Mashruuc Biyo-gelin iyo Nadaafad ah oo laga Hirgeliyay Xaafado Dhowr ah",
-        excerpt: "Bulshada deegaanka ayaa si diirran u soo dhaweysay ceelasha cusub iyo nidaamka biyo-siinta nadiifta ah ee la gaarsiiyay qoysaska.",
-        author: "Cumar Maxamed Geelle",
-        time: "4 saacadood ka hor",
-        readTime: "3 daqiiqo akhris",
-        image: "https://placehold.co/900x520/134e4a/a7f3d0?text=Mashruuca+Biyaha+%26+Bulshada",
-        body: [
-          "Boqollaal qoys oo ku nool xaafado dhowr ah ayaa ka faa'iideysan doona mashruuc cusub oo biyo nadiif ah lagu gaarsiinayo guryaha iyo goobaha waxbarashada.",
-          "Mas'uuliyiinta deegaanka iyo guddiga horumarinta xaafadaha ayaa sheegay in mashruucani uu wax badan ka tari doono xaaladda caafimaadka iyo yareynta dhibaatada biyo-yarida xilliyada jiilaalka."
-        ]
-      },
-      {
-        id: "w-4",
-        category: "Isboorti",
-        breaking: false,
-        title: "Tartanka Kubadda Cagta Gobollada oo Galay Wareegga Kala-baxa",
-        excerpt: "Kooxaha ka qaybgalaya tartanka ayaa ku tartamaya boosaska semi-finalka iyadoo garoomada ay buux dhaafeen taageerayaal.",
-        author: "Khaalid Yaasiin Shire",
-        time: "5 saacadood ka hor",
-        readTime: "2 daqiiqo akhris",
-        image: "https://placehold.co/900x520/311042/fde047?text=Tartanka+Kubadda+Cagta",
-        body: [
-          "Jawiga isboortiga ayaa aad u kacsanaa maalmihii la soo dhaafay kadib markii ay soo idlaadeen kulammada guruubyada ee tartanka kubadda cagta gobollada.",
-          "Sahan Sport ayaa baahin doona kulammada xiga ee wareegga kala-baxa isagoo la socodsiinaya taageerayaasha falanqeyn iyo wareysiyo toos ah."
-        ]
-      },
-      {
-        id: "w-5",
-        category: "Tiknoolajiyad",
-        breaking: false,
-        title: "Dhallinyaro Abuurtay Xarun Tababar oo Barata Barnaamijyada iyo AI-ga",
-        excerpt: "Xarunta cusub ayaa ardayda iyo dhallinyarada shaqo-doonka ah ku tababaraysa dhisidda web-yada, abka mobilka iyo xirfadaha dhijitaalka ah.",
-        author: "Sahra Cali Maxamuud",
-        time: "7 saacadood ka hor",
-        readTime: "4 daqiiqo akhris",
-        image: "https://placehold.co/900x520/1e1b4b/67e8f9?text=Xarunta+Tiknoolajiyada+%26+IT",
-        body: [
-          "Aqoonyahanno iyo dhallinyaro ku xeel dheer cilmiga kombiyuutarka ayaa daahfuray xarun tababar oo loogu talagalay in lagu kobciyo xirfadaha tiknoolajiyada ee jiilka cusub.",
-          "Barnaamijka tababarka ayaa ka kooban qorshayaal gacanta laga qabanayo oo ay ardaydu ku dhisayaan mashaariic dhab ah oo xalliya baahiyaha ganacsiga iyo adeegyada bulshada."
-        ]
-      },
-      {
-        id: "w-6",
-        category: "Bulsho",
-        breaking: false,
-        title: "Bandhig Buugaag iyo Suugaan Soomaaliyeed oo Lagu Qabtay Magaalada",
-        excerpt: "Qorayaal, abwaanno iyo akhristayaal badan ayaa isugu yimid bandhig looga hadlayay muhiimadda akhriska iyo ilaalinta afka hooyo.",
-        author: "Hodan Daahir Cilmi",
-        time: "1 maalin ka hor",
-        readTime: "3 daqiiqo akhris",
-        image: "https://placehold.co/900x520/27272a/fca5a5?text=Bandhigga+Buugaagta+%26+Suugaanta",
-        body: [
-          "Bandhigga buugaagta oo socday muddo saddex maalmood ah ayaa lagu soo bandhigay buugaag cusub oo qoran af-Soomaali, gabayo iyo dood-cilmiyeedyo ku saabsan qoraalka casriga ah.",
-          "Ka qaybgalayaashu waxay bogaadiyeen dadaalka ay dhallinyaradu ku qorayaan buugaagta taariikhda, dhaqanka, sayniska iyo sheekooyinka waayo-aragnimada leh."
-        ]
-      }
-    ];
-
-    const VIDEOS = [
-      {
-        id: "v-1",
-        category: "Warbixinno",
-        title: "Warbixin Gaar ah: Isbeddelka Magaalooyinka iyo Kaabayaasha",
-        duration: "05:42",
-        date: "Maanta",
-        views: "24.3K daawasho",
-        poster: "https://placehold.co/800x450/0f172a/ef4444?text=WARBIXIN+%7C+KAAYAHA+MAGAALADA",
-        desc: "Warbixin muuqaal ah oo muujinaysa waddooyinka cusub, iftiinka waddooyinka iyo isbeddelka muuqaalka magaalada."
-      },
-      {
-        id: "v-2",
-        category: "Wareysiyo",
-        title: "Wareysi: Mustaqbalka Tamarta Nadiifta ah iyo Qorraxda",
-        duration: "08:15",
-        date: "Shalay",
-        views: "18.9K daawasho",
-        poster: "https://placehold.co/800x450/1e293b/f59e0b?text=WAREYSI+%7C+TAMARTA+QORRAXDA",
-        desc: "Khibrad-wadaag ku saabsan sidii loo ballaarin karo isticmaalka tamarta qorraxda si loo yareeyo qiimaha korontada."
-      },
-      {
-        id: "v-3",
-        category: "Doodo",
-        title: "Doodda Sahan: Sidee Shaqooyin Loogu Abuurin Karaa Dhallinyarada?",
-        duration: "14:20",
-        date: "2 maalmood ka hor",
-        views: "31.6K daawasho",
-        poster: "https://placehold.co/800x450/172554/38bdf8?text=DOODDA+SAHAN+%7C+SHAQO+ABUUR",
-        desc: "Aqoonyahanno iyo ganacsato ayaa ka dooday fursadaha shaqo ee ka jira ganacsiga yar-yar, beeraha iyo adeegyada dhijitaalka."
-      },
-      {
-        id: "v-4",
-        category: "Isboorti",
-        title: "Xulashada Goolashii Ugu Quruxda Badnaa & Falanqeynta Ciyaaraha",
-        duration: "06:50",
-        date: "2 maalmood ka hor",
-        views: "15.4K daawasho",
-        poster: "https://placehold.co/800x450/3b0764/facc15?text=SAHAN+SPORT+%7C+GOOLASHA",
-        desc: "Muqaallo kooban oo laga soo xulay kulammadii ugu xiisaha badnaa iyo falanqeynta qaab-ciyaareedka kooxaha."
-      },
-      {
-        id: "v-5",
-        category: "Warbixinno",
-        title: "Beeraha & Waxsoosaarka Maxalliga ah: Xilli-roobaadka Cusub",
-        duration: "04:38",
-        date: "3 maalmood ka hor",
-        views: "12.1K daawasho",
-        poster: "https://placehold.co/800x450/064e3b/6ee7b7?text=WARBIXIN+%7C+BEERAHA",
-        desc: "Beeraleyda ayaa ka hadlaya diyaargarowga waxsoosaarka dalagga iyo ilaalinta biyaha roobka."
-      },
-      {
-        id: "v-6",
-        category: "Wareysiyo",
-        title: "Wareysi: Haweenka Ganacsatada ah iyo Hoggaaminta Ganacsiga",
-        duration: "07:12",
-        date: "4 maalmood ka hor",
-        views: "19.8K daawasho",
-        poster: "https://placehold.co/800x450/4c0519/fda4af?text=WAREYSI+%7C+GANACSIGA+HAWEENKA",
-        desc: "Haween ganacsato ah oo ka sheekaynaya caqabadihii ay ka gudbeen iyo guulaha ay ka gaareen ganacsigooda."
-      },
-      {
-        id: "v-7",
-        category: "Doodo",
-        title: "Tayada Waxbarashada & Xirfadaha Mihnadda Farsamada",
-        duration: "11:05",
-        date: "5 maalmood ka hor",
-        views: "10.7K daawasho",
-        poster: "https://placehold.co/800x450/1e1b4b/a5b4fc?text=DOOD+%7C+WAXBARASHADA",
-        desc: "Macallimiin iyo maamulayaal dugsiyo ayaa ka hadlay muhiimadda isku-xirka waxbarashada iyo suuqa shaqada."
-      },
-      {
-        id: "v-8",
-        category: "Isboorti",
-        title: "Diyaargarowga Kooxaha & Wareysi Lala Yeeshay Tababarayaasha",
-        duration: "05:19",
-        date: "6 maalmood ka hor",
-        views: "9.5K daawasho",
-        poster: "https://placehold.co/800x450/1c1917/fb923c?text=ISBOORTI+%7C+TABABARAYAASHA",
-        desc: "Tababarayaasha kooxaha ayaa ka hadlay taatikada iyo diyaargarowga jireed ee ciyaartoyda."
-      }
-    ];
-
-    const ALBUMS = [
-      {
-        id: "alb-1",
-        title: "Shirweynaha Horumarinta & Kaabayaasha",
-        date: "11 Diseembar 2026",
-        cover: "https://placehold.co/800x520/1e293b/f8fafc?text=Album+1+%7C+Shirweynaha",
-        photos: [
-          {
-            url: "https://placehold.co/1200x750/1e293b/f8fafc?text=Sawirka+1+%7C+Furitaanka+Shirka",
-            caption: "Furitaanka rasmiga ah ee shirweynaha horumarinta iyo kaabayaasha dhaqaalaha."
-          },
-          {
-            url: "https://placehold.co/1200x750/0f172a/38bdf8?text=Sawirka+2+%7C+Kalfadhiga+Falanqeynta",
-            caption: "Khubaro iyo mas'uuliyiin ka doodaya qorshayaasha horumarinta waddooyinka iyo dekedaha."
-          },
-          {
-            url: "https://placehold.co/1200x750/172554/fde047?text=Sawirka+3+%7C+Saxiixa+Heshiisyada",
-            caption: "Muuqaalka kulammada iskaashiga iyo wadatashiga gobollada ee madasha."
-          },
-          {
-            url: "https://placehold.co/1200x750/1e1b4b/a5b4fc?text=Sawirka+4+%7C+Kooxda+Sahan+TV",
-            caption: "Weriyaasha iyo sawir-qaadayaasha Sahan TV oo tebinaya dhacdooyinka madasha."
-          }
-        ]
-      },
-      {
-        id: "alb-2",
-        title: "Bandhigga Buugaagta & Dhaqanka",
-        date: "08 Diseembar 2026",
-        cover: "https://placehold.co/800x520/311042/fde047?text=Album+2+%7C+Buugaagta+%26+Dhaqanka",
-        photos: [
-          {
-            url: "https://placehold.co/1200x750/311042/fde047?text=Sawirka+1+%7C+Miisaska+Buugaagta",
-            caption: "Buugaag cusub oo qoran af-Soomaali oo lagu soo bandhigay goobta bandhigga."
-          },
-          {
-            url: "https://placehold.co/1200x750/4c0519/fda4af?text=Sawirka+2+%7C+Madasha+Suugaanta",
-            caption: "Abwaanno iyo qorayaal oo jeedinaya gabayo iyo sheekooyin dhaqameed."
-          },
-          {
-            url: "https://placehold.co/1200x750/1e293b/67e8f9?text=Sawirka+3+%7C+Akhristayaasha",
-            caption: "Arday iyo dhallinyaro si xiiso leh uga qaybgalaya dooddaha bandhigga."
-          }
-        ]
-      },
-      {
-        id: "alb-3",
-        title: "Muuqaallada Isboortiga & Garoomada",
-        date: "05 Diseembar 2026",
-        cover: "https://placehold.co/800x520/064e3b/6ee7b7?text=Album+3+%7C+Garoomada+%26+Isboortiga",
-        photos: [
-          {
-            url: "https://placehold.co/1200x750/064e3b/6ee7b7?text=Sawirka+1+%7C+Bilowga+Kulanka",
-            caption: "Ciyaartoyda labada kooxood oo safan ka hor bilowga ciyaarta xiisaha leh."
-          },
-          {
-            url: "https://placehold.co/1200x750/14532d/fde047?text=Sawirka+2+%7C+Taageerayaasha+Garoonka",
-            caption: "Taageerayaal ku labisan midabka kooxahooda oo dhiirrigelinaya ciyaartoyda."
-          },
-          {
-            url: "https://placehold.co/1200x750/0f172a/f87171?text=Sawirka+3+%7C+Dhaqdhaqaaqa+Garoonka",
-            caption: "Xilli ciyaareedkii labaad oo ay labada kooxood soo bandhigeen ciyaar adag."
-          }
-        ]
-      }
-    ];
-
-    /* =====================================================================
-       APPLICATION STATE
-       ===================================================================== */
-    let currentTab = "all";
-    let activeChannelId = CHANNELS[0].id;
-    let isLivePlaying = true;
-    let isLiveMuted = false;
-    let currentQuality = "1080p HD";
-    let viewerInterval = null;
-
-    let selectedNewsCategory = "Dhammaan";
-    let selectedVideoCategory = "Dhammaan";
-
-    let simVideoInterval = null;
-    let simVideoPlaying = false;
-    let simVideoSeconds = 0;
-
-    let currentAlbum = null;
-    let currentPhotoIndex = 0;
-
-    /* =====================================================================
-       INITIALIZATION
-       ===================================================================== */
-    document.addEventListener("DOMContentLoaded", () => {
-      renderBreakingTicker();
-      renderChannelSwitcher();
-      renderLiveChannel(activeChannelId);
-      startViewerSimulation();
-
-      renderNewsCategories();
-      renderNewsSections();
-
-      renderVideoCategories();
-      renderVideosGrid();
-
-      renderAlbumsGrid();
-
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      document.getElementById("footer-year").textContent = new Date().getFullYear();
-
-      // Close modals on Escape key & navigate album photos with arrow keys
-      document.addEventListener("keydown", handleKeyboardShortcuts);
-    });
-
-    /* =====================================================================
-       CLOCK & BREAKING TICKER
-       ===================================================================== */
-    function updateClock() {
-      const now = new Date();
-      const timeEl = document.getElementById("clock-time");
-      const dateEl = document.getElementById("clock-date");
-      if (timeEl) {
-        timeEl.textContent = now.toLocaleTimeString("so-SO", { hour12: false });
-      }
-      if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + " • EAT";
-      }
-    }
-
-    function renderBreakingTicker() {
-      const track = document.getElementById("breaking-ticker");
-      if (!track) return;
-      const items = [...BREAKING_NEWS, ...BREAKING_NEWS];
-      track.innerHTML = items
-        .map(
-          (item) =>
-            `<span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>${escapeHtml(item)}</span>`
-        )
-        .join("");
-    }
-
-    /* =====================================================================
-       NAVIGATION & SECTION FILTERING
-       ===================================================================== */
-    function setActiveTab(tab, shouldScroll = false) {
-      currentTab = tab;
-
-      // Update active styling on nav buttons
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        const isSelected = btn.getAttribute("data-nav") === tab;
-        if (isSelected) {
-          btn.classList.remove("text-slate-300", "bg-sahan-surface", "text-slate-200");
-          btn.classList.add("bg-red-600", "text-white");
-        } else {
-          btn.classList.remove("bg-red-600", "text-white");
-          if (btn.closest("#mobile-menu")) {
-            btn.classList.add("bg-sahan-surface", "text-slate-200");
-          } else {
-            btn.classList.add("text-slate-300");
-          }
-        }
-      });
-
-      // Show or hide sections
-      const sections = document.querySelectorAll("[data-section]");
-      sections.forEach((sec) => {
-        const secKey = sec.getAttribute("data-section");
-        if (tab === "all" || tab === secKey) {
-          sec.classList.remove("hidden");
-        } else {
-          sec.classList.add("hidden");
-        }
-      });
-
-      if (shouldScroll) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
-
-    function jumpToLive() {
-      setActiveTab("live", false);
-      const el = document.getElementById("section-live");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function toggleMobileMenu(forceState) {
-      const menu = document.getElementById("mobile-menu");
-      const btn = document.getElementById("mobile-menu-btn");
-      const openIcon = document.getElementById("menu-icon-open");
-      const closeIcon = document.getElementById("menu-icon-close");
-      if (!menu) return;
-
-      const willOpen = typeof forceState === "boolean" ? forceState : menu.classList.contains("hidden");
-      menu.classList.toggle("hidden", !willOpen);
-      openIcon?.classList.toggle("hidden", willOpen);
-      closeIcon?.classList.toggle("hidden", !willOpen);
-      btn?.setAttribute("aria-expanded", String(willOpen));
-    }
-
-    /* =====================================================================
-       1. LIVE TV LOGIC
-       ===================================================================== */
-    function renderChannelSwitcher() {
-      const container = document.getElementById("channel-switcher");
-      if (!container) return;
-
-      container.innerHTML = CHANNELS.map((ch) => {
-        const active = ch.id === activeChannelId;
-        return `
-          <button
-            type="button"
-            onclick="selectChannel('${ch.id}')"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-              active
-                ? "bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/25"
-                : "bg-sahan-surface text-slate-300 border-sahan-border hover:text-white hover:border-slate-500"
-            }"
-          >
-            ${escapeHtml(ch.shortName)}
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectChannel(channelId) {
-      activeChannelId = channelId;
-      isLivePlaying = true;
-      renderChannelSwitcher();
-      renderLiveChannel(channelId);
-      showToast(`Waxaad u wareegtay ${CHANNELS.find((c) => c.id === channelId)?.name || "Channel-ka"}`);
-    }
-
-    function renderLiveChannel(channelId) {
-      const ch = CHANNELS.find((c) => c.id === channelId) || CHANNELS[0];
-
-      document.getElementById("live-poster-img").src = ch.poster;
-      document.getElementById("live-channel-badge").textContent = ch.name;
-      document.getElementById("live-viewers").textContent = ch.viewers.toLocaleString();
-      document.getElementById("live-program-time").textContent = ch.time;
-      document.getElementById("live-program-title").textContent = ch.program;
-      document.getElementById("live-program-desc").textContent = ch.desc;
-      document.getElementById("live-next-show").textContent = ch.nextShow;
-
-      syncLivePlayUI();
-
-      // Render schedule list
-      const scheduleEl = document.getElementById("schedule-list");
-      scheduleEl.innerHTML = ch.schedule
-        .map((item) => {
-          const isCurrent = item.status === "Hadda Socda";
-          const isDone = item.status === "Dhammaaday";
-          return `
-            <div class="p-3 rounded-xl border transition-colors ${
-              isCurrent
-                ? "bg-red-600/15 border-red-500/40"
-                : "bg-sahan-card/70 border-sahan-border/80"
-            }">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-xs font-extrabold tabular-nums ${isCurrent ? "text-red-400" : "text-slate-300"}">
-                  ${escapeHtml(item.time)} EAT
-                </span>
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                  isCurrent
-                    ? "bg-red-600 text-white"
-                    : isDone
-                    ? "bg-slate-700/70 text-slate-400"
-                    : "bg-cyan-500/15 text-cyan-300"
-                }">
-                  ${escapeHtml(item.status)}
-                </span>
-              </div>
-              <p class="text-sm font-semibold ${isDone ? "text-slate-400" : "text-white"}">
-                ${escapeHtml(item.title)}
-              </p>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function toggleLivePlayback() {
-      isLivePlaying = !isLivePlaying;
-      syncLivePlayUI();
-      showToast(isLivePlaying ? "Baahinta tooska ah way socotaa" : "Baahinta waa la hakiyay");
-    }
-
-    function syncLivePlayUI() {
-      const pauseIcon = document.getElementById("live-icon-pause");
-      const playIcon = document.getElementById("live-icon-play");
-      const statusText = document.getElementById("live-status-text");
-      const poster = document.getElementById("live-poster-img");
-
-      if (isLivePlaying) {
-        pauseIcon?.classList.remove("hidden");
-        playIcon?.classList.add("hidden");
-        poster?.classList.remove("grayscale");
-        if (statusText) {
-          statusText.textContent = `Baahinta Tooska ah ayaa socota • ${currentQuality}`;
-        }
-      } else {
-        pauseIcon?.classList.add("hidden");
-        playIcon?.classList.remove("hidden");
-        poster?.classList.add("grayscale");
-        if (statusText) {
-          statusText.textContent = "La hakiyay — Riix Play si aad u sii wadato";
-        }
-      }
-    }
-
-    function toggleLiveMute() {
-      isLiveMuted = !isLiveMuted;
-      const label = document.getElementById("live-audio-label");
-      if (label) {
-        label.textContent = isLiveMuted ? "Codka: Xiran" : "Codka: Fur";
-      }
-      showToast(isLiveMuted ? "Codka waa la xiray" : "Codka waa la furay");
-    }
-
-    function changeQuality(q) {
-      currentQuality = q;
-      syncLivePlayUI();
-      showToast(`Tayada muuqaalka waxaa loo beddelay ${q}`);
-    }
-
-    function toggleFullscreenLive() {
-      const stage = document.getElementById("live-player-stage");
-      if (!stage) return;
-      try {
-        if (!document.fullscreenElement) {
-          stage.requestFullscreen?.();
-        } else {
-          document.exitFullscreen?.();
-        }
-      } catch (err) {
-        showToast("Shaashad buuxda halkan lagama heli karo");
-      }
-    }
-
-    function startViewerSimulation() {
-      if (viewerInterval) clearInterval(viewerInterval);
-      viewerInterval = setInterval(() => {
-        const ch = CHANNELS.find((c) => c.id === activeChannelId);
-        if (!ch || !isLivePlaying) return;
-        const delta = Math.floor(Math.random() * 140) - 60;
-        ch.viewers = Math.max(2500, ch.viewers + delta);
-        const viewerEl = document.getElementById("live-viewers");
-        if (viewerEl) {
-          viewerEl.textContent = ch.viewers.toLocaleString();
-        }
-      }, 3500);
-    }
-
-    /* =====================================================================
-       2. WARAR (NEWS) LOGIC & READER MODAL
-       ===================================================================== */
-    function renderNewsCategories() {
-      const cats = ["Dhammaan", ...new Set(NEWS_ARTICLES.map((a) => a.category))];
-      const container = document.getElementById("news-categories");
-      if (!container) return;
-
-      container.innerHTML = cats
-        .map((cat) => {
-          const active = cat === selectedNewsCategory;
-          return `
-            <button
-              type="button"
-              onclick="filterNews('${escapeAttr(cat)}')"
-              class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
-                active
-                  ? "bg-amber-500 text-slate-950 border-amber-400 font-bold"
-                  : "bg-sahan-surface text-slate-300 border-sahan-border hover:text-white"
-              }"
-            >
-              ${escapeHtml(cat)}
-            </button>
-          `;
-        })
-        .join("");
-    }
-
-    function filterNews(cat) {
-      selectedNewsCategory = cat;
-      renderNewsCategories();
-      renderNewsSections();
-    }
-
-    function renderNewsSections() {
-      const filtered =
-        selectedNewsCategory === "Dhammaan"
-          ? NEWS_ARTICLES
-          : NEWS_ARTICLES.filter((a) => a.category === selectedNewsCategory);
-
-      const featuredGrid = document.getElementById("news-featured-grid");
-      const listGrid = document.getElementById("news-list-grid");
-      if (!featuredGrid || !listGrid) return;
-
-      if (filtered.length === 0) {
-        featuredGrid.innerHTML = "";
-        listGrid.innerHTML = `<p class="col-span-full text-center text-slate-400 py-8">Ma jiraan warar qaybtan ku jira.</p>`;
-        return;
-      }
-
-      const lead = filtered[0];
-      const sideStories = filtered.slice(1, 3);
-      const restStories = filtered.slice(sideStories.length + 1);
-
-      featuredGrid.innerHTML = `
-        <!-- Main Lead Article (7 cols) -->
-        <article
-          onclick="openArticleModal('${lead.id}')"
-          class="lg:col-span-7 group bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden hover:border-amber-500/50 transition-all cursor-pointer flex flex-col justify-between shadow-lg"
-        >
-          <div>
-            <div class="relative aspect-video overflow-hidden">
-              <img
-                src="${lead.image}"
-                alt="${escapeAttr(lead.title)}"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.src='https://placehold.co/900x520/1e293b/f8fafc?text=Sahan+TV+Warar'"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-sahan-surface via-transparent to-black/30"></div>
-              <div class="absolute top-3 left-3 flex items-center gap-2">
-                ${
-                  lead.breaking
-                    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase bg-red-600 text-white">Degdeg</span>`
-                    : ""
-                }
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sahan-card/90 text-amber-300 border border-amber-500/30">
-                  ${escapeHtml(lead.category)}
-                </span>
-              </div>
-            </div>
-
-            <div class="p-5 sm:p-6 space-y-2.5">
-              <div class="flex items-center gap-2 text-xs text-slate-400">
-                <span class="font-semibold text-slate-200">${escapeHtml(lead.author)}</span>
-                <span>•</span>
-                <span>${escapeHtml(lead.time)}</span>
-              </div>
-              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white group-hover:text-amber-400 transition-colors leading-snug">
-                ${escapeHtml(lead.title)}
-              </h3>
-              <p class="text-sm text-slate-300 leading-relaxed line-clamp-3">
-                ${escapeHtml(lead.excerpt)}
-              </p>
-            </div>
-          </div>
-
-          <div class="px-5 sm:px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-amber-400">
-            <span>Akhri warka oo dhan →</span>
-            <span class="text-slate-400">${escapeHtml(lead.readTime)}</span>
-          </div>
-        </article>
-
-        <!-- Side Top Stories (5 cols) -->
-        <div class="lg:col-span-5 flex flex-col gap-5">
-          ${sideStories
-            .map(
-              (story) => `
-            <article
-              onclick="openArticleModal('${story.id}')"
-              class="group bg-sahan-surface rounded-2xl border border-sahan-border p-4 hover:border-amber-500/50 transition-all cursor-pointer flex gap-4 items-center flex-1"
-            >
-              <img
-                src="${story.image}"
-                alt="${escapeAttr(story.title)}"
-                class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform duration-300"
-                onerror="this.src='https://placehold.co/300x300/1e293b/f8fafc?text=War'"
-              />
-              <div class="min-w-0 space-y-1.5">
-                <div class="flex items-center gap-2 text-[11px]">
-                  <span class="font-bold text-amber-400">${escapeHtml(story.category)}</span>
-                  <span class="text-slate-500">•</span>
-                  <span class="text-slate-400">${escapeHtml(story.time)}</span>
-                </div>
-                <h4 class="font-display text-sm sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 leading-snug">
-                  ${escapeHtml(story.title)}
-                </h4>
-                <p class="text-xs text-slate-400 line-clamp-2">
-                  ${escapeHtml(story.excerpt)}
-                </p>
-              </div>
-            </article>
-          `
-            )
-            .join("")}
-        </div>
-      `;
-
-      listGrid.innerHTML = restStories
-        .map(
-          (item) => `
-          <article
-            onclick="openArticleModal('${item.id}')"
-            class="group bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden hover:border-amber-500/50 transition-all cursor-pointer flex flex-col justify-between"
-          >
-            <div>
-              <div class="aspect-video overflow-hidden relative">
-                <img
-                  src="${item.image}"
-                  alt="${escapeAttr(item.title)}"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror="this.src='https://placehold.co/600x340/1e293b/f8fafc?text=Sahan+TV'"
-                />
-                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/70 text-amber-300 border border-white/10">
-                  ${escapeHtml(item.category)}
-                </span>
-              </div>
-              <div class="p-4 sm:p-5 space-y-2">
-                <div class="text-xs text-slate-400 flex items-center justify-between">
-                  <span>${escapeHtml(item.time)}</span>
-                  <span>${escapeHtml(item.readTime)}</span>
-                </div>
-                <h3 class="font-display text-base sm:text-lg font-bold text-white group-hover:text-amber-400 transition-colors leading-snug">
-                  ${escapeHtml(item.title)}
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-400 line-clamp-2">
-                  ${escapeHtml(item.excerpt)}
-                </p>
-              </div>
-            </div>
-            <div class="px-4 sm:px-5 pb-4 text-xs font-bold text-amber-400">
-              Akhri faahfaahinta →
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function openArticleModal(id) {
-      const article = NEWS_ARTICLES.find((a) => a.id === id);
-      if (!article) return;
-
-      document.getElementById("article-modal-img").src = article.image;
-      document.getElementById("article-modal-cat").textContent = article.category;
-      document.getElementById("article-modal-author").textContent = `Wariye: ${article.author}`;
-      document.getElementById("article-modal-time").textContent = article.time;
-      document.getElementById("article-modal-read").textContent = article.readTime;
-      document.getElementById("article-modal-title").textContent = article.title;
-      document.getElementById("article-modal-body").innerHTML = article.body
-        .map((p) => `<p>${escapeHtml(p)}</p>`)
-        .join("");
-
-      const modal = document.getElementById("article-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeArticleModal() {
-      const modal = document.getElementById("article-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    /* =====================================================================
-       3. MUUQAALO (VIDEOS) LOGIC & PREVIEW MODAL
-       ===================================================================== */
-    function renderVideoCategories() {
-      const cats = ["Dhammaan", ...new Set(VIDEOS.map((v) => v.category))];
-      const container = document.getElementById("video-categories");
-      if (!container) return;
-
-      container.innerHTML = cats
-        .map((cat) => {
-          const active = cat === selectedVideoCategory;
-          return `
-            <button
-              type="button"
-              onclick="filterVideos('${escapeAttr(cat)}')"
-              class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
-                active
-                  ? "bg-cyan-500 text-slate-950 border-cyan-400 font-bold"
-                  : "bg-sahan-surface text-slate-300 border-sahan-border hover:text-white"
-              }"
-            >
-              ${escapeHtml(cat)}
-            </button>
-          `;
-        })
-        .join("");
-    }
-
-    function filterVideos(cat) {
-      selectedVideoCategory = cat;
-      renderVideoCategories();
-      renderVideosGrid();
-    }
-
-    function renderVideosGrid() {
-      const grid = document.getElementById("videos-grid");
-      if (!grid) return;
-
-      const list =
-        selectedVideoCategory === "Dhammaan"
-          ? VIDEOS
-          : VIDEOS.filter((v) => v.category === selectedVideoCategory);
-
-      grid.innerHTML = list
-        .map(
-          (vid) => `
-          <article
-            onclick="openVideoModal('${vid.id}')"
-            class="group bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden hover:border-cyan-400/50 transition-all cursor-pointer flex flex-col justify-between"
-          >
-            <div>
-              <div class="relative aspect-video overflow-hidden bg-slate-950">
-                <img
-                  src="${vid.poster}"
-                  alt="${escapeAttr(vid.title)}"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror="this.src='https://placehold.co/800x450/0f172a/f8fafc?text=Muuqaal'"
-                />
-                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors flex items-center justify-center">
-                  <div class="w-12 h-12 rounded-full bg-red-600/95 group-hover:bg-red-500 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
-                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                </div>
-                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 text-white text-[11px] font-bold tabular-nums">
-                  ${escapeHtml(vid.duration)}
-                </span>
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-sahan-surface/90 text-cyan-300 text-[11px] font-bold border border-cyan-500/25">
-                  ${escapeHtml(vid.category)}
-                </span>
-              </div>
-
-              <div class="p-4 space-y-1.5">
-                <h3 class="font-display text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">
-                  ${escapeHtml(vid.title)}
-                </h3>
-                <p class="text-xs text-slate-400 line-clamp-2">
-                  ${escapeHtml(vid.desc)}
-                </p>
-              </div>
-            </div>
-
-            <div class="px-4 pb-3.5 pt-1 flex items-center justify-between text-[11px] text-slate-400">
-              <span>${escapeHtml(vid.views)}</span>
-              <span>${escapeHtml(vid.date)}</span>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function openVideoModal(id) {
-      const vid = VIDEOS.find((v) => v.id === id);
-      if (!vid) return;
-
-      stopSimVideo();
-      simVideoSeconds = 0;
-      updateSimVideoProgressUI(vid.duration);
-
-      document.getElementById("video-modal-poster").src = vid.poster;
-      document.getElementById("video-modal-cat").textContent = vid.category;
-      document.getElementById("video-modal-date").textContent = vid.date;
-      document.getElementById("video-modal-views").textContent = vid.views;
-      document.getElementById("video-modal-duration").textContent = vid.duration;
-      document.getElementById("video-modal-title").textContent = vid.title;
-      document.getElementById("video-modal-desc").textContent = vid.desc;
-
-      const modal = document.getElementById("video-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeVideoModal() {
-      stopSimVideo();
-      const modal = document.getElementById("video-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function toggleSimVideo() {
-      if (simVideoPlaying) {
-        stopSimVideo();
-      } else {
-        startSimVideo();
-      }
-    }
-
-    function startSimVideo() {
-      simVideoPlaying = true;
-      document.getElementById("sim-play-svg")?.classList.add("hidden");
-      document.getElementById("sim-pause-svg")?.classList.remove("hidden");
-      document.getElementById("sim-video-status").textContent = "Muuqaalku wuu socdaa...";
-
-      const totalLabel = document.getElementById("video-modal-duration")?.textContent || "05:00";
-      const totalSec = parseDurationToSeconds(totalLabel);
-
-      simVideoInterval = setInterval(() => {
-        simVideoSeconds += 1;
-        if (simVideoSeconds >= totalSec) {
-          simVideoSeconds = totalSec;
-          stopSimVideo();
-          document.getElementById("sim-video-status").textContent = "Muuqaalku wuu dhammaaday";
-        }
-        updateSimVideoProgressUI(totalLabel, totalSec);
-      }, 1000);
-    }
-
-    function stopSimVideo() {
-      simVideoPlaying = false;
-      if (simVideoInterval) {
-        clearInterval(simVideoInterval);
-        simVideoInterval = null;
-      }
-      document.getElementById("sim-play-svg")?.classList.remove("hidden");
-      document.getElementById("sim-pause-svg")?.classList.add("hidden");
-      const statusEl = document.getElementById("sim-video-status");
-      if (statusEl && simVideoSeconds > 0 && simVideoSeconds < parseDurationToSeconds(document.getElementById("video-modal-duration")?.textContent || "05:00")) {
-        statusEl.textContent = "Waa la hakiyay — Riix Play si aad u sii wadato";
-      }
-    }
-
-    function updateSimVideoProgressUI(totalLabel, totalSecOverride) {
-      const totalSec = totalSecOverride || parseDurationToSeconds(totalLabel);
-      const pct = totalSec > 0 ? Math.min(100, (simVideoSeconds / totalSec) * 100) : 0;
-      const bar = document.getElementById("sim-video-progress");
-      const elapsed = document.getElementById("sim-video-elapsed");
-      if (bar) bar.style.width = `${pct}%`;
-      if (elapsed) elapsed.textContent = formatSecondsToMMSS(simVideoSeconds);
-    }
-
-    function parseDurationToSeconds(str) {
-      const parts = str.split(":").map(Number);
-      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
-        return parts[0] * 60 + parts[1];
-      }
-      return 240;
-    }
-
-    function formatSecondsToMMSS(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    /* =====================================================================
-       4. ALBUMS (SAWIRRO) LOGIC & LIGHTBOX MODAL
-       ===================================================================== */
-    function renderAlbumsGrid() {
-      const grid = document.getElementById("albums-grid");
-      if (!grid) return;
-
-      grid.innerHTML = ALBUMS.map(
-        (alb) => `
-          <article
-            onclick="openAlbumModal('${alb.id}')"
-            class="group bg-sahan-surface rounded-2xl border border-sahan-border overflow-hidden hover:border-emerald-400/50 transition-all cursor-pointer flex flex-col justify-between shadow-md"
-          >
-            <div>
-              <div class="relative aspect-[16/10] overflow-hidden bg-slate-950">
-                <img
-                  src="${alb.cover}"
-                  alt="${escapeAttr(alb.title)}"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror="this.src='https://placehold.co/800x520/0f172a/f8fafc?text=Album'"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-sahan-surface/90 via-transparent to-transparent"></div>
-                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 backdrop-blur-sm">
-                  ${alb.photos.length} Sawir
-                </span>
-              </div>
-
-              <div class="p-4 sm:p-5 space-y-1.5">
-                <p class="text-xs text-slate-400">${escapeHtml(alb.date)}</p>
-                <h3 class="font-display text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
-                  ${escapeHtml(alb.title)}
-                </h3>
-              </div>
-            </div>
-
-            <div class="px-4 sm:px-5 pb-4 text-xs font-bold text-emerald-400">
-              Fur Album-ka Sawirrada →
-            </div>
-          </article>
-        `
-      ).join("");
-    }
-
-    function openAlbumModal(albumId) {
-      const alb = ALBUMS.find((a) => a.id === albumId);
-      if (!alb || !alb.photos.length) return;
-
-      currentAlbum = alb;
-      currentPhotoIndex = 0;
-      renderLightboxPhoto();
-
-      const modal = document.getElementById("album-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeAlbumModal() {
-      currentAlbum = null;
-      const modal = document.getElementById("album-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function nextPhoto() {
-      if (!currentAlbum) return;
-      currentPhotoIndex = (currentPhotoIndex + 1) % currentAlbum.photos.length;
-      renderLightboxPhoto();
-    }
-
-    function prevPhoto() {
-      if (!currentAlbum) return;
-      currentPhotoIndex = (currentPhotoIndex - 1 + currentAlbum.photos.length) % currentAlbum.photos.length;
-      renderLightboxPhoto();
-    }
-
-    function selectPhoto(index) {
-      if (!currentAlbum) return;
-      currentPhotoIndex = index;
-      renderLightboxPhoto();
-    }
-
-    function renderLightboxPhoto() {
-      if (!currentAlbum) return;
-      const photo = currentAlbum.photos[currentPhotoIndex];
-
-      document.getElementById("album-modal-title").textContent = currentAlbum.title;
-      document.getElementById("album-modal-counter").textContent =
-        `Sawirka ${currentPhotoIndex + 1} ee ${currentAlbum.photos.length}`;
-
-      const imgEl = document.getElementById("lightbox-img");
-      imgEl.src = photo.url;
-      imgEl.alt = photo.caption;
-
-      document.getElementById("lightbox-caption").textContent = photo.caption;
-
-      const thumbsEl = document.getElementById("lightbox-thumbnails");
-      thumbsEl.innerHTML = currentAlbum.photos
-        .map((p, idx) => {
-          const active = idx === currentPhotoIndex;
-          return `
-            <button
-              type="button"
-              onclick="selectPhoto(${idx})"
-              class="w-20 h-14 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                active ? "border-emerald-400 scale-105" : "border-transparent opacity-60 hover:opacity-100"
-              }"
-            >
-              <img src="${p.url}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/160x100/0f172a/f8fafc?text=Sawir'" />
-            </button>
-          `;
-        })
-        .join("");
-    }
-
-    /* =====================================================================
-       KEYBOARD SHORTCUTS & UTILITIES
-       ===================================================================== */
-    function handleKeyboardShortcuts(e) {
-      const albumOpen = !document.getElementById("album-modal")?.classList.contains("hidden");
-      const videoOpen = !document.getElementById("video-modal")?.classList.contains("hidden");
-      const articleOpen = !document.getElementById("article-modal")?.classList.contains("hidden");
-
-      if (e.key === "Escape") {
-        if (albumOpen) closeAlbumModal();
-        if (videoOpen) closeVideoModal();
-        if (articleOpen) closeArticleModal();
-      } else if (albumOpen && e.key === "ArrowRight") {
-        nextPhoto();
-      } else if (albumOpen && e.key === "ArrowLeft") {
-        prevPhoto();
-      }
-    }
-
-    function copyShareLink(text) {
-      const dummy = document.createElement("textarea");
-      dummy.value = text;
-      document.body.appendChild(dummy);
-      dummy.select();
-      try {
-        document.execCommand("copy");
-        showToast("Link-ga warka waa la koobiyeeyay");
-      } catch (err) {
-        showToast("Lama koobiyeen karin");
-      }
-      document.body.removeChild(dummy);
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const banner = document.getElementById("toast-banner");
-      const textEl = document.getElementById("toast-message");
-      if (!banner || !textEl) return;
-
-      textEl.textContent = msg;
-      banner.classList.remove("hidden");
-      banner.classList.add("flex");
-
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        banner.classList.add("hidden");
-        banner.classList.remove("flex");
-      }, 2800);
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return String(str || "")
-        .replace(/'/g, "\\'")
-        .replace(/"/g, "&quot;");
-    }
-  </script>
-</body>
-</html>
+</div>
