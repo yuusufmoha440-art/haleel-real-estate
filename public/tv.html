@@ -107,14 +107,21 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Caawiye <span class="text-emerald-400">AI</span></h1>
-                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Pro</span>
+                        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <i class="fa-solid fa-microchip text-[10px]"></i>
+                            Powered by ChatGPT
+                        </span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-400">Kaaliyahaaga Caqliga Artificial-ka ah</p>
+                    <p class="text-xs sm:text-sm text-slate-400">Kaashanaya ChatGPT • Kaaliyahaaga Caqliga Artificial-ka ah</p>
                 </div>
             </div>
 
             <!-- Badhamada Dhanka Midig -->
             <div class="flex items-center gap-2.5">
+                <button onclick="openSettingsModal()" title="Dejinta ChatGPT API" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-emerald-200 text-xs sm:text-sm font-medium transition flex items-center gap-2 border border-emerald-500/30">
+                    <i class="fa-solid fa-key text-emerald-400"></i>
+                    <span id="apiStatusLabel" class="hidden sm:inline">Dejinta ChatGPT</span>
+                </button>
                 <button onclick="clearChat()" title="Nadiifi Wadahadalka" class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition flex items-center gap-2 border border-slate-700/70">
                     <i class="fa-solid fa-rotate-right text-emerald-400"></i>
                     <span class="hidden sm:inline">Wadahadal Cusub</span>
@@ -156,10 +163,19 @@
                         <p id="activeDesc" class="text-xs text-slate-400">Diinta Islaamka, Tafsiirka, Xadiiska & Su'aalaha Sharciyada</p>
                     </div>
                 </div>
-                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
+                <button onclick="openSettingsModal()" id="engineBadge" class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 rounded-full border border-emerald-500/25 transition cursor-pointer">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Diyaar u ah jawaabta
-                </span>
+                    <span id="engineBadgeText">ChatGPT (Habka Tijaabada)</span>
+                </button>
+            </div>
+
+            <!-- Ogeysiiska Habka Tijaabada / Live API -->
+            <div id="modeBanner" class="px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/20 flex items-center justify-between gap-2 text-xs text-amber-200/90">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-amber-400"></i>
+                    <span>Waxaad ku jirtaa <strong>Habka Tijaabada (Demo)</strong>. Ku xir OpenAI API Key si aad jawaabo toos ah uga hesho ChatGPT.</span>
+                </div>
+                <button onclick="openSettingsModal()" class="underline font-semibold text-amber-300 hover:text-white shrink-0">Ku xir Hadda</button>
             </div>
 
             <!-- Aagga Farriimaha (Chat Messages Area) -->
@@ -172,7 +188,7 @@
                                 <i class="fa-solid fa-robot text-sm"></i>
                             </div>
                             <div class="space-y-1.5">
-                                <p class="font-semibold text-white text-sm sm:text-base">Asalaamu Calaykum! Ku soo dhawow Caawiye AI 👋</p>
+                                <p class="font-semibold text-white text-sm sm:text-base">Asalaamu Calaykum! Ku soo dhawow Caawiye AI (Kaashanaya ChatGPT) 👋</p>
                                 <p id="welcomeText" class="text-slate-300 text-xs sm:text-sm leading-relaxed">
                                     Waxaad hadda ku jirtaa qaybta <strong class="text-emerald-400">Islaamic</strong>. Dooro mid ka mid ah su'aalaha tusaalaha ah ee hoose ama qor su'aal kasta oo aad qabto.
                                 </p>
@@ -217,19 +233,76 @@
                     </div>
                     <button 
                         type="submit" 
-                        class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center gap-2 shrink-0"
+                        id="sendBtn"
+                        class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center gap-2 shrink-0 disabled:opacity-50"
                     >
                         <span>Dir</span>
                         <i class="fa-solid fa-paper-plane text-xs"></i>
                     </button>
                 </form>
                 <p class="text-[11px] text-slate-500 text-center mt-2">
-                    Caawiye AI wuxuu kuu diyaariyay jawaabo degdeg ah oo ku salaysan qaybta aad dooratay.
+                    Caawiye AI wuxuu kaashanayaa ChatGPT (OpenAI) si uu kuu siiyo jawaabo sax ah oo Af-Soomaali ah.
                 </p>
             </div>
 
         </section>
     </main>
+
+    <!-- DAAQADDA DEJINTA CHATGPT API (SETTINGS MODAL) -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">Dejinta ChatGPT API</h3>
+                        <p class="text-xs text-slate-400">Ku xir furahaaga OpenAI (sk-...)</p>
+                    </div>
+                </div>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">OpenAI API Key (Ikhtiyaari)</label>
+                    <input 
+                        type="password" 
+                        id="apiKeyInput" 
+                        placeholder="sk-proj-..." 
+                        class="w-full bg-slate-800 text-white placeholder-slate-500 text-sm rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-emerald-500"
+                    >
+                    <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                        Furahaaga waxaa lagu kaydinayaa browser-kaaga oo keliya (LocalStorage). Haddii aad bannaanka uga tagto, wuxuu ku shaqaynayaa Habka Tijaabada.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Dooro Nooca ChatGPT (Model)</label>
+                    <select id="modelSelect" class="w-full bg-slate-800 text-white text-sm rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-emerald-500">
+                        <option value="gpt-4o-mini">GPT-4o Mini (Degdeg & Dhaqaale)</option>
+                        <option value="gpt-4o">GPT-4o (Caqliga Ugu Sareeya)</option>
+                        <option value="o1-mini">o1-mini (Xisaabta & Falanqaynta Qoto-dheer)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
+                <button onclick="removeApiKey()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition mr-auto">
+                    Ka saar Key-ga
+                </button>
+                <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+                    Jooji
+                </button>
+                <button onclick="saveSettings()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition shadow-lg shadow-emerald-500/20">
+                    Kaydi Dejinta
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- JAVASCRIPT: MAAMULKA ALBUMS-KA IYO WADAHADALKA -->
     <script>
@@ -358,6 +431,57 @@
         ];
 
         let currentAlbum = albumsData[0];
+        let chatHistory = [];
+        let openAiApiKey = localStorage.getItem('caawiye_openai_key') || '';
+        let selectedModel = localStorage.getItem('caawiye_openai_model') || 'gpt-4o-mini';
+
+        // Maamulka Modal-ka Dejinta ChatGPT
+        function openSettingsModal() {
+            document.getElementById('apiKeyInput').value = openAiApiKey;
+            document.getElementById('modelSelect').value = selectedModel;
+            const modal = document.getElementById('settingsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settingsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveSettings() {
+            openAiApiKey = document.getElementById('apiKeyInput').value.trim();
+            selectedModel = document.getElementById('modelSelect').value;
+            localStorage.setItem('caawiye_openai_key', openAiApiKey);
+            localStorage.setItem('caawiye_openai_model', selectedModel);
+            updateConnectionUI();
+            closeSettingsModal();
+        }
+
+        function removeApiKey() {
+            openAiApiKey = '';
+            localStorage.removeItem('caawiye_openai_key');
+            document.getElementById('apiKeyInput').value = '';
+            updateConnectionUI();
+            closeSettingsModal();
+        }
+
+        function updateConnectionUI() {
+            const badgeText = document.getElementById('engineBadgeText');
+            const banner = document.getElementById('modeBanner');
+            const statusLabel = document.getElementById('apiStatusLabel');
+
+            if (openAiApiKey && openAiApiKey.startsWith('sk-')) {
+                badgeText.textContent = `ChatGPT (${selectedModel}) • Toos`;
+                statusLabel.textContent = `ChatGPT Active`;
+                banner.classList.add('hidden');
+            } else {
+                badgeText.textContent = `ChatGPT (Habka Tijaabada)`;
+                statusLabel.textContent = `Dejinta ChatGPT`;
+                banner.classList.remove('hidden');
+            }
+        }
 
         // Soo saarista kaararka Albums-ka marka boggu furmo
         function renderAlbums() {
@@ -442,9 +566,12 @@
         }
 
         // Ku darista su'aasha iyo jawaabta AI ee shaashadda
-        function sendQuestion(text) {
+        async function sendQuestion(text) {
             const messagesList = document.getElementById('messagesList');
             const chatContainer = document.getElementById('chatContainer');
+            const sendBtn = document.getElementById('sendBtn');
+
+            sendBtn.disabled = true;
 
             // 1. Farriinta Isticmaalaha (User Bubble)
             const userMsg = document.createElement('div');
@@ -460,7 +587,7 @@
             `;
             messagesList.appendChild(userMsg);
 
-            // 2. Calaamad muujinaysa in AI-gu qorayo (Typing Indicator)
+            // 2. Calaamad muujinaysa in ChatGPT qorayo (Typing Indicator)
             const typingId = 'typing-' + Date.now();
             const typingEl = document.createElement('div');
             typingEl.id = typingId;
@@ -469,39 +596,112 @@
                 <div class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 shrink-0">
                     <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
                 </div>
-                <div class="bg-slate-800/80 border border-slate-700/70 rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                <div class="bg-slate-800/80 border border-slate-700/70 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2.5">
+                    <div class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                    </div>
+                    <span class="text-xs text-slate-400">ChatGPT ayaa ka jawaabaya...</span>
                 </div>
             `;
             messagesList.appendChild(typingEl);
             chatContainer.scrollTop = chatContainer.scrollHeight;
 
-            // 3. Jawaabta Caawiye AI ka dib 800ms
-            setTimeout(() => {
-                const indicator = document.getElementById(typingId);
-                if (indicator) indicator.remove();
+            // 3. Helitaanka jawaabta (Live ChatGPT API ama Demo Mode)
+            let replyText = '';
+            let sourceTag = `ChatGPT (${selectedModel})`;
 
-                const aiMsg = document.createElement('div');
-                aiMsg.className = 'flex items-start gap-3 fade-in';
-                aiMsg.innerHTML = `
-                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md">
-                        <i class="fa-solid fa-robot text-xs"></i>
+            if (openAiApiKey && openAiApiKey.startsWith('sk-')) {
+                try {
+                    replyText = await fetchChatGPTResponse(text);
+                } catch (err) {
+                    replyText = `Cilad ayaa ka dhacday la xiriirka ChatGPT API: ${err.message}. Fadlan hubi in API Key-gaagu sax yahay ama uu leeyahay credit.`;
+                    sourceTag = 'ChatGPT API Error';
+                }
+            } else {
+                await new Promise(r => setTimeout(r, 850));
+                replyText = generateSmartResponse(text);
+                sourceTag = 'ChatGPT • Habka Tijaabada';
+            }
+
+            const indicator = document.getElementById(typingId);
+            if (indicator) indicator.remove();
+
+            const aiMsg = document.createElement('div');
+            aiMsg.className = 'flex items-start gap-3 fade-in';
+            aiMsg.innerHTML = `
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="max-w-[88%] sm:max-w-[80%] bg-slate-800/90 border border-slate-700/80 text-slate-200 rounded-2xl rounded-tl-sm px-4 py-3.5 shadow-md space-y-2">
+                    <div class="flex items-center justify-between gap-4 border-b border-slate-700/60 pb-1.5">
+                        <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-[10px]"></i>
+                            Caawiye AI (${sourceTag}) • ${currentAlbum.title}
+                        </span>
+                        <button onclick="copyText(this)" data-text="${escapeHTML(replyText)}" class="text-[11px] text-slate-400 hover:text-white transition flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Nuqul
+                        </button>
                     </div>
-                    <div class="max-w-[88%] sm:max-w-[80%] bg-slate-800/90 border border-slate-700/80 text-slate-200 rounded-2xl rounded-tl-sm px-4 py-3.5 shadow-md space-y-2">
-                        <div class="flex items-center justify-between gap-4 border-b border-slate-700/60 pb-1.5">
-                            <span class="text-xs font-bold text-emerald-400">Caawiye AI • ${currentAlbum.title}</span>
-                            <button onclick="copyText(this)" data-text="${escapeHTML(generateSmartResponse(text))}" class="text-[11px] text-slate-400 hover:text-white transition flex items-center gap-1">
-                                <i class="fa-regular fa-copy"></i> Nuqul
-                            </button>
-                        </div>
-                        <p class="text-sm leading-relaxed">${generateSmartResponse(text)}</p>
-                    </div>
-                `;
-                messagesList.appendChild(aiMsg);
-                chatContainer.scrollTop = chatContainer.scrollHeight;
-            }, 850);
+                    <div class="text-sm leading-relaxed whitespace-pre-line">${formatReplyHTML(replyText)}</div>
+                </div>
+            `;
+            messagesList.appendChild(aiMsg);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            sendBtn.disabled = false;
+        }
+
+        // La xiriirka rasmiga ah ee OpenAI ChatGPT API
+        async function fetchChatGPTResponse(userQuestion) {
+            const systemInstruction = `Waxaad tahay 'Caawiye AI', kaaliye caqli badan oo ku hadla Af-Soomaali faseex ah, kuna shaqeeya awoodda ChatGPT. 
+Waxaad hadda joogtaa qaybta (Album): "${currentAlbum.title}" (${currentAlbum.description}). 
+Uga jawaab su'aasha isticmaalaha si cad, ixtiraam leh, faahfaahsan, oo ku habboon mowduuca qaybtan.`;
+
+            chatHistory.push({ role: 'user', content: userQuestion });
+            const recentMessages = chatHistory.slice(-8);
+
+            const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${openAiApiKey}`
+                },
+                body: JSON.stringify({
+                    model: selectedModel,
+                    messages: [
+                        { role: 'system', content: systemInstruction },
+                        ...recentMessages
+                    ],
+                    temperature: 0.7
+                })
+            });
+
+            if (!response.ok) {
+                const errData = await response.json().catch(() => ({}));
+                throw new Error(errData.error?.message || `HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+            const assistantReply = data.choices?.[0]?.message?.content || 'Jawaab lama helin.';
+            chatHistory.push({ role: 'assistant', content: assistantReply });
+            return assistantReply;
+        }
+
+        // Diyaarinta jawaab ku habboon qaybta iyo su'aasha (Habka Tijaabada)
+        function generateSmartResponse(question) {
+            return `Ku saabsan waydiintaada: "${question}"\n\n${currentAlbum.sampleReply}`;
+        }
+
+        function formatReplyHTML(str) {
+            return escapeHTML(str).replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>');
+        }
+
+        // Nadiifinta wadahadalka
+        function clearChat() {
+            document.getElementById('messagesList').innerHTML = '';
+            document.getElementById('userInput').value = '';
+            chatHistory = [];
         }
 
         // Diyaarinta jawaab ku habboon qaybta iyo su'aasha
@@ -544,6 +744,7 @@
             renderAlbums();
             updateWorkspaceHeader();
             renderStarterPrompts();
+            updateConnectionUI();
         });
     </script>
 </body>
