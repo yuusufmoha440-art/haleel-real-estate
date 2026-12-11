@@ -6411,409 +6411,163 @@ async function sendHaleelNotification() {
 
 }
 </script>
+<!-- ============================= -->
+<!-- HALEEL WEATHER LOADING -->
+<!-- ============================= -->
 
-
-<!-- HALEEL PREMIUM WEATHER LOADING -->
 <div id="weatherLoading" class="weather-loading">
 
-    <!-- Clouds -->
-    <div class="cloud cloud1">☁️</div>
-    <div class="cloud cloud2">☁️</div>
-    <div class="cloud cloud3">☁️</div>
+  <div class="weather-loading-content">
 
-    <div class="weather-loading-card">
+    <div class="weather-loader"></div>
 
-        <div class="weather-logo">
+    <h2>Haleel Weather</h2>
 
-            <div class="weather-logo-circle">
-                🌤️
-            </div>
+    <p>Diyaarinaya xogta cimilada...</p>
 
-            <h2>HALEEL</h2>
-
-            <span>REAL ESTATE</span>
-
-        </div>
-
-        <h3>Weather</h3>
-
-        <p class="weather-subtitle">
-            Saadaasha Cimilada Tooska ah
-        </p>
-
-        <div class="double-loader">
-            <span></span>
-            <span></span>
-        </div>
-
-        <p class="weather-status">
-            Fadlan sug...
-            <br>
-            Waxaan diyaarinaynaa xogta cimilada.
-        </p>
-
-        <div class="weather-progress">
-
-            <div class="weather-progress-bar"></div>
-
-        </div>
-
-        <div class="weather-powered">
-
-            Powered by
-            <strong>Haleel Real Estate</strong>
-
-        </div>
-
-    </div>
+  </div>
 
 </div>
 
 <style>
 
+/* ===========================
+   HALEEL WEATHER LOADING
+=========================== */
+
+.weather-loading{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+    transition:.35s ease;
+    animation:fadeIn .25s ease;
+}
+
+/* Show */
+.weather-loading.show{
+    display:flex;
+}
+
+/* -----------------------------
+   LIGHT MODE
+------------------------------*/
+
+.weather-loading{
+    background:#f7f9fc;
+}
+
+.weather-loading-content{
+
+    text-align:center;
+
+}
+
+.weather-loader{
+
+    width:58px;
+    height:58px;
+
+    border-radius:50%;
+
+    border:4px solid rgba(0,108,194,.15);
+    border-top:4px solid #006CC2;
+
+    animation:spin .75s linear infinite;
+
+    margin:auto;
+
+}
+
+.weather-loading h2{
+
+    margin-top:28px;
+    margin-bottom:8px;
+
+    font-size:24px;
+    font-weight:700;
+
+    color:#173B5E;
+
+}
+
+.weather-loading p{
+
+    margin:0;
+
+    font-size:15px;
+
+    color:#6C7A89;
+
+}
+
+/* -----------------------------
+   DARK MODE
+------------------------------*/
+
+@media (prefers-color-scheme:dark){
+
 .weather-loading{
 
-display:none;
-position:fixed;
-inset:0;
-z-index:999999;
-justify-content:center;
-align-items:center;
-overflow:hidden;
-font-family:Arial,sans-serif;
-
-background:linear-gradient(180deg,#eef8ff,#dff2ff,#f8fcff);
+    background:#081828;
 
 }
 
-.weather-loading.show{
+.weather-loader{
 
-display:flex;
-
-}
-
-.weather-loading-card{
-
-position:relative;
-
-width:360px;
-max-width:95%;
-
-padding:38px 28px;
-
-border-radius:28px;
-
-background:rgba(255,255,255,.78);
-
-backdrop-filter:blur(20px);
-
-border:1px solid rgba(255,255,255,.7);
-
-box-shadow:
-
-0 20px 60px rgba(0,108,194,.18),
-
-0 8px 20px rgba(0,0,0,.05);
-
-text-align:center;
-
-animation:cardIn .5s ease;
+    border:4px solid rgba(255,255,255,.12);
+    border-top:4px solid #4DA3FF;
 
 }
 
-.weather-logo-circle{
+.weather-loading h2{
 
-width:90px;
-height:90px;
-
-margin:auto;
-
-border-radius:50%;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-font-size:42px;
-
-background:linear-gradient(135deg,#006CC2,#3CAEFF);
-
-color:#fff;
-
-box-shadow:
-
-0 0 25px rgba(0,108,194,.35);
-
-animation:float 2s ease-in-out infinite;
+    color:#FFFFFF;
 
 }
 
-.weather-logo h2{
+.weather-loading p{
 
-margin:18px 0 3px;
-
-font-size:26px;
-
-color:#006CC2;
-
-letter-spacing:2px;
+    color:#C7D6E6;
 
 }
 
-.weather-logo span{
-
-font-size:11px;
-
-letter-spacing:4px;
-
-color:#6d7c90;
-
 }
 
-.weather-loading h3{
-
-margin-top:28px;
-
-font-size:24px;
-
-color:#173b5e;
-
-}
-
-.weather-subtitle{
-
-margin-top:8px;
-
-font-size:14px;
-
-color:#6f8094;
-
-}
-
-.double-loader{
-
-position:relative;
-
-width:72px;
-height:72px;
-
-margin:28px auto;
-
-}
-
-.double-loader span{
-
-position:absolute;
-
-inset:0;
-
-border-radius:50%;
-
-border:4px solid transparent;
-
-animation:spin 1.2s linear infinite;
-
-}
-
-.double-loader span:first-child{
-
-border-top-color:#006CC2;
-
-}
-
-.double-loader span:last-child{
-
-border-bottom-color:#66c6ff;
-
-animation-duration:2s;
-
-}
-
-.weather-status{
-
-font-size:14px;
-
-color:#54697d;
-
-line-height:1.8;
-
-margin-bottom:22px;
-
-}
-
-.weather-progress{
-
-width:100%;
-
-height:8px;
-
-background:#dceefa;
-
-border-radius:50px;
-
-overflow:hidden;
-
-}
-
-.weather-progress-bar{
-
-width:40%;
-
-height:100%;
-
-border-radius:50px;
-
-background:linear-gradient(90deg,#006CC2,#4ec8ff,#006CC2);
-
-background-size:300%;
-
-animation:progress 1.5s linear infinite;
-
-}
-
-.weather-powered{
-
-margin-top:24px;
-
-font-size:12px;
-
-color:#8797aa;
-
-}
-
-.weather-powered strong{
-
-color:#006CC2;
-
-}
-
-.cloud{
-
-position:absolute;
-
-font-size:50px;
-
-opacity:.18;
-
-user-select:none;
-
-pointer-events:none;
-
-}
-
-.cloud1{
-
-top:12%;
-
-left:-120px;
-
-animation:cloudMove 18s linear infinite;
-
-}
-
-.cloud2{
-
-top:32%;
-
-left:-180px;
-
-font-size:70px;
-
-animation:cloudMove 26s linear infinite;
-
-}
-
-.cloud3{
-
-bottom:12%;
-
-left:-150px;
-
-font-size:58px;
-
-animation:cloudMove 22s linear infinite;
-
-}
+/* -----------------------------
+   Animations
+------------------------------*/
 
 @keyframes spin{
 
-to{
+    to{
 
-transform:rotate(360deg);
+        transform:rotate(360deg);
 
-}
-
-}
-
-@keyframes float{
-
-0%{
-
-transform:translateY(-6px);
+    }
 
 }
 
-100%{
+@keyframes fadeIn{
 
-transform:translateY(6px);
+    from{
 
-}
+        opacity:0;
 
-}
+    }
 
-@keyframes progress{
+    to{
 
-0%{
+        opacity:1;
 
-transform:translateX(-100%);
-
-}
-
-100%{
-
-transform:translateX(300%);
-
-}
-
-}
-
-@keyframes cloudMove{
-
-0%{
-
-transform:translateX(0);
-
-}
-
-100%{
-
-transform:translateX(calc(100vw + 300px));
-
-}
-
-}
-
-@keyframes cardIn{
-
-from{
-
-opacity:0;
-
-transform:scale(.9);
-
-}
-
-to{
-
-opacity:1;
-
-transform:scale(1);
-
-}
+    }
 
 }
 
 </style>
+
 <script>
 /* Marka laga soo laabto weather.html */
 window.addEventListener("pageshow", function () {
