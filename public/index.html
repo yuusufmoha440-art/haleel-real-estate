@@ -6589,9 +6589,11 @@ async function sendHaleelNotification() {
   to { transform: translateX(310%); }
 }
 </style>
- <script>
-/* Hide loading when returning to Haleel website */
+<script>
+/* Marka laga soo laabto weather.html */
 window.addEventListener("pageshow", function () {
+  weatherOpening = false;
+
   const loading = document.getElementById("weatherLoading");
 
   if (loading) {
