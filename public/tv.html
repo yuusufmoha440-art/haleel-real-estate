@@ -2,7 +2,7 @@
 <html lang="so" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>SAHAN TV | Muuqaallada & Kanaallada Soomaalida</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -37,10 +37,17 @@
         }
     </script>
     <style>
-        body {
+        html, body {
             background-color: #090b10;
             color: #f8fafc;
             overflow-x: hidden;
+            touch-action: pan-x pan-y;
+            overscroll-behavior: none;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+        * {
+            touch-action: pan-x pan-y;
         }
         /* Hide scrollbars while keeping smooth horizontal scrolling */
         .no-scrollbar::-webkit-scrollbar {
@@ -304,6 +311,7 @@
                         <option value="album-3">3. Madadaalada & Riwaayadaha</option>
                         <option value="album-4">4. Fanka & Suugaanta</option>
                         <option value="album-5">5. Ciyaaraha & Taariikhda</option>
+                        <option value="album-kids">6. Caruurta & Kids (Waxbarasho & Maad)</option>
                     </select>
                 </div>
 
@@ -635,6 +643,56 @@
                         ]
                     }
                 ]
+            },
+            {
+                id: 'album-kids',
+                title: 'Caruurta & Kids (Waxbarasho & Maad)',
+                subtitle: 'Sheekooyin, Xisaab, Xuruuf & Kartoon Caruureed',
+                icon: 'fa-child-reaching',
+                accent: 'from-pink-500 to-amber-400',
+                channels: [
+                    {
+                        id: 'ch-kids-1',
+                        channelName: 'Somali Kids TV (Xuruuf & Xisaab)',
+                        initials: 'SK',
+                        isLive: false,
+                        badge: 'KIDS EDU',
+                        duration: '09:15',
+                        summary: 'Barashada xuruufta Soomaaliga, tirooyinka iyo ereyada aasaasiga ah ee caruurta — saacad kasta cashar cusub.',
+                        programs: [
+                            { title: 'Barashada Xuruufta Af-Soomaaliga ee Caruurta', youtubeId: '5qap5aO4i9A' },
+                            { title: 'Xisaabta & Tirinta 1 ilaa 100 — Caruurta', youtubeId: 'jfKfPfyJRdk' },
+                            { title: 'Ereyada Cusub & Muuqaallada Waxbarashada', youtubeId: '5qap5aO4i9A' }
+                        ]
+                    },
+                    {
+                        id: 'ch-kids-2',
+                        channelName: 'Sheekooyinka Caruurta (Kids Stories)',
+                        initials: 'SC',
+                        isLive: false,
+                        badge: 'SHEEKO',
+                        duration: '12:30',
+                        summary: 'Sheekooyin caruureed oo leh akhlaaq, kalgacal iyo xikmad fudud — saacad kasta sheeko cusub.',
+                        programs: [
+                            { title: 'Sheekadii Bisadda Yar & Dawacada — Caruurta', youtubeId: 'jfKfPfyJRdk' },
+                            { title: 'Sheekada Saaxiibtinimada & Daacadnimada', youtubeId: '5qap5aO4i9A' },
+                            { title: 'Sheeko Hurda-seexis ah oo Caruureed', youtubeId: 'jfKfPfyJRdk' }
+                        ]
+                    },
+                    {
+                        id: 'ch-kids-3',
+                        channelName: 'Kids Animation & Songs (Kartoon)',
+                        initials: 'KA',
+                        isLive: false,
+                        badge: 'KIDS FUN',
+                        duration: '15:00',
+                        summary: 'Kartoonno midab leh iyo heeso waxbarasho ah oo loogu talagalay caruurta da’da yar.',
+                        programs: [
+                            { title: 'Heesaha Waxbarashada & Midabada Caruurta', youtubeId: '5qap5aO4i9A' },
+                            { title: 'Maalinta Farxadda & Ciyaaraha Caruurta', youtubeId: 'jfKfPfyJRdk' }
+                        ]
+                    }
+                ]
             }
         ];
 
@@ -654,6 +712,7 @@
 
         // Initialize App on Window Load
         window.addEventListener('DOMContentLoaded', () => {
+            installZoomLockGuards();
             loadStateFromStorage();
             renderCategoryNav();
             renderChannelQuickBar();
@@ -673,6 +732,46 @@
                 renderAlbums();
             });
         });
+
+        // Zoom Lock / Anti-Zoom ("Patch Zoom ka xir")
+        function installZoomLockGuards() {
+            // Block Ctrl/Cmd + mouse wheel zoom
+            window.addEventListener('wheel', (e) => {
+                if (e.ctrlKey || e.metaKey) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            // Block Safari/iOS pinch gesture events
+            ['gesturestart', 'gesturechange', 'gestureend'].forEach((evtName) => {
+                document.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                }, { passive: false });
+            });
+
+            // Block keyboard zoom shortcuts (Ctrl/Cmd + '+', '-', '=', '0')
+            window.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) {
+                    e.preventDefault();
+                }
+            });
+
+            // Block multi-touch pinch zoom and double-tap zoom
+            let lastTouchEnd = 0;
+            document.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            document.addEventListener('touchend', (e) => {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+        }
 
         // Real-Time Hourly Clock & Auto-Rotation Engine
         function startHourlyClockEngine() {
@@ -805,7 +904,7 @@
             let html = `
                 <button onclick="filterByAlbum('all')" 
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${selectedAlbumFilter === 'all' && !showOnlyMyList ? 'bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25' : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
-                    <i class="fa-solid fa-layer-group mr-1.5"></i>Dhammaan (5 Albums)
+                    <i class="fa-solid fa-layer-group mr-1.5"></i>Dhammaan (${albumsData.length} Albums)
                 </button>
             `;
 
