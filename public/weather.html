@@ -1083,15 +1083,7 @@
     // 4. BACK NAVIGATION HANDLER
     // =========================================================================
     function handleBackNavigation() {
-      if (state.cityHistory.length > 0) {
-        const previousCity = state.cityHistory.pop();
-        loadCityWeather(previousCity, true);
-        return;
-      }
-      if (window.history.length > 1) {
-        window.history.back();
-        return;
-      }
+      state.cityHistory = [];
       window.location.href = "index.html";
     }
 
