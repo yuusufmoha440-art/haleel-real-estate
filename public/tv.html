@@ -1,338 +1,629 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="so">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<title>Sahan TV</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahan TV — Muuqaallada YouTube</title>
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
+:root {
+  --bg: #070d14;
+  --surface: #0e1722;
+  --surface-2: #142030;
+  --border: rgba(255, 255, 255, 0.09);
+  --primary: #0ea5e9;
+  --primary-2: #0284c7;
+  --live: #ef4444;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 18px;
 }
 
-body{
-
-background:#07131f;
-color:#fff;
-overflow-x:hidden;
-
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
-header{
-
-width:100%;
-padding:20px;
-background:#006CC2;
-display:flex;
-justify-content:space-between;
-align-items:center;
-position:sticky;
-top:0;
-z-index:999;
-
+body {
+  background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 36%), var(--bg);
+  color: var(--text);
+  min-height: 100vh;
 }
 
-.logo{
-
-font-size:28px;
-font-weight:700;
-
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(7, 13, 20, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
 
-.search{
-
-width:320px;
-max-width:90%;
-
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.search input{
-
-width:100%;
-padding:12px;
-border:none;
-outline:none;
-border-radius:40px;
-font-size:15px;
-
+.brand-badge {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  padding: 7px 11px;
+  border-radius: 10px;
 }
 
-.container{
-
-display:flex;
-height:calc(100vh - 82px);
-
+.brand h1 {
+  font-size: 19px;
+  font-weight: 800;
 }
 
-.sidebar{
-
-width:280px;
-background:#0f2233;
-overflow:auto;
-padding:20px;
-
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+  max-width: 640px;
 }
 
-.sidebar h2{
-
-margin-bottom:15px;
-color:#38bdf8;
-
+.input, .btn {
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  font-size: 14px;
 }
 
-.album{
-
-margin-bottom:15px;
-background:#152b3d;
-border-radius:14px;
-overflow:hidden;
-
+.input {
+  flex: 1;
+  min-width: 190px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 13px;
+  outline: none;
 }
 
-.album-title{
-
-padding:15px;
-cursor:pointer;
-font-weight:600;
-display:flex;
-justify-content:space-between;
-align-items:center;
-
+.input:focus {
+  border-color: var(--primary);
 }
 
-.album-title:hover{
-
-background:#1d3a55;
-
+.btn {
+  padding: 0 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text);
+  transition: 0.2s ease;
 }
 
-.channel-list{
-
-display:none;
-
+.btn:hover {
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
-.channel{
-
-display:flex;
-align-items:center;
-gap:12px;
-padding:10px 15px;
-cursor:pointer;
-transition:.3s;
-
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border-color: transparent;
+  color: #fff;
 }
 
-.channel:hover{
-
-background:#21445f;
-
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
 }
 
-.channel img{
-
-width:45px;
-height:45px;
-border-radius:50%;
-object-fit:cover;
-
+.player-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
-.main{
-
-flex:1;
-display:flex;
-flex-direction:column;
-
+.player-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
 }
 
-.player{
-
-width:100%;
-height:65vh;
-background:#000;
-
+.player-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
-.player iframe{
-
-width:100%;
-height:100%;
-border:none;
-
+.now-playing {
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--border);
 }
 
-.info{
-
-padding:18px;
-
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
 }
 
-.info h1{
-
-font-size:28px;
-
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
 }
 
-.info p{
-
-margin-top:10px;
-color:#cbd5e1;
-
+.now-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
 }
 
-.cards{
-
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-gap:18px;
-padding:20px;
-
+.now-meta {
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.card{
-
-background:#102436;
-border-radius:15px;
-overflow:hidden;
-cursor:pointer;
-transition:.3s;
-
+.yt-link {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 11px;
 }
 
-.card:hover{
-
-transform:translateY(-6px);
-
+.yt-link:hover {
+  background: rgba(56, 189, 248, 0.12);
 }
 
-.card img{
-
-width:100%;
-height:140px;
-object-fit:cover;
-
+.section-head {
+  margin: 28px 0 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.card h3{
-
-padding:15px;
-
+.section-head h2 {
+  font-size: 18px;
+  font-weight: 800;
 }
 
-::-webkit-scrollbar{
-
-width:8px;
-
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-::-webkit-scrollbar-thumb{
-
-background:#006CC2;
-border-radius:20px;
-
+.cat-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-@media(max-width:900px){
-
-.container{
-
-flex-direction:column;
-
+.cat-btn.active {
+  background: var(--primary);
+  border-color: transparent;
+  color: #fff;
 }
 
-.sidebar{
-
-width:100%;
-height:250px;
-
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 18px;
 }
 
-.player{
-
-height:300px;
-
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
 }
 
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(14, 165, 233, 0.5);
 }
 
+.card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.35);
+}
+
+.thumb-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #05090f;
+  overflow: hidden;
+}
+
+.thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.play-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 7px;
+}
+
+.card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.card-cat {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #38bdf8;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+.add-box {
+  margin-top: 34px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.add-box h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.add-form {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr auto;
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .add-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+}
 </style>
-
 </head>
-
 <body>
 
-<header>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">SAHAN TV</span>
+    <h1>YouTube TV Player</h1>
+  </div>
 
-<div class="logo">
-
-📺 SAHAN TV
-
-</div>
-
-<div class="search">
-
-<input
-type="text"
-id="search"
-placeholder="Search Channel...">
-
-</div>
-
+  <div class="controls">
+    <input type="text" id="quickUrlInput" class="input" placeholder="Ku dheji link ama ID-ga muuqaalka YouTube...">
+    <button type="button" id="playQuickBtn" class="btn btn-primary">Daawo Hadda</button>
+    <input type="search" id="searchInput" class="input" style="max-width:210px" placeholder="Raadi muuqaal...">
+  </div>
 </header>
 
-<div class="container">
+<main class="container">
+  <section class="player-section">
+    <div class="player-frame-wrap">
+      <iframe
+        id="ytPlayer"
+        src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0"
+        title="YouTube video player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="now-playing">
+      <div>
+        <div class="live-pill"><span class="live-dot"></span> YOUTUBE STREAM</div>
+        <div class="now-title" id="nowTitle">Big Buck Bunny — YouTube Demo Stream</div>
+        <div class="now-meta" id="nowMeta">Qaybta: Barnaamijyo • Ku dhufo muuqaal kasta si aad u daawato</div>
+      </div>
+      <a id="watchOnYtLink" class="yt-link" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" rel="noopener noreferrer">
+        Fur YouTube ↗
+      </a>
+    </div>
+  </section>
 
-<div class="sidebar">
+  <div class="section-head">
+    <h2>Muuqaallada YouTube</h2>
+    <div class="cats" id="categoryBar"></div>
+  </div>
 
-<h2>Albums</h2>
+  <div class="grid" id="videoGrid"></div>
+  <div class="empty" id="emptyState" style="display:none">Ma jiro muuqaal u dhigma raadintaada.</div>
 
-<!-- Albums waxaa lagu dari doonaa qaybta xigta -->
+  <section class="add-box">
+    <h3>Ku dar muuqaal YouTube ah liiska</h3>
+    <form class="add-form" id="addVideoForm">
+      <input type="text" id="newUrl" class="input" placeholder="Link-ga YouTube (tusaale: https://youtu.be/dQw4w9WgXcQ)" required>
+      <input type="text" id="newTitle" class="input" placeholder="Cinwaanka muuqaalka" required>
+      <select id="newCategory" class="input">
+        <option value="Warar">Warar</option>
+        <option value="Barnaamijyo">Barnaamijyo</option>
+        <option value="Teknoolajiyad">Teknoolajiyad</option>
+        <option value="Diini">Diini</option>
+      </select>
+      <button type="submit" class="btn btn-primary">+ Kaydi</button>
+    </form>
+  </section>
+</main>
 
-</div>
+<script>
+(function () {
+  const STORAGE_KEY = "sahan_tv_youtube_videos_v1";
 
-<div class="main">
+  const defaultVideos = [
+    {
+      id: "aqz-KE-bpKQ",
+      title: "Big Buck Bunny — YouTube Demo Stream",
+      category: "Barnaamijyo",
+      channel: "Blender Foundation"
+    },
+    {
+      id: "jNQXAC9IVRw",
+      title: "Me at the zoo — YouTube Classic",
+      category: "Warar",
+      channel: "jawed"
+    },
+    {
+      id: "ysz5S6PUM-U",
+      title: "YouTube Embed Player Demo",
+      category: "Teknoolajiyad",
+      channel: "YouTube Developers"
+    },
+    {
+      id: "LXb3EKWsInQ",
+      title: "COSTA RICA IN 4K 60fps HDR (ULTRA HD)",
+      category: "Barnaamijyo",
+      channel: "Jacob + Katie Schwarz"
+    }
+  ];
 
-<div class="player">
+  let videos = loadVideos();
+  let activeCategory = "Dhammaan";
+  let currentVideo = videos[0];
 
-<iframe
-id="player"
-src="https://www.youtube.com/embed/jfKfPfyJRdk"
-allowfullscreen>
-</iframe>
+  const ytPlayer = document.getElementById("ytPlayer");
+  const nowTitle = document.getElementById("nowTitle");
+  const nowMeta = document.getElementById("nowMeta");
+  const watchOnYtLink = document.getElementById("watchOnYtLink");
+  const videoGrid = document.getElementById("videoGrid");
+  const categoryBar = document.getElementById("categoryBar");
+  const searchInput = document.getElementById("searchInput");
+  const emptyState = document.getElementById("emptyState");
+  const quickUrlInput = document.getElementById("quickUrlInput");
+  const playQuickBtn = document.getElementById("playQuickBtn");
+  const addVideoForm = document.getElementById("addVideoForm");
 
-</div>
+  function loadVideos() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (Array.isArray(saved) && saved.length > 0) return saved;
+    } catch (_) {}
+    return defaultVideos.slice();
+  }
 
-<div class="info">
+  function saveVideos() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+    } catch (_) {}
+  }
 
-<h1 id="title">
+  function extractYouTubeId(input) {
+    if (!input) return null;
+    const trimmed = input.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
 
-Welcome To Sahan TV
+    const patterns = [
+      /(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.+&v=)([a-zA-Z0-9_-]{11})/,
+      /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+      /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+      /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+      /youtube\.com\/live\/([a-zA-Z0-9_-]{11})/
+    ];
 
-</h1>
+    for (const rx of patterns) {
+      const match = trimmed.match(rx);
+      if (match && match[1]) return match[1];
+    }
+    return null;
+  }
 
-<p>
+  function playVideo(video, autoplay = true) {
+    if (!video || !video.id) return;
+    currentVideo = video;
+    const autoParam = autoplay ? 1 : 0;
+    ytPlayer.src = `https://www.youtube.com/embed/${encodeURIComponent(video.id)}?autoplay=${autoParam}&rel=0`;
+    nowTitle.textContent = video.title || "Muuqaalka YouTube";
+    nowMeta.textContent = `Qaybta: ${video.category || "Guud"} • Kanaalka: ${video.channel || "YouTube"}`;
+    watchOnYtLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
+    renderGrid();
+  }
 
-Choose a channel from the left side.
+  function renderCategories() {
+    const set = new Set(["Dhammaan"]);
+    videos.forEach(v => {
+      if (v.category) set.add(v.category);
+    });
+    const cats = Array.from(set);
+    categoryBar.innerHTML = "";
 
-</p>
+    cats.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        activeCategory = cat;
+        renderCategories();
+        renderGrid();
+      });
+      categoryBar.appendChild(btn);
+    });
+  }
 
-</div>
+  function renderGrid() {
+    const q = (searchInput.value || "").trim().toLowerCase();
+    const filtered = videos.filter(v => {
+      const matchCat = activeCategory === "Dhammaan" || v.category === activeCategory;
+      const matchSearch =
+        !q ||
+        (v.title && v.title.toLowerCase().includes(q)) ||
+        (v.category && v.category.toLowerCase().includes(q)) ||
+        (v.channel && v.channel.toLowerCase().includes(q));
+      return matchCat && matchSearch;
+    });
 
-<div class="cards" id="cards">
+    videoGrid.innerHTML = "";
+    if (filtered.length === 0) {
+      emptyState.style.display = "block";
+      return;
+    }
+    emptyState.style.display = "none";
 
-<!-- Trending Channels -->
+    filtered.forEach(v => {
+      const card = document.createElement("article");
+      card.className = "card" + (currentVideo && currentVideo.id === v.id ? " active" : "");
+      card.innerHTML = `
+        <div class="thumb-wrap">
+          <img src="https://img.youtube.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="${v.title.replace(/"/g, "&quot;")}" loading="lazy">
+          <span class="play-badge">▶ Daawo</span>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">${v.category || "YouTube"}</span>
+          <h3 class="card-title">${v.title}</h3>
+          <div class="card-sub">${v.channel || "YouTube Video"}</div>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        playVideo(v, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      videoGrid.appendChild(card);
+    });
+  }
 
-</div>
+  playQuickBtn.addEventListener("click", () => {
+    const id = extractYouTubeId(quickUrlInput.value);
+    if (!id) {
+      alert("Fadlan geli link ama ID sax ah oo muuqaalka YouTube ah.");
+      return;
+    }
+    playVideo({
+      id,
+      title: "Muuqaalka YouTube la furay",
+      category: "Toos / Link",
+      channel: "YouTube"
+    }, true);
+  });
 
-</div>
+  quickUrlInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      playQuickBtn.click();
+    }
+  });
 
-</div>
+  searchInput.addEventListener("input", renderGrid);
+
+  addVideoForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const rawUrl = document.getElementById("newUrl").value;
+    const title = document.getElementById("newTitle").value.trim();
+    const category = document.getElementById("newCategory").value;
+    const id = extractYouTubeId(rawUrl);
+
+    if (!id) {
+      alert("Link-ga YouTube lama aqoonsan. Tusaale: https://youtu.be/aqz-KE-bpKQ");
+      return;
+    }
+
+    const newItem = {
+      id,
+      title: title || "Muuqaal Cusub",
+      category,
+      channel: "YouTube"
+    };
+
+    videos = [newItem, ...videos.filter(item => item.id !== id)];
+    saveVideos();
+    activeCategory = "Dhammaan";
+    renderCategories();
+    playVideo(newItem, true);
+    addVideoForm.reset();
+  });
+
+  renderCategories();
+  playVideo(currentVideo, false);
+})();
+</script>
+</body>
+</html>
