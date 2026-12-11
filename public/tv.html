@@ -6,13 +6,13 @@
     <title>SAHAN TV | Muuqaallada & Kanaallada Soomaalida</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome for crisp cinema & media icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -45,7 +45,7 @@
             -webkit-overflow-scrolling: touch;
         }
         html, body {
-            background-color: #090d16;
+            background-color: #090b10;
             color: #f8fafc;
             overflow-x: hidden;
             touch-action: pan-x pan-y;
@@ -65,20 +65,20 @@
             scrollbar-width: none;
         }
         .glass-nav {
-            background: rgba(9, 13, 22, 0.88);
+            background: rgba(8, 11, 18, 0.85);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
         .hero-gradient {
-            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 55%),
-                        linear-gradient(to bottom, rgba(9, 13, 22, 0.45) 0%, #090d16 100%);
+            background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 55%),
+                        linear-gradient(to bottom, rgba(8, 11, 18, 0.4) 0%, #080b12 100%);
         }
         .video-card-hover {
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         }
         .video-card-hover:hover {
             transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 14px 30px -10px rgba(56, 189, 248, 0.28);
+            box-shadow: 0 14px 30px -10px rgba(14, 165, 233, 0.28);
         }
     </style>
 </head>
@@ -91,7 +91,7 @@
     <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-4">
-                
+
                 <!-- Back Button & Brand Logo -->
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                     <button id="tvBackBtn" onclick="returnToTvOverview()" title="Ka noqo muuqaalka guud ee TV-ga"
@@ -100,14 +100,14 @@
                         <span>Ka Noqo TV-ga</span>
                     </button>
 
-                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="resetToHomeTop()">
+                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="returnToTvOverview()">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
                             <i class="fa-solid fa-play text-white text-lg ml-0.5"></i>
                         </div>
                         <div>
                             <div class="flex items-center gap-1.5">
                                 <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">SAHAN</span>
-                                <span class="px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-sky-400 text-slate-950 rounded-md">TV</span>
+                                <span class="px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-sky-500 text-slate-950 rounded-md">TV</span>
                             </div>
                             <p class="text-[10px] text-slate-400 hidden sm:block tracking-wide">Live 24/7 & Is-bedel Saacad Walba</p>
                         </div>
@@ -116,10 +116,10 @@
 
                 <!-- Hourly Countdown & Shift Controls -->
                 <div class="hidden xl:flex items-center gap-2 bg-slate-900/95 border border-slate-800 rounded-full px-3.5 py-1.5">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     <span class="text-xs text-slate-300 font-medium">Barnaamijka Xiga:</span>
                     <span id="hourlyCountdownText" class="text-xs font-mono font-bold text-sky-400">--:--</span>
-                    <button onclick="simulateNextHourShift()" title="Tijaabi saacadda xigta hadda" class="ml-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 hover:bg-amber-400 text-amber-300 hover:text-slate-950 text-[11px] font-bold transition-all">
+                    <button onclick="simulateNextHourShift()" title="Tijaabi saacadda xigta hadda" class="ml-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 hover:bg-sky-500 text-sky-400 hover:text-slate-950 text-[11px] font-bold transition-all">
                         <i class="fa-solid fa-forward-step mr-1"></i>Beddel Saacadda
                     </button>
                 </div>
@@ -128,10 +128,10 @@
                 <div class="flex-1 max-w-sm">
                     <div class="relative group">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-sky-400 text-sm transition-colors"></i>
-                        <input 
-                            type="text" 
-                            id="searchInput" 
-                            placeholder="Ka raadi Al-Jazeera, SNTV, HCTV..." 
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Ka raadi Al-Jazeera, SNTV, HCTV..."
                             class="w-full bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-400 rounded-full pl-10 pr-9 py-2.5 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all"
                         >
                         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
@@ -169,7 +169,7 @@
 
     <!-- Main Content -->
     <main class="pb-20">
-        
+
         <!-- Active TV Mode Banner with Quick Back Action -->
         <div id="tvModeBanner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 hidden">
             <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-sky-500/10 border border-sky-500/30">
@@ -188,18 +188,18 @@
         <section id="heroPlayerSection" class="hero-gradient border-b border-slate-800/70 pt-6 pb-8 sm:pt-8 sm:pb-10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div id="heroGridContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                    
+
                     <!-- Widescreen 16:9 YouTube Iframe Player -->
                     <div id="heroPlayerColumn" class="lg:col-span-8 transition-all duration-300">
                         <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl shadow-black/80 ring-1 ring-white/10">
-                            <iframe 
+                            <iframe
                                 id="mainYoutubePlayer"
                                 class="w-full h-full"
-                                src="https://www.youtube.com/embed/live_stream?channel=UCNye-wNBqNL5ZzHSJj3l8Bg&autoplay=0&rel=0&modestbranding=1" 
+                                src="https://www.youtube.com/embed/live_stream?channel=UCNye-wNBqNL5ZzHSJj3l8Bg&autoplay=0&rel=0&modestbranding=1"
                                 title="Sahan TV Player"
-                                frameborder="0" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                                referrerpolicy="strict-origin-when-cross-origin" 
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
                                 allowfullscreen>
                             </iframe>
                         </div>
@@ -297,7 +297,7 @@
             </div>
         </section>
 
-        <!-- 5 Albums Horizontal Rows Container -->
+        <!-- Albums & Channels Container -->
         <section id="albumsContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
             <!-- Named Album Cards & Inside-Album Horizontal Channel Rows injected via JS -->
         </section>
@@ -376,8 +376,6 @@
     <!-- Application Logic -->
     <script>
         // Named Albums containing Live 24/7 Channels & Somali/Global Channels
-        // Clicking an Album card enters inside that Album and reveals its Channels in horizontal rows
-        // + Hourly Rotating Pools (each channel rotates videos automatically every hour)
         const DEFAULT_ALBUMS = [
             {
                 id: 'album-1',
@@ -747,45 +745,37 @@
         let myListIds = [];
         let isTheaterMode = false;
 
-        // Navigation step stack so Back steps cleanly through views without exiting Sahan TV
-        let navigationStack = [];
-
         // Hourly Scheduler State
         let currentHourIndex = new Date().getHours();
         let manualHourOffset = 0;
         let manualProgramBump = 0;
 
-        // Zoom Lock / Anti-Zoom ("Patch Zoom ka xir") while keeping smooth vertical & horizontal scroll
+        // Zoom Lock / Anti-Zoom while keeping smooth vertical & horizontal scroll
         function installZoomLockGuards() {
-            // Block Ctrl/Cmd + mouse wheel zoom, while allowing normal vertical/horizontal scroll
             window.addEventListener('wheel', (e) => {
                 if (e.ctrlKey || e.metaKey) {
                     e.preventDefault();
                 }
             }, { passive: false });
 
-            // Block Safari/iOS pinch gesture events
             ['gesturestart', 'gesturechange', 'gestureend'].forEach((evtName) => {
                 document.addEventListener(evtName, (e) => {
                     e.preventDefault();
                 }, { passive: false });
             });
 
-            // Block keyboard zoom shortcuts (Ctrl/Cmd + '+', '-', '=', '0')
             window.addEventListener('keydown', (e) => {
                 if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) {
                     e.preventDefault();
                 }
             });
 
-            // Block multi-touch pinch zoom (>1 finger), while allowing single-finger vertical/horizontal scroll
             document.addEventListener('touchstart', (e) => {
                 if (e.touches && e.touches.length > 1) {
                     e.preventDefault();
                 }
             }, { passive: false });
 
-            // Block double-tap zoom without blocking normal vertical scroll
             let lastTouchEnd = 0;
             document.addEventListener('touchend', (e) => {
                 if (e.touches && e.touches.length > 0) return;
@@ -797,104 +787,49 @@
             }, { passive: false });
         }
 
-        // Capture current UI state before shifting view so Back can restore previous step
-        function captureNavigationSnapshot() {
-            return {
-                activeChannelId,
-                isViewingActiveChannel,
-                selectedAlbumFilter,
-                searchQuery,
-                showOnlyMyList,
-                isTheaterMode,
-                manualProgramBump,
-                scrollY: window.scrollY || 0
-            };
-        }
-
-        function pushNavigationStep() {
-            const snap = captureNavigationSnapshot();
-            const last = navigationStack[navigationStack.length - 1];
-            const isSame = last &&
-                last.activeChannelId === snap.activeChannelId &&
-                last.isViewingActiveChannel === snap.isViewingActiveChannel &&
-                last.selectedAlbumFilter === snap.selectedAlbumFilter &&
-                last.searchQuery === snap.searchQuery &&
-                last.showOnlyMyList === snap.showOnlyMyList &&
-                last.isTheaterMode === snap.isTheaterMode;
-
-            if (!isSame) {
-                navigationStack.push(snap);
-                try {
-                    history.pushState({ sahanStep: navigationStack.length }, '', window.location.href);
-                } catch (e) {
-                    // Ignore history pushState restrictions in sandboxed frames
-                }
-            }
-        }
-
-        function applyNavigationSnapshot(snap, toastMsg) {
-            activeChannelId = snap.activeChannelId || defaultHomeChannelId;
-            isViewingActiveChannel = Boolean(snap.isViewingActiveChannel);
-            selectedAlbumFilter = snap.selectedAlbumFilter || 'all';
-            searchQuery = snap.searchQuery || '';
-            showOnlyMyList = Boolean(snap.showOnlyMyList);
-            manualProgramBump = snap.manualProgramBump || 0;
-
+        // Wire up live search & modal backdrop listeners
+        function attachEventListeners() {
             const searchInput = document.getElementById('searchInput');
-            if (searchInput) searchInput.value = searchQuery;
             const clearBtn = document.getElementById('clearSearchBtn');
-            if (clearBtn) {
-                if (searchQuery) clearBtn.classList.remove('hidden');
-                else clearBtn.classList.add('hidden');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.trim().toLowerCase();
+                    if (clearBtn) {
+                        clearBtn.classList.toggle('hidden', searchQuery.length === 0);
+                    }
+                    updateTvModeBanner();
+                    renderAlbums();
+                });
             }
 
-            // Sync theater mode
-            const desiredTheater = Boolean(snap.isTheaterMode);
-            if (isTheaterMode !== desiredTheater) {
-                toggleTheaterMode();
-            }
-
-            updateMyListNavStyle();
-            updateTvModeBanner();
-            renderCategoryNav();
-
-            const ch = findChannelById(activeChannelId) || findChannelById(defaultHomeChannelId) || albumsData[0].channels[0];
-            activeChannelId = ch.id;
-            const prog = getResolvedProgram(ch);
-            const iframe = document.getElementById('mainYoutubePlayer');
-            const liveChanId = prog.liveChannelId || ch.liveChannelId;
-            if (liveChanId && manualProgramBump % 2 === 0) {
-                iframe.src = `https://www.youtube.com/embed/live_stream?channel=${liveChanId}&autoplay=0&rel=0&modestbranding=1`;
-            } else {
-                iframe.src = `https://www.youtube.com/embed/${prog.youtubeId}?autoplay=0&rel=0&modestbranding=1`;
-            }
-
-            document.getElementById('heroHourSlotBadge').textContent = getFormattedHourSlot();
-            document.getElementById('heroAlbumBadge').textContent = ch.albumTitle;
-            document.getElementById('heroVideoTitle').textContent = prog.title;
-            document.getElementById('heroChannelAvatar').textContent = ch.initials;
-            document.getElementById('heroChannelName').innerHTML = `
-                ${ch.channelName}
-                <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
-            `;
-            document.getElementById('heroSummary').textContent = ch.summary;
-            updateHeroBookmarkBtn();
-
-            renderChannelQuickBar();
-            renderAlbums();
-
-            window.scrollTo({ top: snap.scrollY || 0, behavior: 'smooth' });
-            if (toastMsg) {
-                showToast(toastMsg, 'info');
+            const addModal = document.getElementById('addChannelModal');
+            if (addModal) {
+                addModal.addEventListener('click', (e) => {
+                    if (e.target === addModal) {
+                        closeAddModal();
+                    }
+                });
             }
         }
 
-        // Reset directly to top TV home overview while keeping Sahan TV open and all albums visible
-        function resetToHomeTop(showFeedback = false) {
-            navigationStack = [];
+        // Return cleanly to main TV home overview from active player or filtered views
+        function returnToTvOverview() {
+            const hadFilterOrList = selectedAlbumFilter !== 'all' || showOnlyMyList || searchQuery.length > 0;
+            const wasInActivePlayer = isViewingActiveChannel || isTheaterMode;
+
             if (isTheaterMode) {
-                toggleTheaterMode();
+                isTheaterMode = false;
+                const playerCol = document.getElementById('heroPlayerColumn');
+                const infoCol = document.getElementById('heroInfoColumn');
+                const btn = document.getElementById('theaterModeBtn');
+                playerCol.classList.remove('lg:col-span-12');
+                playerCol.classList.add('lg:col-span-8');
+                infoCol.classList.remove('lg:col-span-12');
+                infoCol.classList.add('lg:col-span-4');
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-expand"></i><span>Shaashad Weyn</span>`;
             }
+
             isViewingActiveChannel = false;
             selectedAlbumFilter = 'all';
             showOnlyMyList = false;
@@ -935,51 +870,10 @@
             renderAlbums();
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            if (showFeedback) {
-                showToast('Waxaad joogtaa bilowga Sahan TV.', 'info');
-            }
-        }
 
-        // Step-by-step Back handler: never exits Sahan TV or hides channels/albums
-        function returnToTvOverview() {
-            if (navigationStack.length > 0) {
-                const prevSnap = navigationStack.pop();
-                applyNavigationSnapshot(prevSnap, 'Dib ayaad ugu noqotay xaaladdii hore ee Sahan TV.');
-                return;
-            }
-
-            const hasActiveState = isViewingActiveChannel || isTheaterMode || selectedAlbumFilter !== 'all' || showOnlyMyList || searchQuery.length > 0;
-            if (hasActiveState) {
-                resetToHomeTop(false);
+            if (wasInActivePlayer || hadFilterOrList) {
                 showToast('Waxaad ku soo noqotay muuqaalka guud ee Sahan TV.', 'info');
-                return;
             }
-
-            // Already on main TV view: smoothly scroll to top of Sahan TV without closing/exiting
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast('Sahan TV waa furan yahay — xagga sare ayaad joogtaa.', 'info');
-        }
-
-        // Keep user inside Sahan TV on browser Back/popstate
-        window.addEventListener('popstate', () => {
-            if (navigationStack.length > 0) {
-                const prevSnap = navigationStack.pop();
-                applyNavigationSnapshot(prevSnap, 'Dib ayaad ugu noqotay Sahan TV.');
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-            try {
-                history.pushState({ sahanGuard: true }, '', window.location.href);
-            } catch (e) {
-                // Ignore in restricted frames
-            }
-        });
-
-        try {
-            history.replaceState({ sahanRoot: true }, '', window.location.href);
-            history.pushState({ sahanGuard: true }, '', window.location.href);
-        } catch (e) {
-            // Ignore in restricted frames
         }
 
         function updateTvModeBanner() {
@@ -1012,7 +906,6 @@
                 const now = new Date();
                 const realHour = now.getHours();
 
-                // Detect natural top-of-the-hour change (e.g., 16:59 -> 17:00)
                 if (realHour !== currentHourIndex) {
                     currentHourIndex = realHour;
                     manualProgramBump = 0;
@@ -1045,7 +938,6 @@
             return `${String(h).padStart(2, '0')}:00 - ${String(nextH).padStart(2, '0')}:00`;
         }
 
-        // Resolves the active video program for any channel based on the current hour
         function getResolvedProgram(channel) {
             const programs = channel.programs && channel.programs.length > 0
                 ? channel.programs
@@ -1057,8 +949,8 @@
             return programs[index];
         }
 
-        // Triggered automatically every new hour or when user clicks "Beddel Saacadda"
         function onHourChanged(isAutomatic = false) {
+            document.getElementById('heroHourSlotBadge').textContent = getFormattedHourSlot();
             renderChannelQuickBar();
             renderAlbums();
             selectChannel(activeChannelId, isAutomatic, false);
@@ -1119,7 +1011,6 @@
             }
         }
 
-        // Helper: Find channel and its parent album
         function findChannelById(channelId) {
             for (const album of albumsData) {
                 const found = album.channels.find(c => c.id === channelId);
@@ -1130,9 +1021,7 @@
             return null;
         }
 
-        // Enter inside a specific Album to view its Channels (keeps ALL Albums & ALL Channels visible below)
         function enterAlbum(albumId, scrollToContainer = true) {
-            pushNavigationStep();
             selectedAlbumFilter = albumId;
             showOnlyMyList = false;
             updateMyListNavStyle();
@@ -1142,22 +1031,21 @@
 
             const alb = albumsData.find(a => a.id === albumId);
             if (alb) {
-                showToast(`Waxaad xulatay Album-ka: ${alb.title}`, 'info');
+                showToast(`Waxaad gashay Album-ka: ${alb.title}`, 'info');
             }
 
             if (scrollToContainer) {
-                const target = document.getElementById('spotlightAlbumSection') || document.getElementById('albumsContainer');
+                const target = document.getElementById('albumsContainer');
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
         }
 
-        // Render Category Quick-Links Bar
         function renderCategoryNav() {
             const nav = document.getElementById('categoryNav');
             let html = `
-                <button onclick="filterByAlbum('all')" 
+                <button onclick="filterByAlbum('all')"
                     class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${selectedAlbumFilter === 'all' && !showOnlyMyList ? 'bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25' : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
                     <i class="fa-solid fa-layer-group mr-1.5"></i>Dhammaan (${albumsData.length} Albums)
                 </button>
@@ -1167,9 +1055,9 @@
                 const isActive = selectedAlbumFilter === album.id && !showOnlyMyList;
                 const isLiveAlbum = album.id === 'album-1';
                 html += `
-                    <button onclick="enterAlbum('${album.id}', true)" 
-                        class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${isActive 
-                            ? (isLiveAlbum ? 'bg-red-600 text-white font-bold shadow-md shadow-red-600/30' : 'bg-sky-500 text-slate-950 font-semibold shadow-md shadow-sky-500/25') 
+                    <button onclick="enterAlbum('${album.id}', true)"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${isActive
+                            ? (isLiveAlbum ? 'bg-red-600 text-white font-bold shadow-md shadow-red-600/30' : 'bg-sky-500 text-slate-950 font-semibold shadow-md shadow-sky-500/25')
                             : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
                         <i class="fa-solid ${album.icon} mr-1.5 ${isActive ? 'text-white' : (isLiveAlbum ? 'text-red-500' : 'text-sky-400')}"></i>${idx + 1}. ${album.title}
                     </button>
@@ -1179,7 +1067,6 @@
             nav.innerHTML = html;
         }
 
-        // Render Quick-Switcher Strip for All Channels
         function renderChannelQuickBar() {
             const bar = document.getElementById('channelQuickBar');
             const allChannels = albumsData.flatMap(a => a.channels);
@@ -1189,56 +1076,148 @@
                 const isActive = ch.id === activeChannelId;
                 return `
                     <button onclick="selectChannel('${ch.id}', true, true)"
-                        class="group flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left shrink-0 transition-all ${isActive 
-                            ? 'bg-sky-500/15 border-sky-500 text-white shadow-md shadow-sky-500/10' 
+                        class="group flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left shrink-0 transition-all ${isActive
+                            ? 'bg-sky-500/15 border-sky-500 text-white shadow-md shadow-sky-500/10'
                             : 'bg-slate-900/90 border-slate-800 text-slate-300 hover:bg-slate-800 hover:border-slate-700'}">
-        // ALWAYS render ALL Named Album Cards AND ALL Channel Horizontal Rows so nothing ever disappears
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-bold shrink-0 ${isActive
+                            ? 'bg-sky-500 text-slate-950'
+                            : (ch.isLive ? 'bg-red-500/15 text-red-400 border border-red-500/30' : 'bg-slate-800 text-sky-400')}">
+                            ${ch.initials}
+                        </div>
+                        <div class="pr-1">
+                            <p class="text-xs font-semibold leading-tight whitespace-nowrap flex items-center gap-1.5">
+                                ${ch.channelName}
+                                ${ch.isLive ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>' : ''}
+                            </p>
+                            <p class="text-[10px] ${isActive ? 'text-sky-400 font-semibold' : (ch.isLive ? 'text-red-400' : 'text-slate-500')}">
+                                ${isActive ? '● Hadda Daawanaya' : ch.badge}
+                            </p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
         function renderAlbums() {
             const container = document.getElementById('albumsContainer');
             const currentSlot = getFormattedHourSlot();
+            const isSearchingOrFiltering = searchQuery.length > 0 || showOnlyMyList;
 
-            // Helper to check if a channel matches optional search/mylist highlights
-            const channelMatchesHighlight = (ch, albumTitle) => {
-                const prog = getResolvedProgram(ch);
-                const matchesSearch = !searchQuery ||
-                    ch.channelName.toLowerCase().includes(searchQuery) ||
-                    prog.title.toLowerCase().includes(searchQuery) ||
-                    albumTitle.toLowerCase().includes(searchQuery);
-                const matchesMyList = !showOnlyMyList || myListIds.includes(ch.id);
-                return matchesSearch && matchesMyList;
-            };
+            if (selectedAlbumFilter !== 'all' || isSearchingOrFiltering) {
+                let html = '';
+                let totalMatchedChannels = 0;
 
-            // 1. All 7 Named Album Cards (always visible; clicking highlights & focuses that Album)
+                albumsData.forEach((album, index) => {
+                    if (!isSearchingOrFiltering && album.id !== selectedAlbumFilter) {
+                        return;
+                    }
+
+                    const filteredChannels = album.channels.filter(ch => {
+                        const prog = getResolvedProgram(ch);
+                        const matchesSearch = !searchQuery ||
+                            ch.channelName.toLowerCase().includes(searchQuery) ||
+                            prog.title.toLowerCase().includes(searchQuery) ||
+                            album.title.toLowerCase().includes(searchQuery);
+                        const matchesMyList = !showOnlyMyList || myListIds.includes(ch.id);
+                        return matchesSearch && matchesMyList;
+                    });
+
+                    if (filteredChannels.length === 0) return;
+                    totalMatchedChannels += filteredChannels.length;
+
+                    const rowId = `scroll-row-${album.id}`;
+                    const isLiveRow = album.id === 'album-1';
+
+                    html += `
+                        <div class="album-section space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/60 border border-slate-800/90 rounded-2xl p-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${album.accent} flex items-center justify-center text-white shadow-lg shrink-0">
+                                        <i class="fa-solid ${album.icon} text-base"></i>
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="text-xs font-bold uppercase tracking-wider ${isLiveRow ? 'text-red-400' : 'text-sky-400'}">Album ${index + 1}</span>
+                                            <span class="text-slate-600">•</span>
+                                            <span class="text-xs text-slate-300 font-semibold">${filteredChannels.length} Channels</span>
+                                            <span class="text-slate-600">•</span>
+                                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
+                                                <i class="fa-regular fa-clock mr-1"></i>${currentSlot}
+                                            </span>
+                                        </div>
+                                        <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
+                                            ${album.title}
+                                        </h2>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <button onclick="filterByAlbum('all')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-sky-500 text-slate-200 hover:text-slate-950 border border-slate-700 text-xs font-bold transition-all active:scale-95">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                        <span>Dhammaan Albums-ka</span>
+                                    </button>
+                                    <button onclick="scrollAlbumRow('${rowId}', -420)" aria-label="Bidix u soco" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-90">
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <button onclick="scrollAlbumRow('${rowId}', 420)" aria-label="Midig u soco" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-90">
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="${rowId}" class="flex items-stretch gap-5 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1">
+                                ${filteredChannels.map(ch => renderHorizontalVideoCard(ch, currentSlot)).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                if (totalMatchedChannels === 0) {
+                    html = `
+                        <div class="text-center py-16 px-4 bg-slate-900/50 border border-slate-800 rounded-2xl">
+                            <div class="w-14 h-14 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-film text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">Kanaal lama helin</h3>
+                            <p class="text-sm text-slate-400 max-w-md mx-auto mb-5">
+                                Ma jiro kanaal u dhigma raadintaada. Isku day eray kale ama ku noqo Albums-ka Sahan TV.
+                            </p>
+                            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm">
+                                Muuji Dhammaan Albums-ka
+                            </button>
+                        </div>
+                    `;
+                }
+
+                container.innerHTML = html;
+                return;
+            }
+
             const albumCardsHtml = albumsData.map((album, index) => {
                 const leadChannel = album.channels[0];
                 const leadProg = leadChannel ? getResolvedProgram(leadChannel) : null;
                 const thumbUrl = leadProg
                     ? `https://img.youtube.com/vi/${leadProg.youtubeId}/hqdefault.jpg`
-                    : `https://placehold.co/640x360/0f1624/38bdf8?text=${encodeURIComponent(album.title)}`;
+                    : `https://placehold.co/640x360/0f172a/38bdf8?text=${encodeURIComponent(album.title)}`;
                 const isLiveAlbum = album.id === 'album-1';
-                const isSelected = selectedAlbumFilter === album.id;
 
                 return `
                     <article onclick="enterAlbum('${album.id}', true)"
-                        class="video-card-hover group relative bg-[#0f1624] rounded-2xl overflow-hidden border ${isSelected 
-                            ? 'border-sky-400 ring-2 ring-sky-400/40' 
-                            : (isLiveAlbum ? 'border-amber-500/35 hover:border-amber-400/70' : 'border-slate-800/90 hover:border-sky-400/60')} cursor-pointer flex flex-col justify-between">
-                        
+                        class="video-card-hover group relative bg-slate-900/90 rounded-2xl overflow-hidden border ${isLiveAlbum ? 'border-red-500/35 hover:border-red-500/70' : 'border-slate-800/90 hover:border-sky-500/60'} cursor-pointer flex flex-col justify-between">
+
                         <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
-                            <img 
-                                src="${thumbUrl}" 
-                                alt="${album.title}" 
+                            <img
+                                src="${thumbUrl}"
+                                alt="${album.title}"
                                 loading="lazy"
-                                onerror="this.onerror=null; this.src='https://placehold.co/640x360/0f1624/38bdf8?text=${encodeURIComponent(album.title)}';"
+                                onerror="this.onerror=null; this.src='https://placehold.co/640x360/0f172a/38bdf8?text=${encodeURIComponent(album.title)}';"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             >
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent opacity-90"></div>
 
                             <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase ${isSelected 
-                                    ? 'bg-sky-400 text-slate-950' 
-                                    : (isLiveAlbum ? 'bg-amber-500/90 text-slate-950 shadow-md shadow-amber-500/30' : 'bg-slate-950/85 text-sky-400 border border-sky-400/30 backdrop-blur-md')}">
-                                    ${isSelected ? '★ LA XUSHAY • ' : ''}ALBUM ${index + 1} • ${album.channels.length} CHANNELS
+                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase ${isLiveAlbum ? 'bg-red-600 text-white shadow-md shadow-red-600/40' : 'bg-slate-950/80 text-sky-400 border border-sky-500/30 backdrop-blur-md'}">
+                                    ALBUM ${index + 1} • ${album.channels.length} CHANNELS
                                 </span>
                                 <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${album.accent} text-white flex items-center justify-center shadow-lg">
                                     <i class="fa-solid ${album.icon} text-xs"></i>
@@ -1246,11 +1225,11 @@
                             </div>
 
                             <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded-lg bg-black/80 text-[11px] font-mono text-amber-300 border border-amber-500/25">
+                                <span class="px-2.5 py-1 rounded-lg bg-black/75 text-[11px] font-mono text-amber-300 border border-white/10">
                                     <i class="fa-regular fa-clock mr-1"></i>${currentSlot}
                                 </span>
-                                <span class="px-3 py-1 rounded-lg bg-sky-400 text-slate-950 text-[11px] font-extrabold shadow-md group-hover:bg-sky-300 transition-colors">
-                                    ${isSelected ? 'Waa La Xushay' : 'Gal Gudaha'} <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
+                                <span class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-extrabold shadow-md group-hover:bg-sky-400 transition-colors">
+                                    Gal Gudaha <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
                                 </span>
                             </div>
                         </div>
@@ -1267,125 +1246,27 @@
                 `;
             }).join('');
 
-            // Helper to render a horizontal channel row for a given album
-            const renderAlbumChannelRow = (album, index, isSpotlight = false) => {
-                const rowId = isSpotlight ? `spotlight-row-${album.id}` : `scroll-row-${album.id}`;
-                const isLiveRow = album.id === 'album-1';
-                const isSelected = selectedAlbumFilter === album.id;
-
-                const matchingChannels = album.channels.filter(ch => channelMatchesHighlight(ch, album.title));
-                const channelsToRender = (searchQuery || showOnlyMyList) && matchingChannels.length > 0
-                    ? matchingChannels
-                    : album.channels;
-
-                const cardsHtml = channelsToRender.map(ch => {
-                    const isHighlighted = channelMatchesHighlight(ch, album.title);
-                    const dimmedClass = ((searchQuery || showOnlyMyList) && !isHighlighted) ? 'opacity-45' : '';
-                    return `<div class="${dimmedClass}">${renderHorizontalVideoCard(ch, currentSlot)}</div>`;
-                }).join('');
-
-                return `
-                    <div id="${isSpotlight ? 'spotlightAlbumSection' : `album-row-block-${album.id}`}" class="album-section space-y-3.5 ${isSpotlight ? 'p-4 sm:p-5 rounded-2xl bg-sky-500/10 border-2 border-sky-400/50' : ''}">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${album.accent} flex items-center justify-center text-white shadow-lg shrink-0">
-                                    <i class="fa-solid ${album.icon} text-sm"></i>
-                                </div>
-                                <div>
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <span class="text-xs font-bold uppercase tracking-wider ${isSpotlight ? 'text-sky-300' : (isLiveRow ? 'text-amber-400' : 'text-sky-400')}">
-                                            ${isSpotlight ? '★ ALBUM-KA LA XUSHAY' : `ALBUM ${index + 1}`}
-                                        </span>
-                                        <span class="text-slate-600">•</span>
-                                        <span class="text-xs text-slate-300 font-semibold">${album.channels.length} Channels</span>
-                                        <span class="text-slate-600">•</span>
-                                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#0f1624] text-amber-300 border border-amber-500/25">
-                                            <i class="fa-regular fa-clock mr-1"></i>${currentSlot}
-                                        </span>
-                                    </div>
-                                    <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5 flex items-center gap-2">
-                                        <span>${album.title}</span>
-                                        ${isSelected && !isSpotlight ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-400 text-slate-950">La Xushay</span>' : ''}
-                                    </h3>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                ${isSpotlight ? `
-                                    <button onclick="filterByAlbum('all')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/30 text-xs font-semibold transition-all">
-                                        <i class="fa-solid fa-xmark"></i>
-                                        <span>Furo Xulashada</span>
-                                    </button>
-                                ` : ''}
-                                <button onclick="scrollAlbumRow('${rowId}', -420)" aria-label="Bidix u soco" class="w-9 h-9 rounded-full bg-[#0f1624] hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-90">
-                                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                                </button>
-                                <button onclick="scrollAlbumRow('${rowId}', 420)" aria-label="Midig u soco" class="w-9 h-9 rounded-full bg-[#0f1624] hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-90">
-                                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Horizontal Scrolling Row of Channels -->
-                        <div id="${rowId}" class="flex items-stretch gap-5 overflow-x-auto no-scrollbar scroll-smooth pb-2 pt-1">
-                            ${cardsHtml}
-                        </div>
-                    </div>
-                `;
-            };
-
-            // Optional Spotlight strip at top of catalog when a specific Album is selected
-            let spotlightHtml = '';
-            if (selectedAlbumFilter !== 'all') {
-                const selIdx = albumsData.findIndex(a => a.id === selectedAlbumFilter);
-                if (selIdx !== -1) {
-                    spotlightHtml = renderAlbumChannelRow(albumsData[selIdx], selIdx, true);
-                }
-            }
-
-            // ALL Albums' Horizontal Channel Rows rendered below (never hidden)
-            const allChannelRowsHtml = albumsData.map((album, index) => renderAlbumChannelRow(album, index, false)).join('');
-
             container.innerHTML = `
-                <div class="space-y-8">
-                    <!-- Named Albums Section (All 7 Albums Always Visible) -->
-                    <div class="space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Dhammaan Albums-ka Sahan TV</span>
-                                <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">
-                                    ${albumsData.length} Albums oo Magacyo Leh — Dhammaan Channels-kana Hoosta Ayay Ku Muuqdaan
-                                </h2>
-                            </div>
-                            <span class="px-3 py-1.5 rounded-full bg-[#0f1624] border border-amber-500/30 text-xs font-mono text-amber-300">
-                                <i class="fa-regular fa-clock mr-1.5"></i>${currentSlot}
-                            </span>
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Qaybaha Sahan TV</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">
+                                Albums-ka (${albumsData.length} Albums) — Dooro mid si aad u aragto Channels-ka
+                            </h2>
                         </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                            ${albumCardsHtml}
-                        </div>
+                        <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono text-amber-300">
+                            <i class="fa-regular fa-clock mr-1.5"></i>${currentSlot}
+                        </span>
                     </div>
 
-                    ${spotlightHtml}
-
-                    <!-- All Channels in Horizontal Rows Across All 7 Albums -->
-                    <div class="space-y-10 pt-2 border-t border-slate-800/80">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-                                Safafka Kanaallada (Horizontal Channel Rows) — Dhammaan Qaybaha
-                            </h2>
-                            <span class="text-xs text-slate-400">
-                                Jiid bidix ama midig kanaal kasta • Is-bedel saacad walba
-                            </span>
-                        </div>
-                        ${allChannelRowsHtml}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                        ${albumCardsHtml}
                     </div>
                 </div>
             `;
         }
 
-        // Render Single Horizontal Widescreen Video Card
         function renderHorizontalVideoCard(ch, currentSlot) {
             const isPlaying = ch.id === activeChannelId;
             const isBookmarked = myListIds.includes(ch.id);
@@ -1393,25 +1274,22 @@
             const thumbUrl = `https://img.youtube.com/vi/${currentProg.youtubeId}/hqdefault.jpg`;
 
             return `
-                <article onclick="selectChannel('${ch.id}', true, true)" 
+                <article onclick="selectChannel('${ch.id}', true, true)"
                     class="video-card-hover group relative flex-none w-[295px] sm:w-[345px] md:w-[375px] bg-slate-900/90 rounded-2xl overflow-hidden border ${isPlaying ? 'border-sky-500 ring-2 ring-sky-500/30' : (ch.isLive ? 'border-red-500/30 hover:border-red-500/60' : 'border-slate-800/90 hover:border-slate-700')} cursor-pointer flex flex-col justify-between">
-                    
-                    <!-- 16:9 Widescreen Thumbnail -->
+
                     <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
-                        <img 
-                            src="${thumbUrl}" 
-                            alt="${currentProg.title}" 
+                        <img
+                            src="${thumbUrl}"
+                            alt="${currentProg.title}"
                             loading="lazy"
                             onerror="this.onerror=null; this.src='https://placehold.co/640x360/0f172a/38bdf8?text=${encodeURIComponent(ch.channelName)}';"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
-                        <!-- Gradient Overlay -->
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80"></div>
 
-                        <!-- Top Badges -->
                         <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase ${isPlaying 
-                                ? 'bg-sky-500 text-slate-950' 
+                            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase ${isPlaying
+                                ? 'bg-sky-500 text-slate-950'
                                 : (ch.isLive ? 'bg-red-600 text-white shadow-md shadow-red-600/40' : 'bg-black/75 text-white backdrop-blur-md border border-white/10')}">
                                 ${isPlaying ? '● DAADAWASHADA' : ch.badge}
                             </span>
@@ -1422,14 +1300,12 @@
                             </button>
                         </div>
 
-                        <!-- Center Play Button Overlay -->
                         <div class="absolute inset-0 flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity">
                             <div class="w-12 h-12 rounded-full ${isPlaying ? 'bg-sky-500 text-slate-950 scale-105' : 'bg-white/20 group-hover:bg-sky-500 text-white group-hover:text-slate-950 backdrop-blur-md'} flex items-center justify-center shadow-xl transition-all duration-300">
                                 <i class="fa-solid fa-play text-base ml-0.5"></i>
                             </div>
                         </div>
 
-                        <!-- Bottom Hour Slot & Duration Tag -->
                         <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
                             <span class="px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-amber-300 border border-white/10">
                                 ${ch.isLive ? 'LIVE 24/7' : currentSlot}
@@ -1440,7 +1316,6 @@
                         </div>
                     </div>
 
-                    <!-- Card Details -->
                     <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div>
                             <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-sky-400 transition-colors line-clamp-1">
@@ -1469,14 +1344,9 @@
             `;
         }
 
-        // Select Channel & Load in Main Widescreen YouTube Player
         function selectChannel(channelId, autoplay = true, smoothScroll = true) {
             const channel = findChannelById(channelId);
             if (!channel) return;
-
-            if ((autoplay || smoothScroll) && channel.id !== activeChannelId) {
-                pushNavigationStep();
-            }
 
             activeChannelId = channel.id;
             if (autoplay || smoothScroll) {
@@ -1486,7 +1356,6 @@
             const prog = getResolvedProgram(channel);
             const autoFlag = autoplay ? 1 : 0;
 
-            // Use official YouTube live_stream channel embed when available (and not manually bumped to backup), else video ID
             const iframe = document.getElementById('mainYoutubePlayer');
             const liveChanId = prog.liveChannelId || channel.liveChannelId;
             if (liveChanId && manualProgramBump % 2 === 0) {
@@ -1495,7 +1364,6 @@
                 iframe.src = `https://www.youtube.com/embed/${prog.youtubeId}?autoplay=${autoFlag}&rel=0&modestbranding=1`;
             }
 
-            // Update Hero Info Panel
             const statusBadge = document.getElementById('heroStatusBadge');
             if (channel.isLive) {
                 statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-400 border border-red-500/40';
@@ -1529,7 +1397,6 @@
             showToast('Muuqaalka waa la bilaabay...', 'info');
         }
 
-        // Toggle Wide Cinema / Theater Mode
         function toggleTheaterMode() {
             isTheaterMode = !isTheaterMode;
             const playerCol = document.getElementById('heroPlayerColumn');
@@ -1551,7 +1418,6 @@
             }
         }
 
-        // Horizontal Row Smooth Scroll Handler
         function scrollAlbumRow(rowId, distance) {
             const row = document.getElementById(rowId);
             if (row) {
@@ -1559,7 +1425,6 @@
             }
         }
 
-        // Filter Controls
         function filterByAlbum(albumId) {
             selectedAlbumFilter = albumId;
             showOnlyMyList = false;
@@ -1570,7 +1435,6 @@
         }
 
         function toggleMyListFilter() {
-            pushNavigationStep();
             showOnlyMyList = !showOnlyMyList;
             updateMyListNavStyle();
             updateTvModeBanner();
@@ -1592,6 +1456,7 @@
             input.value = '';
             searchQuery = '';
             document.getElementById('clearSearchBtn').classList.add('hidden');
+            updateTvModeBanner();
             renderAlbums();
         }
 
@@ -1599,7 +1464,6 @@
             returnToTvOverview();
         }
 
-        // Bookmark / My List Management
         function toggleBookmark(channelId) {
             const idx = myListIds.indexOf(channelId);
             if (idx === -1) {
@@ -1635,13 +1499,12 @@
             }
         }
 
-        // Share Current Channel Link (Safe Clipboard Copy)
         function shareCurrentChannel() {
             const ch = findChannelById(activeChannelId);
             if (!ch) return;
             const prog = getResolvedProgram(ch);
             const shareText = `Daawo ${ch.channelName} - ${prog.title} barta Sahan TV: https://www.youtube.com/watch?v=${prog.youtubeId}`;
-            
+
             const tempInput = document.createElement('textarea');
             tempInput.value = shareText;
             document.body.appendChild(tempInput);
@@ -1655,7 +1518,6 @@
             document.body.removeChild(tempInput);
         }
 
-        // Add Custom YouTube Channel Modal Handlers
         function openAddModal() {
             const modal = document.getElementById('addChannelModal');
             modal.classList.remove('hidden');
@@ -1724,11 +1586,10 @@
             showToast(`Kanaalka "${channelName}" waa lagu daray Sahan TV!`, 'success');
         }
 
-        // Custom Toast Notification System
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            
+
             let iconHtml = '<i class="fa-solid fa-circle-info text-sky-400"></i>';
             let borderClass = 'border-slate-700';
             if (type === 'success') {
@@ -1752,6 +1613,23 @@
                 setTimeout(() => toast.remove(), 300);
             }, 3500);
         }
+
+        // Initialize application once DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            installZoomLockGuards();
+            loadStateFromStorage();
+            attachEventListeners();
+
+            document.getElementById('heroHourSlotBadge').textContent = getFormattedHourSlot();
+            document.getElementById('heroAlbumBadge').textContent = albumsData[0]?.title || 'Kanaallada Tooska ah (Live TV 24/7)';
+
+            updateMyListBadge();
+            updateHeroBookmarkBtn();
+            renderCategoryNav();
+            renderChannelQuickBar();
+            renderAlbums();
+            startHourlyClockEngine();
+        });
     </script>
 </body>
 </html>
