@@ -1,1576 +1,1472 @@
 <!DOCTYPE html>
 <html lang="so" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sahan TV - Daawasho Casri ah</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        tv: {
-                            bg: '#0b0e14',
-                            surface: '#131822',
-                            card: '#1a202c',
-                            accent: '#00d2ff',
-                            accentDark: '#0088cc',
-                            live: '#ff2a5f',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahan TV — Muuqaallo Toos Ah &amp; Caadi Ah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-    <style>
-        /* Custom Scrollbars & TV Styling */
-        body {
-            background-color: #0b0e14;
-            color: #f8fafc;
-            overflow-x: hidden;
-            user-select: none;
-        }
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            sahan: {
+              bg: '#070a10',
+              surface: '#0e1420',
+              card: '#131b2c',
+              elevated: '#19243b',
+              border: 'rgba(148, 163, 184, 0.14)',
+              accent: '#10b981',
+              accentGlow: 'rgba(16, 185, 129, 0.28)',
+              gold: '#f59e0b',
+              live: '#ef4444',
+            },
+          },
+          animation: {
+            pulseFast: 'pulse 1.35s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            floatSlow: 'floatSlow 7s ease-in-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-        /* Hide scrollbar for horizontal video rows while keeping scroll functionality */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+  <style>
+    :root {
+      color-scheme: dark;
+    }
 
-        /* Glassmorphism effects */
-        .glass-nav {
-            background: rgba(11, 14, 20, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
+    body {
+      background-color: #070a10;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
 
-        .glass-card {
-            background: linear-gradient(145deg, rgba(26, 32, 44, 0.85), rgba(19, 24, 34, 0.95));
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
+    /* Ambient broadcast background glow */
+    .sahan-ambient {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.07), transparent 45%);
+    }
 
-        .glass-card:hover, .glass-card:focus-visible {
-            transform: translateY(-4px) scale(1.02);
-            border-color: rgba(0, 210, 255, 0.6);
-            box-shadow: 0 12px 28px -6px rgba(0, 210, 255, 0.22);
-            outline: none;
-        }
+    /* Hide scrollbar on horizontal tracks while preserving smooth scrolling */
+    .horizontal-track {
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
 
-        /* Pulsing Live Badge */
-        @keyframes pulse-live {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.92); }
-        }
-        .live-dot {
-            animation: pulse-live 1.5s infinite ease-in-out;
-        }
+    .horizontal-track::-webkit-scrollbar {
+      display: none;
+    }
 
-        /* Smooth Fade In */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
-        }
-    </style>
+    /* Subtle custom scrollbar for album/channel bars where needed */
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 9999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 185, 129, 0.5);
+    }
+
+    /* Animated broadcast scanline/wave for simulated live stage */
+    @keyframes eqBar {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+
+    .eq-bar {
+      animation: eqBar 0.9s ease-in-out infinite;
+    }
+
+    .glass-panel {
+      background: rgba(14, 20, 32, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-tv-accent selection:text-tv-bg">
+<body class="sahan-ambient min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
 
-    <!-- TOP NAVIGATION BAR -->
-    <header class="glass-nav sticky top-0 z-50 w-full">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-            <!-- Brand Logo -->
-            <div onclick="navigateHome()" class="flex items-center gap-3 cursor-pointer group shrink-0">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-tv-accentDark to-tv-accent flex items-center justify-center shadow-lg shadow-tv-accent/25 group-hover:scale-105 transition-transform">
-                    <svg class="w-6 h-6 text-tv-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="7" width="20" height="15" rx="2.5" ry="2.5"></rect>
-                        <polyline points="17 2 12 7 7 2"></polyline>
-                        <polygon points="10 11 16 14.5 10 18 10 11" fill="currentColor"></polygon>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white flex items-center gap-1.5">
-                        SAHAN <span class="text-tv-accent">TV</span>
-                    </h1>
-                    <p class="text-[10px] sm:text-xs text-slate-400 font-medium tracking-wider uppercase hidden sm:block">Smart Streaming</p>
-                </div>
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity: Sahan TV -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="brandResetBtn"
+          type="button"
+          class="flex items-center gap-3 text-left group focus:outline-none"
+          title="Sahan TV Home"
+        >
+          <!-- Custom Sahan TV Emblem SVG -->
+          <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-600 to-teal-800 p-[1.5px] shadow-lg shadow-emerald-950/70 transition-transform duration-300 group-hover:scale-105">
+            <div class="w-full h-full rounded-[14px] bg-[#090e17] flex items-center justify-center relative overflow-hidden">
+              <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="3" y="6" width="22" height="15" rx="3.5" stroke="currentColor" stroke-width="2" />
+                <path d="M11.5 10.5L17.5 13.5L11.5 16.5V10.5Z" fill="currentColor" />
+                <path d="M9 24H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="21" cy="9" r="1.5" fill="#ef4444" />
+              </svg>
             </div>
+          </div>
 
-            <!-- Quick Album Pills (Desktop) -->
-            <nav id="top-album-nav" class="hidden xl:flex items-center gap-1.5 bg-tv-surface/90 p-1.5 rounded-2xl border border-white/5">
-                <!-- Populated dynamically by JS -->
-            </nav>
-
-            <!-- Search Input & Live Status -->
-            <div class="flex items-center gap-3 flex-1 max-w-md justify-end">
-                <div class="relative w-full max-w-xs">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input 
-                        type="text" 
-                        id="search-input"
-                        placeholder="Raadi Channel ama Album..." 
-                        class="w-full bg-tv-surface/90 text-sm text-white placeholder-slate-400 pl-10 pr-4 py-2.5 rounded-xl border border-white/10 focus:border-tv-accent focus:ring-2 focus:ring-tv-accent/20 focus:outline-none transition-all"
-                    >
-                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <!-- Real-time Clock & Time Slot Indicator -->
-                <div class="hidden md:flex items-center gap-2 bg-tv-surface/95 border border-white/10 px-3 py-1.5 rounded-xl shrink-0">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 text-tv-accent"></i>
-                    <div class="text-left leading-tight">
-                        <div id="live-clock-display" class="text-[11px] font-mono font-bold text-white">06:00:00 AM</div>
-                        <div id="active-slot-badge" class="text-[10px] font-semibold text-tv-accent">Gelinka Hore</div>
-                    </div>
-                </div>
-
-                <div class="hidden sm:flex items-center gap-2 bg-tv-live/15 border border-tv-live/30 px-3 py-2 rounded-xl shrink-0">
-                    <span class="w-2 h-2 rounded-full bg-tv-live live-dot"></span>
-                    <span class="text-xs font-bold text-tv-live tracking-wide">TOOS</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Time-Slot Control & Mobile Category Bar -->
-        <div class="border-t border-white/5 bg-tv-bg/80">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-                <!-- Mobile / Tablet Horizontal Category Bar -->
-                <div id="mobile-album-nav" class="xl:hidden flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
-                    <!-- Populated dynamically by JS -->
-                </div>
-
-                <!-- Time-of-Day Schedule Mode Bar (Auto + Preview Switcher) -->
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar ml-auto">
-                    <span class="text-[11px] text-slate-400 font-semibold hidden sm:inline mr-1">Jadwalka Muuqaalada:</span>
-                    <button onclick="setTimeOverride('auto')" id="slot-btn-auto" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-tv-accent text-tv-bg transition-all cursor-pointer shrink-0">
-                        Toos (Saacadda)
-                    </button>
-                    <button onclick="setTimeOverride('morning')" id="slot-btn-morning" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all cursor-pointer shrink-0">
-                        Gelinka Hore (6AM-12PM)
-                    </button>
-                    <button onclick="setTimeOverride('afternoon')" id="slot-btn-afternoon" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all cursor-pointer shrink-0">
-                        Gelinka Dambe (12PM-6PM)
-                    </button>
-                    <button onclick="setTimeOverride('night')" id="slot-btn-night" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all cursor-pointer shrink-0">
-                        Gelinka Habeenkii (6PM-5AM)
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- MAIN CONTENT CONTAINER -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-        <!-- VIEW 1: HOME (7 ALBUMS SHOWCASE) -->
-        <section id="view-home" class="animate-fade-in space-y-8">
-            <!-- Hero Banner -->
-            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#10192b] via-[#132238] to-[#0d1422] border border-white/10 p-6 sm:p-10 shadow-2xl">
-                <div class="absolute -right-20 -top-20 w-80 h-80 bg-tv-accent/15 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute right-10 bottom-0 w-64 h-64 bg-tv-live/10 rounded-full blur-3xl pointer-events-none"></div>
-                
-                <div class="relative z-10 max-w-2xl space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tv-accent/15 border border-tv-accent/30 text-tv-accent text-xs font-semibold">
-                        <i data-lucide="tv" class="w-3.5 h-3.5"></i>
-                        <span>140+ Kanaal oo Toos ah & Muuqaalo HD ah</span>
-                    </div>
-                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-                        Ku soo dhawoow <span class="text-transparent bg-clip-text bg-gradient-to-r from-tv-accent to-blue-400">Sahan TV</span> — Dunida Madadaalada & Wararka
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Dooro mid ka mid ah 7-da Album ee hoose si aad u hesho in ka badan 20 Channel oo qayb walba leh. Muuqaallada caadiga ah waxay si toos ah isugu beddelaan <span class="text-tv-accent font-semibold">Gelinka Hore</span>, <span class="text-tv-accent font-semibold">Gelinka Dambe</span>, iyo <span class="text-tv-accent font-semibold">Gelinka Habeenkii</span> iyagoo leh anshax suubban.
-                    </p>
-                    <div class="pt-2 flex flex-wrap gap-3">
-                        <button onclick="openAlbum('news')" class="px-5 py-2.5 rounded-xl bg-tv-accent hover:bg-sky-400 text-tv-bg font-bold text-sm flex items-center gap-2 shadow-lg shadow-tv-accent/25 transition-all cursor-pointer">
-                            <i data-lucide="radio" class="w-4 h-4"></i>
-                            Daawo Wararka Tooska ah
-                        </button>
-                        <button onclick="openAlbum('islaamic')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm flex items-center gap-2 border border-white/10 transition-all cursor-pointer">
-                            <i data-lucide="moon" class="w-4 h-4 text-tv-accent"></i>
-                            Qaybta Islaamiga
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section Title -->
-            <div class="flex items-center justify-between">
-                <div>
-                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
-                        <span class="w-1.5 h-6 rounded-full bg-tv-accent"></span>
-                        Albums-ka Sahan TV
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Album walba waxaa ku jira ugu yaraan 20 Channel oo kala duwan</p>
-                </div>
-                <span class="text-xs font-semibold text-slate-400 bg-tv-surface px-3 py-1.5 rounded-lg border border-white/5">
-                    7 Albums
-                </span>
-            </div>
-
-            <!-- 7 Albums Grid -->
-            <div id="albums-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <!-- Dynamically rendered 7 Album Cards -->
-            </div>
-        </section>
-
-        <!-- VIEW 2: ALBUM DETAIL (20+ CHANNELS GRID) -->
-        <section id="view-album" class="hidden animate-fade-in space-y-6">
-            <!-- Breadcrumb & Back Button -->
-            <div class="flex flex-wrap items-center justify-between gap-4 bg-tv-surface/70 p-4 sm:p-5 rounded-2xl border border-white/10">
-                <div class="flex items-center gap-4">
-                    <button onclick="navigateHome()" class="p-2.5 rounded-xl bg-white/5 hover:bg-tv-accent hover:text-tv-bg text-white border border-white/10 transition-all flex items-center gap-2 text-sm font-semibold cursor-pointer">
-                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                        <span>Ku laabo</span>
-                    </button>
-                    <div>
-                        <div class="flex items-center gap-2.5">
-                            <span id="album-header-icon" class="text-tv-accent"></span>
-                            <h2 id="album-header-title" class="font-display text-xl sm:text-2xl font-extrabold text-white">Album Name</h2>
-                            <span id="album-channel-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tv-accent/15 text-tv-accent border border-tv-accent/30">20 Kanaal</span>
-                        </div>
-                        <p id="album-header-desc" class="text-xs sm:text-sm text-slate-400 mt-0.5">Description here</p>
-                    </div>
-                </div>
-
-                <!-- Filter Live Only Toggle -->
-                <div class="flex items-center gap-2">
-                    <button id="btn-filter-all" onclick="filterAlbumChannels('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-tv-accent text-tv-bg transition-all cursor-pointer">
-                        Dhammaan (20)
-                    </button>
-                    <button id="btn-filter-live" onclick="filterAlbumChannels('live')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 flex items-center gap-1.5 transition-all cursor-pointer">
-                        <span class="w-2 h-2 rounded-full bg-tv-live live-dot"></span>
-                        Toos Kaliya
-                    </button>
-                </div>
-            </div>
-
-            <!-- 20+ Channels Grid -->
-            <div id="channels-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                <!-- Dynamically rendered 20+ Channel Cards -->
-            </div>
-        </section>
-
-            <!-- MAIN SMART TV VIDEO PLAYER (100% CLEAN, ZERO EXTERNAL SOURCE ATTRIBUTION) -->
-            <div class="bg-tv-surface rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-                <!-- Clean Sahan TV Broadcast Screen -->
-                <div id="player-container" class="relative aspect-video max-h-[540px] w-full bg-black overflow-hidden group">
-                    <!-- Hidden-Controls Clean HTML5 Video Stream (No source URLs or third-party UI exposed) -->
-                    <video 
-                        id="sahan-clean-video" 
-                        class="w-full h-full object-cover pointer-events-none select-none"
-                        autoplay 
-                        loop 
-                        muted 
-                        playsinline
-                        disablePictureInPicture
-                        controlsList="nodownload nofullscreen noremoteplayback"
-                        oncontextmenu="return false;">
-                    </video>
-
-                    <!-- Fallback / Broadcast Studio Canvas Layer (Seamless visual backdrop) -->
-                    <canvas id="tv-screen-canvas" class="absolute inset-0 w-full h-full block pointer-events-none opacity-45 mix-blend-screen"></canvas>
-                    
-                    <!-- Subtle Sahan TV Official Watermark (Top Right) -->
-                    <div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-black/65 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15 pointer-events-none">
-                        <div class="w-2 h-2 rounded-full bg-tv-accent"></div>
-                        <span class="font-display font-extrabold text-xs tracking-wider text-white">SAHAN <span class="text-tv-accent">TV</span></span>
-                        <span class="text-[10px] font-bold text-slate-300 bg-white/10 px-1.5 py-0.5 rounded">HD</span>
-                    </div>
-
-                    <!-- Top Left Active Channel & Program Overlay -->
-                    <div class="absolute top-4 left-4 z-20 flex items-center gap-3 bg-black/65 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/10 pointer-events-none max-w-[70%]">
-                        <div id="player-channel-logo" class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"></div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span id="player-channel-name" class="text-white font-bold text-xs sm:text-sm truncate">Channel Name</span>
-                                <span id="player-badge" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-tv-live text-white tracking-wider flex items-center gap-1 shrink-0">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span> TOOS
-                                </span>
-                            </div>
-                            <p id="player-video-title" class="text-slate-300 text-[11px] sm:text-xs truncate">Barnaamijka Tooska ah</p>
-                        </div>
-                    </div>
-
-                    <!-- Center Play/Pause Overlay Button -->
-                    <button onclick="togglePlayPause()" class="absolute inset-0 z-20 m-auto w-16 h-16 rounded-full bg-tv-accent/90 hover:bg-tv-accent text-tv-bg flex items-center justify-center shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                        <i id="center-play-icon" data-lucide="pause" class="w-7 h-7 fill-current"></i>
-                    </button>
-
-                    <!-- Bottom Custom Sahan TV Player Controls -->
-                    <div class="absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-black/95 via-black/75 to-transparent p-4 pt-10 flex flex-col gap-2">
-                        <!-- Custom Progress Bar -->
-                        <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden cursor-pointer" onclick="seekSimulated(event)">
-                            <div id="player-progress" class="h-full bg-tv-accent w-2/3 rounded-full relative transition-all duration-300"></div>
-                        </div>
-                        <div class="flex items-center justify-between text-white">
-                            <div class="flex items-center gap-4">
-                                <button onclick="togglePlayPause()" class="hover:text-tv-accent transition-colors cursor-pointer" title="Daar / Jooji">
-                                    <i id="bottom-play-icon" data-lucide="pause" class="w-5 h-5"></i>
-                                </button>
-                                <button onclick="toggleMute()" class="hover:text-tv-accent transition-colors cursor-pointer" title="Codka Fur / Xir">
-                                    <i id="volume-icon" data-lucide="volume-x" class="w-5 h-5"></i>
-                                </button>
-                                <span id="player-time" class="text-xs font-mono text-slate-300">TOOS • 00:42:18</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span id="player-slot-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-tv-accent/20 text-tv-accent border border-tv-accent/30">Gelinka Hore</span>
-                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/10 text-slate-300">ANSHAX LEH</span>
-                                <button onclick="toggleFullscreen()" class="hover:text-tv-accent transition-colors cursor-pointer" title="Shaashad Buuxda">
-                                    <i data-lucide="maximize" class="w-5 h-5"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Channel Info Strip Below Player -->
-                <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/5">
-                    <div class="flex items-center gap-4">
-                        <div id="info-channel-logo" class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg shrink-0"></div>
-                        <div>
-                            <div class="flex items-center gap-2.5">
-                                <h2 id="info-channel-name" class="font-display text-xl sm:text-2xl font-extrabold text-white">Channel Name</h2>
-                                <i data-lucide="badge-check" class="w-5 h-5 text-tv-accent"></i>
-                            </div>
-                            <p id="info-channel-meta" class="text-xs sm:text-sm text-slate-400 mt-0.5">Kanaal rasmi ah • 24/7 Warar iyo Barnaamijyo</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <button id="btn-subscribe" onclick="toggleSubscribe()" class="px-5 py-2.5 rounded-xl bg-tv-accent hover:bg-sky-400 text-tv-bg font-bold text-sm flex items-center gap-2 transition-all cursor-pointer">
-                            <i data-lucide="bell" class="w-4 h-4"></i>
-                            <span id="subscribe-text">Ku xirnow Kanaalka</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- HORIZONTAL VIDEO ROW 1: MUUQAALO TOOS AH (LIVE STREAMS) -->
-            <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-tv-live live-dot"></span>
-                        <h3 class="font-display text-lg sm:text-xl font-bold text-white">Muuqaalo Toos ah (Live)</h3>
-                        <span class="text-xs font-semibold text-tv-live bg-tv-live/15 px-2.5 py-0.5 rounded-full border border-tv-live/30">Hadda Socda</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="scrollRow('row-live-videos', -420)" class="p-2 rounded-xl bg-tv-surface hover:bg-tv-accent hover:text-tv-bg text-white border border-white/10 transition-all cursor-pointer" aria-label="Bidix u soco">
-                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                        </button>
-                        <button onclick="scrollRow('row-live-videos', 420)" class="p-2 rounded-xl bg-tv-surface hover:bg-tv-accent hover:text-tv-bg text-white border border-white/10 transition-all cursor-pointer" aria-label="Midig u soco">
-                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Horizontal Scroll Container -->
-                <div id="row-live-videos" class="flex gap-4 overflow-x-auto no-scrollbar pb-2 scroll-smooth">
-                    <!-- Horizontal Live Video Cards Injected Here -->
-            <!-- HORIZONTAL VIDEO ROW 2: MUUQAALO CAADI AH (TIME-OF-DAY SCHEDULED REGULAR VIDEOS) -->
-            <div class="space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="w-1.5 h-5 rounded-full bg-tv-accent"></span>
-                        <h3 class="font-display text-lg sm:text-xl font-bold text-white">Muuqaalo Caadi ah</h3>
-                        <span id="regular-row-slot-badge" class="text-xs font-bold text-tv-accent bg-tv-accent/15 px-3 py-0.5 rounded-full border border-tv-accent/30">
-                            Gelinka Hore (6:00 AM - 12:00 PM)
-                        </span>
-                        <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">• Barnaamijyo anshax leh oo xilligan u gaar ah</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="scrollRow('row-regular-videos', -420)" class="p-2 rounded-xl bg-tv-surface hover:bg-tv-accent hover:text-tv-bg text-white border border-white/10 transition-all cursor-pointer" aria-label="Bidix u soco">
-                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                        </button>
-                        <button onclick="scrollRow('row-regular-videos', 420)" class="p-2 rounded-xl bg-tv-surface hover:bg-tv-accent hover:text-tv-bg text-white border border-white/10 transition-all cursor-pointer" aria-label="Midig u soco">
-                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Horizontal Scroll Container -->
-                <div id="row-regular-videos" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 scroll-smooth">
-                    <!-- Horizontal Regular Video Cards Injected Here -->
-                </div>
-            </div>
-        </section>
-
-        <!-- SEARCH RESULTS VIEW -->
-        <section id="view-search" class="hidden animate-fade-in space-y-6">
-            <div class="flex items-center justify-between bg-tv-surface/70 p-4 rounded-2xl border border-white/10">
-                <div>
-                    <h2 class="font-display text-xl font-bold text-white">Natiijada Raadinta: "<span id="search-query-label" class="text-tv-accent"></span>"</h2>
-                    <p id="search-count-label" class="text-xs text-slate-400 mt-0.5">0 Kanaal ayaa la helay</p>
-                </div>
-                <button onclick="clearSearch()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer">
-                    Xir Raadinta
-                </button>
-            </div>
-            <div id="search-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-white/5 bg-tv-surface/40 mt-12 py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div class="truncate">
             <div class="flex items-center gap-2">
-                <span class="font-display font-bold text-white text-sm">SAHAN <span class="text-tv-accent">TV</span></span>
-                <span>• Dhammaan xuquuqdu way dhowran tahay &copy; 2026</span>
+              <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">
+                SAHAN <span class="text-emerald-400">TV</span>
+              </span>
+              <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-red-500/15 text-red-400 border border-red-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulseFast"></span>
+                Toos &bull; Live
+              </span>
             </div>
-            <div class="flex flex-wrap justify-center gap-4">
-                <span class="hover:text-tv-accent cursor-pointer" onclick="openAlbum('islaamic')">Islaamic</span>
-                <span class="hover:text-tv-accent cursor-pointer" onclick="openAlbum('news')">News</span>
-                <span class="hover:text-tv-accent cursor-pointer" onclick="openAlbum('kids')">Kids</span>
-                <span class="hover:text-tv-accent cursor-pointer" onclick="openAlbum('entertainment')">Entertainment</span>
-                <span class="hover:text-tv-accent cursor-pointer" onclick="openAlbum('sports')">Sports</span>
-                <span class="hover:text-tv-accent cursor-pointer" onclick="openAlbum('economic')">Economic</span>
-                <span class="hover:text-tv-accent cursor-pointer" onclick="openAlbum('movies')">Film & Movies</span>
-            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate">
+              7 Albums &bull; 140+ Channels &bull; Toos &amp; Caadi
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Search Filter across Channels & Videos -->
+      <div class="flex-1 max-w-md hidden sm:block">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Raadi Channel ama Muuqaal... (Search)"
+            class="w-full pl-10 pr-9 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded-md"
+            aria-label="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
-    </footer>
+      </div>
 
-    <!-- JAVASCRIPT APPLICATION LOGIC -->
-    <script>
-        /**
-         * 0. CLEAN, DECENT, WATERMARK-FREE DIRECT VIDEO STREAMS (NO EXTERNAL LOGOS OR BRANDING)
-         * Stored internally so no URLs or external platforms are ever visible on screen.
-         */
-        const CLEAN_BROADCAST_STREAMS = [
-            'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-            'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-            'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
-            'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'
-        ];
+      <!-- Quick Status / Active Album Pill -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="headerStatsBadge" class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
+          <span class="text-emerald-400 font-semibold" id="headerChannelCount">20 Channels</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-slate-400">HD Broadcast</span>
+        </div>
+        <button
+          id="openFeaturedPlayerBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span>Daawo Toos</span>
+        </button>
+      </div>
+    </div>
 
-        /**
-         * 1. DATA ARCHITECTURE: 7 ALBUMS, 20 CHANNELS PER ALBUM, & 3 TIME-OF-DAY SCHEDULES
-         * Time Slots:
-         * - morning:   06:00:00 AM -> 12:00:00 PM (Gelinka Hore)
-         * - afternoon: 12:00:00 PM -> 06:00:00 PM (Gelinka Dambe)
-         * - night:     06:00:00 PM -> 05:00:00 AM (Gelinka Habeenkii)
-         */
-        const TIME_SLOT_META = {
-            morning: {
-                id: 'morning',
-                label: 'Gelinka Hore',
-                range: '06:00:00 AM - 12:00:00 PM',
-                shortRange: '6:00 AM - 12:00 PM',
-                icon: 'sunrise'
-            },
-            afternoon: {
-                id: 'afternoon',
-                label: 'Gelinka Dambe',
-                range: '12:00:00 PM - 06:00:00 PM',
-                shortRange: '12:00 PM - 6:00 PM',
-                icon: 'sun'
-            },
-            night: {
-                id: 'night',
-                label: 'Gelinka Habeenkii',
-                range: '06:00:00 PM - 05:00:00 AM',
-                shortRange: '6:00 PM - 5:00 AM',
-                icon: 'moon'
-            }
-        };
+    <!-- Mobile Search Bar -->
+    <div class="sm:hidden px-4 pb-3">
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+        </svg>
+        <input
+          id="mobileSearchInput"
+          type="text"
+          placeholder="Raadi Channel ama Muuqaal..."
+          class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+        />
+      </div>
+    </div>
+  </header>
 
-        const ALBUMS_DATA = [
-            {
-                id: 'islaamic',
-                name: 'Islaamic',
-                somaliTag: 'Diini & Qur\'aan',
-                description: 'Kanaallada Qur\'aanka Kariimka, Tafsiirka, Muxaadarooyinka & Xaramaynka.',
-                icon: 'moon',
-                gradient: 'from-emerald-600 to-teal-900',
-                accentColor: '#10b981',
-                channelSeeds: [
-                    'Sahan Qur\'aan TV', 'Makkah Live TV', 'Madinah Sunnah TV', 'Iqraa Soomaali', 'Al-Huda TV',
-                    'Nuurul Islaam', 'Baraarug TV', 'Tafsiir Channel', 'Al-Majd Qur\'aan', 'Al-Afasy TV',
-                    'Peace TV Soomaali', 'Al-Rahma TV', 'Al-Naas TV', 'Sahan Muxaadaro', 'Xikmad TV',
-                    'Al-Resalah TV', 'Iimaan Channel', 'Dawah TV', 'Hidaayah TV', 'Al-Furqaan TV'
-                ],
-                liveTopics: ['Tibaaxda Xaramka Makkah - Toos', 'Qur\'aan Akhris Toos ah', 'Tafsiirka Quraanka Kariimka', 'Su\'aalo iyo Jawaabo Diini ah'],
-                vodBySlot: {
-                    morning: [
-                        'Adkaarta Subaxda & Ducada Maalinta',
-                        'Qur\'aan Akhris: Suuratul Baqarah (Subaxnimo)',
-                        'Barashada Tajwiidka & Makhrajka Xarfaha',
-                        'Wacdiga Subaxda: Qalbiga Nadiifka ah',
-                        'Xadiiska Maanta & Sharaxaaddiisa'
-                    ],
-                    afternoon: [
-                        'Tafsiirka Quraanka Kariimka (Duhurnimo)',
-                        'Taariikhda Saxaabada Nabiga (SCW)',
-                        'Fiqhiga Cibaadaadka & Salaadda',
-                        'Qisooyinka Nabiyada (Qaybta 6-aad)',
-                        'Barnaamijka Tarbiyada Qoyska Islaamka'
-                    ],
-                    night: [
-                        'Muxaadaro Habeenimo: Samafalka Waalidka',
-                        'Tibaaxda Salaadda Cishaa & Taraawiixda',
-                        'Qisooyinka Quraanka & Cibro Qaadasho',
-                        'Wanooyin & Dardaaran Habeenimo',
-                        'Adkaarta Hurdada & Qur\'aan Deggan'
-                    ]
-                }
-            },
-            {
-                id: 'news',
-                name: 'News',
-                somaliTag: 'Wararka Caalamka',
-                description: 'Warar degdeg ah, falanqayn siyaasadeed, iyo warbixinno toos ah 24/7.',
-                icon: 'newspaper',
-                gradient: 'from-sky-600 to-blue-900',
-                accentColor: '#00d2ff',
-                channelSeeds: [
-                    'Sahan News 24', 'SNTV Qaranka', 'Universal TV', 'Horn Cable TV', 'SBS Somali',
-                    'Goobjoog News', 'Dalsan TV', 'Star TV Somali', 'Somcable News', 'Puntland TV',
-                    'Somaliland National TV', 'Jubbaland TV', 'Hirshabelle TV', 'Galmudug TV', 'Koonfur Galbeed TV',
-                    'Al Jazeera Mubasher', 'BBC Somali TV', 'VOA Somali TV', 'TRT World News', 'Sky News Arabia'
-                ],
-                liveTopics: ['Warka Duhurnimo - Toos', 'Falanqaynta Siyaasadda Geeska', 'Shir Jaraa\'id oo Degdeg ah', 'Wararka Caalamka & Gobolka'],
-                vodBySlot: {
-                    morning: [
-                        'Warka Subaxnimo & Dulmarka Wargeysyada',
-                        'Saadaasha Cimilada & Xaaladda Gobollada',
-                        'Barnaamijka Subax Wanaagsan & Warbixinno',
-                        'Horumarka Waxbarashada & Caafimaadka Dalka',
-                        'Wareysiga Subaxda ee Mas\'uuliyiinta'
-                    ],
-                    afternoon: [
-                        'Warka Galabnimo & Dhacdooyinka Maanta',
-                        'Warbixin Gaar ah: Mashruucyada Horumarinta',
-                        'Falanqaynta Arrimaha Bulshada & Deegaanka',
-                        'Xog-warran: Adeegyada Dadweynaha',
-                        'Wararka Geeska Afrika & Caalamka'
-                    ],
-                    night: [
-                        'Warka Habeenimo ee Ugu Muhiimsan',
-                        'Dood Wadaag: Mustaqbalka & Nabadda Dalka',
-                        'Barnaamijka Falanqaynta Caawa',
-                        'Dulmarka Dhacdooyinkii Maalinta oo Dhan',
-                        'Wareysi Gaar ah: Hal-doorka Bulshada'
-                    ]
-                }
-            },
-            {
-                id: 'kids',
-                name: 'Kids',
-                somaliTag: 'Carruurta & Kartoonka',
-                description: 'Filimaan kartoon anshax leh, sheekooyin waxbarasho, iyo madadaalo ubadka u gaar ah.',
-                icon: 'smile',
-                gradient: 'from-amber-500 to-orange-700',
-                accentColor: '#f59e0b',
-                channelSeeds: [
-                    'Sahan Kids TV', 'Ubax Cartoon', 'Spacetoon Arabic', 'MBC3 Kids', 'Baraem TV',
-                    'Jeem TV', 'Majid Kids', 'Cartoon Network', 'Nickelodeon Kids', 'Disney Junior',
-                    'Al-Majd Kids', 'Toyor Al Janah', 'Karameesh TV', 'Sahan Sheeko', 'Xiddigaha Yaryar',
-                    'Barashada Xarfaha', 'Cayaar & Waxbarasho', 'BabyTV', 'Boomerang Kids', 'Sahan Junior'
-                ],
-                liveTopics: ['Kartoonka Maanta - Toos', 'Barashada Alifba\'da & Xisaabta', 'Heesaha Waxbarashada Carruurta', 'Sheekooyinka Xayawaanka'],
-                vodBySlot: {
-                    morning: [
-                        'Barashada Alifba\'da & Akhriska Subaxda',
-                        'Xisaabta Fudud & Tirooyinka Carruurta',
-                        'Kartoon: Geedi iyo Saaxiibadiis (Subaxnimo)',
-                        'Aadaabta Subaxda & Nadaafadda Jirka',
-                        'Baro Midabada & Shimbiraha Quruxda Badan'
-                    ],
-                    afternoon: [
-                        'Kartoon: Tacaburka Kaynta Cagaaran',
-                        'Farshaxanka & Sawir-gacmeedka Ubadka',
-                        'Sheekooyinka Cilmiga & Sayniska Yaryar',
-                        'Tartanka Hal-xiraalaha Carruurta',
-                        'Dalxiiska Dunida Xayawaanka Duurjoogta'
-                    ],
-                    night: [
-                        'Sheekooyinka Hurdada Kahor ee Carruurta',
-                        'Kartoon Deggan: Xiddigaha Habeenkii',
-                        'Sheekadii Libaaxa Naxariista Badan',
-                        'Ducooyinka Hurdada & Aadaabta Wanaagsan',
-                        'Sheekooyin Dhaqameed oo Ubadka Loogu Talagalay'
-                    ]
-                }
-            },
-            {
-                id: 'entertainment',
-                name: 'Entertainment',
-                somaliTag: 'Madadaalada & Dhaqanka',
-                description: 'Riwaayado anshax leh, suugaan, barnaamijyo qoyska ah, iyo tartamo xiiso badan.',
-                icon: 'sparkles',
-                gradient: 'from-fuchsia-600 to-purple-900',
-                accentColor: '#d946ef',
-                channelSeeds: [
-                    'Sahan Show TV', 'Astaan TV', 'Eryal TV', 'Bulsho TV', 'RTN Somali',
-                    'Sahan Suugaan', 'Kalsan TV', 'Saab TV', 'Horyaal 24', 'Sahan Comedy',
-                    'MBC 1 HD', 'MBC 4', 'Sahan Qoyska', 'Bilan TV', 'Wadani TV',
-                    'Xiddigaha Fanka', 'Dhaqan & Hidde TV', 'Sahan Variety', 'Dubai TV', 'Sahan Lifestyle'
-                ],
-                liveTopics: ['Barnaamijka Qoyska - Toos', 'Tartanka Suugaanta & Maansada', 'Kaftanka & Madadaalada Tooska ah', 'Martida Studio-ga Sahan'],
-                vodBySlot: {
-                    morning: [
-                        'Quraacda & Sheekada Qoyska (Subaxnimo)',
-                        'Cuntada Dhaqanka & Nafaqada Wanaagsan',
-                        'Dhaqanka & Hiddaha Miyiga Soomaaliyeed',
-                        'Barnaamijka Jimicsiga & Caafimaadka Qoyska',
-                        'Maansooyin & Gabayo Xul ah'
-                    ],
-                    afternoon: [
-                        'Socdaalka Gobollada & Quruxda Dalka',
-                        'Tartanka Hal-abuurka & Farsamada Gacanta',
-                        'Sheekooyinka Dhiirrigelinta Dhallinyarada',
-                        'Barnaamijka Martida Galabta',
-                        'Suugaanta & Taariikhda Abwaannada'
-                    ],
-                    night: [
-                        'Riwaayadda Qoyska: Qosol & Cibro (Habeenimo)',
-                        'Bandhigga Suugaanta & Doodda Dhaqanka',
-                        'Sheekooyinka Bulshada & Wacyigelinta',
-                        'Tartanka Aqoon-is-weydaarsiga Qoyska',
-                        'Madasha Hal-abuurka Habeenkii'
-                    ]
-                }
-            },
-            {
-                id: 'sports',
-                name: 'Sports',
-                somaliTag: 'Ciyaaraha & Kubadda',
-                description: 'Ciyaaraha kubadda cagta ee tooska ah, horyaallada caalamka, iyo ciyaaraha gudaha.',
-                icon: 'trophy',
-                gradient: 'from-rose-600 to-red-900',
-                accentColor: '#ff2a5f',
-                channelSeeds: [
-                    'Sahan Sports 1', 'Sahan Sports 2', 'Astaan Sports', 'beIN Sports 1 HD', 'beIN Sports 2 HD',
-                    'beIN Sports Premium', 'SSC Sports 1', 'SSC Sports 2', 'AD Sports 1', 'Dubai Sports',
-                    'Alkass Sports 1', 'Alkass Sports 2', 'Sky Sports Premier', 'TNT Sports 1', 'EuroSport 1',
-                    'Sahan Kubadda Cagta', 'Ciyaaraha Gobollada', 'Sahan Athletics', 'FIFA+ Channel', 'Sahan Arena HD'
-                ],
-                liveTopics: ['Ciyaarta Tooska ah: Horyaalka Caalamka', 'Falanqaynta Ciyaaraha Caawa', 'Tartanka Kubadda Cagta ee Gobollada', 'Wararka Ciyaartoyda'],
-                vodBySlot: {
-                    morning: [
-                        'Wararka Ciyaaraha ee Subaxnimo',
-                        'Tababarka Jir-dhiska & Oroddada Subaxda',
-                        'Goolashii Ugu Quruxda Badnaa Xalay',
-                        'Dulmarka Jadwalka Ciyaaraha Maanta',
-                        'Taariikhda Halyeeyada Oroddada Soomaaliyeed'
-                    ],
-                    afternoon: [
-                        'Dhamaystirka Ciyaarihii Horyaalka (Highlights)',
-                        'Xeeladaha Tababarka Kubadda Cagta',
-                        'Tartanka Kubadda Kolayga & Teeniska',
-                        'Falanqaynta Ciyaaraha Galabta',
-                        'Barnaamijka Dhallinyarada & Ciyaaraha'
-                    ],
-                    night: [
-                        'Ku Celiska Ciyaartii Ugu Xiisaha Badnayd',
-                        'Falanqaynta Qotoda Dheer ee Habeenkii',
-                        'Taariikhda Koobka Adduunka & Final-adii Hore',
-                        'Wareysi Gaar ah: Kabtannada Kooxaha',
-                        'Xulashada 50-ka Gool ee Ugu Fiicnaa'
-                    ]
-                }
-            },
-            {
-                id: 'economic',
-                name: 'Economic',
-                somaliTag: 'Dhaqaalaha & Ganacsiga',
-                description: 'Suuqyada ganacsiga, tiknoolajiyada, beeraha, iyo horumarinta maalgashiga.',
-                icon: 'trending-up',
-                gradient: 'from-cyan-600 to-slate-900',
-                accentColor: '#06b6d4',
-                channelSeeds: [
-                    'Sahan Business', 'Bloomberg TV', 'CNBC Arabia', 'Al Arabiya Business', 'Asharq Business',
-                    'Sahan Maalgashi', 'Ganacsiga Geeska', 'Tech & Innovation TV', 'Forbes Middle East', 'Sahan Suuqyada',
-                    'Sky Business HD', 'Financial Times TV', 'Sahan Beeraha', 'Xoolaha & Kalluumaysiga', 'Startups Somali TV',
-                    'Crypto & FinTech TV', 'Sahan Economy 24', 'Global Trade TV', 'Dekedaha & Ganacsiga', 'Sahan Real Estate'
-                ],
-                liveTopics: ['Suuqyada Sarifka & Ganacsiga - Toos', 'Falanqaynta Maalgashiga', 'Shirweynaha Tiknoolajiyada Casriga ah', 'Wararka Dhaqaalaha Caalamka'],
-                vodBySlot: {
-                    morning: [
-                        'Furitaanka Suuqyada & Qiimaha Sarifka Subaxda',
-                        'Horumarka Beeraha & Wax-soo-saarka Gudaha',
-                        'Talooyinka Maamulka Maaliyadda Qoyska',
-                        'Ganacsiga Xoolaha & Kalluumaysiga Casriga ah',
-                        'Warbixinta Dekedaha & Dhoofinta'
-                    ],
-                    afternoon: [
-                        'Sida Loo Bilaabo Ganacsi Yar oo Guulaysta',
-                        'Tiknoolajiyada Casriga ah & Hal-abuurka',
-                        'Tamarta Cadceedda & Kaabayaasha Dhaqaalaha',
-                        'Falanqaynta Suuqyada Galabnimo',
-                        'Sheekooyinka Ganacsatada Guulaystay'
-                    ],
-                    night: [
-                        'Dulmarka Dhaqaalaha Maalinta (Habeenimo)',
-                        'Mustaqbalka Ganacsiga Dijitaalka ah',
-                        'Dood: Maalgashiga & Koboca Shaqo-abuurka',
-                        'Barnaamijka Dhismaha & Guryaha Casriga ah',
-                        'Casharro Ku Saabsan Hogaaminta Ganacsiga'
-                    ]
-                }
-            },
-            {
-                id: 'movies',
-                name: 'Film & Movies',
-                somaliTag: 'Filimada & Musalsalada',
-                description: 'Filimaan anshax leh, musalsalo taariikhi ah, iyo dukumenteri qoyska ku habboon.',
-                icon: 'film',
-                gradient: 'from-indigo-600 to-violet-950',
-                accentColor: '#818cf8',
-                channelSeeds: [
-                    'Sahan Cinema 1', 'Sahan Cinema 2', 'Astaan Drama', 'Sahan Musalsal', 'MBC 2 Movies',
-                    'MBC Action', 'MBC Max', 'Rotana Cinema', 'Dubai One', 'Fox Movies',
-                    'Sahan Taariikh', 'Sahan Action HD', 'Star Movies', 'OSN Movies', 'Zee Aflam',
-                    'Sahan Hindi Af-Soomaali', 'Sahan Turkish Drama', 'Sahan Documentaries', 'Cinema Classic', 'Sahan Premier HD'
-                ],
-                liveTopics: ['Filimka Taariikhiga ah - Toos', 'Musalsalka Qoyska (Xalqada Cusub)', 'Filim Dukumenteri ah oo Af-Soomaali ah', 'Bandhigga Filimada Cusub'],
-                vodBySlot: {
-                    morning: [
-                        'Dukumenteri: Quruxda Dabeecadda & Buuraha',
-                        'Filim Qoys: Safarkii Nabadda (Subaxnimo)',
-                        'Taariikhda Ilbaxnimooyinkii Hore',
-                        'Sheekooyinka Halyeeyada & Geesinimada',
-                        'Sirta Badweynta & Noolaha Badda (HD)'
-                    ],
-                    afternoon: [
-                        'Musalsal Taariikhi ah: Waddada Guusha (Xalqada 14)',
-                        'Filim Tacabur ah: Socdaalkii Saxaraha',
-                        'Dukumenteri: Dhismayaasha Caalamka Ugu Yaabka Badan',
-                        'Filim Qoys: Saaxiibtinimada Dhabta ah',
-                        'Sheekooyin Dhaqameed oo Filim Loo Beddelay'
-                    ],
-                    night: [
-                        'Filimka Weyn ee Caawa: Difaacii Dhulka (HD)',
-                        'Musalsalka Habeenkii: Qoyska & Wada-jirka (Xalqada 15)',
-                        'Filim Taariikhi ah: Boqortooyadii Cadaaladda',
-                        'Dukumenteri Gaar ah: Xiddigaha & Cirka Sare',
-                        'Filim Qoys oo Anshax Leh (Habeenimo)'
-                    ]
-                }
-            }
-        ];
+  <main class="flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
 
-        /**
-         * TIME-OF-DAY HELPER FUNCTION
-         * - 06:00:00 AM to 11:59:59 AM -> 'morning' (Gelinka Hore)
-         * - 12:00:00 PM to 05:59:59 PM -> 'afternoon' (Gelinka Dambe)
-         * - 06:00:00 PM to 05:00:00 AM -> 'night' (Gelinka Habeenkii)
-         * - (05:00:01 AM to 05:59:59 AM transitions into Gelinka Habeenkii / Waaberiga until 6:00 AM)
-         */
-        function getSystemTimeSlot(dateObj = new Date()) {
-            const hours = dateObj.getHours(); // 0 - 23
-            if (hours >= 6 && hours < 12) {
-                return 'morning';   // 6:00:00 AM - 12:00:00 PM
-            } else if (hours >= 12 && hours < 18) {
-                return 'afternoon'; // 12:00:00 PM - 6:00:00 PM
-            } else {
-                return 'night';     // 6:00:00 PM - 5:00:00 AM (and up to 5:59:59 AM)
-            }
-        }
+    <!-- Hero / Spotlight Banner -->
+    <section class="relative rounded-3xl overflow-hidden border border-slate-800/90 bg-gradient-to-br from-[#10192b] via-[#0b111e] to-[#080c14] p-5 sm:p-8 lg:p-10 shadow-2xl">
+      <div id="heroGlow" class="absolute -right-20 -top-20 w-72 h-72 rounded-full blur-3xl opacity-25 pointer-events-none bg-emerald-500 transition-colors duration-500"></div>
 
-        // Generate 20+ structured channels per album with 3 distinct Time-of-Day playlists
-        const CHANNELS_DB = [];
-        const LOGO_PALETTES = [
-            ['#00d2ff', '#005bb5'], ['#ff2a5f', '#800020'], ['#10b981', '#064e3b'],
-            ['#f59e0b', '#78350f'], ['#8b5cf6', '#3b0764'], ['#06b6d4', '#164e63'],
-            ['#ec4899', '#701a75'], ['#3b82f6', '#1e3a8a'], ['#14b8a6', '#115e59']
-        ];
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Sahan TV Platform
+            </span>
+            <span id="activeAlbumTag" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800/90 text-amber-300 border border-amber-500/25">
+              Album: Islaamic
+            </span>
+          </div>
 
-        ALBUMS_DATA.forEach((album, aIdx) => {
-            album.channelSeeds.forEach((chName, cIdx) => {
-                const channelId = `${album.id}-ch-${cIdx + 1}`;
-                const palette = LOGO_PALETTES[(aIdx + cIdx) % LOGO_PALETTES.length];
-                const isLiveNow = (cIdx % 4 !== 3);
-                const viewersCount = `${(Math.floor(Math.random() * 45) + 3)}.${Math.floor(Math.random() * 9)}K`;
-                const initials = chName.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+          <h1 id="heroTitle" class="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-tight">
+            Sahan TV — Muuqaallo Toos Ah &amp; Kuwo Caadi Ah
+          </h1>
 
-                // Build Horizontal Live Videos (4 items per channel)
-                const liveVideos = album.liveTopics.map((title, vIdx) => ({
-                    id: `${channelId}-live-${vIdx}`,
-                    title: `${title} (${chName})`,
-                    isLive: true,
-                    viewers: `${Math.floor(Math.random() * 25) + 2}.${Math.floor(Math.random() * 9)}K daawade`,
-                    quality: '1080p HD',
-                    streamIndex: (aIdx + cIdx + vIdx) % CLEAN_BROADCAST_STREAMS.length,
-                    color1: palette[0],
-                    color2: palette[1]
-                }));
+          <p id="heroDescription" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Dooro Album ka mid ah 7-da Album ee Sahan TV, ka dibna taabo Channel kasta si aad u hesho muuqaallo <span class="text-red-400 font-semibold">Toos ah (Live)</span> iyo <span class="text-emerald-400 font-semibold">Caadi ah (On-Demand)</span> oo si siman u socda (Horizontal).
+          </p>
+        </div>
 
-                // Build Time-Scheduled Regular Videos for all 3 slots (Morning, Afternoon, Night)
-                const durations = ['24:15', '45:30', '1:12:08', '18:42', '52:10', '36:55'];
-                const regularVideosBySlot = {};
+        <!-- Quick Stats Cards -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800/90 p-3.5 sm:p-4 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">7</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Albums</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800/90 p-3.5 sm:p-4 text-center">
+            <div id="statAlbumChannels" class="text-xl sm:text-2xl font-extrabold text-white">20+</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Channels / Album</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800/90 p-3.5 sm:p-4 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-400">2x</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Toos &amp; Caadi</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                ['morning', 'afternoon', 'night'].forEach((slotKey, sIdx) => {
-                    const slotTopics = album.vodBySlot[slotKey];
-                    regularVideosBySlot[slotKey] = slotTopics.concat([`Barnaamijka ${TIME_SLOT_META[slotKey].label} - ${chName}`]).map((title, vIdx) => ({
-                        id: `${channelId}-${slotKey}-vod-${vIdx}`,
-                        title: title,
-                        isLive: false,
-                        timeSlot: slotKey,
-                        slotLabel: TIME_SLOT_META[slotKey].label,
-                        duration: durations[(vIdx + sIdx) % durations.length],
-                        views: `${Math.floor(Math.random() * 180) + 12}K daawasho`,
-                        date: TIME_SLOT_META[slotKey].shortRange,
-                        streamIndex: (aIdx + cIdx + vIdx + sIdx + 1) % CLEAN_BROADCAST_STREAMS.length,
-                        color1: palette[1],
-                        color2: palette[0]
-                    }));
-                });
+    <!-- SECTION 1: 7 Albums Selector -->
+    <section aria-labelledby="albumsHeading" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 id="albumsHeading" class="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-emerald-400"></span>
+            Albums-ka Sahan TV (7 Qaybood)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            Riix Album kasta si aad u aragto ugu yaraan 20 Channel oo leh Logo iyo Magac u gaar ah.
+          </p>
+        </div>
+        <span class="text-xs text-slate-400">
+          Album-ka hadda furan: <strong id="currentAlbumNameInline" class="text-emerald-400">Islaamic</strong>
+        </span>
+      </div>
 
-                CHANNELS_DB.push({
-                    id: channelId,
-                    number: (aIdx * 20) + cIdx + 1,
-                    name: chName,
-                    initials: initials,
-                    albumId: album.id,
-                    albumName: album.name,
-                    isLive: isLiveNow,
-                    viewers: viewersCount,
-                    palette: palette,
-                    liveVideos: liveVideos,
-                    regularVideosBySlot: regularVideosBySlot
-                });
-            });
+      <!-- 7 Albums Grid -->
+      <div id="albumsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: Channels Grid (20+ Channels per Album) -->
+    <section aria-labelledby="channelsHeading" class="space-y-4 rounded-3xl bg-slate-900/45 border border-slate-800/80 p-4 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 id="channelsHeading" class="font-display text-lg sm:text-xl font-bold text-white">
+              Channels-ka Album-ka: <span id="channelsAlbumTitle" class="text-emerald-400">Islaamic</span>
+            </h2>
+            <span id="channelsCountPill" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              20 Channels
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Taabo Channel kasta si uu kuu furo muuqaalladiisa <span class="text-white font-medium">Toos ah (Live)</span> iyo <span class="text-white font-medium">Caadi ah (On-Demand)</span>.
+          </p>
+        </div>
+
+        <!-- Active Channel Indicator -->
+        <div id="activeChannelBanner" class="flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-slate-950/90 border border-slate-800">
+          <div id="activeChannelLogoMini" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"></div>
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Channel-ka Xulashada</div>
+            <div id="activeChannelNameMini" class="text-sm font-bold text-white truncate">Sahan Qur'aan Live</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Channels Cards Container -->
+      <div id="channelsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 max-h-[540px] overflow-y-auto thin-scroll pr-1">
+        <!-- Rendered dynamically by JS (at least 20 channels per album) -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: Horizontal Video Shelves (Live & Standard/On-Demand) -->
+    <section id="videoShelvesSection" aria-labelledby="videoShelvesHeading" class="space-y-8">
+      <!-- Selected Channel Showcase Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-slate-900 via-[#111a2d] to-slate-900 border border-slate-800 p-4 sm:p-5">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="shelfChannelLogo" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="shelfChannelAlbumBadge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                Islaamic
+              </span>
+              <span id="shelfChannelNumber" class="text-xs text-slate-400 font-mono">CH-01</span>
+            </div>
+            <h2 id="videoShelvesHeading" class="font-display text-lg sm:text-2xl font-extrabold text-white truncate mt-0.5">
+              Sahan Qur'aan Live
+            </h2>
+            <p id="shelfChannelTagline" class="text-xs sm:text-sm text-slate-400 truncate">
+              Muuqaallo toos ah iyo kuwo caadi ah oo si horizontal ah u qoran
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button
+            id="prevChannelBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+          >
+            &larr; Channel Hore
+          </button>
+          <button
+            id="nextChannelBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+          >
+            Channel Xiga &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL ROW 1: Muuqaallo Toos Ah (Live Streams) -->
+      <div class="space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-500/15 text-red-400 border border-red-500/35">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulseFast"></span>
+              Toos / Live
+            </span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-white">
+              Muuqaallo Toos Ah <span class="text-slate-400 font-normal text-xs sm:text-sm">(Live Streams — Horizontal)</span>
+            </h3>
+          </div>
+
+          <!-- Horizontal Scroll Controls -->
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-scroll-target="liveHorizontalTrack"
+              data-scroll-dir="-1"
+              aria-label="Scroll Live videos left"
+              class="scroll-track-btn w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700/80 flex items-center justify-center text-slate-200 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-scroll-target="liveHorizontalTrack"
+              data-scroll-dir="1"
+              aria-label="Scroll Live videos right"
+              class="scroll-track-btn w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700/80 flex items-center justify-center text-slate-200 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Track Container -->
+        <div id="liveHorizontalTrack" class="horizontal-track" role="region" aria-label="Muuqaallo Toos Ah">
+          <!-- Live video cards injected here -->
+        </div>
+      </div>
+
+      <!-- HORIZONTAL ROW 2: Muuqaallo Caadi Ah (Standard / On-Demand) -->
+      <div class="space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+              Caadi / On-Demand
+            </span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-white">
+              Muuqaallo Caadi Ah <span class="text-slate-400 font-normal text-xs sm:text-sm">(Standard &amp; Replays — Horizontal)</span>
+            </h3>
+          </div>
+
+          <!-- Horizontal Scroll Controls -->
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-scroll-target="standardHorizontalTrack"
+              data-scroll-dir="-1"
+              aria-label="Scroll Standard videos left"
+              class="scroll-track-btn w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700/80 flex items-center justify-center text-slate-200 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-scroll-target="standardHorizontalTrack"
+              data-scroll-dir="1"
+              aria-label="Scroll Standard videos right"
+              class="scroll-track-btn w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700/80 flex items-center justify-center text-slate-200 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Track Container -->
+        <div id="standardHorizontalTrack" class="horizontal-track" role="region" aria-label="Muuqaallo Caadi Ah">
+          <!-- Standard/On-Demand video cards injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Results Drawer / Banner (Shown when user searches) -->
+    <section id="searchResultsSection" class="hidden space-y-4 rounded-3xl bg-slate-900/70 border border-emerald-500/30 p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-lg font-bold text-white">
+            Natiijada Raadinta: <span id="searchQueryDisplay" class="text-emerald-400"></span>
+          </h2>
+          <p id="searchSummaryText" class="text-xs text-slate-400"></p>
+        </div>
+        <button
+          id="closeSearchSectionBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
+        >
+          Xir Raadinta
+        </button>
+      </div>
+      <div id="searchChannelsResults" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#06090f] mt-12">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white">SAHAN TV</span>
+        <span>&bull;</span>
+        <span>Islaamic &bull; News &bull; Kids &bull; Entertainment &bull; Sports &bull; Economic &bull; Film &amp; Movies</span>
+      </div>
+      <div>
+        Muuqaallo Toos Ah (Live) &amp; Muuqaallo Caadi Ah (On-Demand)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Video Player Modal -->
+  <div
+    id="videoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalVideoTitle"
+  >
+    <div class="w-full max-w-4xl rounded-3xl bg-[#0c121e] border border-slate-700/80 shadow-2xl overflow-hidden">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-slate-800 bg-slate-950/70">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalModeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/40">
+            TOOS • LIVE
+          </span>
+          <span id="modalChannelInfo" class="text-xs sm:text-sm font-semibold text-slate-300 truncate">
+            Sahan Qur'aan Live • Islaamic
+          </span>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white transition"
+          aria-label="Close player"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Simulated Broadcast Viewport -->
+      <div id="modalViewport" class="relative aspect-video w-full bg-gradient-to-br from-slate-900 via-[#101c31] to-slate-950 flex flex-col justify-between p-5 sm:p-8 overflow-hidden select-none">
+        <!-- Decorative Background Visual Pattern -->
+        <div id="modalArtAccent" class="absolute inset-0 opacity-25 pointer-events-none"></div>
+
+        <!-- Top Overlay Telemetry -->
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur border border-white/10 text-xs text-slate-200">
+            <span id="modalStatusDot" class="w-2 h-2 rounded-full bg-red-500 animate-pulseFast"></span>
+            <span id="modalViewerOrDuration">12,480 Daaawade / Watching</span>
+          </div>
+
+          <button
+            id="toggleQualityBtn"
+            type="button"
+            class="px-3 py-1 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur border border-white/15 text-xs font-semibold text-emerald-300 transition"
+          >
+            Quality: 1080p HD
+          </button>
+        </div>
+
+        <!-- Center Broadcast Stage -->
+        <div class="relative z-10 my-auto text-center max-w-xl mx-auto space-y-3">
+          <div class="inline-flex items-center justify-center gap-1 h-7 px-3 rounded-full bg-black/45 border border-white/10">
+            <span class="w-1 bg-emerald-400 rounded-full eq-bar" style="animation-delay: 0s;"></span>
+            <span class="w-1 bg-emerald-400 rounded-full eq-bar" style="animation-delay: 0.15s;"></span>
+            <span class="w-1 bg-emerald-400 rounded-full eq-bar" style="animation-delay: 0.3s;"></span>
+            <span class="w-1 bg-emerald-400 rounded-full eq-bar" style="animation-delay: 0.45s;"></span>
+            <span id="modalPlaybackStateLabel" class="ml-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+              Playing Stream
+            </span>
+          </div>
+
+          <h3 id="modalVideoTitle" class="font-display text-xl sm:text-3xl font-extrabold text-white drop-shadow">
+            Title of Selected Video
+          </h3>
+          <p id="modalVideoSubtitle" class="text-xs sm:text-sm text-slate-200/85">
+            Description of the selected live or standard broadcast clip.
+          </p>
+        </div>
+
+        <!-- Bottom Player Controls -->
+        <div class="relative z-10 space-y-3">
+          <!-- Progress / Live Bar -->
+          <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+            <div id="modalProgressBar" class="h-full w-2/3 bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-300"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button
+                id="modalPrevBtn"
+                type="button"
+                class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition"
+              >
+                &larr; Hore
+              </button>
+              <button
+                id="modalPlayPauseBtn"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+              >
+                <span id="modalPlayPauseIcon">❚❚</span>
+                <span id="modalPlayPauseText">Jooji / Pause</span>
+              </button>
+              <button
+                id="modalNextBtn"
+                type="button"
+                class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition"
+              >
+                Xiga &rarr;
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="modalMuteBtn"
+                type="button"
+                class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition"
+              >
+                🔊 Codka / Audio: ON
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Sahan TV Application State & Data Generator
+     * - 7 Albums: Islaamic, News, Kids, Entertainment, Sports, Economic, Film & Movies
+     * - At least 20 distinct channels per album (20 channels each = 140 channels total)
+     * - Each channel has a unique logo (SVG/gradient badge), name, number, and both
+     *   Live ("Muuqaallo Toos Ah") and Standard ("Muuqaallo Caadi Ah") horizontal video lists.
+     */
+
+    const ALBUMS = [
+      {
+        id: 'islaamic',
+        name: 'Islaamic',
+        somaliSubtitle: 'Qur’aan, Muxaadarooyin & Xikmad',
+        description: 'Kanaallo Islaami ah oo leh Qur’aan akhris toos ah, duruus, muxaadarooyin iyo barnaamijyo diini ah.',
+        accentHex: '#10b981',
+        badgeBg: 'from-emerald-500 to-teal-700',
+        iconPath: 'M12 3c-4.5 0-8 3.6-8 8 0 5.2 8 10 8 10s8-4.8 8-10c0-4.4-3.5-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z',
+        channelSeeds: [
+          'Sahan Qur’aan Live', 'Nur Al-Huda TV', 'Makkah & Madinah Stream', 'Al-Hikma Duruus', 'Sira & Taariikh TV',
+          'Tafsiirka Maanta', 'Xadiis & Sunnah HD', 'Ramadan & Cibaado', 'Xalaal & Nolosha', 'Daaciga Sahan',
+          'Qisaska Anbiyada', 'Zikri & Tasbiix TV', 'Fiqiga Islaamka', 'Xajka & Cumrada', 'Aayaadka Qur’aanka',
+          'Cilmiga Shareecada', 'Salaadda & Waqtiga', 'Xikmadda Islaamka', 'Dhalinyarada & Diinta', 'Al-Furqaan Broadcast'
+        ],
+        liveTitles: [
+          'Akhriska Qur’aanka Kariimka — Toos',
+          'Darsi Tafsiir ah oo Toos u Socda',
+          'Muxaadaro Toos ah: Niyadda & Camalka',
+          'Xadka & Barnaamijka Su’aalaha Tooska ah',
+          'Xuska & Ducooyinka Fiidnimo — Live',
+          'Barnaamijka Axkaamta & Cibaadada Toos'
+        ],
+        standardTitles: [
+          'Taariikhda Saxaabada — Xalqadda 12',
+          'Xikmadda Maanta: Sabarka & Guusha',
+          'Qisada Nabi Yuusuf (CS) — Muuqaal Dhameystiran',
+          'Duruusta Caqiidada — Qaybta 04',
+          'Muxaadaro: Qoyska Islaamka ah & Farxadda',
+          'Su’aalo & Jawaabo Culimo — Kaydka Sahan'
+        ]
+      },
+      {
+        id: 'news',
+        name: 'News',
+        somaliSubtitle: 'Wararka Caalamka & Geeska Afrika',
+        description: 'Warar degdeg ah, falanqayn siyaasadeed, warbixino goobjoog ah iyo tebin toos ah 24/7.',
+        accentHex: '#38bdf8',
+        badgeBg: 'from-sky-500 to-blue-700',
+        iconPath: 'M4 6h16v12H4V6zm2 2v8h12V8H6zm2 2h4v2H8v-2zm0 3h8v1.5H8V13z',
+        channelSeeds: [
+          'Sahan News 24', 'Horn Pulse Live', 'Global Dispatch TV', 'Geeddi Wararka', 'World Wire HD',
+          'Capital Briefing', 'Diplomatic Desk', 'Field Report TV', 'Morning Headlines', 'Nightly Bulletin',
+          'East Africa Watch', 'Parliament & Policy', 'Crisis & Relief Live', 'FactCheck Sahan', 'Panorama World',
+          'Border & Coast News', 'Civic Voices TV', 'Press Room Live', 'Summit Coverage', 'Midnight Wire'
+        ],
+        liveTitles: [
+          'Wararka Degdegga ah — Tebinta Tooska ah',
+          'Shir Jaraa’id oo Toos uga Socda Caasimadda',
+          'Falanqaynta Siyaasadda Geeska Afrika — Live',
+          'Warbixin Goobjoog ah: Xaaladda Gobollada',
+          'Saacadaha Wararka Caalamka — Toos',
+          'Doodda Jimcaha: Mustaqbalka & Horumarka'
+        ],
+        standardTitles: [
+          'Warbixin Gaar ah: Isbeddelka Magaalooyinka',
+          'Dib-u-eegista Wararkii Ugu Waaweynaa Toddobaadka',
+          'Wareysi Lala Yeeshay Khubaro Caalami ah',
+          'Taariikhda Doorashooyinka & Nidaamyada',
+          'Xogta Xaqiiqada: Sida Wararku u Soo Baxaan',
+          'Barnaamijka Falanqaynta Maqaallada Waaweyn'
+        ]
+      },
+      {
+        id: 'kids',
+        name: 'Kids',
+        somaliSubtitle: 'Barasho, Ciyaaro & Sheekooyin Carruur',
+        description: 'Kanaallo carruureed oo ammaan ah, madadaalo leh, kuna caawiya barashada xarfaha, xisaabta iyo sheekooyinka.',
+        accentHex: '#f59e0b',
+        badgeBg: 'from-amber-400 to-orange-600',
+        iconPath: 'M12 4l2.3 4.7L19.5 9.4l-3.7 3.6.9 5.2L12 15.8l-4.7 2.4.9-5.2-3.7-3.6 5.2-.7L12 4z',
+        channelSeeds: [
+          'Sahan Kids Club', 'Little Explorers TV', 'Xiddigaha Yaryar', 'ABC & Xisaab Fun', 'WonderToon HD',
+          'Sheekooyinka Carruurta', ' Dino & Space Kids', 'Smart Sprouts TV', 'Craft & Draw Studio', 'Junior Scientists',
+          'Happy Animals Kids', 'Sahan Junior Live', 'Bedtime Tales TV', 'Puzzle & Logic Kids', 'Ocean Buddies',
+          'Tiny Musicians', 'Green Planet Kids', 'Sporty Kids Club', 'Magic Library TV', 'Rainbow Kids World'
+        ],
+        liveTitles: [
+          'Barnaamijka Ciyaarta & Barashada Tooska ah',
+          'Sheekooyinka Hurdada Horreeya — Live',
+          'Sawir-gacmeedka & Xarfaha Af-Soomaaliga',
+          'Saaxiibbada Xayawaanka — Toos',
+          'Tartanka Maskaxda Carruurta — Live',
+          'Heesaha Waxbarashada ee Carruurta'
+        ],
+        standardTitles: [
+          'Baro Tirada 1 ilaa 100 — Muuqaal Carruur',
+          'Safarka Dayaxa & Xiddigaha — Kids HD',
+          'Sheekada Bakaylihii Caqliga Badnaa',
+          'Sida Loo Sawiro Xayawaanka — Tallaabo Tallaabo',
+          'Tijaabooyin Saynis oo Fudud oo Carruurta',
+          'Maalinta Farxadda ee Dugsi-Carruureedka'
+        ]
+      },
+      {
+        id: 'entertainment',
+        name: 'Entertainment',
+        somaliSubtitle: 'Madadaalo, Muusig & Barnaamijyo Fudud',
+        description: 'Barnaamijyo madadaalo ah, bandhigyo faneed, su’aalo iyo jawaabo, iyo kulamo dhaqameed xiiso leh.',
+        accentHex: '#ec4899',
+        badgeBg: 'from-pink-500 to-rose-700',
+        iconPath: 'M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z',
+        channelSeeds: [
+          'Sahan Vibe TV', 'Stage & Spotlight', 'Su’aal & Jawaab Live', 'Dhaqan & Fanka', 'Acoustic Sessions',
+          'Weekend Hangout', 'Comedy Corner HD', 'Star Lounge TV', 'Talent Showcase', 'Rhythm & Beats',
+          'City Lights Show', 'Talk & Laughs Live', 'Retro Soundwaves', 'Festival Stage TV', 'Creators Hub',
+          'Evening Gala HD', 'Street Culture TV', 'Hosts & Guests', 'Pop & Classics', 'Sahan Pulse Lounge'
+        ],
+        liveTitles: [
+          'Bandhigga Habeeennimo ee Sahan Vibe — Toos',
+          'Tartanka Su’aalaha & Madadaalada — Live',
+          'Kulanka Martida & Fannaaniinta — Toos',
+          'Muusig Deggan & Codad Xul ah — Live',
+          'Barnaamijka Sabtida ee Farxadda — Toos',
+          'Doodda Madadaalada & Dhaqanka'
+        ],
+        standardTitles: [
+          'Xulashada Muuqaallada Ugu Xiisaha Badan',
+          'Dib-u-eegista Bandhigga Sanadka',
+          'Wareysi Gaar ah: Nolol & Hal-abuur',
+          'Barnaamijka Dhaqanka & Suugaanta',
+          'Qosolka & KaFTanka Fudud — Episode 08',
+          'Muqaallo Kooban oo Ka Dambeeya Masraxa'
+        ]
+      },
+      {
+        id: 'sports',
+        name: 'Sports',
+        somaliSubtitle: 'Kubadda Cagta, Tartamada & Falanqaynta',
+        description: 'Ciyaaro toos ah, goolasha ugu quruxda badan, falanqaynta tababareyaasha iyo wararka ciyaaraha.',
+        accentHex: '#22c55e',
+        badgeBg: 'from-green-500 to-emerald-700',
+        iconPath: 'M12 2a10 10 0 100 20 10 10 0 000-20zm0 4l3.5 2.5-1.3 4.2h-4.4L8.5 8.5 12 6zm-5 7.5h2.4l1.1 3.4L7.8 18A7.9 7.9 0 017 13.5zm10 0c0 1.7-.5 3.3-1.4 4.5l-2.7-1.1 1.1-3.4H17z',
+        channelSeeds: [
+          'Sahan Sports 1', 'Pitch & Goal Live', 'Athletic Arena HD', 'Matchday Central', 'Copa & League TV',
+          'Track & Field Live', 'Courts & Hoops TV', 'Combat & Ring HD', 'Tactics & Stats', 'Youth Academy TV',
+          'World Cup Archive', 'Marathon & Cycling', 'Futsal & Street Ball', 'Sports Talk Live', 'Champions Desk',
+          'Fitness & Pro Prep', 'National Teams TV', 'Highlight Reel HD', 'Stadium Cam Live', 'Weekend Kickoff'
+        ],
+        liveTitles: [
+          'Ciyaarta Tooska ah: Kooxda A vs Kooxda B',
+          'Barnaamijka Kahor-Ciyaarta & Shaxda — Live',
+          'Goolasha & Falanqaynta Qaybta Dambe — Toos',
+          'Tartanka Oradka & Ciyaaraha Fudud — Live',
+          'Barnaamijka Falanqaynta Kubadda Cagta',
+          'Natiijooyinka & Wararka Ciyaaraha — Toos'
+        ],
+        standardTitles: [
+          'Goolashii Ugu Quruxda Badnaa Bishan',
+          'Falanqaynta Xeeladaha Ciyaaraha Waaweyn',
+          'Taariikhda Koobabka & Guulaha Taariikhiga ah',
+          'Tababarka Jirdhiska & Xirfadnimada',
+          'Xulashada Ciyaaryahannada Toddobaadka',
+          'Dukumentari Kooban: Xiddigaha Garoomada'
+        ]
+      },
+      {
+        id: 'economic',
+        name: 'Economic',
+        somaliSubtitle: 'Ganacsiga, Suuqyada, Maalgashiga & Horumarka',
+        description: 'Xogta dhaqaalaha, isbeddelka suuqyada, ganacsiga yar-yar, maalgashiga iyo hal-abuurka ganacsiga.',
+        accentHex: '#eab308',
+        badgeBg: 'from-yellow-500 to-amber-700',
+        iconPath: 'M4 19h16M7 16v-5m5 5V7m5 9v-3',
+        channelSeeds: [
+          'Sahan Economy TV', 'Market Watch Live', 'Trade & Ports HD', 'FinTech & Digital', 'SME & Startup TV',
+          'Agri & Livestock Econ', 'Commodities Desk', 'Energy & Infra TV', 'Banking & Policy', 'Global Markets Live',
+          'Entrepreneur Hub', 'Tax & Budget Watch', 'Supply Chain TV', 'Real Estate & Land', 'Blue Economy HD',
+          'Youth Enterprise', 'Inflation & Index', 'Investment Forum', 'Trade Routes TV', 'Closing Bell Sahan'
+        ],
+        liveTitles: [
+          'Suuqyada & Ganacsiga Maanta — Tebinta Tooska ah',
+          'Falanqaynta Dhaqaalaha & Maalgashiga — Live',
+          'Barnaamijka Ganacsiga Yar-yar & Hal-abuurka',
+          'Xaaladda Sarifka, Dekedaha & Ganacsiga — Toos',
+          'Madasha Maalgashiga & Horumarka — Live',
+          'Su’aalaha Ganacsatada & Khubarada Dhaqaalaha'
+        ],
+        standardTitles: [
+          'Sida Loo Dajiyo Qorshe Ganacsi oo Guuleysta',
+          'Kobac-dhaqaaleedka & Fursadaha Shaqo',
+          'Barashada Maareynta Raasumaalka & Kharashka',
+          'Ganacsiga Dijitaalka ah & Suuq-geynta Casriga ah',
+          'Warbixin: Wax-soo-saarka Gudaha & Dhoofinta',
+          'Xikmadda Ganacsiga Waara — Xalqadda 06'
+        ]
+      },
+      {
+        id: 'film-movies',
+        name: 'Film & Movies',
+        somaliSubtitle: 'Filimada Dhaadheer, Taxanaha & Sheekooyinka',
+        description: 'Filimada xiisaha leh, taxaneyaasha gaaban, sheekooyinka faneed iyo muuqaallada shineemada.',
+        accentHex: '#a855f7',
+        badgeBg: 'from-purple-500 to-indigo-700',
+        iconPath: 'M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zm3 0v16m8-16v16M3 10h5m8 0h5M3 14h5m8 0h5',
+        channelSeeds: [
+          'Sahan Cinema 1', 'Drama & Story HD', 'Action & Thrill TV', 'Classic Cinema Vault', 'Short Films Hub',
+          'Mystery & Suspense', 'Family Movie Night', 'Series Premiere TV', 'Indie Film Studio', 'Adventure Reel',
+          'Sci-Fi & Future HD', 'Historical Epics TV', 'Midnight Cinema', 'Director’s Cut', 'Comedy Movies HD',
+          'Docu-Cinema Sahan', 'Spotlight Series', 'Golden Era Reels', 'Weekend Blockbuster', 'Cinema Lounge 24'
+        ],
+        liveTitles: [
+          'Bandhigga Filimka Habeenka — Toos u Socda',
+          'Taxanaha Xiisaha Leh — Qayb Cusub Toos',
+          'Shineemada Sahan: Xulashada Daaawadayaasha',
+          'Filimka Socdaalka & Sirta — Live Stream',
+          'Barnaamijka Faallada Filimada & Sheekooyinka',
+          'Xulashada Filimada Qoyska — Toos'
+        ],
+        standardTitles: [
+          'Filim Gaaban: Magaalada Xusuusaha',
+          'Taxanaha Sahan — Xalqadda 01: Bilowga',
+          'Sheeko Faneed: Safarkii Saxaraha & Badda',
+          'Filimka Sirta ah: Furaha Xallinta',
+          'Xulashada Filimada Ugu Fiican Sanadka',
+          'Muqaal Kooban: Fanka Sheeko-Jilidda'
+        ]
+      }
+    ];
+
+    // Gradient palettes for video card artwork thumbnails
+    const THUMB_GRADIENTS = [
+      'from-emerald-900 via-slate-900 to-teal-950',
+      'from-sky-900 via-slate-900 to-indigo-950',
+      'from-amber-900 via-slate-900 to-stone-950',
+      'from-rose-900 via-slate-900 to-purple-950',
+      'from-cyan-900 via-slate-900 to-emerald-950',
+      'from-violet-900 via-slate-900 to-slate-950'
+    ];
+
+    // Build full rich dataset: each album has 20+ channels (20 channels each)
+    const TV_DATA = ALBUMS.map((album) => {
+      const channels = album.channelSeeds.map((chName, idx) => {
+        const chNum = String(idx + 1).padStart(2, '0');
+        const initials = chName
+          .replace(/[^a-zA-Z0-9\s’']/g, '')
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0].toUpperCase())
+          .join('');
+
+        // Create 6 Horizontal Live Videos per channel
+        const liveVideos = album.liveTitles.map((titleBase, vIdx) => {
+          const viewers = (1420 + idx * 310 + vIdx * 890).toLocaleString();
+          return {
+            id: `${album.id}-ch${chNum}-live-${vIdx + 1}`,
+            type: 'live',
+            title: `${titleBase} — ${chName}`,
+            channelName: chName,
+            channelNumber: `CH-${chNum}`,
+            albumName: album.name,
+            viewersLabel: `${viewers} Daaawade (Live)`,
+            badgeText: 'TOOS • LIVE',
+            gradient: THUMB_GRADIENTS[(idx + vIdx) % THUMB_GRADIENTS.length],
+            accentHex: album.accentHex,
+            subtitle: `${album.name} (${album.somaliSubtitle}) • Stream Toos ah oo ka socda ${chName}.`
+          };
         });
 
-        /**
-         * 2. APPLICATION STATE
-         */
-        let state = {
-            currentView: 'home', // 'home' | 'album' | 'channel' | 'search'
-            selectedAlbumId: null,
-            selectedChannel: null,
-            currentVideo: null,
-            albumFilter: 'all',
-            isPlaying: true,
-            isMuted: true,
-            subscribedChannels: new Set(),
-            timeOverride: 'auto', // 'auto' | 'morning' | 'afternoon' | 'night'
-            activeTimeSlot: getSystemTimeSlot()
-        };
-
-        function getEffectiveTimeSlot() {
-            if (state.timeOverride !== 'auto') {
-                return state.timeOverride;
-            }
-            return getSystemTimeSlot(new Date());
-        }
-
-        function setTimeOverride(mode) {
-            state.timeOverride = mode;
-            const prevSlot = state.activeTimeSlot;
-            state.activeTimeSlot = getEffectiveTimeSlot();
-
-            // Update button active styles
-            ['auto', 'morning', 'afternoon', 'night'].forEach(btnKey => {
-                const btn = document.getElementById(`slot-btn-${btnKey}`);
-                if (!btn) return;
-                if (btnKey === mode) {
-                    btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-tv-accent text-tv-bg transition-all cursor-pointer shrink-0 shadow';
-                } else {
-                    btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all cursor-pointer shrink-0';
-                }
-            });
-
-            updateTimeIndicatorsUI();
-
-            // If user is currently viewing a channel and slot changed, refresh the regular videos row & active VOD if applicable
-            if (state.currentView === 'channel' && state.selectedChannel) {
-                if (state.currentVideo && !state.currentVideo.isLive && prevSlot !== state.activeTimeSlot) {
-                    const newSlotVideos = state.selectedChannel.regularVideosBySlot[state.activeTimeSlot];
-                    if (newSlotVideos && newSlotVideos.length > 0) {
-                        state.currentVideo = newSlotVideos[0];
-                        updateActiveVideoPlayer();
-                    }
-                }
-                renderHorizontalVideos();
-            }
-        }
-
-        function updateTimeIndicatorsUI() {
-            const slotMeta = TIME_SLOT_META[state.activeTimeSlot];
-            const badge = document.getElementById('active-slot-badge');
-            const playerPill = document.getElementById('player-slot-pill');
-            const rowBadge = document.getElementById('regular-row-slot-badge');
-
-            if (badge) badge.textContent = slotMeta.label;
-            if (playerPill) playerPill.textContent = slotMeta.label;
-            if (rowBadge) rowBadge.textContent = `${slotMeta.label} (${slotMeta.shortRange})`;
-        }
-
-        // Real-time Clock & Automatic Time-Slot Monitor (Checks every second)
-        function startClockAndScheduleWatcher() {
-            function tick() {
-                const now = new Date();
-                const timeStr = now.toLocaleTimeString('en-US', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: true
-                });
-                const clockEl = document.getElementById('live-clock-display');
-                if (clockEl) clockEl.textContent = timeStr;
-
-                // Automatically detect time slot transition at 6:00:00 AM, 12:00:00 PM, and 6:00:00 PM
-                if (state.timeOverride === 'auto') {
-                    const computedSlot = getSystemTimeSlot(now);
-                    if (computedSlot !== state.activeTimeSlot) {
-                        state.activeTimeSlot = computedSlot;
-                        updateTimeIndicatorsUI();
-
-                        if (state.currentView === 'channel' && state.selectedChannel) {
-                            if (state.currentVideo && !state.currentVideo.isLive) {
-                                const newList = state.selectedChannel.regularVideosBySlot[state.activeTimeSlot];
-                                if (newList && newList.length > 0) {
-                                    state.currentVideo = newList[0];
-                                    updateActiveVideoPlayer();
-                                }
-                            }
-                            renderHorizontalVideos();
-                        }
-                    }
-                }
-            }
-            tick();
-            setInterval(tick, 1000);
-        }
-
-        /**
-         * 3. RENDER NAVIGATION PILLS (DESKTOP & MOBILE)
-         */
-        function renderNavigation() {
-            const topNav = document.getElementById('top-album-nav');
-            const mobileNav = document.getElementById('mobile-album-nav');
-
-            const homeBtnHtml = `
-                <button onclick="navigateHome()" data-nav="home" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${state.currentView === 'home' ? 'bg-tv-accent text-tv-bg shadow-md' : 'text-slate-300 hover:text-white hover:bg-white/5'}">
-                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                    <span>Bogga Hore</span>
-                </button>
-            `;
-
-            const albumBtnsHtml = ALBUMS_DATA.map(album => {
-                const isActive = (state.selectedAlbumId === album.id && (state.currentView === 'album' || state.currentView === 'channel'));
-                return `
-                    <button onclick="openAlbum('${album.id}')" data-nav="${album.id}" class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${isActive ? 'bg-tv-accent text-tv-bg shadow-md' : 'text-slate-300 hover:text-white hover:bg-white/5'}">
-                        <i data-lucide="${album.icon}" class="w-3.5 h-3.5"></i>
-                        <span>${album.name}</span>
-                    </button>
-                `;
-            }).join('');
-
-            topNav.innerHTML = homeBtnHtml + albumBtnsHtml;
-            mobileNav.innerHTML = homeBtnHtml + albumBtnsHtml;
-            lucide.createIcons();
-        }
-
-        /**
-         * 4. RENDER HOME VIEW (7 ALBUMS)
-         */
-        function renderAlbumsGrid() {
-            const grid = document.getElementById('albums-grid');
-            grid.innerHTML = ALBUMS_DATA.map(album => {
-                const count = CHANNELS_DB.filter(c => c.albumId === album.id).length;
-                return `
-                    <div onclick="openAlbum('${album.id}')" tabindex="0" class="glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col justify-between">
-                        <!-- Top Gradient Visual Banner -->
-                        <div class="h-32 bg-gradient-to-br ${album.gradient} p-5 relative overflow-hidden flex items-between justify-between">
-                            <div class="absolute -right-6 -bottom-6 opacity-20 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
-                                <i data-lucide="${album.icon}" class="w-28 h-28 text-white"></i>
-                            </div>
-                            <div class="relative z-10 flex flex-col justify-between h-full">
-                                <div class="w-11 h-11 rounded-xl bg-black/30 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
-                                    <i data-lucide="${album.icon}" class="w-6 h-6"></i>
-                                </div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-white/90 bg-black/30 px-2.5 py-0.5 rounded-md w-fit">
-                                    ${album.somaliTag}
-                                </span>
-                            </div>
-                            <span class="relative z-10 h-fit px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-md text-xs font-extrabold text-white border border-white/10">
-                                ${count} Channel
-                            </span>
-                        </div>
-
-                        <!-- Bottom Details -->
-                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                            <div>
-                                <h4 class="font-display text-lg font-extrabold text-white group-hover:text-tv-accent transition-colors flex items-center justify-between">
-                                    <span>${album.name}</span>
-                                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-tv-accent transition-colors"></i>
-                                </h4>
-                                <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
-                                    ${album.description}
-                                </p>
-                            </div>
-                            <div class="pt-2 border-t border-white/5 flex items-center justify-between text-xs">
-                                <span class="text-slate-300 font-medium flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-tv-live live-dot"></span>
-                                    Toos & Muuqaalo
-                                </span>
-                                <span class="text-tv-accent font-bold group-hover:translate-x-1 transition-transform">Fur Album-ka &rarr;</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        /**
-         * 5. HELPER: CUSTOM VECTOR LOGO GENERATOR FOR EACH CHANNEL
-         */
-        function createChannelLogoHTML(channel, sizeClass = "w-14 h-14 text-lg") {
-            return `
-                <div class="${sizeClass} rounded-2xl flex items-center justify-center font-display font-extrabold text-white shadow-inner relative overflow-hidden shrink-0 border border-white/15"
-                     style="background: linear-gradient(135deg, ${channel.palette[0]}, ${channel.palette[1]});">
-                    <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 100 100">
-                        <circle cx="80" cy="20" r="35" fill="white"/>
-                        <path d="M0 80 Q 50 40 100 90 L 100 100 L 0 100 Z" fill="black"/>
-                    </svg>
-                    <span class="relative z-10 tracking-tighter drop-shadow">${channel.initials}</span>
-                </div>
-            `;
-        }
-
-        /**
-         * 6. OPEN ALBUM & RENDER ITS 20+ CHANNELS
-         */
-        function openAlbum(albumId) {
-            const album = ALBUMS_DATA.find(a => a.id === albumId);
-            if (!album) return;
-
-            state.currentView = 'album';
-            state.selectedAlbumId = albumId;
-            state.albumFilter = 'all';
-
-            switchView('view-album');
-            renderNavigation();
-
-            // Update Header Info
-            document.getElementById('album-header-icon').innerHTML = `<i data-lucide="${album.icon}" class="w-6 h-6"></i>`;
-            document.getElementById('album-header-title').textContent = album.name;
-            document.getElementById('album-header-desc').textContent = album.description;
-
-            renderAlbumChannels();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function filterAlbumChannels(filterType) {
-            state.albumFilter = filterType;
-            const btnAll = document.getElementById('btn-filter-all');
-            const btnLive = document.getElementById('btn-filter-live');
-
-            if (filterType === 'all') {
-                btnAll.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-tv-accent text-tv-bg transition-all cursor-pointer';
-                btnLive.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 flex items-center gap-1.5 transition-all cursor-pointer';
-            } else {
-                btnLive.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-tv-live text-white flex items-center gap-1.5 transition-all cursor-pointer';
-                btnAll.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all cursor-pointer';
-            }
-            renderAlbumChannels();
-        }
-
-        function renderAlbumChannels() {
-            let channels = CHANNELS_DB.filter(c => c.albumId === state.selectedAlbumId);
-            if (state.albumFilter === 'live') {
-                channels = channels.filter(c => c.isLive);
-            }
-
-            const slotVideosCount = 6;
-            document.getElementById('album-channel-count').textContent = `${channels.length} Kanaal`;
-            const grid = document.getElementById('channels-grid');
-
-            grid.innerHTML = channels.map(ch => `
-                <div onclick="openChannel('${ch.id}')" tabindex="0" class="glass-card rounded-2xl p-4 cursor-pointer flex flex-col items-center text-center justify-between gap-3 group relative">
-                    <!-- Top Channel Number & Live Indicator -->
-                    <div class="w-full flex items-center justify-between text-[11px]">
-                        <span class="font-mono text-slate-500 font-bold">#${String(ch.number).padStart(3, '0')}</span>
-                        ${ch.isLive 
-                            ? `<span class="px-2 py-0.5 rounded-full bg-tv-live/20 text-tv-live font-extrabold text-[10px] flex items-center gap-1 border border-tv-live/30">
-                                 <span class="w-1.5 h-1.5 rounded-full bg-tv-live live-dot"></span> TOOS
-                               </span>`
-                            : `<span class="px-2 py-0.5 rounded-full bg-white/5 text-slate-400 font-semibold text-[10px]">HD</span>`
-                        }
-                    </div>
-
-                    <!-- Channel Custom Logo -->
-                    <div class="my-1 group-hover:scale-110 transition-transform duration-300">
-                        ${createChannelLogoHTML(ch, 'w-16 h-16 text-xl')}
-                    </div>
-
-                    <!-- Channel Name & Subtitle -->
-                    <div class="w-full">
-                        <h4 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-tv-accent transition-colors truncate">
-                            ${ch.name}
-                        </h4>
-                        <p class="text-[11px] text-slate-400 mt-0.5">
-                            ${ch.liveVideos.length + slotVideosCount} Muuqaal • ${ch.viewers}
-                        </p>
-                    </div>
-                </div>
-            `).join('');
-
-            lucide.createIcons();
-        }
-
-        /**
-         * 7. OPEN CHANNEL VIEW (PLAYER + HORIZONTAL LIVE & TIME-SCHEDULED REGULAR VIDEOS)
-         */
-        function openChannel(channelId) {
-            const channel = CHANNELS_DB.find(c => c.id === channelId);
-            if (!channel) return;
-
-            state.currentView = 'channel';
-            state.selectedChannel = channel;
-            state.selectedAlbumId = channel.albumId;
-            // Default video is the first Live video
-            state.currentVideo = channel.liveVideos[0];
-            state.isPlaying = true;
-
-            switchView('view-channel');
-            renderNavigation();
-
-            // Update Breadcrumb & Back Labels
-            document.getElementById('back-album-label').textContent = `Ku laabo ${channel.albumName}`;
-            document.getElementById('channel-breadcrumb-album').textContent = channel.albumName;
-
-            // Update Channel Strip Info
-            document.getElementById('info-channel-logo').outerHTML = createChannelLogoHTML(channel, 'w-14 h-14 text-lg').replace('<div ', '<div id="info-channel-logo" ');
-            document.getElementById('info-channel-name').textContent = channel.name;
-            document.getElementById('info-channel-meta').textContent = `${channel.albumName} • ${channel.viewers} Daawade • Tayada HD`;
-
-            updateSubscribeButton();
-            updateActiveVideoPlayer();
-            renderHorizontalVideos();
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function updateActiveVideoPlayer() {
-            const ch = state.selectedChannel;
-            const vid = state.currentVideo;
-            if (!ch || !vid) return;
-
-            document.getElementById('player-channel-logo').innerHTML = createChannelLogoHTML(ch, 'w-8 h-8 text-xs');
-            document.getElementById('player-channel-name').textContent = ch.name;
-            document.getElementById('player-video-title').textContent = vid.title;
-
-            // Load clean, watermark-free direct broadcast stream silently into HTML5 video element
-            const videoEl = document.getElementById('sahan-clean-video');
-            const streamUrl = CLEAN_BROADCAST_STREAMS[vid.streamIndex % CLEAN_BROADCAST_STREAMS.length];
-            if (videoEl && videoEl.dataset.activeStream !== streamUrl) {
-                videoEl.src = streamUrl;
-                videoEl.dataset.activeStream = streamUrl;
-                videoEl.muted = state.isMuted;
-                if (state.isPlaying) {
-                    videoEl.play().catch(() => {});
-                }
-            }
-
-            const badge = document.getElementById('player-badge');
-            const timeLabel = document.getElementById('player-time');
-
-            if (vid.isLive) {
-                badge.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-tv-live text-white tracking-wider flex items-center gap-1 shrink-0';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span> TOOS`;
-                timeLabel.textContent = 'TOOS • LIVE BROADCAST';
-                document.getElementById('player-progress').style.width = '100%';
-            } else {
-                badge.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-tv-accent text-tv-bg tracking-wider shrink-0';
-                badge.textContent = vid.slotLabel || TIME_SLOT_META[state.activeTimeSlot].label;
-                timeLabel.textContent = `12:40 / ${vid.duration}`;
-                document.getElementById('player-progress').style.width = '42%';
-            }
-            updateTimeIndicatorsUI();
-        }
-
-        /**
-         * RENDER HORIZONTAL SCROLLING ROWS FOR LIVE & TIME-OF-DAY REGULAR VIDEOS
-         */
-        function renderHorizontalVideos() {
-            const ch = state.selectedChannel;
-            if (!ch) return;
-
-            // Row 1: Muuqaalo Toos ah (Live) - Horizontal Widescreen Cards
-            const liveContainer = document.getElementById('row-live-videos');
-            liveContainer.innerHTML = ch.liveVideos.map(vid => {
-                const isSelected = state.currentVideo && state.currentVideo.id === vid.id;
-                return `
-                    <div onclick="playVideoItem('${vid.id}', true)" class="w-72 sm:w-80 shrink-0 glass-card rounded-2xl overflow-hidden cursor-pointer group ${isSelected ? 'ring-2 ring-tv-live border-tv-live' : ''}">
-                        <!-- 16:9 Horizontal Widescreen Thumbnail -->
-                        <div class="aspect-video w-full relative overflow-hidden p-4 flex flex-col justify-between"
-                             style="background: linear-gradient(135deg, ${vid.color1}dd, #0b0e14);">
-                            <!-- Decorative Broadcast Wave Pattern -->
-                            <svg class="absolute inset-0 w-full h-full opacity-25 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 180" fill="none">
-                                <circle cx="260" cy="40" r="70" stroke="white" stroke-width="2" stroke-dasharray="6 6"/>
-                                <circle cx="260" cy="40" r="110" stroke="white" stroke-width="1.5" opacity="0.5"/>
-                                <path d="M0 140 Q 90 90 180 135 T 320 110 L 320 180 L 0 180 Z" fill="black" opacity="0.45"/>
-                            </svg>
-
-                            <div class="relative z-10 flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded-lg bg-tv-live text-white font-extrabold text-[10px] tracking-wider flex items-center gap-1.5 shadow-lg">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span> TOOS
-                                </span>
-                                <span class="px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[10px] font-bold text-white border border-white/10">
-                                    ${vid.quality}
-                                </span>
-                            </div>
-
-                            <!-- Center Play Icon on Hover -->
-                            <div class="relative z-10 self-center w-11 h-11 rounded-full bg-white/20 backdrop-blur-md group-hover:bg-tv-live text-white flex items-center justify-center transition-all">
-                                <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
-                            </div>
-
-                            <div class="relative z-10 flex items-center justify-between text-[11px] text-white/90 font-medium">
-                                <span>${ch.name}</span>
-                                <span class="bg-black/50 px-2 py-0.5 rounded">${vid.viewers}</span>
-                            </div>
-                        </div>
-
-                        <!-- Horizontal Video Meta -->
-                        <div class="p-3.5">
-                            <h4 class="font-display font-bold text-sm text-white group-hover:text-tv-live transition-colors line-clamp-1">
-                                ${vid.title}
-                            </h4>
-                            <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
-                                <i data-lucide="radio" class="w-3.5 h-3.5 text-tv-live"></i>
-                                <span>Baahin Toos ah • Hadda</span>
-                            </p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // Row 2: Muuqaalo Caadi ah (Dynamically filtered by active Time-of-Day Slot)
-            const currentSlot = state.activeTimeSlot;
-            const slotVideos = ch.regularVideosBySlot[currentSlot] || [];
-            const slotMeta = TIME_SLOT_META[currentSlot];
-
-            const regularContainer = document.getElementById('row-regular-videos');
-            regularContainer.innerHTML = slotVideos.map(vid => {
-                const isSelected = state.currentVideo && state.currentVideo.id === vid.id;
-                return `
-                    <div onclick="playVideoItem('${vid.id}', false)" class="w-72 sm:w-80 shrink-0 glass-card rounded-2xl overflow-hidden cursor-pointer group ${isSelected ? 'ring-2 ring-tv-accent border-tv-accent' : ''}">
-                        <!-- 16:9 Horizontal Widescreen Thumbnail -->
-                        <div class="aspect-video w-full relative overflow-hidden p-4 flex flex-col justify-between"
-                             style="background: linear-gradient(135deg, #131822, ${vid.color1}cc);">
-                            <svg class="absolute inset-0 w-full h-full opacity-20 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 320 180" fill="none">
-                                <rect x="20" y="20" width="280" height="140" rx="16" stroke="white" stroke-width="1.5"/>
-                                <polygon points="145,70 185,90 145,110" fill="white"/>
-                            </svg>
-
-                            <div class="relative z-10 flex items-center justify-between gap-2">
-                                <span class="px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-sm text-tv-accent font-bold text-[10px] border border-tv-accent/30 flex items-center gap-1">
-                                    <i data-lucide="${slotMeta.icon}" class="w-3 h-3"></i>
-                                    <span>${slotMeta.label}</span>
-                                </span>
-                                <span class="px-2 py-0.5 rounded bg-black/75 text-[11px] font-mono font-bold text-white">
-                                    ${vid.duration}
-                                </span>
-                            </div>
-
-                            <!-- Center Play Icon -->
-                            <div class="relative z-10 self-center w-11 h-11 rounded-full bg-black/50 backdrop-blur-md group-hover:bg-tv-accent group-hover:text-tv-bg text-white flex items-center justify-center transition-all border border-white/15">
-                                <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
-                            </div>
-
-                            <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-200">
-                                <span>${ch.name}</span>
-                                <span>${vid.views}</span>
-                            </div>
-                        </div>
-
-                        <!-- Horizontal Video Meta -->
-                        <div class="p-3.5">
-                            <h4 class="font-display font-bold text-sm text-white group-hover:text-tv-accent transition-colors line-clamp-1">
-                                ${vid.title}
-                            </h4>
-                            <p class="text-xs text-slate-400 mt-1 flex items-center justify-between">
-                                <span>${vid.date}</span>
-                                <span class="text-tv-accent font-semibold">Daawo &rarr;</span>
-                            </p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function playVideoItem(videoId, isLive) {
-            const ch = state.selectedChannel;
-            if (!ch) return;
-
-            const list = isLive ? ch.liveVideos : (ch.regularVideosBySlot[state.activeTimeSlot] || []);
-            const found = list.find(v => v.id === videoId);
-            if (found) {
-                state.currentVideo = found;
-                state.isPlaying = true;
-                updateActiveVideoPlayer();
-                renderHorizontalVideos();
-                document.getElementById('view-channel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function scrollRow(containerId, amount) {
-            const el = document.getElementById(containerId);
-            if (el) {
-                el.scrollBy({ left: amount, behavior: 'smooth' });
-            }
-        }
-
-        function backToCurrentAlbum() {
-            if (state.selectedAlbumId) {
-                openAlbum(state.selectedAlbumId);
-            } else {
-                navigateHome();
-            }
-        }
-
-        function navigateHome() {
-            state.currentView = 'home';
-            state.selectedAlbumId = null;
-            state.selectedChannel = null;
-            switchView('view-home');
-            renderNavigation();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function switchView(targetId) {
-            ['view-home', 'view-album', 'view-channel', 'view-search'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            document.getElementById(targetId).classList.remove('hidden');
-        }
-
-        /**
-         * 8. SEARCH FUNCTIONALITY
-         */
-        const searchInput = document.getElementById('search-input');
-        const clearBtn = document.getElementById('clear-search');
-
-        searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.trim().toLowerCase();
-            if (query.length === 0) {
-                clearSearch();
-                return;
-            }
-
-            clearBtn.classList.remove('hidden');
-            state.currentView = 'search';
-            switchView('view-search');
-
-            const matches = CHANNELS_DB.filter(ch => 
-                ch.name.toLowerCase().includes(query) || 
-                ch.albumName.toLowerCase().includes(query)
-            );
-
-            document.getElementById('search-query-label').textContent = e.target.value;
-            document.getElementById('search-count-label').textContent = `${matches.length} Kanaal ayaa la helay`;
-
-            const grid = document.getElementById('search-results-grid');
-            if (matches.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-12 text-center text-slate-400">
-                        <p class="text-base font-semibold">Wax natiijo ah lagama helin "${e.target.value}".</p>
-                        <p class="text-xs mt-1">Isku day magac kale sida: Sahan, News, Sports, Qur'aan...</p>
-                    </div>
-                `;
-            } else {
-                grid.innerHTML = matches.map(ch => `
-                    <div onclick="openChannel('${ch.id}')" class="glass-card rounded-2xl p-4 cursor-pointer flex flex-col items-center text-center gap-3 group">
-                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-tv-accent border border-white/10">
-                            ${ch.albumName}
-                        </span>
-                        ${createChannelLogoHTML(ch, 'w-14 h-14 text-lg')}
-                        <div>
-                            <h4 class="font-display font-bold text-sm text-white group-hover:text-tv-accent transition-colors">${ch.name}</h4>
-                            <p class="text-[11px] text-slate-400 mt-0.5">${ch.isLive ? 'Toos Hadda' : 'Muuqaalo HD'}</p>
-                        </div>
-                    </div>
-                `).join('');
-            }
-            lucide.createIcons();
+        // Create 6 Horizontal Standard / On-Demand Videos per channel
+        const standardVideos = album.standardTitles.map((titleBase, vIdx) => {
+          const mins = 14 + ((idx * 7 + vIdx * 11) % 68);
+          const secs = String((idx * 13 + vIdx * 19) % 60).padStart(2, '0');
+          return {
+            id: `${album.id}-ch${chNum}-std-${vIdx + 1}`,
+            type: 'standard',
+            title: `${titleBase}`,
+            channelName: chName,
+            channelNumber: `CH-${chNum}`,
+            albumName: album.name,
+            durationLabel: `${mins}:${secs}`,
+            badgeText: 'CAADI • HD',
+            gradient: THUMB_GRADIENTS[(idx + vIdx + 2) % THUMB_GRADIENTS.length],
+            accentHex: album.accentHex,
+            subtitle: `Muuqaal caadi ah (On-Demand) oo laga heli karo ${chName} — Album: ${album.name}.`
+          };
         });
 
-        function clearSearch() {
-            searchInput.value = '';
-            clearBtn.classList.add('hidden');
-            navigateHome();
-        }
-
-        /**
-         * 9. SIMULATED SMART TV SCREEN ANIMATION & PLAYER CONTROLS
-         */
-        function togglePlayPause() {
-            state.isPlaying = !state.isPlaying;
-            const videoEl = document.getElementById('sahan-clean-video');
-            if (videoEl) {
-                if (state.isPlaying) videoEl.play().catch(() => {});
-                else videoEl.pause();
-            }
-            const iconName = state.isPlaying ? 'pause' : 'play';
-            document.getElementById('center-play-icon').setAttribute('data-lucide', iconName);
-            document.getElementById('bottom-play-icon').setAttribute('data-lucide', iconName);
-            lucide.createIcons();
-        }
-
-        function toggleMute() {
-            state.isMuted = !state.isMuted;
-            const videoEl = document.getElementById('sahan-clean-video');
-            if (videoEl) {
-                videoEl.muted = state.isMuted;
-            }
-            const iconName = state.isMuted ? 'volume-x' : 'volume-2';
-            document.getElementById('volume-icon').setAttribute('data-lucide', iconName);
-            lucide.createIcons();
-        }
-
-        function toggleSubscribe() {
-            if (!state.selectedChannel) return;
-            const id = state.selectedChannel.id;
-            if (state.subscribedChannels.has(id)) {
-                state.subscribedChannels.delete(id);
-            } else {
-                state.subscribedChannels.add(id);
-            }
-            updateSubscribeButton();
-        }
-
-        function updateSubscribeButton() {
-            if (!state.selectedChannel) return;
-            const isSub = state.subscribedChannels.has(state.selectedChannel.id);
-            const btn = document.getElementById('btn-subscribe');
-            const text = document.getElementById('subscribe-text');
-            if (isSub) {
-                btn.className = 'px-5 py-2.5 rounded-xl bg-white/15 text-white font-bold text-sm flex items-center gap-2 border border-white/20 transition-all cursor-pointer';
-                text.textContent = 'Waad ku xiran tahay ✓';
-            } else {
-                btn.className = 'px-5 py-2.5 rounded-xl bg-tv-accent hover:bg-sky-400 text-tv-bg font-bold text-sm flex items-center gap-2 transition-all cursor-pointer';
-                text.textContent = 'Ku xirnow Kanaalka';
-            }
-        }
-
-        function seekSimulated(e) {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const pct = Math.max(5, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-            document.getElementById('player-progress').style.width = `${pct}%`;
-        }
-
-        function toggleFullscreen() {
-            const container = document.getElementById('player-container');
-            if (container && container.requestFullscreen) {
-                container.requestFullscreen();
-            }
-        }
-
-        // Dynamic HTML5 Canvas Broadcast Visualizer for the Active Channel Player
-        let animFrame = 0;
-        function startTVScreenLoop() {
-            const canvas = document.getElementById('tv-screen-canvas');
-            const ctx = canvas.getContext('2d');
-
-            function draw() {
-                // Match responsive container resolution
-                const rect = canvas.getBoundingClientRect();
-                if (rect.width > 0 && rect.height > 0) {
-                    if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-                        canvas.width = Math.floor(rect.width);
-                        canvas.height = Math.floor(rect.height);
-                    }
-                }
-
-                const w = canvas.width;
-                const h = canvas.height;
-                const ch = state.selectedChannel;
-
-                if (ch && w > 0 && h > 0) {
-                    if (state.isPlaying) animFrame += 0.025;
-
-                    // Background Studio Gradient
-                    const grad = ctx.createLinearGradient(0, 0, w, h);
-                    grad.addColorStop(0, '#090d16');
-                    grad.addColorStop(0.5, ch.palette[1]);
-                    grad.addColorStop(1, '#070a10');
-                    ctx.fillStyle = grad;
-                    ctx.fillRect(0, 0, w, h);
-
-                    // Animated Broadcast Signal Waves
-                    for (let i = 0; i < 4; i++) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = ch.palette[0];
-                        ctx.globalAlpha = 0.14 - (i * 0.025);
-                        ctx.lineWidth = 2.5;
-                        for (let x = 0; x <= w; x += 15) {
-                            const y = (h * 0.52) + Math.sin(x * 0.008 + animFrame + i) * (28 + i * 12);
-                            if (x === 0) ctx.moveTo(x, y);
-                            else ctx.lineTo(x, y);
-                        }
-                        ctx.stroke();
-                    }
-                    ctx.globalAlpha = 1;
-
-                    // Center Broadcast Emblem Pulse
-                    const pulse = 1 + Math.sin(animFrame * 2) * 0.04;
-                    ctx.save();
-                    ctx.translate(w / 2, h / 2);
-                    ctx.scale(pulse, pulse);
-
-                    // Glowing Ring
-                    ctx.beginPath();
-                    ctx.arc(0, 0, 52, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(11, 14, 20, 0.72)';
-                    ctx.fill();
-                    ctx.lineWidth = 3;
-                    ctx.strokeStyle = ch.palette[0];
-                    ctx.stroke();
-
-                    // Channel Initials inside Player
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(ch.initials, 0, -4);
-
-                    // Subtitle Status
-                    ctx.fillStyle = ch.palette[0];
-                    ctx.font = '700 10px Inter, sans-serif';
-                    ctx.fillText(state.isPlaying ? 'SAHAN BROADCAST' : 'WAA LA JOOJIYAY', 0, 22);
-                    ctx.restore();
-                }
-
-                requestAnimationFrame(draw);
-            }
-            draw();
-        }
-
-        // Initialize App on Window Load
-        window.onload = function() {
-            startClockAndScheduleWatcher();
-            updateTimeIndicatorsUI();
-            renderNavigation();
-            renderAlbumsGrid();
-            startTVScreenLoop();
-            lucide.createIcons();
+        return {
+          id: `${album.id}-ch-${chNum}`,
+          number: `CH-${chNum}`,
+          name: chName,
+          initials: initials || 'ST',
+          albumId: album.id,
+          albumName: album.name,
+          accentHex: album.accentHex,
+          badgeBg: album.badgeBg,
+          iconPath: album.iconPath,
+          tagline: `${album.somaliSubtitle} • ${chName} Broadcast`,
+          liveVideos,
+          standardVideos
         };
-    </script>
+      });
+
+      return {
+        ...album,
+        channels
+      };
+    });
+
+    // Application UI State
+    const state = {
+      selectedAlbumId: TV_DATA[0].id,
+      selectedChannelId: TV_DATA[0].channels[0].id,
+      searchQuery: '',
+      modalOpen: false,
+      modalTrackList: [],
+      modalIndex: 0,
+      isPlaying: true,
+      isMuted: false,
+      qualityHD: true
+    };
+
+    // DOM References
+    const el = {
+      albumsGrid: document.getElementById('albumsGrid'),
+      channelsGrid: document.getElementById('channelsGrid'),
+      channelsAlbumTitle: document.getElementById('channelsAlbumTitle'),
+      channelsCountPill: document.getElementById('channelsCountPill'),
+      currentAlbumNameInline: document.getElementById('currentAlbumNameInline'),
+      activeAlbumTag: document.getElementById('activeAlbumTag'),
+      heroDescription: document.getElementById('heroDescription'),
+      heroGlow: document.getElementById('heroGlow'),
+      headerChannelCount: document.getElementById('headerChannelCount'),
+      statAlbumChannels: document.getElementById('statAlbumChannels'),
+      activeChannelLogoMini: document.getElementById('activeChannelLogoMini'),
+      activeChannelNameMini: document.getElementById('activeChannelNameMini'),
+      shelfChannelLogo: document.getElementById('shelfChannelLogo'),
+      shelfChannelAlbumBadge: document.getElementById('shelfChannelAlbumBadge'),
+      shelfChannelNumber: document.getElementById('shelfChannelNumber'),
+      videoShelvesHeading: document.getElementById('videoShelvesHeading'),
+      shelfChannelTagline: document.getElementById('shelfChannelTagline'),
+      liveHorizontalTrack: document.getElementById('liveHorizontalTrack'),
+      standardHorizontalTrack: document.getElementById('standardHorizontalTrack'),
+      searchInput: document.getElementById('searchInput'),
+      mobileSearchInput: document.getElementById('mobileSearchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      searchResultsSection: document.getElementById('searchResultsSection'),
+      searchQueryDisplay: document.getElementById('searchQueryDisplay'),
+      searchSummaryText: document.getElementById('searchSummaryText'),
+      searchChannelsResults: document.getElementById('searchChannelsResults'),
+      closeSearchSectionBtn: document.getElementById('closeSearchSectionBtn'),
+      videoModal: document.getElementById('videoModal'),
+      modalModeBadge: document.getElementById('modalModeBadge'),
+      modalChannelInfo: document.getElementById('modalChannelInfo'),
+      modalViewerOrDuration: document.getElementById('modalViewerOrDuration'),
+      modalVideoTitle: document.getElementById('modalVideoTitle'),
+      modalVideoSubtitle: document.getElementById('modalVideoSubtitle'),
+      modalPlayPauseBtn: document.getElementById('modalPlayPauseBtn'),
+      modalPlayPauseIcon: document.getElementById('modalPlayPauseIcon'),
+      modalPlayPauseText: document.getElementById('modalPlayPauseText'),
+      modalPlaybackStateLabel: document.getElementById('modalPlaybackStateLabel'),
+      modalMuteBtn: document.getElementById('modalMuteBtn'),
+      toggleQualityBtn: document.getElementById('toggleQualityBtn'),
+      modalPrevBtn: document.getElementById('modalPrevBtn'),
+      modalNextBtn: document.getElementById('modalNextBtn'),
+      closeModalBtn: document.getElementById('closeModalBtn'),
+      openFeaturedPlayerBtn: document.getElementById('openFeaturedPlayerBtn'),
+      prevChannelBtn: document.getElementById('prevChannelBtn'),
+      nextChannelBtn: document.getElementById('nextChannelBtn'),
+      brandResetBtn: document.getElementById('brandResetBtn')
+    };
+
+    // Helper: Get currently selected Album object
+    function getSelectedAlbum() {
+      return TV_DATA.find((a) => a.id === state.selectedAlbumId) || TV_DATA[0];
+    }
+
+    // Helper: Get currently selected Channel object
+    function getSelectedChannel() {
+      const album = getSelectedAlbum();
+      return album.channels.find((c) => c.id === state.selectedChannelId) || album.channels[0];
+    }
+
+    // Helper: Build Channel Logo HTML
+    function createChannelLogoHTML(channel, sizeClass = 'w-11 h-11') {
+      return `
+        <div class="${sizeClass} rounded-2xl bg-gradient-to-br ${channel.badgeBg} p-[1.5px] shadow-md shrink-0">
+          <div class="w-full h-full rounded-[14px] bg-[#090e18] flex flex-col items-center justify-center relative">
+            <svg class="w-4 h-4 text-white/90 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="${channel.iconPath}" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-[10px] font-extrabold tracking-tight text-white leading-none">${channel.initials}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render all 7 Albums
+    function renderAlbums() {
+      el.albumsGrid.innerHTML = '';
+
+      TV_DATA.forEach((album) => {
+        const isActive = album.id === state.selectedAlbumId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.className = `
+          group text-left rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 flex flex-col justify-between gap-3 cursor-pointer
+          ${isActive
+            ? 'bg-gradient-to-br from-slate-800/95 to-slate-900 border-emerald-400/80 ring-2 ring-emerald-500/30 shadow-lg shadow-emerald-950/50 -translate-y-0.5'
+            : 'bg-slate-900/65 hover:bg-slate-900 border-slate-800/90 hover:border-slate-700'
+          }
+        `.trim();
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${album.badgeBg} flex items-center justify-center text-white shadow">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="${album.iconPath}" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
+              ${album.channels.length} CH
+            </span>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm sm:text-base text-white group-hover:text-emerald-300 transition-colors">
+              ${album.name}
+            </div>
+            <div class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+              ${album.somaliSubtitle}
+            </div>
+          </div>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.selectedAlbumId = album.id;
+          state.selectedChannelId = album.channels[0].id;
+          renderAll();
+        });
+
+        el.albumsGrid.appendChild(btn);
+      });
+    }
+
+    // Render Channels (20+ channels per album)
+    function renderChannels() {
+      const album = getSelectedAlbum();
+      const selectedChannel = getSelectedChannel();
+
+      el.channelsAlbumTitle.textContent = album.name;
+      el.channelsCountPill.textContent = `${album.channels.length} Channels`;
+      el.currentAlbumNameInline.textContent = album.name;
+      el.activeAlbumTag.textContent = `Album: ${album.name}`;
+      el.heroDescription.innerHTML = `${album.description} Dooro mid ka mid ah <span class="text-white font-semibold">${album.channels.length} Channel</span> si aad u daawato muuqaallo <span class="text-red-400 font-semibold">Toos ah (Live)</span> iyo <span class="text-emerald-400 font-semibold">Caadi ah (On-Demand)</span>.`;
+      el.headerChannelCount.textContent = `${album.channels.length} Channels • ${album.name}`;
+      el.statAlbumChannels.textContent = `${album.channels.length}+`;
+      el.heroGlow.style.backgroundColor = album.accentHex;
+
+      el.channelsGrid.innerHTML = '';
+
+      album.channels.forEach((ch) => {
+        const isSelected = ch.id === selectedChannel.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `
+          group w-full text-left rounded-2xl p-3 border transition-all duration-200 flex items-center gap-3 cursor-pointer
+          ${isSelected
+            ? 'bg-emerald-500/12 border-emerald-400 ring-2 ring-emerald-500/25 shadow-md'
+            : 'bg-slate-950/75 hover:bg-slate-900 border-slate-800/90 hover:border-slate-700'
+          }
+        `.trim();
+
+        card.innerHTML = `
+          ${createChannelLogoHTML(ch, 'w-11 h-11')}
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-mono font-semibold ${isSelected ? 'text-emerald-300' : 'text-slate-500'}">${ch.number}</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-red-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                LIVE
+              </span>
+            </div>
+            <div class="font-semibold text-xs sm:text-sm text-white truncate group-hover:text-emerald-300 transition-colors mt-0.5">
+              ${ch.name}
+            </div>
+            <div class="text-[11px] text-slate-400 truncate">
+              ${ch.liveVideos.length} Toos &bull; ${ch.standardVideos.length} Caadi
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          state.selectedChannelId = ch.id;
+          renderChannelActiveState();
+          renderVideoShelves();
+          document.getElementById('videoShelvesSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        el.channelsGrid.appendChild(card);
+      });
+
+      renderChannelActiveState();
+    }
+
+    // Update Channel indicators in banner & shelf header
+    function renderChannelActiveState() {
+      const album = getSelectedAlbum();
+      const ch = getSelectedChannel();
+
+      el.activeChannelLogoMini.innerHTML = createChannelLogoHTML(ch, 'w-9 h-9');
+      el.activeChannelNameMini.textContent = ch.name;
+
+      el.shelfChannelLogo.innerHTML = createChannelLogoHTML(ch, 'w-12 h-12 sm:w-14 sm:h-14');
+      el.shelfChannelAlbumBadge.textContent = album.name;
+      el.shelfChannelNumber.textContent = ch.number;
+      el.videoShelvesHeading.textContent = ch.name;
+      el.shelfChannelTagline.textContent = ch.tagline;
+    }
+
+    // Create a Horizontal Video Card (used in both Live and Standard rows)
+    function createHorizontalVideoCard(video, trackList, index) {
+      const isLive = video.type === 'live';
+      const card = document.createElement('article');
+      card.className = `
+        group shrink-0 w-[265px] sm:w-[300px] md:w-[320px] rounded-2xl bg-slate-900/90 border border-slate-800/90
+        hover:border-emerald-400/60 transition-all duration-200 overflow-hidden shadow-lg flex flex-col cursor-pointer
+      `.trim();
+
+      card.innerHTML = `
+        <!-- Thumbnail Area -->
+        <div class="relative aspect-video w-full bg-gradient-to-br ${video.gradient} p-3.5 flex flex-col justify-between overflow-hidden">
+          <!-- Decorative subtle ring -->
+          <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/5 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+              isLive
+                ? 'bg-red-600/90 text-white shadow-sm shadow-red-950'
+                : 'bg-slate-950/75 text-emerald-300 border border-emerald-400/30'
+            }">
+              ${isLive ? '<span class="w-1.5 h-1.5 rounded-full bg-white animate-pulseFast"></span>' : ''}
+              ${video.badgeText}
+            </span>
+
+            <span class="px-2 py-0.5 rounded-lg bg-black/60 backdrop-blur text-[11px] font-mono font-semibold text-slate-200">
+              ${isLive ? video.viewersLabel : video.durationLabel}
+            </span>
+          </div>
+
+          <!-- Center Play Button Overlay -->
+          <div class="relative z-10 my-auto flex items-center justify-center">
+            <div class="w-11 h-11 rounded-full bg-black/55 group-hover:bg-emerald-500 text-white group-hover:text-slate-950 border border-white/20 flex items-center justify-center transition-all duration-200 group-hover:scale-110 shadow-lg">
+              <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-200/90">
+            <span class="truncate font-medium">${video.channelName}</span>
+            <span class="text-slate-300/80 font-mono">${video.channelNumber}</span>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+          <div>
+            <h4 class="font-display font-bold text-sm text-white group-hover:text-emerald-300 transition-colors line-clamp-2 leading-snug">
+              ${video.title}
+            </h4>
+            <p class="text-xs text-slate-400 line-clamp-1 mt-1">
+              ${video.subtitle}
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px]">
+            <span class="${isLive ? 'text-red-400 font-semibold' : 'text-emerald-400 font-semibold'}">
+              ${isLive ? 'Daawo Toos Ah' : 'Daawo Muuqaal Caadi Ah'}
+            </span>
+            <span class="text-slate-400 group-hover:text-white transition">Fur Player &rarr;</span>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => {
+        openPlayerModal(trackList, index);
+      });
+
+      return card;
+    }
+
+    // Render Horizontal Video Shelves for Selected Channel
+    function renderVideoShelves() {
+      const ch = getSelectedChannel();
+      el.liveHorizontalTrack.innerHTML = '';
+      el.standardHorizontalTrack.innerHTML = '';
+
+      ch.liveVideos.forEach((vid, idx) => {
+        el.liveHorizontalTrack.appendChild(createHorizontalVideoCard(vid, ch.liveVideos, idx));
+      });
+
+      ch.standardVideos.forEach((vid, idx) => {
+        el.standardHorizontalTrack.appendChild(createHorizontalVideoCard(vid, ch.standardVideos, idx));
+      });
+    }
+
+    // Render All Sections
+    function renderAll() {
+      renderAlbums();
+      renderChannels();
+      renderVideoShelves();
+    }
+
+    // Horizontal Scroll Buttons & Mouse Wheel Support
+    function setupHorizontalTracks() {
+      document.querySelectorAll('.scroll-track-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-scroll-target');
+          const dir = Number(btn.getAttribute('data-scroll-dir')) || 1;
+          const track = document.getElementById(targetId);
+          if (track) {
+            track.scrollBy({ left: dir * 460, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Allow smooth horizontal scroll with vertical wheel over horizontal tracks on desktop
+      [el.liveHorizontalTrack, el.standardHorizontalTrack].forEach((track) => {
+        track.addEventListener(
+          'wheel',
+          (e) => {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && track.scrollWidth > track.clientWidth) {
+              e.preventDefault();
+              track.scrollLeft += e.deltaY * 1.1;
+            }
+          },
+          { passive: false }
+        );
+      });
+    }
+
+    // Search Functionality across all 7 Albums and 140 Channels
+    function handleSearch(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      state.searchQuery = q;
+
+      // Sync both desktop and mobile inputs
+      if (el.searchInput.value !== rawQuery) el.searchInput.value = rawQuery;
+      if (el.mobileSearchInput.value !== rawQuery) el.mobileSearchInput.value = rawQuery;
+
+      el.clearSearchBtn.classList.toggle('hidden', q.length === 0);
+
+      if (!q) {
+        el.searchResultsSection.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+      TV_DATA.forEach((album) => {
+        album.channels.forEach((ch) => {
+          if (
+            ch.name.toLowerCase().includes(q) ||
+            album.name.toLowerCase().includes(q) ||
+            ch.number.toLowerCase().includes(q)
+          ) {
+            matches.push({ album, channel: ch });
+          }
+        });
+      });
+
+      el.searchResultsSection.classList.remove('hidden');
+      el.searchQueryDisplay.textContent = `"${rawQuery.trim()}"`;
+      el.searchSummaryText.textContent = `${matches.length} Channel ayaa laga helay dhammaan 7-da Album.`;
+      el.searchChannelsResults.innerHTML = '';
+
+      if (matches.length === 0) {
+        el.searchChannelsResults.innerHTML = `
+          <div class="col-span-full py-6 text-center text-sm text-slate-400">
+            Wax Channel ah lagama helin magacaas. Iskuday magac kale ama Album kale.
+          </div>
+        `;
+        return;
+      }
+
+      matches.slice(0, 20).forEach(({ album, channel }) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'text-left p-3 rounded-2xl bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-400/60 transition flex items-center gap-3';
+        item.innerHTML = `
+          ${createChannelLogoHTML(channel, 'w-10 h-10')}
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${channel.name}</div>
+            <div class="text-[11px] text-emerald-400 truncate">${album.name} &bull; ${channel.number}</div>
+          </div>
+        `;
+        item.addEventListener('click', () => {
+          state.selectedAlbumId = album.id;
+          state.selectedChannelId = channel.id;
+          renderAll();
+          el.searchResultsSection.classList.add('hidden');
+          document.getElementById('videoShelvesSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        el.searchChannelsResults.appendChild(item);
+      });
+    }
+
+    // Modal Video Player Logic
+    function openPlayerModal(trackList, startIndex = 0) {
+      if (!trackList || !trackList.length) return;
+      state.modalTrackList = trackList;
+      state.modalIndex = Math.max(0, Math.min(startIndex, trackList.length - 1));
+      state.modalOpen = true;
+      state.isPlaying = true;
+
+      updateModalContent();
+      el.videoModal.classList.remove('hidden');
+      el.videoModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePlayerModal() {
+      state.modalOpen = false;
+      el.videoModal.classList.add('hidden');
+      el.videoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function updateModalContent() {
+      const vid = state.modalTrackList[state.modalIndex];
+      if (!vid) return;
+
+      const isLive = vid.type === 'live';
+      el.modalModeBadge.textContent = isLive ? 'TOOS • LIVE' : 'CAADI • ON-DEMAND';
+      el.modalModeBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider border ${
+        isLive
+          ? 'bg-red-500/20 text-red-400 border-red-500/40'
+          : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+      }`;
+
+      el.modalChannelInfo.textContent = `${vid.channelName} (${vid.channelNumber}) • ${vid.albumName}`;
+      el.modalViewerOrDuration.textContent = isLive ? vid.viewersLabel : `Duration: ${vid.durationLabel}`;
+      el.modalVideoTitle.textContent = vid.title;
+      el.modalVideoSubtitle.textContent = vid.subtitle;
+
+      el.modalPlayPauseIcon.textContent = state.isPlaying ? '❚❚' : '▶';
+      el.modalPlayPauseText.textContent = state.isPlaying ? 'Jooji / Pause' : 'Sii Wad / Play';
+      el.modalPlaybackStateLabel.textContent = state.isPlaying ? 'Playing Stream' : 'Paused';
+
+      document.querySelectorAll('.eq-bar').forEach((bar) => {
+        bar.style.animationPlayState = state.isPlaying ? 'running' : 'paused';
+      });
+    }
+
+    // Bind Event Listeners
+    function bindEvents() {
+      el.searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+      el.mobileSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+
+      el.clearSearchBtn.addEventListener('click', () => {
+        handleSearch('');
+        el.searchInput.focus();
+      });
+
+      el.closeSearchSectionBtn.addEventListener('click', () => {
+        handleSearch('');
+      });
+
+      el.closeModalBtn.addEventListener('click', closePlayerModal);
+      el.videoModal.addEventListener('click', (e) => {
+        if (e.target === el.videoModal) closePlayerModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!state.modalOpen) return;
+        if (e.key === 'Escape') closePlayerModal();
+        if (e.key === 'ArrowRight') {
+          state.modalIndex = (state.modalIndex + 1) % state.modalTrackList.length;
+          updateModalContent();
+        }
+        if (e.key === 'ArrowLeft') {
+          state.modalIndex = (state.modalIndex - 1 + state.modalTrackList.length) % state.modalTrackList.length;
+          updateModalContent();
+        }
+      });
+
+      el.modalPlayPauseBtn.addEventListener('click', () => {
+        state.isPlaying = !state.isPlaying;
+        updateModalContent();
+      });
+
+      el.modalNextBtn.addEventListener('click', () => {
+        state.modalIndex = (state.modalIndex + 1) % state.modalTrackList.length;
+        updateModalContent();
+      });
+
+      el.modalPrevBtn.addEventListener('click', () => {
+        state.modalIndex = (state.modalIndex - 1 + state.modalTrackList.length) % state.modalTrackList.length;
+        updateModalContent();
+      });
+
+      el.modalMuteBtn.addEventListener('click', () => {
+        state.isMuted = !state.isMuted;
+        el.modalMuteBtn.textContent = state.isMuted ? '🔇 Codka / Audio: OFF' : '🔊 Codka / Audio: ON';
+      });
+
+      el.toggleQualityBtn.addEventListener('click', () => {
+        state.qualityHD = !state.qualityHD;
+        el.toggleQualityBtn.textContent = state.qualityHD ? 'Quality: 1080p HD' : 'Quality: 720p Data Saver';
+      });
+
+      el.openFeaturedPlayerBtn.addEventListener('click', () => {
+        const ch = getSelectedChannel();
+        openPlayerModal(ch.liveVideos, 0);
+      });
+
+      el.prevChannelBtn.addEventListener('click', () => {
+        const album = getSelectedAlbum();
+        const idx = album.channels.findIndex((c) => c.id === state.selectedChannelId);
+        const prevIdx = (idx - 1 + album.channels.length) % album.channels.length;
+        state.selectedChannelId = album.channels[prevIdx].id;
+        renderChannels();
+        renderVideoShelves();
+      });
+
+      el.nextChannelBtn.addEventListener('click', () => {
+        const album = getSelectedAlbum();
+        const idx = album.channels.findIndex((c) => c.id === state.selectedChannelId);
+        const nextIdx = (idx + 1) % album.channels.length;
+        state.selectedChannelId = album.channels[nextIdx].id;
+        renderChannels();
+        renderVideoShelves();
+      });
+
+      el.brandResetBtn.addEventListener('click', () => {
+        state.selectedAlbumId = TV_DATA[0].id;
+        state.selectedChannelId = TV_DATA[0].channels[0].id;
+        handleSearch('');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderAll();
+        setupHorizontalTracks();
+        bindEvents();
+      } catch (err) {
+        console.error('Sahan TV initialization error:', err);
+      }
+    });
+  </script>
 </body>
 </html>
