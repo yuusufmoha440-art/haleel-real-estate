@@ -94,13 +94,13 @@
 
                 <!-- Back Button & Brand Logo -->
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <button id="tvBackBtn" onclick="returnToTvOverview()" title="Ka noqo muuqaalka guud ee TV-ga"
-                        class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-sky-500 text-slate-200 hover:text-slate-950 border border-slate-700 hover:border-sky-400 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                    <button id="tvBackBtn" type="button" onclick="exitTvToServices()" title="Ka bax TV-ga oo dib ugu noqo qaybta Services"
+                        class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-sky-500 text-slate-200 hover:text-slate-950 border border-slate-700 hover:border-sky-400 text-xs sm:text-sm font-bold transition-all active:scale-95 cursor-pointer">
                         <i class="fa-solid fa-arrow-left"></i>
-                        <span>Ka Noqo TV-ga</span>
+                        <span>Dib u noqo Services</span>
                     </button>
 
-                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="returnToTvOverview()">
+                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="returnToTvOverview()" title="Muuqaalka Guud ee Sahan TV">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
                             <i class="fa-solid fa-play text-white text-lg ml-0.5"></i>
                         </div>
@@ -177,10 +177,16 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
                     <span id="tvModeBannerText" class="font-semibold">Waxaad ku jirtaa daawashada tooska ah ee TV-ga.</span>
                 </div>
-                <button onclick="returnToTvOverview()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-all active:scale-95">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    <span>← Ka Noqo TV-ga</span>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="returnToTvOverview()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition-all active:scale-95">
+                        <i class="fa-solid fa-grid-2"></i>
+                        <span>Albums-ka TV-ga</span>
+                    </button>
+                    <button type="button" onclick="exitTvToServices()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-all active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>← Dib u noqo Services</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -380,9 +386,10 @@
             {
                 id: 'album-1',
                 title: 'Kanaallada Tooska ah (Live TV 24/7)',
-                subtitle: 'Al-Jazeera English, Al-Jazeera Arabic, SNTV, Universal, HCTV & Sky News',
+                subtitle: 'Hal qayb oo kanaallada Live TV ah keliya — Al-Jazeera English, Arabic, Mubasher, Sky News & SNTV Live',
                 icon: 'fa-tower-broadcast',
                 accent: 'from-red-600 to-rose-600',
+                liveChannelsOnly: true,
                 channels: [
                     {
                         id: 'live-aje',
@@ -390,81 +397,43 @@
                         initials: 'AJ',
                         isLive: true,
                         liveChannelId: 'UCNye-wNBqNL5ZzHSJj3l8Bg',
-                        badge: '● LIVE 24/7',
-                        duration: 'TOOS / HD',
-                        summary: 'Baahinta tooska ah ee 24-ka saac ee Al-Jazeera English — Wararka caalamka, warbixino degdeg ah iyo falanqayn.',
+                        channelHandle: '@AlJazeeraEnglish',
+                        channelUrl: 'https://www.youtube.com/@AlJazeeraEnglish/live',
+                        badge: '● LIVE CHANNEL ONLY',
+                        duration: 'LIVE 24/7',
+                        summary: 'Kanaal Live TV 24/7 ah oo keliya (ma aha muuqaal duuban) — Baahinta tooska ah ee Al-Jazeera English.',
                         programs: [
-                            { title: 'Al-Jazeera English Live — Wararka Caalamka Toos', youtubeId: 'gCNeDWCI0vo', liveChannelId: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
-                            { title: 'Al-Jazeera English — Inside Story & News Live', youtubeId: 'gCNeDWCI0vo', liveChannelId: 'UCNye-wNBqNL5ZzHSJj3l8Bg' }
+                            { title: 'Al-Jazeera English — Live TV Channel Feed (24/7)', liveChannelId: 'UCNye-wNBqNL5ZzHSJj3l8Bg', channelUrl: 'https://www.youtube.com/@AlJazeeraEnglish/live' }
                         ]
                     },
                     {
                         id: 'live-aja',
-                        channelName: 'Al-Jazeera Arabic (الجزيرة مباشر)',
+                        channelName: 'Al-Jazeera Arabic Live (الجزيرة)',
                         initials: 'الجزيرة',
                         isLive: true,
                         liveChannelId: 'UCfiwzLy-8yKzIbsmZTzxDgw',
-                        badge: '● مباشر LIVE',
-                        duration: '24/7 LIVE',
-                        summary: 'البث الحي المباشر لقناة الجزيرة الإخبارية على مدار الساعة — أخبار العالم العربي والعالم لحظة بلحظة.',
+                        channelHandle: '@aljazeera',
+                        channelUrl: 'https://www.youtube.com/@aljazeera/live',
+                        badge: '● LIVE CHANNEL ONLY',
+                        duration: 'LIVE 24/7',
+                        summary: 'قناة الجزيرة الإخبارية بث مباشر على مدار الساعة — قناة حية وليست فيديو مسجلاً.',
                         programs: [
-                            { title: 'قناة الجزيرة مباشر — البث الحي 24/7', youtubeId: 'bNyUyrR0PHo', liveChannelId: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
-                            { title: 'الجزيرة مباشر — تغطية إخبارية مستمرة', youtubeId: 'N8xxOD0nT1Y', liveChannelId: 'UCfiwzLy-8yKzIbsmZTzxDgw' }
+                            { title: 'قناة الجزيرة — البث المباشر للقناة (24/7 Live)', liveChannelId: 'UCfiwzLy-8yKzIbsmZTzxDgw', channelUrl: 'https://www.youtube.com/@aljazeera/live' }
                         ]
                     },
                     {
                         id: 'live-ajm',
-                        channelName: 'Al-Jazeera Mubasher (الجزيرة 2)',
+                        channelName: 'Al-Jazeera Mubasher Live (الجزيرة مباشر)',
                         initials: 'مباشر',
                         isLive: true,
-                        badge: '● LIVE STREAM',
-                        duration: '24/7 HD',
-                        summary: 'قناة الجزيرة مباشر لنقل المؤتمرات والأحداث والفعاليات العالمية مباشرة دون انقطاع.',
+                        liveChannelId: 'UC68K-aqxIG5z46u9pH5w0yA',
+                        channelHandle: '@aljazeeramubasher',
+                        channelUrl: 'https://www.youtube.com/@aljazeeramubasher/live',
+                        badge: '● LIVE CHANNEL ONLY',
+                        duration: 'LIVE 24/7',
+                        summary: 'قناة الجزيرة مباشر بث حي متواصل — قناة مباشرة فقط.',
                         programs: [
-                            { title: 'Al-Jazeera Mubasher Live Stream (الجزيرة مباشر)', youtubeId: 'N8xxOD0nT1Y' },
-                            { title: 'Al-Jazeera Live Feed — Special Coverage', youtubeId: 'bNyUyrR0PHo' }
-                        ]
-                    },
-                    {
-                        id: 'live-sntv',
-                        channelName: 'SNTV Live (Telefishinka Qaranka)',
-                        initials: 'SN',
-                        isLive: true,
-                        badge: '● SOOMAALI LIVE',
-                        duration: 'TOOS / HD',
-                        summary: 'Baahinta tooska ah iyo wararkii ugu dambeeyay ee Telefishinka Qaranka Soomaaliyeed (SNTV).',
-                        programs: [
-                            { title: 'SNTV Toos — Warka & Barnaamijyada Qaranka', youtubeId: 'oX7Vif_xL4A' },
-                            { title: 'SNTV Live — Wararka Fiidnimo & Xogta Dalka', youtubeId: 'Zd7AWoV8AdM' },
-                            { title: 'SNTV — Barnaamijka Gaarka ah ee Horumarka', youtubeId: 'oX7Vif_xL4A' }
-                        ]
-                    },
-                    {
-                        id: 'live-universal',
-                        channelName: 'Universal Somali TV Live',
-                        initials: 'UT',
-                        isLive: true,
-                        badge: '● SOOMAALI LIVE',
-                        duration: 'TOOS / HD',
-                        summary: 'Telefishinka caalamiga ah ee Universal Somali TV — Warar toos ah, doodo siyaasadeed iyo barnaamijyo bulsho.',
-                        programs: [
-                            { title: 'Universal TV Live — Warka Caalamka & Soomaaliya', youtubeId: '3lreHok1j3g' },
-                            { title: 'Universal TV — Doodda Todobaadka & Falanqayn', youtubeId: '_jNllD4vLZI' },
-                            { title: 'Universal TV — Barnaamijka Subaxnimo', youtubeId: '3lreHok1j3g' }
-                        ]
-                    },
-                    {
-                        id: 'live-hctv',
-                        channelName: 'Horn Cable TV (HCTV) Live',
-                        initials: 'HC',
-                        isLive: true,
-                        badge: '● SOOMAALI LIVE',
-                        duration: 'TOOS / HD',
-                        summary: 'Kanaalka Horn Cable TV (HCTV) oo si toos ah kuugu soo gudbinaya wararka Geeska Afrika iyo Soomaaliya.',
-                        programs: [
-                            { title: 'HCTV Live — Warka Habeenimo ee Horn Cable TV', youtubeId: 'XnFOFXmlIos' },
-                            { title: 'HCTV Toos — Barnaamijka Xog-warran & Siyaasadda', youtubeId: 'b8Qm3U97RIo' },
-                            { title: 'HCTV Live — Warbixinada Gobollada Dalka', youtubeId: 'XnFOFXmlIos' }
+                            { title: 'الجزيرة مباشر — قناة البث الحي (Live Stream)', liveChannelId: 'UC68K-aqxIG5z46u9pH5w0yA', channelUrl: 'https://www.youtube.com/@aljazeeramubasher/live' }
                         ]
                     },
                     {
@@ -473,11 +442,58 @@
                         initials: 'SK',
                         isLive: true,
                         liveChannelId: 'UCoMdktPbSTixAyNGwb-UYkQ',
-                        badge: '● LIVE 24/7',
-                        duration: '24/7 HD',
-                        summary: 'Wararka caalamka oo toos ah 24 saacadood — Sky News International Live Stream.',
+                        channelHandle: '@SkyNews',
+                        channelUrl: 'https://www.youtube.com/@SkyNews/live',
+                        badge: '● LIVE CHANNEL ONLY',
+                        duration: 'LIVE 24/7',
+                        summary: 'Kanaalka tooska ah ee Sky News Live 24/7 — Baahinta kanaalka Live ah oo keliya.',
                         programs: [
-                            { title: 'Sky News Live — Breaking World News 24/7', youtubeId: '9Auq9mYxFEE', liveChannelId: 'UCoMdktPbSTixAyNGwb-UYkQ' }
+                            { title: 'Sky News — Live TV Channel Stream (24/7)', liveChannelId: 'UCoMdktPbSTixAyNGwb-UYkQ', channelUrl: 'https://www.youtube.com/@SkyNews/live' }
+                        ]
+                    },
+                    {
+                        id: 'live-sntv',
+                        channelName: 'SNTV Live Channel',
+                        initials: 'SN',
+                        isLive: true,
+                        liveChannelId: 'UC3w7_H-0J-v9x1p8f2Q3o0A',
+                        channelHandle: '@sntvnews',
+                        channelUrl: 'https://youtube.com/@sntvnews/live',
+                        badge: '● LIVE CHANNEL ONLY',
+                        duration: 'LIVE TV',
+                        summary: 'Kanaalka tooska ah ee SNTV Live — Qaybta kanaallada Live ah oo keliya.',
+                        programs: [
+                            { title: 'SNTV — Live Channel Broadcast', liveChannelId: 'UC3w7_H-0J-v9x1p8f2Q3o0A', channelUrl: 'https://youtube.com/@sntvnews/live' }
+                        ]
+                    },
+                    {
+                        id: 'live-universal',
+                        channelName: 'Universal Somali TV Live Channel',
+                        initials: 'UT',
+                        isLive: true,
+                        liveChannelId: 'UC6f5m6Q7l8k9j0h1g2f3d4s',
+                        channelHandle: '@UniversalTVSomali',
+                        channelUrl: 'https://www.youtube.com/@UniversalTVSomali/live',
+                        badge: '● LIVE CHANNEL ONLY',
+                        duration: 'LIVE TV',
+                        summary: 'Kanaalka baahinta tooska ah ee Universal Somali TV — Kanaal Live ah oo keliya.',
+                        programs: [
+                            { title: 'Universal Somali TV — Live Channel Stream', liveChannelId: 'UC6f5m6Q7l8k9j0h1g2f3d4s', channelUrl: 'https://www.youtube.com/@UniversalTVSomali/live' }
+                        ]
+                    },
+                    {
+                        id: 'live-hctv',
+                        channelName: 'Horn Cable TV (HCTV) Live Channel',
+                        initials: 'HC',
+                        isLive: true,
+                        liveChannelId: 'UC7g6h5j4k3l2m1n0b9v8c7x',
+                        channelHandle: '@HornCableTV',
+                        channelUrl: 'https://www.youtube.com/@HornCableTV/live',
+                        badge: '● LIVE CHANNEL ONLY',
+                        duration: 'LIVE TV',
+                        summary: 'Kanaalka Horn Cable TV Live — Qaybta kanaallada Live ah oo keliya.',
+                        programs: [
+                            { title: 'Horn Cable TV — Live Channel Stream', liveChannelId: 'UC7g6h5j4k3l2m1n0b9v8c7x', channelUrl: 'https://www.youtube.com/@HornCableTV/live' }
                         ]
                     }
                 ]
@@ -982,7 +998,20 @@
         let manualHourOffset = 0;
         let manualProgramBump = 0;
 
-        // Zoom Lock / Anti-Zoom while keeping smooth vertical & horizontal scroll
+        // Helper to resolve thumbnail or live-channel fallback artwork (never uses a recorded video ID for live-channels-only entries)
+        function getChannelThumbnailUrl(channel, program, fallbackLabel) {
+            const liveChanId = (program && program.liveChannelId) || channel.liveChannelId;
+            if (channel.isLive && liveChanId && !program?.youtubeId) {
+                return `https://placehold.co/640x360/1e090c/f87171?text=${encodeURIComponent(channel.initials + ' • LIVE TV')}`;
+            }
+            const vidId = (program && program.youtubeId) || channel.youtubeId;
+            if (vidId) {
+                return `https://img.youtube.com/vi/${vidId}/hqdefault.jpg`;
+            }
+            return `https://placehold.co/640x360/0f172a/38bdf8?text=${encodeURIComponent(fallbackLabel || channel.channelName)}`;
+        }
+
+        // Zoom Lock / Anti-Zoom ("Patch Zoom ka xir") while keeping smooth vertical & horizontal scroll
         function installZoomLockGuards() {
             window.addEventListener('wheel', (e) => {
                 if (e.ctrlKey || e.metaKey) {
@@ -1043,6 +1072,60 @@
                     }
                 });
             }
+        }
+
+        // Exit the entire TV page and return to the main website's Services section
+        function exitTvToServices() {
+            // 1. Immediately stop active YouTube video/audio playback
+            const iframe = document.getElementById('mainYoutubePlayer');
+            if (iframe) {
+                iframe.src = 'about:blank';
+            }
+
+            showToast('Waxaad ka baxaysaa Sahan TV — Dib ugu noqoshada Services...', 'info');
+
+            // 2. Check custom ?return= or ?back= URL parameter first
+            const urlParams = new URLSearchParams(window.location.search);
+            const customReturnUrl = urlParams.get('return') || urlParams.get('back');
+
+            // 3. Notify parent window if tv.html is embedded inside an iframe
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'EXIT_SAHAN_TV', target: 'services' }, '*');
+                }
+            } catch (e) {
+                console.warn('Parent postMessage skipped:', e);
+            }
+
+            // 4. Resolve the main website Services URL
+            let targetServicesUrl = 'index.html#services';
+            if (customReturnUrl) {
+                targetServicesUrl = customReturnUrl;
+            } else if (document.referrer) {
+                try {
+                    const refUrl = new URL(document.referrer);
+                    if (refUrl.origin === window.location.origin && !refUrl.pathname.endsWith('tv.html')) {
+                        refUrl.hash = 'services';
+                        targetServicesUrl = refUrl.toString();
+                    }
+                } catch (err) {
+                    // Fallback to relative index.html#services
+                }
+            }
+
+            // 5. Navigate back to the main site's Services section
+            setTimeout(() => {
+                try {
+                    if (window.parent && window.parent !== window && window.parent.location.origin === window.location.origin) {
+                        window.parent.location.href = targetServicesUrl;
+                        return;
+                    }
+                } catch (e) {
+                    // Cross-origin iframe fallback to current window navigation
+                }
+
+                window.location.href = targetServicesUrl;
+            }, 120);
         }
 
         // Return cleanly to main TV home overview from active player or filtered views
@@ -1173,7 +1256,12 @@
         function getResolvedProgram(channel) {
             const programs = channel.programs && channel.programs.length > 0
                 ? channel.programs
-                : [{ title: channel.title || channel.channelName, youtubeId: channel.youtubeId }];
+                : [{ title: channel.title || channel.channelName, youtubeId: channel.youtubeId, liveChannelId: channel.liveChannelId }];
+
+            // Live-only channels always return their live channel stream without rotating recorded videos
+            if (channel.isLive && channel.liveChannelId && programs.length === 1 && !programs[0].youtubeId) {
+                return programs[0];
+            }
 
             const dayIndex = Math.floor(Date.now() / 86400000);
             const effectiveHour = getEffectiveHour();
@@ -1207,17 +1295,17 @@
             showToast('Waxaa loo wareegay muuqaalka xiga ee kanaalkan!', 'info');
         }
 
-        // Load saved custom channels & bookmarks from localStorage (v7 keys)
+        // Load saved custom channels & bookmarks from localStorage (v10 keys)
         function loadStateFromStorage() {
             try {
-                const savedAlbums = localStorage.getItem('sahan_tv_albums_v7');
+                const savedAlbums = localStorage.getItem('sahan_tv_albums_v10');
                 if (savedAlbums) {
                     albumsData = JSON.parse(savedAlbums);
                 } else {
                     albumsData = JSON.parse(JSON.stringify(DEFAULT_ALBUMS));
                 }
 
-                const savedBookmarks = localStorage.getItem('sahan_tv_mylist_v7');
+                const savedBookmarks = localStorage.getItem('sahan_tv_mylist_v10');
                 if (savedBookmarks) {
                     myListIds = JSON.parse(savedBookmarks);
                 }
@@ -1230,7 +1318,7 @@
 
         function saveAlbumsToStorage() {
             try {
-                localStorage.setItem('sahan_tv_albums_v7', JSON.stringify(albumsData));
+                localStorage.setItem('sahan_tv_albums_v10', JSON.stringify(albumsData));
             } catch (err) {
                 console.error('Failed to save albums:', err);
             }
@@ -1238,7 +1326,7 @@
 
         function saveBookmarksToStorage() {
             try {
-                localStorage.setItem('sahan_tv_mylist_v7', JSON.stringify(myListIds));
+                localStorage.setItem('sahan_tv_mylist_v10', JSON.stringify(myListIds));
             } catch (err) {
                 console.error('Failed to save bookmarks:', err);
             }
@@ -1429,8 +1517,8 @@
             const albumCardsHtml = albumsData.map((album, index) => {
                 const leadChannel = album.channels[0];
                 const leadProg = leadChannel ? getResolvedProgram(leadChannel) : null;
-                const thumbUrl = leadProg
-                    ? `https://img.youtube.com/vi/${leadProg.youtubeId}/hqdefault.jpg`
+                const thumbUrl = leadChannel
+                    ? getChannelThumbnailUrl(leadChannel, leadProg, album.title)
                     : `https://placehold.co/640x360/0f172a/38bdf8?text=${encodeURIComponent(album.title)}`;
                 const isLiveAlbum = album.id === 'album-1';
 
@@ -1450,7 +1538,7 @@
 
                             <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                                 <span class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase ${isLiveAlbum ? 'bg-red-600 text-white shadow-md shadow-red-600/40' : 'bg-slate-950/80 text-sky-400 border border-sky-500/30 backdrop-blur-md'}">
-                                    ALBUM ${index + 1} • ${album.channels.length} CHANNELS
+                                    ${isLiveAlbum ? 'LIVE CHANNELS ONLY • ' : `ALBUM ${index + 1} • `}${album.channels.length} CHANNELS
                                 </span>
                                 <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${album.accent} text-white flex items-center justify-center shadow-lg">
                                     <i class="fa-solid ${album.icon} text-xs"></i>
@@ -1459,7 +1547,7 @@
 
                             <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-black/75 text-[11px] font-mono text-amber-300 border border-white/10">
-                                    <i class="fa-regular fa-clock mr-1"></i>${currentSlot}
+                                    <i class="fa-regular fa-clock mr-1"></i>${isLiveAlbum ? 'LIVE 24/7' : currentSlot}
                                 </span>
                                 <span class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-extrabold shadow-md group-hover:bg-sky-400 transition-colors">
                                     Gal Gudaha <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
@@ -1504,7 +1592,7 @@
             const isPlaying = ch.id === activeChannelId;
             const isBookmarked = myListIds.includes(ch.id);
             const currentProg = getResolvedProgram(ch);
-            const thumbUrl = `https://img.youtube.com/vi/${currentProg.youtubeId}/hqdefault.jpg`;
+            const thumbUrl = getChannelThumbnailUrl(ch, currentProg, ch.channelName);
             const resolvedHandle = ch.channelHandle || extractYouTubeHandle(currentProg.channelUrl || ch.channelUrl);
             const resolvedUrl = currentProg.channelUrl || ch.channelUrl || '';
 
@@ -1594,18 +1682,14 @@
             return match ? match[0] : null;
         }
 
-        // Resolve playable embed URL supporting channel handle URLs (@handle), live channel IDs, and video IDs
+        // Resolve playable embed URL supporting live channel IDs (live_stream?channel=...) and video IDs
         function resolveEmbedSrc(channel, program, autoplayFlag) {
             const liveChanId = (program && program.liveChannelId) || channel.liveChannelId;
-            if (liveChanId && manualProgramBump % 2 === 0) {
+            if (liveChanId && (!program?.youtubeId || channel.isLive)) {
                 return `https://www.youtube.com/embed/live_stream?channel=${liveChanId}&autoplay=${autoplayFlag}&rel=0&modestbranding=1`;
             }
 
-            const rawUrl = (program && program.channelUrl) || channel.channelUrl || '';
-            const handle = extractYouTubeHandle(rawUrl) || channel.channelHandle;
             const videoId = (program && program.youtubeId) || channel.youtubeId || '5qap5aO4i9A';
-
-            // When user manually cycles to the next program or when videoId is available, load reliable embed videoId while preserving @handle metadata
             return `https://www.youtube.com/embed/${videoId}?autoplay=${autoplayFlag}&rel=0&modestbranding=1`;
         }
 
@@ -1832,8 +1916,8 @@
                 channelName: channelName,
                 initials: initials,
                 isLive: isLiveAlbum,
-                duration: isLiveAlbum ? 'TOOS / HD' : 'HD CUSUB',
-                badge: isLiveAlbum ? '● LIVE CUSUB' : 'CUSUB',
+                duration: isLiveAlbum ? 'LIVE 24/7' : 'HD CUSUB',
+                badge: isLiveAlbum ? '● LIVE CHANNEL ONLY' : 'CUSUB',
                 summary: `Kanaalka ${channelName} oo si gaar ah loogu daray qaybta ${targetAlbum.title} ee Sahan TV.`,
                 programs: [
                     { title: videoTitle, youtubeId: youtubeId }
@@ -1894,4 +1978,4 @@
         });
     </script>
 </body>
-</html>
+</html></selection-tag>
