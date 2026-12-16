@@ -2103,10 +2103,15 @@ body.dark .auth-account-preview{background:#102d43;color:#65b9ff}
     height:auto;
     min-height:0;
     max-height:none;
-    padding:24px 20px 26px;
-    overflow:visible;
+
+    padding:24px 20px 40px;
+
+    display:flex;
+    justify-content:center;
     align-items:flex-start;
-  }
+
+    overflow:visible;
+}
   .auth-form-wrap{
     max-width:none;
     max-height:none;
@@ -2181,13 +2186,25 @@ body.dark .auth-secondary:hover{background:#1b3145}
 ========================================================= */
 .auth-gate{
     box-sizing:border-box;
-    width:100vw;
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
     min-height:100svh;
     height:auto;
+
     padding:clamp(8px,1.8vw,22px);
+
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+
     overflow-y:auto;
     overflow-x:hidden;
-    overscroll-behavior:contain;
+
+    overscroll-behavior:auto;
     -webkit-overflow-scrolling:touch;
     touch-action:pan-y;
 }
