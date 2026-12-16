@@ -2120,65 +2120,215 @@ body.dark .auth-account-preview{background:#102d43;color:#65b9ff}
   }
 }
 @media(max-width:430px){
-  .auth-gate{padding:8px 7px}
-  .auth-shell{width:100%;border-radius:20px}
-  .auth-brand-panel{padding:20px 18px 18px}
-  .auth-logo{font-size:25px;padding:6px 10px;letter-spacing:2.5px}
-  .auth-tag{font-size:8px;letter-spacing:1.1px}
-  .auth-brand-panel h1{font-size:26px;margin:12px 0 6px}
-  .auth-brand-panel p{font-size:12px;line-height:1.45}
-  .auth-form-panel{padding:21px 16px 22px}
-  .auth-form-wrap h2{font-size:26px}
-  .auth-form-wrap>p{font-size:13px;margin-bottom:17px}
-  .auth-input{height:50px;border-radius:13px;margin-bottom:12px}
-  .auth-primary{height:51px;border-radius:13px}
-  .auth-secondary{height:48px;border-radius:13px}
+ @media(max-width:780px){
+
+.auth-gate{
+    padding:12px 10px 30px;
 }
-/* Very short phone screens: compact spacing instead of scaling the whole card. */
+
+.auth-shell{
+    width:100%;
+    border-radius:24px;
+    min-height:auto;
+    height:auto;
+}
+
+.auth-brand-panel{
+    display:none;
+}
+
+.auth-form-panel{
+    padding:24px 18px 40px;
+    width:100%;
+}
+
+.auth-form-wrap{
+    max-width:100%;
+}
+
+.auth-form-wrap h2{
+    font-size:28px;
+    text-align:center;
+}
+
+.auth-form-wrap>p{
+    font-size:14px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.auth-input{
+    height:52px;
+    border-radius:15px;
+    margin-bottom:13px;
+}
+
+.auth-primary{
+    height:54px;
+    border-radius:16px;
+}
+
+.auth-secondary{
+    height:50px;
+    border-radius:15px;
+}
+
+}
+/* Very short phone screens: compact spacing */
 @media(max-width:700px) and (max-height:620px){
-  .auth-gate{padding:6px}
-  .auth-brand-panel{padding:16px 18px}
-  .auth-brand-panel h1{margin:9px 0 5px;font-size:25px}
-  .auth-brand-panel p{font-size:11px}
-  .auth-form-panel{padding:17px 16px 18px}
-  .auth-form-wrap>p{margin-bottom:13px}
-  .auth-input{height:47px;margin-bottom:9px}
-  .auth-primary{height:48px}
-  .auth-secondary{height:45px;margin-top:8px}
+
+  .auth-gate{
+      padding:8px;
+  }
+
+  .auth-shell{
+      border-radius:20px;
+      margin-bottom:20px;
+  }
+
+  .auth-form-panel{
+      padding:16px 14px 25px;
+  }
+
+  .auth-form-wrap h2{
+      font-size:24px;
+      line-height:1.1;
+      margin-bottom:5px;
+  }
+
+  .auth-form-wrap>p{
+      font-size:12px;
+      line-height:1.25;
+      margin-bottom:12px;
+  }
+
+  .auth-input{
+      height:46px;
+      border-radius:12px;
+      margin-bottom:9px;
+  }
+
+  .auth-primary{
+      height:48px;
+      border-radius:13px;
+  }
+
+  .auth-secondary{
+      height:45px;
+      border-radius:12px;
+      margin-top:8px;
+  }
+
 }
-/* Dark mode */
-body.dark .auth-shell{background:#131c26}
-body.dark .auth-form-panel{background:linear-gradient(180deg,#131c26 0%,#101923 100%)}
-body.dark .auth-input{background:#141f2a;color:#e8eef5;border-color:#2b3d4e}
-body.dark .auth-input:hover{border-color:#3b5970}
-body.dark .auth-input:focus{background:#152332;box-shadow:0 0 0 4px rgba(101,185,255,.10),0 8px 22px rgba(0,0,0,.16)}
-body.dark .auth-eye:hover{background:#19324a;color:#65b9ff}
-body.dark .auth-secondary{background:#172534}
-body.dark .auth-secondary:hover{background:#1b3145}
+/* Dark Mode - Premium Create Account */
+
+body.dark .auth-shell{
+    background:#131c26;
+    border-color:rgba(255,255,255,.08);
+}
+
+body.dark .auth-form-panel{
+    background:
+    linear-gradient(180deg,#131c26 0%,#101923 100%);
+}
+
+body.dark .auth-form-wrap h2{
+    color:#f5f9ff;
+}
+
+body.dark .auth-form-wrap>p{
+    color:#a9b8c8;
+}
+
+body.dark .auth-input{
+    background:#141f2a;
+    color:#e8eef5;
+    border-color:#2b3d4e;
+}
+
+body.dark .auth-input::placeholder{
+    color:#8ea1b4;
+}
+
+body.dark .auth-input:hover{
+    border-color:#3b5970;
+}
+
+body.dark .auth-input:focus{
+    background:#152332;
+    box-shadow:
+    0 0 0 4px rgba(101,185,255,.10),
+    0 8px 22px rgba(0,0,0,.16);
+}
+
+body.dark .auth-eye:hover{
+    background:#19324a;
+    color:#65b9ff;
+}
+
+body.dark .auth-secondary{
+    background:#172534;
+    color:#e8eef5;
+}
+
+body.dark .auth-secondary:hover{
+    background:#1b3145;
+}
+
+
+/* Premium Animations */
+
 @keyframes authFormPremium{
-  from{opacity:0;transform:translateY(12px) scale(.985)}
+    from{
+        opacity:0;
+        transform:translateY(18px) scale(.98);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
 }
-@keyframes authTextIn{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
+
+
 @keyframes authLineIn{
-  from{opacity:0;transform:scaleX(0);transform-origin:left}
-  to{opacity:1;transform:scaleX(1);transform-origin:left}
+    from{
+        opacity:0;
+        transform:scaleX(0);
+    }
+    to{
+        opacity:1;
+        transform:scaleX(1);
+    }
 }
-@keyframes authLogoFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-4px)}
-}
-@keyframes authOrbit{
-}
+
+
 @keyframes authButtonGlow{
-  0%,100%{background-position:0% 50%}
-  50%{background-position:100% 50%}
+    0%,100%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
 }
+
+
+/* Accessibility */
 @media(prefers-reduced-motion:reduce){
-  .auth-shell,.auth-logo,.auth-brand-panel::before,.auth-primary,.auth-form-view,.auth-brand-panel h1,.auth-brand-panel p,.auth-form-wrap h2::after{animation:none!important}
-  .auth-primary,.auth-secondary,.auth-input,.auth-eye,.auth-feature span{transition:none!important}
+
+.auth-shell,
+.auth-primary,
+.auth-form-view,
+.auth-form-wrap h2::after{
+    animation:none!important;
+}
+
+.auth-primary,
+.auth-secondary,
+.auth-input,
+.auth-eye{
+    transition:none!important;
+}
+
 }
 /* =========================================================
    HALEEL AUTH — FULL DEVICE FIT / NO EXTRA PAGE SPACE
