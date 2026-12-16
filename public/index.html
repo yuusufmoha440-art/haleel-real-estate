@@ -2236,7 +2236,7 @@ body.dark .auth-created-warning {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     width: 100%;
     min-height: 100dvh;
     height: auto;
@@ -2249,8 +2249,16 @@ body.dark .auth-created-warning {
     max-width: 420px;
     max-height: none;
     overflow: visible;
-    margin: auto;
+    margin-inline: auto;
     padding: 0;
+  }
+
+  .auth-form-view,
+  .auth-name-grid,
+  .auth-input,
+  .auth-primary,
+  .auth-secondary {
+    width: 100%;
   }
 
   .auth-name-grid {
