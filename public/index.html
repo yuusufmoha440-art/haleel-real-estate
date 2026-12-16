@@ -2054,13 +2054,13 @@ body.dark .auth-account-preview{background:#102d43;color:#65b9ff}
   }
   .auth-shell{
     width:min(520px,100%);
-    min-height:0;
+    min-height:100%;
     height:auto;
     max-height:none;
     display:block;
-    overflow:hidden;
+    overflow:visible;
     border-radius:24px;
-  }
+}
   .auth-brand-panel{
     min-height:0;
     height:auto;
@@ -2158,15 +2158,16 @@ body.dark .auth-secondary:hover{background:#1b3145}
    Final responsive layer: viewport-sized, no forced vertical overflow.
 ========================================================= */
 .auth-gate{
-  box-sizing:border-box;
-  width:100vw;
-  height:100svh;
-  min-height:100svh;
-  max-height:100svh;
-  padding:clamp(8px,1.8vw,22px);
-  overflow:hidden;
-  overscroll-behavior:none;
-  touch-action:pan-y;
+    box-sizing:border-box;
+    width:100vw;
+    min-height:100svh;
+    height:auto;
+    padding:clamp(8px,1.8vw,22px);
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
 }
 .auth-shell{
   box-sizing:border-box;
