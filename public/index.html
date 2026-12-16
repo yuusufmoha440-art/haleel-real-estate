@@ -1377,8 +1377,12 @@ transform:translateY(0);
    HALEEL AUTHENTICATION
 ========================================================= */
 .auth-gate{
-    position:fixed;
-    inset:0;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    min-height:100%;
+
     z-index:99999;
 
     display:flex;
@@ -1391,7 +1395,7 @@ transform:translateY(0);
     overflow-x:hidden;
 
     -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;
+    overscroll-behavior:auto;
     touch-action:pan-y;
 
     background:
