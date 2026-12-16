@@ -2233,21 +2233,23 @@ body.dark .auth-created-warning {
 
   .auth-form-panel {
     flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     width: 100%;
     min-height: 100dvh;
     height: auto;
     overflow: visible;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding: max(28px, env(safe-area-inset-top)) 20px max(52px, env(safe-area-inset-bottom));
+    padding: max(28px, env(safe-area-inset-top)) 20px max(48px, env(safe-area-inset-bottom));
   }
 
   .auth-form-wrap {
     width: 100%;
-    max-width: 100%;
+    max-width: 420px;
     max-height: none;
     overflow: visible;
-    margin: 0;
+    margin: auto;
     padding: 0;
   }
 
