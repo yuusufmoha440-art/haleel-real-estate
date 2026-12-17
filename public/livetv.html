@@ -138,7 +138,7 @@
 
       <!-- Quick Stats Badges -->
       <div class="flex items-center gap-2 sm:gap-3 text-xs">
-          <p class="text-xs text-slate-400"><span id="headerChannelCount">8</span> Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
+          <p class="text-xs text-slate-400"><span id="headerChannelCount">5</span> Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
         </div>
       </div>
 
@@ -146,11 +146,11 @@
       <div class="flex items-center gap-2 sm:gap-3 text-xs">
         <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2">
           <span class="text-slate-400">Kanaallada:</span>
-          <span id="totalCountBadge" class="font-bold text-white">8</span>
+          <span id="totalCountBadge" class="font-bold text-white">5</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 Kanaal Toos ah</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">5 Kanaal Toos ah</span>
         </div>
       </div>
     </div>
@@ -164,7 +164,7 @@
           <span>📡</span> Liiska Baahinta &amp; Horumarinta
         </p>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          <span id="heroChannelCount">8</span> Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
+          <span id="heroChannelCount">5</span> Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
         </h1>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
           Kanaallo warar oo rasmi ah oo la xaqiijiyay oo laga kala xulay Caalamka iyo Carabta. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda iyo codka Voleum-ka.
@@ -187,10 +187,10 @@
       <!-- Category Filter Tabs -->
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Qaybaha kanaallada">
         <button data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/25">
-          Dhammaan (<span id="tabCountAll">8</span>)
+          Dhammaan (<span id="tabCountAll">5</span>)
         </button>
         <button data-category="international" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🌍 Caalami (<span id="tabCountInternational">7</span>)
+          🌍 Caalami (<span id="tabCountInternational">4</span>)
         </button>
         <button data-category="arabic" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
           🕌 Carabi (<span id="tabCountArabic">1</span>)
@@ -232,7 +232,7 @@
 
     <!-- Active Results Summary -->
     <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
-      <p id="resultsSummary">Waxaa muuqda 8 kanaal</p>
+      <p id="resultsSummary">Waxaa muuqda 5 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-cyan-400 hover:text-cyan-300 font-medium underline">
         Dib u daji shaandhaynta
       </button>
@@ -351,26 +351,20 @@
     const CHANNELS = [
       // 🌍 Caalami (Verified Available)
       { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
-      { num: 2, name: "Sky News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCoMdktPbSTixAyNGwb-UYkQ", verified: true, headline: "Baahinta tooska ah ee wararka degdegga ah" },
-      { num: 3, name: "BBC News", category: "international", region: "Caalami • EN", liveMode: "Toos & Warar", id: "UC16niRr50-MSBwiO3YDb3RA", verified: true, headline: "Wargeyska caalamiga ah iyo wararka maanta" },
-      { num: 4, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
-      { num: 5, name: "ABC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCBi2mrWuNuyYy4gbM6fU18Q", verified: true, headline: "Tabinta tooska ah ee dhacdooyinka waaweyn" },
-      { num: 6, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
-      { num: 7, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
+      { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
+      { num: 3, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
+      { num: 4, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
 
       // 🕌 Carabi (Verified Available)
-      { num: 8, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
+      { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC") && !ch.id.includes("PENDING"));
 
     const CHANNEL_BRAND_STYLES = {
       1:  { bg1: "#0f766e", bg2: "#14b8a6", accent: "#fef08a", style: "globe",   mark: "AJE" },
-      2:  { bg1: "#991b1b", bg2: "#ef4444", accent: "#ffffff", style: "ring",    mark: "SKY" },
-      3:  { bg1: "#111827", bg2: "#374151", accent: "#f87171", style: "blocks",  mark: "BBC" },
-      4:  { bg1: "#1d4ed8", bg2: "#0284c7", accent: "#fde047", style: "diamond", mark: "F24" },
-      5:  { bg1: "#0f172a", bg2: "#1e40af", accent: "#38bdf8", style: "ring",    mark: "ABC" },
-      6:  { bg1: "#1e3a8a", bg2: "#6d28d9", accent: "#fbbf24", style: "bars",    mark: "NBC" },
-      7:  { bg1: "#09090b", bg2: "#27272a", accent: "#f59e0b", style: "ring",    mark: "CBS" },
-      8:  { bg1: "#0f172a", bg2: "#334155", accent: "#38bdf8", style: "diamond", mark: "ARB" },
+      2:  { bg1: "#1d4ed8", bg2: "#0284c7", accent: "#fde047", style: "diamond", mark: "F24" },
+      3:  { bg1: "#1e3a8a", bg2: "#6d28d9", accent: "#fbbf24", style: "bars",    mark: "NBC" },
+      4:  { bg1: "#09090b", bg2: "#27272a", accent: "#f59e0b", style: "ring",    mark: "CBS" },
+      5:  { bg1: "#0f172a", bg2: "#334155", accent: "#38bdf8", style: "diamond", mark: "ARB" },
     };
 
     /**
@@ -557,89 +551,6 @@
     const modalVolumeIcon = document.getElementById("modalVolumeIcon");
     const modalVolumeHud = document.getElementById("modalVolumeHud");
 
-    /**
-     * Web Audio API monitor so adjusting Voleum or Mute produces a real, smooth
-     * gain change in real time when the preview modal is open.
-     */
-    const audioEngine = {
-      ctx: null,
-      masterGain: null,
-      osc1: null,
-      osc2: null,
-      lfo: null,
-      lfoGain: null,
-      active: false,
-
-      ensureContext() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-
-        if (!this.ctx) {
-          this.ctx = new AudioCtx();
-          this.masterGain = this.ctx.createGain();
-          this.masterGain.gain.value = 0.0001;
-
-          // Subtle dual-tone studio broadcast bed scaled safely to gentle listening levels
-          this.osc1 = this.ctx.createOscillator();
-          this.osc1.type = "sine";
-          this.osc1.frequency.value = 220;
-
-          this.osc2 = this.ctx.createOscillator();
-          this.osc2.type = "triangle";
-          this.osc2.frequency.value = 330;
-
-          const bedMix = this.ctx.createGain();
-          bedMix.gain.value = 0.08;
-
-          this.lfo = this.ctx.createOscillator();
-          this.lfo.type = "sine";
-          this.lfo.frequency.value = 1.8;
-
-          this.lfoGain = this.ctx.createGain();
-          this.lfoGain.gain.value = 0.025;
-
-          this.lfo.connect(this.lfoGain);
-          this.lfoGain.connect(bedMix.gain);
-
-          this.osc1.connect(bedMix);
-          this.osc2.connect(bedMix);
-          bedMix.connect(this.masterGain);
-          this.masterGain.connect(this.ctx.destination);
-
-          this.osc1.start();
-          this.osc2.start();
-          this.lfo.start();
-        }
-
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume().catch(() => {});
-        }
-        return this.ctx;
-      },
-
-      setLevel(percent, isModalOpen) {
-        const ctx = this.ensureContext();
-        if (!ctx || !this.masterGain) return;
-
-        const clamped = Math.max(0, Math.min(100, Number(percent) || 0));
-        // Map 0..100% slider to a smooth perceptual gain curve (up to 0.35 max output gain)
-        const targetGain = isModalOpen && clamped > 0 ? Math.pow(clamped / 100, 1.5) * 0.35 : 0.0001;
-        const now = ctx.currentTime;
-
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setTargetAtTime(targetGain, now, 0.03);
-        this.active = isModalOpen && clamped > 0;
-      },
-
-      stop() {
-        if (!this.ctx || !this.masterGain) return;
-        const now = this.ctx.currentTime;
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setTargetAtTime(0.0001, now, 0.03);
-        this.active = false;
-      }
-    };
-
     function getChannelEmbedUrl(channel) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1&enablejsapi=1${muteParam}`;
@@ -685,10 +596,7 @@
       modalVolumeIcon.textContent = icon;
       modalVolumeHud.textContent = `${icon} ${effectiveVol}%`;
 
-      const isModalOpen = streamModal && !streamModal.classList.contains("hidden");
-      audioEngine.setLevel(effectiveVol, isModalOpen);
-
-      // Communicate volume level to preview frame if supported
+      // Communicate volume level to preview frame cleanly without any synthetic audio
       try {
         if (modalIframe && modalIframe.contentWindow) {
           const cmd = effectiveVol === 0 ? "mute" : "unMute";
@@ -843,7 +751,6 @@
     }
 
     function closeStreamModal() {
-      audioEngine.stop();
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
