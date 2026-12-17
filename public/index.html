@@ -1374,14 +1374,14 @@ transform:translateY(0);
 }
 
 /* =========================================================
-   HALEEL AUTHENTICATION — #006CC2 MODERN, SPACIOUS & ROLE-ANIMATED
+   HALEEL AUTHENTICATION — #006CC2 STRONG ROLE ANIMATIONS & PREVIEWS
 ========================================================= */
 .auth-gate {
   --haleel-blue: #006CC2;
   --haleel-blue-bright: #0084e8;
   --haleel-blue-deep: #004e92;
-  --haleel-glow: rgba(0, 108, 194, 0.24);
-  --haleel-shadow: rgba(0, 54, 104, 0.36);
+  --haleel-glow: rgba(0, 108, 194, 0.26);
+  --haleel-shadow: rgba(0, 54, 104, 0.38);
 
   position: fixed;
   inset: 0;
@@ -1437,13 +1437,13 @@ transform:translateY(0);
   animation: authBgWaveB 10.5s ease-in-out infinite;
 }
 
-/* Main Shell — Wider, Closer to Screen & Glass */
+/* Main Shell — Spacious & Closer to Screen */
 .auth-shell {
   position: relative;
   z-index: 2;
   box-sizing: border-box;
-  width: min(1040px, 100%);
-  min-height: 610px;
+  width: min(1060px, 100%);
+  min-height: 620px;
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   overflow: hidden;
@@ -1580,20 +1580,21 @@ transform:translateY(0);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(30px, 4.5vw, 52px);
-  background: rgba(255, 255, 255, 0.72);
+  padding: clamp(32px, 4.5vw, 54px);
+  background: rgba(255, 255, 255, 0.74);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 .auth-form-wrap {
   width: 100%;
-  max-width: 430px;
+  max-width: 440px;
+  perspective: 1100px;
 }
 
 .auth-form-wrap h2 {
   color: #081b2e;
-  font-size: clamp(27px, 3vw, 33px);
+  font-size: clamp(27px, 3vw, 34px);
   font-weight: 900;
   letter-spacing: -0.5px;
   margin: 0 0 6px;
@@ -1602,7 +1603,7 @@ transform:translateY(0);
 .auth-form-wrap h2::after {
   content: "";
   display: block;
-  width: 48px;
+  width: 52px;
   height: 4px;
   margin-top: 8px;
   border-radius: 99px;
@@ -1619,45 +1620,54 @@ transform:translateY(0);
 }
 
 /* =========================================================
-   ROLE-BASED FORM ANIMATIONS (SIGN IN vs CREATE ACCOUNT)
+   STRONG ROLE-BASED ANIMATIONS: SIGN IN & CREATE ACCOUNT
 ========================================================= */
 
-/* Sign In: Calm, confident entry like unlocking a vault */
+/* 1. SIGN IN: Strong "Entering Your Account" Gate Animation */
 .auth-form-view,
 .auth-form-view[data-auth-mode="login"],
 .auth-form-view.auth-mode-login {
-  animation: authSignInUnlock 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left center;
+  animation: authSignInGateEntry 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Create Account: Energetic, building/assembling effect */
+/* Sign-in button gets a strong "access/enter" pulse */
+.auth-form-view[data-auth-mode="login"] .auth-primary,
+.auth-form-view.auth-mode-login .auth-primary,
+.auth-form-view:not([data-auth-mode="signup"]):not(.auth-mode-signup) .auth-primary {
+  animation: authSignInBtnGlow 2.8s ease-in-out infinite;
+}
+
+/* 2. CREATE ACCOUNT: Strong "Building New Account" Assembly Animation */
 .auth-form-view[data-auth-mode="signup"],
 .auth-form-view.auth-mode-signup {
-  animation: authSignupBuild 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center bottom;
+  animation: authCreateAccountAssemble 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Staggered cascade for Create Account inputs */
+/* Each section inside Create Account builds into place sequentially */
 .auth-form-view[data-auth-mode="signup"] > *,
 .auth-form-view.auth-mode-signup > * {
   opacity: 0;
-  animation: authFieldCascade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: authBuildStep 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .auth-form-view[data-auth-mode="signup"] > *:nth-child(1),
-.auth-form-view.auth-mode-signup > *:nth-child(1) { animation-delay: 0.04s; }
+.auth-form-view.auth-mode-signup > *:nth-child(1) { animation-delay: 0.05s; }
 .auth-form-view[data-auth-mode="signup"] > *:nth-child(2),
-.auth-form-view.auth-mode-signup > *:nth-child(2) { animation-delay: 0.09s; }
+.auth-form-view.auth-mode-signup > *:nth-child(2) { animation-delay: 0.11s; }
 .auth-form-view[data-auth-mode="signup"] > *:nth-child(3),
-.auth-form-view.auth-mode-signup > *:nth-child(3) { animation-delay: 0.14s; }
+.auth-form-view.auth-mode-signup > *:nth-child(3) { animation-delay: 0.17s; }
 .auth-form-view[data-auth-mode="signup"] > *:nth-child(4),
-.auth-form-view.auth-mode-signup > *:nth-child(4) { animation-delay: 0.19s; }
+.auth-form-view.auth-mode-signup > *:nth-child(4) { animation-delay: 0.23s; }
 .auth-form-view[data-auth-mode="signup"] > *:nth-child(5),
-.auth-form-view.auth-mode-signup > *:nth-child(5) { animation-delay: 0.24s; }
+.auth-form-view.auth-mode-signup > *:nth-child(5) { animation-delay: 0.29s; }
 .auth-form-view[data-auth-mode="signup"] > *:nth-child(6),
-.auth-form-view.auth-mode-signup > *:nth-child(6) { animation-delay: 0.29s; }
+.auth-form-view.auth-mode-signup > *:nth-child(6) { animation-delay: 0.35s; }
 .auth-form-view[data-auth-mode="signup"] > *:nth-child(7),
-.auth-form-view.auth-mode-signup > *:nth-child(7) { animation-delay: 0.34s; }
+.auth-form-view.auth-mode-signup > *:nth-child(7) { animation-delay: 0.41s; }
 .auth-form-view[data-auth-mode="signup"] > *:nth-child(n+8),
-.auth-form-view.auth-mode-signup > *:nth-child(n+8) { animation-delay: 0.38s; }
+.auth-form-view.auth-mode-signup > *:nth-child(n+8) { animation-delay: 0.46s; }
 
 /* Form Controls — Spacious & Tactile */
 .auth-label {
@@ -1679,7 +1689,7 @@ transform:translateY(0);
   padding: 0 16px;
   font-size: 15px;
   outline: none;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.8);
   color: #0f172a;
   margin-bottom: 16px;
   transition:
@@ -1694,16 +1704,16 @@ transform:translateY(0);
 }
 
 .auth-input:hover {
-  border-color: rgba(0, 108, 194, 0.42);
-  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 108, 194, 0.45);
+  background: rgba(255, 255, 255, 0.94);
   transform: translateY(-0.5px);
 }
 
 .auth-input:focus {
-  transform: translateY(-2px) scale(1.008);
+  transform: translateY(-2px) scale(1.01);
   border-color: var(--haleel-blue);
   background: rgba(255, 255, 255, 0.99);
-  box-shadow: 0 0 0 4px var(--haleel-glow), 0 10px 24px rgba(0, 108, 194, 0.13);
+  box-shadow: 0 0 0 4px var(--haleel-glow), 0 12px 26px rgba(0, 108, 194, 0.14);
 }
 
 .auth-name-grid {
@@ -1764,7 +1774,6 @@ transform:translateY(0);
   background: linear-gradient(125deg, #005aa3 0%, #006CC2 50%, #0088ee 100%);
   background-size: 180% 180%;
   box-shadow: 0 12px 28px var(--haleel-shadow);
-  animation: authBtnPulse 4.5s ease-in-out infinite;
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.24s ease,
@@ -1781,17 +1790,17 @@ transform:translateY(0);
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.45),
     transparent
   );
   transform: skewX(-20deg);
-  animation: authShineSweep 3.4s ease-in-out infinite;
+  animation: authShineSweep 3.2s ease-in-out infinite;
 }
 
 .auth-primary:hover {
-  transform: translateY(-2.5px) scale(1.012);
-  box-shadow: 0 18px 34px var(--haleel-shadow);
-  filter: brightness(1.05);
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 18px 36px var(--haleel-shadow);
+  filter: brightness(1.06);
 }
 
 .auth-primary:active {
@@ -1816,7 +1825,7 @@ transform:translateY(0);
   border: 1.5px solid rgba(0, 108, 194, 0.3);
   border-radius: 14px;
   color: var(--haleel-blue);
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.78);
   font-size: 14.5px;
   font-weight: 800;
   cursor: pointer;
@@ -1883,67 +1892,113 @@ transform:translateY(0);
   color: #159957;
 }
 
-/* Account Preview & Profile Upload */
+/* =========================================================
+   LIVE PREVIEWS: ACCOUNT ID PREVIEW & PROFILE PHOTO PREVIEW
+========================================================= */
 .auth-account-preview {
-  padding: 15px;
+  position: relative;
+  overflow: hidden;
+  padding: 16px 18px;
   margin: 0 0 18px;
-  border-radius: 16px;
-  background: rgba(234, 245, 255, 0.88);
+  border-radius: 17px;
+  border: 1px solid rgba(0, 108, 194, 0.24);
+  background: linear-gradient(135deg, rgba(234, 245, 255, 0.95), rgba(214, 236, 255, 0.85));
   color: var(--haleel-blue);
   text-align: center;
   font-weight: 800;
-  animation: authRiseFade 0.35s ease;
+  box-shadow: 0 10px 24px rgba(0, 108, 194, 0.1);
+  animation: authPreviewPopIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle scan highlight across the preview card */
+.auth-account-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: authPreviewScan 4.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .auth-account-preview strong {
-  display: block;
-  font-size: 26px;
-  letter-spacing: 2px;
-  margin-top: 4px;
+  position: relative;
+  display: inline-block;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  margin-top: 5px;
+  padding: 3px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  animation: authIdBadgePulse 3s ease-in-out infinite;
 }
 
 .auth-profile-upload {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 15px;
+  padding: 14px 16px;
   margin: 0 0 18px;
-  border: 1.5px solid rgba(0, 108, 194, 0.22);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.76);
-  transition: border-color 0.22s ease, transform 0.22s ease, background 0.22s ease;
+  border: 1.5px solid rgba(0, 108, 194, 0.24);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 20px rgba(0, 54, 104, 0.05);
+  transition: border-color 0.22s ease, transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
 }
 
 .auth-profile-upload:hover {
-  border-color: rgba(0, 108, 194, 0.45);
-  background: rgba(255, 255, 255, 0.9);
-  transform: translateY(-1px);
+  border-color: rgba(0, 108, 194, 0.5);
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 24px rgba(0, 108, 194, 0.1);
 }
 
 .auth-profile-preview {
-  width: 62px;
-  height: 62px;
+  position: relative;
+  width: 66px;
+  height: 66px;
   flex: none;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  background: rgba(234, 245, 255, 0.92);
-  border: 2px solid rgba(0, 108, 194, 0.28);
+  overflow: visible;
+  background: rgba(234, 245, 255, 0.95);
+  border: 2.5px solid var(--haleel-blue);
   color: var(--haleel-blue);
-  font-size: 25px;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 26px;
+  box-shadow: 0 0 0 4px rgba(0, 108, 194, 0.14);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+/* Animated preview ring around the profile photo */
+.auth-profile-preview::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 108, 194, 0.45);
+  animation: authOrbitSpin 14s linear infinite;
+  pointer-events: none;
 }
 
 .auth-profile-preview:hover {
   transform: scale(1.08) rotate(3deg);
+  box-shadow: 0 0 0 6px rgba(0, 108, 194, 0.22);
 }
 
 .auth-profile-preview img {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
+  animation: authAvatarPhotoPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .auth-profile-upload-content {
@@ -2220,13 +2275,25 @@ body.dark .auth-secondary:hover {
 }
 
 body.dark .auth-account-preview {
-  background: rgba(17, 42, 64, 0.86);
+  background: linear-gradient(135deg, rgba(17, 42, 64, 0.92), rgba(22, 54, 82, 0.85));
+  border-color: rgba(124, 196, 255, 0.26);
   color: #7cc4ff;
+}
+
+body.dark .auth-account-preview strong {
+  background: rgba(10, 25, 40, 0.65);
+  color: #ffffff;
 }
 
 body.dark .auth-profile-upload {
   background: rgba(21, 34, 48, 0.78);
   border-color: rgba(124, 196, 255, 0.24);
+}
+
+body.dark .auth-profile-preview {
+  background: rgba(18, 38, 58, 0.9);
+  border-color: #3898ec;
+  color: #7cc4ff;
 }
 
 body.dark .auth-profile-title {
@@ -2434,40 +2501,95 @@ body.dark .auth-created-warning {
   }
 }
 
-/* Sign In Animation: Vault Unlock Slide */
-@keyframes authSignInUnlock {
-  from {
+/* Strong Sign-In Entry ("Stepping Into Your Account") */
+@keyframes authSignInGateEntry {
+  0% {
     opacity: 0;
-    transform: translateX(-18px) scale(0.985);
+    transform: translateX(-34px) rotateY(-8deg) scale(0.95);
+    filter: blur(4px);
   }
-  to {
+  65% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(4px) rotateY(1deg) scale(1.008);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg) scale(1);
+    filter: blur(0);
   }
 }
 
-/* Create Account Animation: Upward Build */
-@keyframes authSignupBuild {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.975);
+@keyframes authSignInBtnGlow {
+  0%, 100% {
+    background-position: 0% 50%;
+    box-shadow: 0 12px 28px var(--haleel-shadow);
   }
-  to {
+  50% {
+    background-position: 100% 50%;
+    box-shadow: 0 14px 34px rgba(0, 132, 232, 0.48);
+  }
+}
+
+/* Strong Create Account Assembly ("Building a New Account") */
+@keyframes authCreateAccountAssemble {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) rotateX(6deg) scale(0.95);
+    filter: blur(3px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) rotateX(0deg) scale(1.006);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes authBuildStep {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-/* Staggered Field Cascade */
-@keyframes authFieldCascade {
-  from {
+/* Preview Animations */
+@keyframes authPreviewPopIn {
+  0% {
     opacity: 0;
-    transform: translateY(12px);
+    transform: scale(0.92) translateY(12px);
   }
-  to {
+  70% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.02) translateY(-2px);
   }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes authPreviewScan {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes authIdBadgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes authAvatarPhotoPop {
+  0% { opacity: 0; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes authRiseFade {
@@ -2487,7 +2609,7 @@ body.dark .auth-created-warning {
     opacity: 0;
   }
   to {
-    width: 48px;
+    width: 52px;
     opacity: 1;
   }
 }
@@ -2495,11 +2617,6 @@ body.dark .auth-created-warning {
 @keyframes authShineSweep {
   0%, 65% { left: -120%; }
   100% { left: 145%; }
-}
-
-@keyframes authBtnPulse {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 @keyframes authLogoFloat {
@@ -2577,6 +2694,11 @@ body.dark .auth-created-warning {
   .auth-bottom,
   .auth-message,
   .auth-account-preview,
+  .auth-account-preview::after,
+  .auth-account-preview strong,
+  .auth-profile-preview,
+  .auth-profile-preview::after,
+  .auth-profile-preview img,
   .auth-created-view,
   .auth-created-icon,
   .auth-created-icon::after,
