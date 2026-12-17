@@ -2,7 +2,10 @@
 <html lang="so">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#006CC2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>SAHAN TV — Haleel Real Estate</title>
 
   <!-- Tailwind CSS for responsive layout and utility styling -->
@@ -28,6 +31,16 @@
 
     * {
       box-sizing: border-box;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Prevent pinch-to-zoom and accidental zoom gestures on mobile & PWA */
+    html,
+    body,
+    main,
+    section,
+    article {
+      touch-action: pan-x pan-y;
     }
 
     html {
@@ -35,6 +48,7 @@
       background-color: var(--haleel-light-bg);
       color: var(--haleel-dark);
       scroll-behavior: smooth;
+      -ms-touch-action: pan-x pan-y;
     }
 
     body {
@@ -47,6 +61,8 @@
       color: var(--haleel-dark);
       overflow-x: hidden;
       position: relative;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
     }
 
     /* =========================================================================
@@ -140,6 +156,54 @@
         transform: translate3d(0, 0, 0) scale(1);
         opacity: 0.55;
       }
+    }
+
+    /* =========================================================================
+       TOP UTILITY BAR & EXIT / BACK TO SERVICES BUTTON
+       ========================================================================= */
+    .utility-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(0, 108, 194, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 22px rgba(7, 26, 46, 0.06);
+    }
+
+    .exit-services-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #071A2E;
+      background: linear-gradient(135deg, #FFFFFF 0%, #EAF3FC 100%);
+      border: 1px solid rgba(0, 108, 194, 0.32);
+      box-shadow: 0 6px 16px rgba(0, 108, 194, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .exit-services-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      border-color: #0A84FF;
+      box-shadow: 0 10px 22px rgba(0, 108, 194, 0.2);
+    }
+
+    .exit-services-btn:active {
+      transform: scale(0.98);
     }
 
     /* =========================================================================
@@ -468,10 +532,49 @@
     <div class="gentle-circle gc-6"></div>
   </div>
 
-  <!-- Main Page Wrapper (Starts Directly at Top Welcome Banner Card) -->
-  <div class="relative z-10 min-h-screen flex flex-col justify-between max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-8 sm:pb-12">
+  <!-- Main Page Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col justify-between max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-8 sm:pb-12">
 
-    <main class="flex-1 flex flex-col gap-8 sm:gap-10">
+    <main class="flex-1 flex flex-col gap-6 sm:gap-8">
+
+      <!-- Top Utility Bar with Responsive Back To Services (Exit) Button -->
+      <header class="utility-top-bar" aria-label="Service Navigation Bar">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#006CC2] text-white font-black text-sm shadow-sm">
+            S
+          </span>
+          <div>
+            <span class="text-sm font-extrabold text-[#071A2E] tracking-tight">SAHAN TV</span>
+            <span class="hidden sm:inline text-xs font-medium text-[#006CC2] ml-2">• Haleel Real Estate</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="backToServicesBtn"
+          onclick="startSectionLaunch(this, 'Exiting to Services...', exitToServices)"
+          class="exit-services-btn"
+          aria-label="Back To Services (Exit)"
+        >
+          <!-- Inline Exit / Return Icon SVG -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-4 h-4 text-[#006CC2] shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Back To Services (Exit)</span>
+        </button>
+      </header>
 
       <!-- Featured Top Welcome Banner Card ("Soo Dhaweynta TV-ga") -->
       <section aria-label="Soo Dhaweynta TV-ga">
@@ -514,7 +617,7 @@
               <div class="flex justify-start md:justify-end shrink-0">
                 <button
                   type="button"
-                  onclick="startSectionLaunch(this, 'Opening Live TV...', openLiveTV)"
+                  onclick="startSectionLaunch(this, 'Opening Live TV...', launchLiveTV)"
                   class="sahan-btn py-3 px-6 text-sm sm:text-base font-bold tracking-wide inline-flex items-center justify-center gap-2"
                 >
                   <span>▶ Bilow Daaweynta</span>
@@ -528,14 +631,14 @@
       <!-- Eight Media Cards Grid -->
       <section aria-label="SAHAN TV Media Sections" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
 
-        <!-- 1. Live TV (Unchanged) -->
+        <!-- 1. Live TV (launchLiveTV()) -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80"
             alt="Glowing nighttime world map and illuminated global city lights at night"
             class="card-bg-photo"
             loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/071A2E/0A84FF?text=SAHAN+TV+Live';"
+            onerror="this.onerror=null;this.src=createCardFallbackSvg('SAHAN TV Live');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
 
@@ -545,12 +648,12 @@
               Live TV
             </h2>
             <p class="text-sm text-slate-200/90 leading-relaxed mb-5 line-clamp-3">
-              Watch live TV channels, studio broadcasts, and real-time coverage from SAHAN TV anytime.
+              Daawo kanaallada tooska ah, baahinta studiyaha iyo wararka xilliga dhabta ah ee SAHAN TV wakhti kasta.
             </p>
             <div class="flex justify-start">
               <button
                 type="button"
-                onclick="startSectionLaunch(this, 'Opening Live TV...', openLiveTV)"
+                onclick="startSectionLaunch(this, 'Opening Live TV...', launchLiveTV)"
                 class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center"
               >
                 <span>Open Live</span>
@@ -559,14 +662,14 @@
           </div>
         </article>
 
-        <!-- 2. Africa News (Replaces Albums, wired to launchAfricaNews()) -->
+        <!-- 2. Africa News (launchAfricaNews()) -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=1400&q=80"
             alt="Africa News broadcast coverage and continental reporting"
             class="card-bg-photo"
             loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/071A2E/0A84FF?text=Africa+News';"
+            onerror="this.onerror=null;this.src=createCardFallbackSvg('Africa News');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
 
@@ -590,14 +693,14 @@
           </div>
         </article>
 
-        <!-- 3. News Paper (Wired to launchNewsPaper()) -->
+        <!-- 3. News Paper (launchNewsPaper()) -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80"
             alt="Printed newspaper headlines and editorial journalism desk"
             class="card-bg-photo"
             loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/071A2E/0A84FF?text=News+Paper';"
+            onerror="this.onerror=null;this.src=createCardFallbackSvg('News Paper');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
 
@@ -607,7 +710,7 @@
               News Paper
             </h2>
             <p class="text-sm text-slate-200/90 leading-relaxed mb-5 line-clamp-3">
-              Read breaking headlines, daily reports, and featured stories from the SAHAN TV edition.
+              Akhri cinwaannada waaweyn, warbixinnada maalinlaha ah iyo sheekooyinka xulka ah ee daabacaadda SAHAN TV.
             </p>
             <div class="flex justify-start">
               <button
@@ -628,7 +731,7 @@
             alt="Islamic mosque architecture and peaceful light"
             class="card-bg-photo"
             loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/071A2E/0A84FF?text=Islamic';"
+            onerror="this.onerror=null;this.src=createCardFallbackSvg('Islamic');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
 
@@ -652,7 +755,7 @@
           </div>
         </article>
 
-        <!-- 5. Sports (Sharp Stadium Action Photo + Clean Inline SVG Fallback + Dark Haleel Blue Scrim) -->
+        <!-- 5. Sports (Stadium Action Photo + Inline SVG Fallback + Dark Haleel Blue Scrim) -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=80"
@@ -690,7 +793,7 @@
             alt="Happy child learning and enjoying colorful kids programs"
             class="card-bg-photo"
             loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/071A2E/0A84FF?text=Kids';"
+            onerror="this.onerror=null;this.src=createCardFallbackSvg('Kids');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
 
@@ -721,7 +824,7 @@
             alt="Vibrant stage lighting and live entertainment show"
             class="card-bg-photo"
             loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/071A2E/0A84FF?text=Entertainment';"
+            onerror="this.onerror=null;this.src=createCardFallbackSvg('Entertainment');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
 
@@ -745,14 +848,14 @@
           </div>
         </article>
 
-        <!-- 8. Films & Movies (Fitting Image + Dark Haleel Blue Gradient Scrim + Clear Button) -->
+        <!-- 8. Films & Movies (Fitting Image + Dark Haleel Blue Gradient Scrim + Clear Open Films & Movies Button) -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80"
             alt="Cinema screen and theater seating for films and movies"
             class="card-bg-photo"
             loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/071A2E/0A84FF?text=Films+%26+Movies';"
+            onerror="this.onerror=null;this.src=createCardFallbackSvg('Films & Movies');"
           />
           <div class="haleel-deep-blue-scrim" aria-hidden="true"></div>
 
@@ -830,6 +933,72 @@
 
   <script>
     /**
+     * =========================================================================
+     * MOBILE & PWA PINCH-TO-ZOOM / MULTI-TOUCH ZOOM PREVENTION
+     * =========================================================================
+     * Blocks Safari gesture events, multi-touch pinch zoom, double-tap zoom,
+     * and ctrl/meta wheel zoom on phones and standalone PWAs.
+     */
+    (function preventMobileAndPwaZoom() {
+      // Block iOS Safari / WebKit gesture events
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach((eventName) => {
+        document.addEventListener(
+          eventName,
+          function (e) {
+            e.preventDefault();
+          },
+          { passive: false }
+        );
+      });
+
+      // Block multi-touch pinch-to-zoom gestures on touch devices
+      document.addEventListener(
+        'touchstart',
+        function (e) {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+
+      document.addEventListener(
+        'touchmove',
+        function (e) {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+
+      // Block pinch-zoom wheel events (e.g., trackpad / mobile-attached pointer)
+      document.addEventListener(
+        'wheel',
+        function (e) {
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+
+      // Prevent double-tap zoom while preserving normal single-tap buttons
+      let lastTouchEndTime = 0;
+      document.addEventListener(
+        'touchend',
+        function (e) {
+          const now = Date.now();
+          if (now - lastTouchEndTime <= 280) {
+            e.preventDefault();
+          }
+          lastTouchEndTime = now;
+        },
+        { passive: false }
+      );
+    })();
+
+    /**
      * Tracks whether a launch transition is currently in progress.
      */
     let isLaunchingSection = false;
@@ -883,6 +1052,30 @@
     }
 
     /**
+     * Generates a clean inline SVG fallback for general cards if external media fails.
+     * @param {string} titleText
+     * @returns {string}
+     */
+    function createCardFallbackSvg(titleText) {
+      const safeLabel = String(titleText || 'SAHAN TV').replace(/[<>&"]/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+          <defs>
+            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#071A2E"/>
+              <stop offset="55%" stop-color="#006CC2"/>
+              <stop offset="100%" stop-color="#0A84FF"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="800" fill="url(#cg)"/>
+          <circle cx="960" cy="220" r="150" fill="rgba(255,255,255,0.08)"/>
+          <text x="80" y="140" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="52" font-weight="800" opacity="0.85">${safeLabel}</text>
+        </svg>
+      `.trim();
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    /**
      * Resolves the background image URL from the clicked card or welcome banner.
      * @param {HTMLElement|null} buttonEl
      * @returns {string}
@@ -910,9 +1103,9 @@
           }
         }
 
-        const firstCardImg = document.querySelector('.sahan-card img');
-        if (firstCardImg && firstCardImg.src) {
-          return firstCardImg.src;
+        const welcomeBanner = document.getElementById('welcomeBannerImg');
+        if (welcomeBanner && welcomeBanner.src) {
+          return welcomeBanner.src;
         }
       } catch (err) {
         console.error('Backdrop resolution error:', err);
@@ -986,7 +1179,7 @@
     }
 
     /**
-     * Updates the loading overlay text for step two (e.g., "Opening Africa News...").
+     * Updates the loading overlay text for step two.
      * @param {string} text
      */
     function updateLoadingScreenText(text) {
@@ -1069,9 +1262,19 @@
     }
 
     /**
-     * Opens Live TV.
+     * Exits SAHAN TV back to Services.
      */
-    function openLiveTV() {
+    function exitToServices() {
+      showActionStatus('↩ Back To Services — Exiting SAHAN TV back to Haleel Real Estate services.');
+      if (window.history.length > 1) {
+        window.history.back();
+      }
+    }
+
+    /**
+     * Launches Live TV.
+     */
+    function launchLiveTV() {
       showActionStatus('📺 Live TV launched — Ready to watch live channels on SAHAN TV.');
     }
 
