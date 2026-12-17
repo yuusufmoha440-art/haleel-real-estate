@@ -19,22 +19,22 @@
           colors: {
             sahan: {
               bg: '#006CC2',
-              card: '#0f172a',
-              cardHover: '#162038',
+              card: '#08182e',
+              cardHover: '#0c2342',
               accent: '#ef4444',
-              cyan: '#06b6d4',
-              gold: '#f59e0b'
+              cyan: '#38bdf8',
+              gold: '#fbbf24'
             }
           },
           keyframes: {
             fadeSlideUp: {
-              '0%': { opacity: '0', transform: 'translateY(16px) scale(0.985)' },
+              '0%': { opacity: '0', transform: 'translateY(18px) scale(0.97)' },
               '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
             },
             liveRing: {
-              '0%': { transform: 'scale(0.9)', opacity: '0.85' },
-              '70%': { transform: 'scale(2.1)', opacity: '0' },
-              '100%': { transform: 'scale(2.1)', opacity: '0' },
+              '0%': { transform: 'scale(0.9)', opacity: '0.9' },
+              '70%': { transform: 'scale(2.2)', opacity: '0' },
+              '100%': { transform: 'scale(2.2)', opacity: '0' },
             },
             floatSlow: {
               '0%, 100%': { transform: 'translateY(0px)' },
@@ -45,7 +45,7 @@
               '100%': { transform: 'translateX(-50%)' },
             },
             signalPulse: {
-              '0%, 100%': { opacity: '0.45', transform: 'scaleY(0.75)' },
+              '0%, 100%': { opacity: '0.45', transform: 'scaleY(0.7)' },
               '50%': { opacity: '1', transform: 'scaleY(1)' },
             }
           },
@@ -53,8 +53,8 @@
             fadeSlideUp: 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             liveRing: 'liveRing 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite',
             floatSlow: 'floatSlow 5s ease-in-out infinite',
-            tickerScroll: 'tickerScroll 12s linear infinite',
-            signalPulse: 'signalPulse 1.5s ease-in-out infinite',
+            tickerScroll: 'tickerScroll 16s linear infinite',
+            signalPulse: 'signalPulse 1.4s ease-in-out infinite',
           }
         }
       }
@@ -73,44 +73,38 @@
       overflow-x: hidden;
     }
 
-    @keyframes blueBgFlow {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
-    }
-
     @keyframes blueGridDrift {
       0% {
         background-position: 0% 50%, 0 0, 0 0;
       }
       50% {
-        background-position: 100% 50%, 36px 36px, 36px 36px;
+        background-position: 100% 50%, 40px 40px, 40px 40px;
       }
       100% {
-        background-position: 0% 50%, 72px 72px, 72px 72px;
+        background-position: 0% 50%, 80px 80px, 80px 80px;
       }
     }
 
-    .bg-grid-pattern {
+    .bg-animated-blue {
       background-color: #006CC2;
       background-image:
-        linear-gradient(-45deg, #004c8c, #006CC2, #0084ea, #0058a3, #006CC2),
+        linear-gradient(-45deg, #003e73, #006CC2, #0284c7, #005299, #006CC2),
         linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 400% 400%, 36px 36px, 36px 36px;
+      background-size: 400% 400%, 40px 40px, 40px 40px;
       animation: blueGridDrift 16s ease-in-out infinite;
     }
 
     .glass-bar {
-      background: rgba(0, 56, 108, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(0, 48, 94, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(10, 25, 47, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .channel-card {
@@ -121,23 +115,26 @@
     }
 
     .channel-card:hover {
-      box-shadow: 0 14px 32px -10px rgba(6, 182, 212, 0.25), 0 4px 14px -4px rgba(0, 0, 0, 0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.45);
     }
 
-    .channel-logo-svg {
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="bg-grid-pattern min-h-screen flex flex-col">
+<body class="bg-animated-blue min-h-screen flex flex-col">
 
   <!-- Top Navigation / Brand Header -->
-  <header class="sticky top-0 z-30 glass-bar border-b border-white/15">
+  <header class="sticky top-0 z-30 glass-bar border-b border-white/15 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-amber-500 shadow-lg shadow-red-500/20 animate-floatSlow">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-amber-500 shadow-lg shadow-red-600/30 animate-floatSlow">
           <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 18v3M10 10l4 2-4 2v-4z" />
@@ -145,53 +142,58 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-cyan-200 bg-clip-text text-transparent">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-100 to-cyan-200 bg-clip-text text-transparent">
               SAHAN TV
             </span>
-            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-200 border border-red-400/40">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600/90 text-white shadow">
               <span class="relative flex h-2 w-2">
-                <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
               </span>
-              XARUNTA WARARKA
+              LIVE HUB
             </span>
           </div>
-          <p class="text-xs text-sky-100/90"><span id="headerChannelCount">11</span> Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
+          <p class="text-xs text-sky-100/90"><span id="headerChannelCount">11</span> Kanaal oo Warar Rasmi ah • Muuqaalka Tooska ah</p>
         </div>
       </div>
 
       <!-- Quick Stats Badges -->
       <div class="flex items-center gap-2 sm:gap-3 text-xs">
-        <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-white/15 flex items-center gap-2">
-          <span class="text-slate-300">Kanaallada:</span>
+        <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2">
+          <span class="text-sky-100">Kanaallada:</span>
           <span id="totalCountBadge" class="font-bold text-white">11</span>
         </div>
-        <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/35 items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-200">11 Kanaal Toos ah</span>
+        <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">10 Kanaal Live</span>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
-    <div class="rounded-3xl bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-slate-950/90 border border-white/15 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-      <div class="max-w-3xl relative z-10">
-        <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-2">
-          <span>📡</span> Liiska Baahinta &amp; Horumarinta
-        </p>
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          <span id="heroChannelCount">11</span> Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
-        </h1>
-        <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
-          Kanaallo warar oo rasmi ah oo la xaqiijiyay oo laga kala xulay Caalamka, Afrika iyo Carabta. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda iyo codka Voleum-ka.
-        </p>
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-4">
+    <div class="rounded-3xl glass-card border border-white/20 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-blue-500/20 blur-3xl"></div>
 
-        <div class="mt-4 p-3 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-xs text-amber-100 flex items-start gap-2.5">
-          <span class="text-base leading-none mt-0.5">ℹ️</span>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2">
+            <span>📺</span> Xarunta Baahinta Casriga ah
+          </p>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            Daawo <span id="heroChannelCount">11</span> Kanaal oo <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-amber-300">Toos u Socda</span> Hadda
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-200 leading-relaxed">
+            Kanaal walba wuxuu ku tusayaa sawirka iyo muuqaalka tooska ah ee hadda ka socda. Guji <strong>Daawo Live</strong> si aad ugu daawato shaashad weyn oo cod leh.
+          </p>
+        </div>
+
+        <div class="shrink-0 p-4 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-xs text-amber-100 max-w-sm flex items-start gap-3">
+          <span class="text-lg leading-none mt-0.5">ℹ️</span>
           <span>
-            <strong>Xogta Baahinta:</strong> Kaliya kanaallada markaas Live ku jira ayaa la fasaxaa. Haddii kanaal uusan Live ku jirin (sida BBC News Somali marka barnaamij toos ah uusan socon), wuxuu u muuqanayaa <strong>Unavailable</strong>.
+            <strong>Xogta Baahinta:</strong> Kaliya kanaallada markaas Live ku jira ayaa si toos ah u furma. Haddii kanaal uusan Live ku jirin, wuxuu muujinayaa <strong>Unavailable</strong>.
           </span>
         </div>
       </div>
@@ -200,15 +202,15 @@
 
   <!-- Filter & Search Controls -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3">
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Qaybaha kanaallada">
-        <button data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/25">
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/30">
           Dhammaan (<span id="tabCountAll">11</span>)
         </button>
-        <button data-category="international" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/90 text-slate-200 hover:bg-slate-800 border border-white/15">
+        <button data-category="international" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">
           🌍 Caalami (<span id="tabCountInternational">9</span>)
         </button>
-        <button data-category="arabic" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/90 text-slate-200 hover:bg-slate-800 border border-white/15">
+        <button data-category="arabic" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">
           🕌 Carabi (<span id="tabCountArabic">2</span>)
         </button>
       </div>
@@ -222,7 +224,7 @@
             id="searchInput"
             type="text"
             placeholder="Raadi kanaal ama gobol..."
-            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/25 transition"
+            class="w-full pl-10 pr-9 py-2 rounded-xl bg-slate-950/75 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/25 transition"
           />
           <button
             id="clearSearchBtn"
@@ -237,15 +239,15 @@
         <button
           id="verifiedOnlyBtn"
           type="button"
-          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition whitespace-nowrap"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition whitespace-nowrap"
         >
           <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-          <span>Baahin Toos ah</span>
+          <span>Live Kaliya</span>
         </button>
       </div>
     </div>
 
-    <div class="mt-4 flex items-center justify-between text-xs text-sky-100">
+    <div class="mt-3 px-1 flex items-center justify-between text-xs text-sky-100 font-medium">
       <p id="resultsSummary">Waxaa muuqda 11 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-cyan-200 font-semibold underline">
         Dib u daji shaandhaynta
@@ -253,23 +255,23 @@
     </div>
   </section>
 
-  <!-- Clean Vertical Channels List -->
+  <!-- Modern Responsive Grid of Live Channel Cards -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
-    <div id="channelsGrid" class="flex flex-col gap-3.5 sm:gap-4"></div>
+    <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-slate-900/75 border border-white/15 mt-4">
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-white/15 mt-4">
       <div class="text-4xl mb-3">📺</div>
       <h3 class="text-lg font-bold text-white">Wax kanaal ah oo u dhigma lama helin</h3>
       <p class="text-sm text-slate-300 mt-1">Isku day eray kale ama beddel qaybaha kanaallada.</p>
-      <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
-        Muuji Dhammaan Kanaallada Diyaarka ah
+      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition">
+        Muuji Dhammaan Kanaallada
       </button>
     </div>
   </main>
 
   <!-- Live Preview Modal -->
-  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-4xl rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden animate-fadeSlideUp">
+  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-4xl rounded-3xl bg-slate-900 border border-white/20 shadow-2xl overflow-hidden animate-fadeSlideUp">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="relative flex h-3 w-3 shrink-0">
@@ -319,7 +321,7 @@
         </div>
       </div>
 
-      <div class="px-4 sm:px-5 py-3.5 bg-slate-950/80 border-t border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
+      <div class="px-4 sm:px-5 py-3.5 bg-slate-950/90 border-t border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
           <button
@@ -403,49 +405,21 @@
 
     function getCustomChannelLogoSvg(channel) {
       const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
-        bg1: "#0f172a",
-        bg2: "#1e293b",
-        accent: "#38bdf8",
-        style: "ring",
-        mark: String(channel.num),
+        bg1: "#0f172a", bg2: "#1e293b", accent: "#38bdf8", style: "ring", mark: String(channel.num)
       };
       const gradId = `logoGrad${channel.num}`;
       let motifSvg = "";
-
       if (cfg.style === "globe") {
-        motifSvg = `
-          <circle cx="32" cy="32" r="21" fill="none" stroke="${cfg.accent}" stroke-width="1.4" opacity="0.35" />
-          <ellipse cx="32" cy="32" rx="11" ry="21" fill="none" stroke="${cfg.accent}" stroke-width="1.3" opacity="0.35" />
-          <line x1="11" y1="32" x2="53" y2="32" stroke="${cfg.accent}" stroke-width="1.2" opacity="0.35" />
-        `;
+        motifSvg = `<circle cx="32" cy="32" r="21" fill="none" stroke="${cfg.accent}" stroke-width="1.4" opacity="0.35" /><ellipse cx="32" cy="32" rx="11" ry="21" fill="none" stroke="${cfg.accent}" stroke-width="1.3" opacity="0.35" />`;
       } else if (cfg.style === "ring") {
-        motifSvg = `
-          <circle cx="32" cy="32" r="22" fill="none" stroke="${cfg.accent}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.45" />
-          <circle cx="50" cy="14" r="3.5" fill="${cfg.accent}" />
-        `;
+        motifSvg = `<circle cx="32" cy="32" r="22" fill="none" stroke="${cfg.accent}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.45" /><circle cx="50" cy="14" r="3.5" fill="${cfg.accent}" />`;
       } else if (cfg.style === "diamond") {
-        motifSvg = `
-          <polygon points="32,7 57,32 32,57 7,32" fill="none" stroke="${cfg.accent}" stroke-width="1.4" opacity="0.35" />
-        `;
+        motifSvg = `<polygon points="32,7 57,32 32,57 7,32" fill="none" stroke="${cfg.accent}" stroke-width="1.4" opacity="0.35" />`;
       } else {
-        motifSvg = `
-          <rect x="13" y="47" width="6" height="7" rx="2" fill="${cfg.accent}" opacity="0.55" />
-          <rect x="23" y="43" width="6" height="11" rx="2" fill="${cfg.accent}" opacity="0.7" />
-          <rect x="33" y="39" width="6" height="15" rx="2" fill="${cfg.accent}" opacity="0.85" />
-          <rect x="43" y="35" width="6" height="19" rx="2" fill="${cfg.accent}" />
-        `;
+        motifSvg = `<rect x="13" y="47" width="6" height="7" rx="2" fill="${cfg.accent}" opacity="0.55" /><rect x="23" y="43" width="6" height="11" rx="2" fill="${cfg.accent}" opacity="0.7" /><rect x="33" y="39" width="6" height="15" rx="2" fill="${cfg.accent}" opacity="0.85" /><rect x="43" y="35" width="6" height="19" rx="2" fill="${cfg.accent}" />`;
       }
-
-      const fontSize = cfg.mark.length <= 2 ? "17" : cfg.mark.length === 3 ? "13.5" : "11.5";
-      const textY = cfg.style === "bars" ? "30" : "37";
-
       return `
-        <svg
-          class="channel-logo-svg w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shrink-0 shadow-lg border border-white/15"
-          viewBox="0 0 64 64"
-          role="img"
-          aria-label="${channel.name} logo"
-        >
+        <svg class="w-10 h-10 rounded-xl shrink-0 shadow border border-white/20" viewBox="0 0 64 64" role="img" aria-label="${channel.name} logo">
           <defs>
             <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="${cfg.bg1}" />
@@ -454,78 +428,92 @@
           </defs>
           <rect width="64" height="64" rx="16" fill="url(#${gradId})" />
           ${motifSvg}
-          <text
-            x="32"
-            y="${textY}"
-            text-anchor="middle"
-            fill="#ffffff"
-            font-family="Inter, sans-serif"
-            font-weight="800"
-            font-size="${fontSize}"
-            letter-spacing="-0.4"
-          >${cfg.mark}</text>
+          <text x="32" y="${cfg.style === "bars" ? "30" : "37"}" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="13.5">${cfg.mark}</text>
         </svg>
       `;
     }
 
-    function getLiveBroadcastPreviewHtml(channel) {
+    function getLivePreviewThumbUrl(channel) {
+      if (channel.videoId && channel.videoId.trim().length > 0) {
+        return `https://i.ytimg.com/vi/${encodeURIComponent(channel.videoId.trim())}/hqdefault.jpg`;
+      }
+      return "";
+    }
+
+    function getLiveCardMediaHtml(channel) {
       const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
-        bg1: "#0f766e",
-        bg2: "#0284c7",
-        accent: "#fef08a",
-        mark: String(channel.num),
+        bg1: "#0f766e", bg2: "#0284c7", accent: "#fef08a", mark: String(channel.num)
       };
-      const timeLabel = `14:${String((channel.num * 7) % 60).padStart(2, "0")}`;
       const liveNow = isChannelCurrentlyLive(channel);
+      const thumbUrl = getLivePreviewThumbUrl(channel);
 
       const statusBadge = liveNow
-        ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold tracking-wide shadow">
-             <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-             TOOS
+        ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-600/95 text-white text-[11px] font-extrabold tracking-wide shadow-lg backdrop-blur">
+             <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+             LIVE
            </span>`
-        : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold tracking-wide shadow">
+        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950/90 text-amber-300 border border-amber-400/50 text-[11px] font-extrabold tracking-wide shadow-lg">
              UNAVAILABLE
            </span>`;
 
-      const centerLabel = liveNow ? "Muuqaalka Hadda Socda" : "Unavailable • Ma Jiraan Live";
+      let mediaContent = "";
+      if (liveNow && thumbUrl) {
+        mediaContent = `
+          <img
+            src="${thumbUrl}"
+            alt="Sawirka muuqaalka hadda ka socda ${channel.name}"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/40"></div>
+        `;
+      } else {
+        mediaContent = `
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center" style="background: linear-gradient(135deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%);">
+            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center shadow-lg mb-2">
+              <span class="text-xl font-black text-white tracking-tight">${cfg.mark}</span>
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-white/90">${liveNow ? "Baahin Toos ah • 24/7" : "Hadda Live Kuma Jiro"}</p>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/35"></div>
+        `;
+      }
+
+      const playOverlay = liveNow
+        ? `<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+             <div class="w-14 h-14 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-2xl border-2 border-white/80 transform scale-90 group-hover:scale-100 transition-transform">
+               <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+             </div>
+           </div>`
+        : "";
 
       return `
         <div
-          class="relative w-full sm:w-44 aspect-video rounded-xl overflow-hidden border border-white/20 shrink-0 shadow-md flex flex-col justify-between p-2 select-none"
-          style="background: linear-gradient(135deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%);"
-          aria-label="${channel.name} muuqaalka hadda ka socda"
+          class="relative w-full aspect-video rounded-t-3xl overflow-hidden bg-slate-950 cursor-pointer"
+          data-open-num="${channel.num}"
+          aria-label="Muuqaalka tooska ah ee ${channel.name}"
         >
-          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/20 blur-md"></div>
-          <div class="pointer-events-none absolute -bottom-6 -left-6 w-20 h-20 rounded-full blur-md" style="background:${cfg.accent}; opacity:0.35;"></div>
+          ${mediaContent}
+          ${playOverlay}
 
-          <div class="relative z-10 flex items-center justify-between gap-1">
+          <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
             ${statusBadge}
-            <span class="px-1.5 py-0.5 rounded bg-white/90 text-slate-900 text-[10px] font-bold font-mono">
-              ${timeLabel}
+            <span class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-white/15 text-[10px] font-bold font-mono text-white backdrop-blur">
+              #${String(channel.num).padStart(2, "0")}
             </span>
           </div>
 
-          <div class="relative z-10 flex items-center justify-between gap-2 my-auto px-1">
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-white/90 truncate">
-                ${centerLabel}
-              </p>
-              <p class="text-xs font-extrabold text-white truncate">
-                ${cfg.mark} • #${String(channel.num).padStart(2, "0")}
-              </p>
+          <div class="absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2">
+            <div class="overflow-hidden rounded-lg bg-slate-950/80 border border-white/15 px-2.5 py-1 flex-1 backdrop-blur">
+              <div class="whitespace-nowrap text-[11px] font-semibold text-sky-100 inline-block animate-tickerScroll">
+                <span>${channel.headline} • ${channel.region} • </span>
+                <span>${channel.headline} • ${channel.region} • </span>
+              </div>
             </div>
-            <div class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
-              <span class="w-1 h-1.5 rounded-sm bg-white ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:0ms"></span>
-              <span class="w-1 h-2.5 rounded-sm bg-white ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:180ms"></span>
-              <span class="w-1 h-3.5 rounded-sm bg-white ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:360ms"></span>
-              <span class="w-1 h-4 rounded-sm bg-amber-300 ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:540ms"></span>
-            </div>
-          </div>
-
-          <div class="relative z-10 overflow-hidden rounded bg-white/90 text-slate-900 py-0.5 px-1.5">
-            <div class="whitespace-nowrap text-[10px] font-bold inline-block animate-tickerScroll">
-              <span>${channel.headline} • ${channel.region} • </span>
-              <span>${channel.headline} • ${channel.region} • </span>
+            <div class="flex items-end gap-0.5 h-5 px-2 py-1 rounded-lg bg-slate-950/80 border border-white/15 shrink-0" aria-hidden="true">
+              <span class="w-1 h-1.5 rounded-sm bg-cyan-300 ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:0ms"></span>
+              <span class="w-1 h-2.5 rounded-sm bg-cyan-300 ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:180ms"></span>
+              <span class="w-1 h-3.5 rounded-sm bg-amber-300 ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:360ms"></span>
             </div>
           </div>
         </div>
@@ -537,7 +525,6 @@
       search: "",
       verifiedOnly: false,
       activeModalChannel: null,
-      preferChannelStream: false,
       orientation: "landscape",
       volume: 80,
       muted: false,
@@ -578,11 +565,11 @@
     const modalVolumeIcon = document.getElementById("modalVolumeIcon");
     const modalVolumeHud = document.getElementById("modalVolumeHud");
 
-    function getChannelEmbedUrl(channel, forceChannelStream = false) {
+    function getChannelEmbedUrl(channel) {
       if (!isChannelCurrentlyLive(channel)) return "";
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       const hasVideoId = channel.videoId && typeof channel.videoId === "string" && channel.videoId.trim().length > 0;
-      if (hasVideoId && !forceChannelStream && !state.preferChannelStream) {
+      if (hasVideoId) {
         return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?autoplay=1&enablejsapi=1${muteParam}`;
       }
       return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1&enablejsapi=1${muteParam}`;
@@ -591,26 +578,17 @@
     function applyModalOrientation(mode) {
       state.orientation = mode === "horizontal" ? "horizontal" : "landscape";
       const isLandscape = state.orientation === "landscape";
-
       modalPlayerFrame.classList.remove("aspect-video", "aspect-[21/9]", "max-w-4xl", "max-w-full");
       if (isLandscape) {
         modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
         modalOrientationBadge.textContent = "Landscape";
-        orientLandscapeBtn.className =
-          "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
-        orientHorizontalBtn.className =
-          "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80";
+        orientLandscapeBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
+        orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80";
       } else {
         modalPlayerFrame.classList.add("aspect-[21/9]", "max-w-full");
         modalOrientationBadge.textContent = "Horizantol";
-        orientHorizontalBtn.className =
-          "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
-        orientLandscapeBtn.className =
-          "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80";
-      }
-
-      if (screen && screen.orientation && typeof screen.orientation.lock === "function") {
-        screen.orientation.lock("landscape").catch(() => {});
+        orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
+        orientLandscapeBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80";
       }
     }
 
@@ -618,44 +596,30 @@
       const effectiveVol = state.muted ? 0 : Math.max(0, Math.min(100, Number(state.volume) || 0));
       modalVolumeSlider.value = String(effectiveVol);
       modalVolumeValue.textContent = `${effectiveVol}%`;
-
-      let icon = "🔊";
-      if (effectiveVol === 0) {
-        icon = "🔇";
-      } else if (effectiveVol < 45) {
-        icon = "🔉";
-      }
+      let icon = effectiveVol === 0 ? "🔇" : effectiveVol < 45 ? "🔉" : "🔊";
       modalVolumeIcon.textContent = icon;
       modalVolumeHud.textContent = `${icon} ${effectiveVol}%`;
-
       try {
         if (modalIframe && modalIframe.contentWindow) {
-          const cmd = effectiveVol === 0 ? "mute" : "unMute";
-          modalIframe.contentWindow.postMessage(
-            JSON.stringify({ event: "command", func: cmd, args: [] }),
-            "*"
-          );
-          modalIframe.contentWindow.postMessage(
-            JSON.stringify({ event: "command", func: "setVolume", args: [effectiveVol] }),
-            "*"
-          );
+          modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: effectiveVol === 0 ? "mute" : "unMute", args: [] }), "*");
+          modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [effectiveVol] }), "*");
         }
       } catch (e) {}
     }
 
     function syncChannelCounts() {
-      const totalAvailable = CHANNELS.length;
-      const intlCount = CHANNELS.filter((c) => c.category === "international").length;
-      const arabicCount = CHANNELS.filter((c) => c.category === "arabic").length;
-      const liveCount = CHANNELS.filter((c) => isChannelCurrentlyLive(c)).length;
+      const total = CHANNELS.length;
+      const intl = CHANNELS.filter((c) => c.category === "international").length;
+      const arabic = CHANNELS.filter((c) => c.category === "arabic").length;
+      const live = CHANNELS.filter((c) => isChannelCurrentlyLive(c)).length;
 
-      headerChannelCount.textContent = String(totalAvailable);
-      heroChannelCount.textContent = String(totalAvailable);
-      tabCountAll.textContent = String(totalAvailable);
-      tabCountInternational.textContent = String(intlCount);
-      tabCountArabic.textContent = String(arabicCount);
-      totalCountBadge.textContent = String(totalAvailable);
-      verifiedIdCountBadge.textContent = `${liveCount} Kanaal Live`;
+      headerChannelCount.textContent = String(total);
+      heroChannelCount.textContent = String(total);
+      tabCountAll.textContent = String(total);
+      tabCountInternational.textContent = String(intl);
+      tabCountArabic.textContent = String(arabic);
+      totalCountBadge.textContent = String(total);
+      verifiedIdCountBadge.textContent = `${live} Kanaal Live`;
     }
 
     function getFilteredChannels() {
@@ -665,13 +629,7 @@
         const matchesCat = state.category === "all" || ch.category === state.category;
         const matchesVerified = !state.verifiedOnly || liveNow;
         const statusLabel = liveNow ? "baahin toos ah live" : "unavailable";
-        const matchesQuery =
-          !query ||
-          ch.name.toLowerCase().includes(query) ||
-          (ch.handle && ch.handle.toLowerCase().includes(query)) ||
-          ch.region.toLowerCase().includes(query) ||
-          statusLabel.includes(query) ||
-          String(ch.num) === query;
+        const matchesQuery = !query || ch.name.toLowerCase().includes(query) || (ch.handle && ch.handle.toLowerCase().includes(query)) || ch.region.toLowerCase().includes(query) || statusLabel.includes(query) || String(ch.num) === query;
         return matchesCat && matchesVerified && matchesQuery;
       });
     }
@@ -681,14 +639,9 @@
       const filtered = getFilteredChannels();
       channelsGrid.innerHTML = "";
 
-      const hasActiveFilters =
-        state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
-
+      const hasActiveFilters = state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
       resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
-      resultsSummary.textContent =
-        filtered.length === CHANNELS.length
-          ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal ee wararka rasmiga ah`
-          : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal`;
+      resultsSummary.textContent = filtered.length === CHANNELS.length ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal` : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal`;
 
       if (filtered.length === 0) {
         channelsGrid.classList.add("hidden");
@@ -702,91 +655,56 @@
       filtered.forEach((channel, idx) => {
         const liveNow = isChannelCurrentlyLive(channel);
         const card = document.createElement("article");
-        card.className =
-          "channel-card group rounded-2xl bg-slate-900/90 hover:bg-slate-900 border border-white/15 hover:border-cyan-300/60 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300";
-        card.style.animationDelay = `${Math.min(idx * 24, 420)}ms`;
-
-        const badgeHtml = liveNow
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-               ✓ Baahin Toos ah
-             </span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-               Unavailable
-             </span>`;
-
-        const modePillHtml = liveNow
-          ? `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/10 text-red-400 border border-red-500/25">
-               <span class="relative flex h-2 w-2">
-                 <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                 <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-               </span>
-               ${channel.liveMode}
-             </span>`
-          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-amber-300 border border-amber-500/25">
-               Unavailable
-             </span>`;
+        card.className = "channel-card group rounded-3xl glass-card border border-white/15 flex flex-col overflow-hidden transition-all duration-300";
+        card.style.animationDelay = `${Math.min(idx * 35, 380)}ms`;
 
         const handleText = channel.handle ? ` • ${channel.handle}` : "";
-        const customLogoSvg = getCustomChannelLogoSvg(channel);
-        const livePreviewHtml = getLiveBroadcastPreviewHtml(channel);
 
         card.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0 flex-1">
-            ${livePreviewHtml}
+          ${getLiveCardMediaHtml(channel)}
 
-            <div class="flex items-center gap-3.5 min-w-0 flex-1">
-              ${customLogoSvg}
-
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              ${getCustomChannelLogoSvg(channel)}
               <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-xs font-medium text-slate-400">#${String(channel.num).padStart(2, "0")} • ${channel.region}${handleText}</span>
-                  ${modePillHtml}
-                </div>
-
-                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors truncate">
-                  ${channel.name}
-                </h3>
-
-                <div class="mt-1.5 flex flex-wrap items-center gap-2">
-                  ${badgeHtml}
-                </div>
+                <h3 class="text-base font-extrabold text-white group-hover:text-cyan-300 transition-colors truncate">${channel.name}</h3>
+                <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}${handleText}</p>
               </div>
             </div>
-          </div>
 
-          <div class="flex items-stretch sm:items-center justify-end shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800/80">
-            <button
-              type="button"
-              data-watch-num="${channel.num}"
-              class="watch-btn w-full sm:w-auto py-2.5 px-5 rounded-xl ${
-                liveNow
-                  ? "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-red-600/20"
-                  : "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30"
-              } text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
-            >
-              <span>${liveNow ? "▶" : "•"}</span>
-              <span>${liveNow ? "Daawo" : "Unavailable"}</span>
-            </button>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${liveNow ? "text-emerald-300" : "text-amber-300"}">
+                <span class="w-2 h-2 rounded-full ${liveNow ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}"></span>
+                ${liveNow ? channel.liveMode : "Unavailable"}
+              </span>
+              <button
+                type="button"
+                data-watch-num="${channel.num}"
+                class="watch-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                  liveNow
+                    ? "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-red-600/25"
+                    : "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30"
+                }"
+              >
+                <span>${liveNow ? "▶" : "•"}</span>
+                <span>${liveNow ? "Daawo Live" : "Unavailable"}</span>
+              </button>
+            </div>
           </div>
         `;
 
-        const watchBtn = card.querySelector(".watch-btn");
-        watchBtn.addEventListener("click", () => openStreamModal(channel));
-
+        card.querySelector(".watch-btn").addEventListener("click", () => openStreamModal(channel));
+        card.querySelector("[data-open-num]").addEventListener("click", () => openStreamModal(channel));
         channelsGrid.appendChild(card);
       });
     }
 
     function openStreamModal(channel) {
       state.activeModalChannel = channel;
-      state.preferChannelStream = false;
       const liveNow = isChannelCurrentlyLive(channel);
       const handleInfo = channel.handle ? ` (${channel.handle})` : "";
-
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}${handleInfo}`;
-      modalChannelMeta.textContent = liveNow
-        ? `${channel.region} • Baahin Toos ah • Live`
-        : `${channel.region} • Unavailable • Ma Jiraan Live`;
+      modalChannelMeta.textContent = liveNow ? `${channel.region} • Baahin Toos ah • Live` : `${channel.region} • Unavailable`;
 
       applyModalOrientation(state.orientation);
       streamModal.classList.remove("hidden");
@@ -800,7 +718,7 @@
         modalUnavailableReason.textContent = `${channel.name}${handleInfo} hadda Live kuma jiro. Markuu Live soo galo ayaa si toos ah loo fasaxayaa.`;
       } else {
         modalUnavailableOverlay.classList.add("hidden");
-        modalIframe.src = getChannelEmbedUrl(channel, false);
+        modalIframe.src = getChannelEmbedUrl(channel);
       }
     }
 
@@ -810,19 +728,17 @@
       modalIframe.src = "";
       modalUnavailableOverlay.classList.add("hidden");
       state.activeModalChannel = null;
-      state.preferChannelStream = false;
       document.body.style.overflow = "";
     }
 
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach((b) => {
-          b.classList.remove("active", "bg-red-600", "text-white", "shadow-md", "shadow-red-600/25");
-          b.classList.add("bg-slate-900/90", "text-slate-200", "border", "border-white/15");
+          b.classList.remove("active", "bg-red-600", "text-white", "shadow-md", "shadow-red-600/30");
+          b.classList.add("bg-slate-900/80", "text-slate-200", "border", "border-white/15");
         });
-        btn.classList.add("active", "bg-red-600", "text-white", "shadow-md", "shadow-red-600/25");
-        btn.classList.remove("bg-slate-900/90", "text-slate-200", "border", "border-white/15");
-
+        btn.classList.add("active", "bg-red-600", "text-white", "shadow-md", "shadow-red-600/30");
+        btn.classList.remove("bg-slate-900/80", "text-slate-200", "border", "border-white/15");
         state.category = btn.dataset.category;
         renderChannels();
       });
@@ -844,15 +760,10 @@
 
     verifiedOnlyBtn.addEventListener("click", () => {
       state.verifiedOnly = !state.verifiedOnly;
-      if (state.verifiedOnly) {
-        verifiedDot.classList.remove("bg-slate-500");
-        verifiedDot.classList.add("bg-emerald-400");
-        verifiedOnlyBtn.classList.add("border-emerald-400/60", "text-emerald-200");
-      } else {
-        verifiedDot.classList.add("bg-slate-500");
-        verifiedDot.classList.remove("bg-emerald-400");
-        verifiedOnlyBtn.classList.remove("border-emerald-400/60", "text-emerald-200");
-      }
+      verifiedDot.classList.toggle("bg-emerald-400", state.verifiedOnly);
+      verifiedDot.classList.toggle("bg-slate-500", !state.verifiedOnly);
+      verifiedOnlyBtn.classList.toggle("border-emerald-400/60", state.verifiedOnly);
+      verifiedOnlyBtn.classList.toggle("text-emerald-200", state.verifiedOnly);
       renderChannels();
     });
 
@@ -865,48 +776,33 @@
       verifiedDot.classList.add("bg-slate-500");
       verifiedDot.classList.remove("bg-emerald-400");
       verifiedOnlyBtn.classList.remove("border-emerald-400/60", "text-emerald-200");
-
       document.querySelectorAll(".cat-btn").forEach((b) => {
         const isAll = b.dataset.category === "all";
         b.classList.toggle("active", isAll);
         b.classList.toggle("bg-red-600", isAll);
         b.classList.toggle("text-white", isAll);
         b.classList.toggle("shadow-md", isAll);
-        b.classList.toggle("shadow-red-600/25", isAll);
-        b.classList.toggle("bg-slate-900/90", !isAll);
+        b.classList.toggle("shadow-red-600/30", isAll);
+        b.classList.toggle("bg-slate-900/80", !isAll);
         b.classList.toggle("text-slate-200", !isAll);
         b.classList.toggle("border", !isAll);
         b.classList.toggle("border-white/15", !isAll);
       });
-
       renderChannels();
     }
 
     resetFiltersBtn.addEventListener("click", resetAllFilters);
     emptyResetBtn.addEventListener("click", resetAllFilters);
-
     closeModalBtn.addEventListener("click", closeStreamModal);
-    streamModal.addEventListener("click", (e) => {
-      if (e.target === streamModal) closeStreamModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !streamModal.classList.contains("hidden")) {
-        closeStreamModal();
-      }
-    });
-    orientHorizontalBtn.addEventListener("click", () => {
-      applyModalOrientation("horizontal");
-    });
-    orientLandscapeBtn.addEventListener("click", () => {
-      applyModalOrientation("landscape");
-    });
+    streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !streamModal.classList.contains("hidden")) closeStreamModal(); });
+    orientHorizontalBtn.addEventListener("click", () => applyModalOrientation("horizontal"));
+    orientLandscapeBtn.addEventListener("click", () => applyModalOrientation("landscape"));
     modalVolumeSlider.addEventListener("input", (e) => {
       const nextVal = Number(e.target.value);
       state.volume = nextVal;
       state.muted = nextVal === 0;
-      if (nextVal > 0) {
-        state.lastVolumeBeforeMute = nextVal;
-      }
+      if (nextVal > 0) state.lastVolumeBeforeMute = nextVal;
       updateModalVolumeUI();
     });
     modalMuteBtn.addEventListener("click", () => {
@@ -924,3 +820,4 @@
   </script>
 </body>
 </html>
+Ma wax kale ayaad rabtaa inaan kuu saxo ama kuu beddelo?
