@@ -61,7 +61,6 @@
     };
   </script>
   <style>
-    /* Restrict pinch-to-zoom while keeping smooth vertical touch scrolling */
     html, body {
       touch-action: pan-y;
       -webkit-text-size-adjust: 100%;
@@ -164,7 +163,6 @@
           Kanaallo warar oo rasmi ah oo la xaqiijiyay oo laga kala xulay Caalamka iyo Carabta. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda iyo codka Voleum-ka.
         </p>
 
-        <!-- Transparency Note on Live Streams -->
         <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
           <span class="text-base leading-none mt-0.5">ℹ️</span>
           <span>
@@ -178,7 +176,6 @@
   <!-- Filter & Search Controls -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3">
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <!-- Category Filter Tabs -->
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Qaybaha kanaallada">
         <button data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/25">
           Dhammaan (<span id="tabCountAll">7</span>)
@@ -191,7 +188,6 @@
         </button>
       </div>
 
-      <!-- Search Input & Verified Only Toggle -->
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -224,7 +220,6 @@
       </div>
     </div>
 
-    <!-- Active Results Summary -->
     <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
       <p id="resultsSummary">Waxaa muuqda 7 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-cyan-400 hover:text-cyan-300 font-medium underline">
@@ -237,7 +232,6 @@
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
     <div id="channelsGrid" class="flex flex-col gap-3.5 sm:gap-4"></div>
 
-    <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-slate-900/60 border border-slate-800/80 mt-4">
       <div class="text-4xl mb-3">📺</div>
       <h3 class="text-lg font-bold text-white">Wax kanaal ah oo u dhigma lama helin</h3>
@@ -251,7 +245,6 @@
   <!-- Live Preview Modal -->
   <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-4xl rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden animate-fadeSlideUp">
-      <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="relative flex h-3 w-3 shrink-0">
@@ -268,7 +261,6 @@
         </button>
       </div>
 
-      <!-- Embed Container -->
       <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4 transition-all duration-300">
         <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 transition-all duration-300">
           <iframe
@@ -279,7 +271,6 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
-          <!-- Live Volume & Orientation HUD Indicator -->
           <div class="pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-2">
             <span id="modalOrientationBadge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-700/80 text-[11px] font-bold text-cyan-300 shadow">
               Landscape
@@ -291,9 +282,7 @@
         </div>
       </div>
 
-      <!-- Modal Footer: Orientation (Horizantol & Landscape) & Volume (Voleum) Controls -->
       <div class="px-4 sm:px-5 py-3.5 bg-slate-950/80 border-t border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
-        <!-- Orientation Choice: Horizantol & Landscape -->
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
           <button
@@ -312,7 +301,6 @@
           </button>
         </div>
 
-        <!-- Volume Control: Voleum -->
         <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl px-3.5 py-2">
           <button
             id="modalMuteBtn"
@@ -339,20 +327,17 @@
   </div>
 
   <script>
-    /**
-     * Verified, active/available official news channels only for Sahan TV
-     */
     const CHANNELS = [
       // 🌍 Caalami (Verified Available)
-      { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
-      { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
-      { num: 3, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
-      { num: 4, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
-      { num: 6, name: "Reuters", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UChqUTb7kYRX8-EiaN3XFrSQ", verified: true, headline: "Wararka caalamka, ganacsiga iyo dhacdooyinka tooska ah" },
+      { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", videoId: "", verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
+      { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", videoId: "", verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
+      { num: 3, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", videoId: "", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
+      { num: 4, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", videoId: "", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
+      { num: 6, name: "Reuters", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UChqUTb7kYRX8-EiaN3XFrSQ", videoId: "", verified: true, headline: "Wararka caalamka, ganacsiga iyo dhacdooyinka tooska ah" },
 
       // 🕌 Carabi (Verified Available)
-      { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
-      { num: 7, name: "AlJazeera Arabic قناة الجزيرة", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCfiwzLy-8yKzIbsmZTzxDgw", verified: true, headline: "البث الحي للأخبار العاجلة والبرامج السياسية" },
+      { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", videoId: "", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
+      { num: 7, name: "AlJazeera Arabic قناة الجزيرة", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCfiwzLy-8yKzIbsmZTzxDgw", videoId: "bNyUyrR0PHo", verified: true, headline: "البث الحي للأخبار العاجلة والبرامج السياسية" },
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC") && !ch.id.includes("PENDING"));
 
     const CHANNEL_BRAND_STYLES = {
@@ -365,9 +350,6 @@
       7:  { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#fef08a", style: "globe",   mark: "JZR" },
     };
 
-    /**
-     * Generates a unique custom SVG emblem for each active channel.
-     */
     function getCustomChannelLogoSvg(channel) {
       const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
         bg1: "#0f172a",
@@ -440,10 +422,6 @@
       `;
     }
 
-    /**
-     * Renders a bright, animated live broadcast frame ("muuqaalka hadda ka socda")
-     * without any dark cover overlay.
-     */
     function getLiveBroadcastPreviewHtml(channel) {
       const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
         bg1: "#0f766e",
@@ -459,11 +437,9 @@
           style="background: linear-gradient(135deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%);"
           aria-label="${channel.name} muuqaalka hadda ka socda"
         >
-          <!-- Bright studio light accents -->
           <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/20 blur-md"></div>
           <div class="pointer-events-none absolute -bottom-6 -left-6 w-20 h-20 rounded-full blur-md" style="background:${cfg.accent}; opacity:0.35;"></div>
 
-          <!-- Top live indicator & time -->
           <div class="relative z-10 flex items-center justify-between gap-1">
             <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold tracking-wide shadow">
               <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
@@ -474,7 +450,6 @@
             </span>
           </div>
 
-          <!-- Center active broadcast studio mark & signal bars -->
           <div class="relative z-10 flex items-center justify-between gap-2 my-auto px-1">
             <div class="min-w-0">
               <p class="text-[10px] font-bold uppercase tracking-wider text-white/90 truncate">
@@ -492,7 +467,6 @@
             </div>
           </div>
 
-          <!-- Bottom scrolling live news strip -->
           <div class="relative z-10 overflow-hidden rounded bg-white/90 text-slate-900 py-0.5 px-1.5">
             <div class="whitespace-nowrap text-[10px] font-bold inline-block animate-tickerScroll">
               <span>${channel.headline} • ${channel.region} • </span>
@@ -503,7 +477,6 @@
       `;
     }
 
-    // Application State
     const state = {
       category: "all",
       search: "",
@@ -515,7 +488,6 @@
       lastVolumeBeforeMute: 80,
     };
 
-    // DOM Elements
     const channelsGrid = document.getElementById("channelsGrid");
     const emptyState = document.getElementById("emptyState");
     const resultsSummary = document.getElementById("resultsSummary");
@@ -533,7 +505,6 @@
     const totalCountBadge = document.getElementById("totalCountBadge");
     const verifiedIdCountBadge = document.getElementById("verifiedIdCountBadge");
 
-    // Modal Elements
     const streamModal = document.getElementById("streamModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalPlayerFrame = document.getElementById("modalPlayerFrame");
@@ -551,6 +522,9 @@
 
     function getChannelEmbedUrl(channel) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
+      if (channel.videoId && typeof channel.videoId === "string" && channel.videoId.trim().length > 0) {
+        return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?autoplay=1&enablejsapi=1${muteParam}`;
+      }
       return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1&enablejsapi=1${muteParam}`;
     }
 
@@ -594,7 +568,6 @@
       modalVolumeIcon.textContent = icon;
       modalVolumeHud.textContent = `${icon} ${effectiveVol}%`;
 
-      // Communicate volume level to preview frame cleanly without any synthetic audio
       try {
         if (modalIframe && modalIframe.contentWindow) {
           const cmd = effectiveVol === 0 ? "mute" : "unMute";
@@ -607,9 +580,7 @@
             "*"
           );
         }
-      } catch (e) {
-        // Ignore cross-origin postMessage restrictions cleanly
-      }
+      } catch (e) {}
     }
 
     function syncChannelCounts() {
@@ -683,7 +654,6 @@
         const livePreviewHtml = getLiveBroadcastPreviewHtml(channel);
 
         card.innerHTML = `
-          <!-- Left: Bright Live Broadcast Frame + Custom Logo + Identity -->
           <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0 flex-1">
             ${livePreviewHtml}
 
@@ -713,7 +683,6 @@
             </div>
           </div>
 
-          <!-- Right: Watch Action -->
           <div class="flex items-stretch sm:items-center justify-end shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800/80">
             <button
               type="button"
@@ -756,7 +725,6 @@
       document.body.style.overflow = "";
     }
 
-    // Category Tabs Events
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach((b) => {
@@ -771,7 +739,6 @@
       });
     });
 
-    // Search Input Events
     searchInput.addEventListener("input", (e) => {
       state.search = e.target.value;
       clearSearchBtn.classList.toggle("hidden", state.search.length === 0);
@@ -786,7 +753,6 @@
       searchInput.focus();
     });
 
-    // Verified UC ID Toggle
     verifiedOnlyBtn.addEventListener("click", () => {
       state.verifiedOnly = !state.verifiedOnly;
       if (state.verifiedOnly) {
@@ -830,7 +796,6 @@
     resetFiltersBtn.addEventListener("click", resetAllFilters);
     emptyResetBtn.addEventListener("click", resetAllFilters);
 
-    // Modal Events
     closeModalBtn.addEventListener("click", closeStreamModal);
     streamModal.addEventListener("click", (e) => {
       if (e.target === streamModal) closeStreamModal();
@@ -866,7 +831,6 @@
       updateModalVolumeUI();
     });
 
-    // Initial Render
     renderChannels();
   </script>
 </body>
