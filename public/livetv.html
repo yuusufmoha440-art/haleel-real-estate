@@ -132,7 +132,7 @@
               XARUNTA WARARKA
             </span>
           </div>
-          <p class="text-xs text-slate-400">50 Kanaal oo Warar Rasmi ah • Aqoonsiyada UC Channel ID</p>
+          <p class="text-xs text-slate-400">50 Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
         </div>
       </div>
 
@@ -144,7 +144,7 @@
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 UC La Xaqiijiyay</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 Kanaal Toos ah</span>
         </div>
       </div>
     </div>
@@ -158,17 +158,17 @@
           <span>📡</span> Liiska Baahinta &amp; Horumarinta
         </p>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          50 Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">UC Channel IDs &amp; Baahin Toos ah</span>
+          50 Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
         </h1>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Kanaallo warar oo rasmi ah oo laga kala xulay Caalamka, Soomaaliya &amp; Geeska Afrika, Carabta, iyo Wakaaladaha Caalamiga ah. Ku koobi UC Channel ID-ga hal gujis, ama horay ka eeg muuqaalka tooska ah ee hadda socda.
+          Kanaallo warar oo rasmi ah oo laga kala xulay Caalamka, Soomaaliya &amp; Geeska Afrika, Carabta, iyo Wakaaladaha Caalamiga ah. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda.
         </p>
 
-        <!-- Transparency Note on UC IDs -->
+        <!-- Transparency Note on Live Streams -->
         <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
           <span class="text-base leading-none mt-0.5">ℹ️</span>
           <span>
-            <strong>Xogta Aqoonsiga UC:</strong> Kanaallada leh <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-emerald-300 font-mono">UC...</code> Channel ID oo la xaqiijiyay waxaa lagu calaamadeeyay <strong>UC La Xaqiijiyay</strong>. Kanaallada kale waxaa loo qoray qaabka <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-cyan-300 font-mono">UC-PENDING-XX</code> oo lagu calaamadeeyay <strong>UC ID Aan La Xaqiijin</strong>.
+            <strong>Xogta Baahinta:</strong> Kanaallada leh baahin toos ah oo joogto ah waxaa lagu calaamadeeyay <strong>Baahin Toos ah</strong>, halka kuwa kale ay baahiyaan wararka iyo dhacdooyinka tooska ah marka ay jiraan.
           </span>
         </div>
       </div>
@@ -206,7 +206,7 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="Raadi kanaal ama UC ID..."
+            placeholder="Raadi kanaal ama gobol..."
             class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900/95 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
           />
           <button
@@ -225,7 +225,7 @@
           class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center gap-2 transition whitespace-nowrap"
         >
           <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-          <span>UC La Xaqiijiyay</span>
+          <span>Baahin Toos ah</span>
         </button>
       </div>
     </div>
@@ -247,7 +247,7 @@
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-slate-900/60 border border-slate-800/80 mt-4">
       <div class="text-4xl mb-3">📺</div>
       <h3 class="text-lg font-bold text-white">Wax kanaal ah oo u dhigma lama helin</h3>
-      <p class="text-sm text-slate-400 mt-1">Isku day eray kale, UC Channel ID, ama beddel qaybaha kanaallada.</p>
+      <p class="text-sm text-slate-400 mt-1">Isku day eray kale ama beddel qaybaha kanaallada.</p>
       <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
         Muuji Dhammaan 50-ka Kanaal
       </button>
@@ -266,7 +266,7 @@
           </span>
           <div class="truncate">
             <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-white truncate">Magaca Kanaalka</h2>
-            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate font-mono">UC ID</p>
+            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate">Xogta Kanaalka</p>
           </div>
         </div>
         <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition shrink-0">
@@ -344,19 +344,9 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-    <div class="px-4 py-2.5 rounded-2xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
-      <span>✓</span>
-      <span id="toastMessage">Waa la koobiyeeyay</span>
-    </div>
-  </div>
-
   <script>
     /**
      * 50 Official News Channels Dataset for Sahan TV
-     * - Verified UC Channel IDs are preserved with verified: true.
-     * - Unconfirmed UC IDs use deterministic UC-PENDING-XX placeholders with verified: false.
      */
     const CHANNELS = [
       // 🌍 Caalami (20)
@@ -650,18 +640,6 @@
     const modalVolumeIcon = document.getElementById("modalVolumeIcon");
     const modalVolumeHud = document.getElementById("modalVolumeHud");
 
-    // Toast Elements
-    const toast = document.getElementById("toast");
-    const toastMessage = document.getElementById("toastMessage");
-    let toastTimeout = null;
-
-    function getChannelLiveUrl(channel) {
-      if (channel.verified && channel.id.startsWith("UC")) {
-        return `https://www.youtube.com/channel/${encodeURIComponent(channel.id)}/live`;
-      }
-      return `https://www.youtube.com/results?search_query=${encodeURIComponent(channel.name + " live news")}`;
-    }
-
     function getChannelEmbedUrl(channel) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       if (channel.verified && channel.id.startsWith("UC")) {
@@ -728,38 +706,15 @@
       }
     }
 
-    function fallbackCopy(text) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-    }
-
-    function showToast(message) {
-      toastMessage.textContent = message;
-      toast.classList.remove("opacity-0", "translate-y-3");
-      toast.classList.add("opacity-100", "translate-y-0");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove("opacity-100", "translate-y-0");
-        toast.classList.add("opacity-0", "translate-y-3");
-      }, 2400);
-    }
-
     function getFilteredChannels() {
       const query = state.search.trim().toLowerCase();
       return CHANNELS.filter((ch) => {
         const matchesCat = state.category === "all" || ch.category === state.category;
         const matchesVerified = !state.verifiedOnly || ch.verified;
-        const statusLabel = ch.verified ? "uc la xaqiijiyay" : "uc id aan la xaqiijin";
+        const statusLabel = ch.verified ? "baahin toos ah" : "warar & dhacdooyin";
         const matchesQuery =
           !query ||
           ch.name.toLowerCase().includes(query) ||
-          ch.id.toLowerCase().includes(query) ||
           ch.region.toLowerCase().includes(query) ||
           statusLabel.includes(query) ||
           String(ch.num) === query;
@@ -773,7 +728,7 @@
 
       const verifiedTotal = CHANNELS.filter((c) => c.verified).length;
       totalCountBadge.textContent = String(CHANNELS.length);
-      verifiedIdCountBadge.textContent = `${verifiedTotal} UC La Xaqiijiyay`;
+      verifiedIdCountBadge.textContent = `${verifiedTotal} Kanaal Toos ah`;
 
       const hasActiveFilters =
         state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
@@ -801,10 +756,10 @@
 
         const badgeHtml = channel.verified
           ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-               ✓ UC La Xaqiijiyay
+               ✓ Baahin Toos ah
              </span>`
           : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-               UC ID Aan La Xaqiijin
+               Warar &amp; Dhacdooyin
              </span>`;
 
         const customLogoSvg = getCustomChannelLogoSvg(channel);
@@ -841,34 +796,18 @@
             </div>
           </div>
 
-          <!-- Right: UC Channel ID Copy + Watch Action -->
-          <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center md:items-stretch lg:items-center gap-2.5 md:w-72 lg:w-auto shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800/80">
-            <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2 min-w-0 lg:w-56">
-              <code class="text-xs font-mono text-amber-300 truncate select-all" title="${channel.id}">${channel.id}</code>
-              <button
-                type="button"
-                data-copy-id="${channel.id}"
-                class="copy-btn shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition cursor-pointer"
-              >
-                Koobi
-              </button>
-            </div>
-
+          <!-- Right: Watch Action -->
+          <div class="flex items-stretch sm:items-center justify-end shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800/80">
             <button
               type="button"
               data-watch-num="${channel.num}"
-              class="watch-btn py-2 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+              class="watch-btn w-full sm:w-auto py-2.5 px-5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
             >
               <span>▶</span>
               <span>Daawo</span>
             </button>
           </div>
         `;
-
-        const copyBtn = card.querySelector(".copy-btn");
-        copyBtn.addEventListener("click", () => {
-          copyToClipboard(channel.id, "Waa la koobiyeeyay UC ID");
-        });
 
         const watchBtn = card.querySelector(".watch-btn");
         watchBtn.addEventListener("click", () => openStreamModal(channel));
@@ -879,9 +818,9 @@
 
     function openStreamModal(channel) {
       state.activeModalChannel = channel;
-      const statusText = channel.verified ? "UC La Xaqiijiyay" : "UC ID Aan La Xaqiijin";
+      const statusText = channel.verified ? "Baahin Toos ah" : "Warar & Dhacdooyin";
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
-      modalChannelMeta.textContent = `${channel.id} (${statusText}) • ${channel.liveMode}`;
+      modalChannelMeta.textContent = `${channel.region} • ${statusText} • ${channel.liveMode}`;
       applyModalOrientation(state.orientation);
       updateModalVolumeUI();
       modalIframe.src = getChannelEmbedUrl(channel);
@@ -985,11 +924,9 @@
     });
     orientHorizontalBtn.addEventListener("click", () => {
       applyModalOrientation("horizontal");
-      showToast("Muuqaalka: Horizantol");
     });
     orientLandscapeBtn.addEventListener("click", () => {
       applyModalOrientation("landscape");
-      showToast("Muuqaalka: Landscape");
     });
     modalVolumeSlider.addEventListener("input", (e) => {
       const nextVal = Number(e.target.value);
