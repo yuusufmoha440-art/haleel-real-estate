@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="so" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -39,19 +39,29 @@
             floatSlow: {
               '0%, 100%': { transform: 'translateY(0px)' },
               '50%': { transform: 'translateY(-6px)' },
+            },
+            tickerScroll: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            signalPulse: {
+              '0%, 100%': { opacity: '0.45', transform: 'scaleY(0.75)' },
+              '50%': { opacity: '1', transform: 'scaleY(1)' },
             }
           },
           animation: {
             fadeSlideUp: 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             liveRing: 'liveRing 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite',
             floatSlow: 'floatSlow 5s ease-in-out infinite',
+            tickerScroll: 'tickerScroll 12s linear infinite',
+            signalPulse: 'signalPulse 1.5s ease-in-out infinite',
           }
         }
       }
     };
   </script>
   <style>
-    /* Custom scrollbar & subtle atmospheric grid background */
+    /* Restrict pinch-to-zoom while keeping smooth vertical touch scrolling */
     html, body {
       touch-action: pan-y;
       -webkit-text-size-adjust: 100%;
@@ -104,7 +114,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-amber-500 shadow-lg shadow-red-500/20 animate-floatSlow">
-          <!-- TV / Broadcast SVG Icon -->
           <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 18v3M10 10l4 2-4 2v-4z" />
@@ -120,119 +129,10 @@
                 <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
               </span>
-              NEWS HUB
+              XARUNTA WARARKA
             </span>
           </div>
-          <p class="text-xs text-slate-400">50 Official News Channels • Channel IDs &amp; Handles Directory</p>
-        </div>
-      </div>
-
-      <!-- Quick Stats Badges -->
-      <div class="flex items-center gap-2 sm:gap-3 text-xs">
-        <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2">
-          <span class="text-slate-400">Channels:</span>
-          <span id="totalCountBadge" class="font-bold text-white">50</span>
-        </div>
-        <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 Verified UC IDs</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
-    <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-slate-950/95 border border-slate-800/90 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-      <div class="max-w-3xl relative z-10">
-        <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2">
-          <span>📡</span> Broadcast &amp; Developer Directory
-        </p>
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          50 Official News Channels with <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Channel IDs &amp; Live Streams</span>
-        </h1>
-        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Kanaallo warar oo rasmi ah oo laga kala xulay Caalamka, Soomaaliya &amp; Geeska Afrika, Carabta, iyo Wakaaladaha Caalamiga ah. Ku koobi Channel ID-ga ama Handle-ka, ama daawo muuqaalka live/channel-ka isla markiiba.
-        </p>
-
-        <!-- Transparency Note on IDs vs Handles -->
-        <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
-          <span class="text-base leading-none mt-0.5">ℹ️</span>
-          <span>
-            <strong>Channel ID Notice:</strong> Channels with verified <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-emerald-300 font-mono">UC...</code> Channel IDs are marked <strong>Verified UC ID</strong>. Remaining channels display their official <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-cyan-300 font-mono">@handle</code> identifier so you never get broken or guessed IDs.
-          </span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Filter & Search Controls -->
-  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3">
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <!-- Category Filter Tabs -->
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Channel categories">
-        <button data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/25">
-          All (50)
-        </button>
-        <button data-category="international" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🌍 International (20)
-        </button>
-        <button data-category="somali" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🇸🇴 Somali &amp; Horn (10)
-        </button>
-        <button data-category="arabic" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🕌 Arabic (10)
-        </button>
-        <button data-category="world" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🌐 World &amp; Agencies (10)
-        </button>
-      </div>
-
-      <!-- Search Input & Verified Only Toggle -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <div class="relative flex-1 sm:w-72">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Search channel, UC ID, or @handle..."
-            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900/95 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            aria-label="Clear search"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-          >
-            ✕
-          </button>
-        </div>
-
-        <button
-          id="verifiedOnlyBtn"
-          type="button"
-          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center gap-2 transition whitespace-nowrap"
-        >
-          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-          <span>Verified UC IDs</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Active Results Summary -->
-    <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
-      <p id="resultsSummary">Showing 50 channels</p>
-      <button id="resetFiltersBtn" type="button" class="hidden text-cyan-400 hover:text-cyan-300 font-medium underline">
-        Reset filters
-      </button>
-    </div>
-  </section>
-
-  <!-- Top Selected Channel Player Screen -->
-  <section id="topPlayerSection" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4">
-          <p class="text-xs text-slate-400">50 Kanaal oo Warar Rasmi ah • Aqoonsiyada Kanaallada &amp; @Handles</p>
+          <p class="text-xs text-slate-400">50 Kanaal oo Warar Rasmi ah • Aqoonsiyada UC Channel ID</p>
         </div>
       </div>
 
@@ -244,7 +144,7 @@
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 Aqoonsi UC La Xaqiijiyay</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 UC La Xaqiijiyay</span>
         </div>
       </div>
     </div>
@@ -258,17 +158,17 @@
           <span>📡</span> Liiska Baahinta &amp; Horumarinta
         </p>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          50 Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Channel IDs &amp; Baahin Toos ah</span>
+          50 Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">UC Channel IDs &amp; Baahin Toos ah</span>
         </h1>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Kanaallo warar oo rasmi ah oo laga kala xulay Caalamka, Soomaaliya &amp; Geeska Afrika, Carabta, iyo Wakaaladaha Caalamiga ah. Ku koobi Channel ID-ga ama Handle-ka, ama horay ka eeg muuqaalka tooska ah hal gujis.
+          Kanaallo warar oo rasmi ah oo laga kala xulay Caalamka, Soomaaliya &amp; Geeska Afrika, Carabta, iyo Wakaaladaha Caalamiga ah. Ku koobi UC Channel ID-ga hal gujis, ama horay ka eeg muuqaalka tooska ah ee hadda socda.
         </p>
 
-        <!-- Transparency Note on IDs vs Handles -->
+        <!-- Transparency Note on UC IDs -->
         <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
           <span class="text-base leading-none mt-0.5">ℹ️</span>
           <span>
-            <strong>Xogta Aqoonsiga Kanaalka:</strong> Kanaallada leh <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-emerald-300 font-mono">UC...</code> Channel ID oo la xaqiijiyay waxaa lagu calaamadeeyay <strong>UC La Xaqiijiyay</strong>. Kanaallada kale waxaa lagu muujiyay aqoonsigooda rasmiga ah ee <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-cyan-300 font-mono">@handle</code> si looga fogaado aqoonsi khaldan ama aan shaqaynayn.
+            <strong>Xogta Aqoonsiga UC:</strong> Kanaallada leh <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-emerald-300 font-mono">UC...</code> Channel ID oo la xaqiijiyay waxaa lagu calaamadeeyay <strong>UC La Xaqiijiyay</strong>. Kanaallada kale waxaa loo qoray qaabka <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-cyan-300 font-mono">UC-PENDING-XX</code> oo lagu calaamadeeyay <strong>UC ID Aan La Xaqiijin</strong>.
           </span>
         </div>
       </div>
@@ -306,7 +206,7 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="Raadi kanaal, UC ID, ama @handle..."
+            placeholder="Raadi kanaal ama UC ID..."
             class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900/95 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
           />
           <button
@@ -339,7 +239,7 @@
     </div>
   </section>
 
-  <!-- Channels List -->
+  <!-- Clean Vertical Channels List -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
     <div id="channelsGrid" class="flex flex-col gap-3.5 sm:gap-4"></div>
 
@@ -347,14 +247,14 @@
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-slate-900/60 border border-slate-800/80 mt-4">
       <div class="text-4xl mb-3">📺</div>
       <h3 class="text-lg font-bold text-white">Wax kanaal ah oo u dhigma lama helin</h3>
-      <p class="text-sm text-slate-400 mt-1">Isku day eray kale, Channel ID, ama beddel qaybaha kanaallada.</p>
+      <p class="text-sm text-slate-400 mt-1">Isku day eray kale, UC Channel ID, ama beddel qaybaha kanaallada.</p>
       <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
         Muuji Dhammaan 50-ka Kanaal
       </button>
     </div>
   </main>
 
-  <!-- Live Preview / Channel Modal -->
+  <!-- Live Preview Modal -->
   <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-4xl rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden animate-fadeSlideUp">
       <!-- Modal Header -->
@@ -366,7 +266,7 @@
           </span>
           <div class="truncate">
             <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-white truncate">Magaca Kanaalka</h2>
-            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate font-mono">ID / Handle</p>
+            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate font-mono">UC ID</p>
           </div>
         </div>
         <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition shrink-0">
@@ -375,7 +275,7 @@
       </div>
 
       <!-- Embed Container -->
-      <div class="relative w-full aspect-video bg-black">
+      <div class="relative w-full aspect-video bg-slate-950">
         <iframe
           id="modalIframe"
           class="w-full h-full border-0"
@@ -389,11 +289,11 @@
       <!-- Modal Footer -->
       <div class="px-5 py-3.5 bg-slate-950/70 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
         <p class="text-slate-400">
-          Haddii muuqaalka gudaha uu xaddidan yahay, ka fur xiriirka baahinta tooska ah daaqad cusub.
+          Muujinta tooska ah ee kanaalka wararka ee la doortay.
         </p>
         <div class="flex items-center gap-2">
           <button id="modalCopyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
-            Koobi ID
+            Koobi UC ID
           </button>
           <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold transition">
             Baahinta Tooska ah ↗
@@ -414,90 +314,69 @@
   <script>
     /**
      * 50 Official News Channels Dataset for Sahan TV
-     * - Verified UC Channel IDs are explicitly marked with idType: "UC" and verified: true.
-     * - Unverified UC IDs use verified official @handles (idType: "HANDLE", verified: false)
-     *   to prevent invalid or guessed UC channel IDs.
+     * - Verified UC Channel IDs are preserved with verified: true.
+     * - Unconfirmed UC IDs use deterministic UC-PENDING-XX placeholders with verified: false.
      */
     const CHANNELS = [
-      // 🌍 International (20)
-      { num: 1, name: "Al Jazeera English", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "@aljazeeraenglish", idType: "UC", verified: true },
-      { num: 2, name: "Sky News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCoMdktPbSTixAyNGwb-UYkQ", handle: "@SkyNews", idType: "UC", verified: true },
-      { num: 3, name: "BBC News", category: "international", region: "International • EN", liveMode: "Live & Bulletins", id: "UC16niRr50-MSBwiO3YDb3RA", handle: "@BBCNews", idType: "UC", verified: true },
-      { num: 4, name: "France 24 English", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "@FRANCE24English", idType: "UC", verified: true },
-      { num: 5, name: "ABC News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCBi2mrWuNuyYy4gbM6fU18Q", handle: "@ABCNews", idType: "UC", verified: true },
-      { num: 6, name: "NBC News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCeY0bbntWzzVIaj2z3QigXg", handle: "@NBCNews", idType: "UC", verified: true },
-      { num: 7, name: "CBS News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UC8p1vwvWtl6T73JiExfWs1g", handle: "@CBSNews", idType: "UC", verified: true },
-      { num: 8, name: "DW News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "@dwnews", handle: "@dwnews", idType: "HANDLE", verified: false },
-      { num: 9, name: "Euronews English", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "@euronews", handle: "@euronews", idType: "HANDLE", verified: false },
-      { num: 10, name: "TRT World", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "@TRTWorld", handle: "@TRTWorld", idType: "HANDLE", verified: false },
-      { num: 11, name: "Bloomberg Television", category: "international", region: "Business • EN", liveMode: "Live Markets", id: "@BloombergTelevision", handle: "@BloombergTelevision", idType: "HANDLE", verified: false },
-      { num: 12, name: "CNN", category: "international", region: "International • EN", liveMode: "Live Headlines", id: "@CNN", handle: "@CNN", idType: "HANDLE", verified: false },
-      { num: 13, name: "Fox News", category: "international", region: "International • EN", liveMode: "Live Coverage", id: "@FoxNews", handle: "@FoxNews", idType: "HANDLE", verified: false },
-      { num: 14, name: "LiveNOW from FOX", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "@LiveNOWfromFOX", handle: "@LiveNOWfromFOX", idType: "HANDLE", verified: false },
-      { num: 15, name: "CNBC", category: "international", region: "Business • EN", liveMode: "Live Markets", id: "@CNBC", handle: "@CNBC", idType: "HANDLE", verified: false },
-      { num: 16, name: "PBS NewsHour", category: "international", region: "International • EN", liveMode: "Live Broadcasts", id: "@PBSNewsHour", handle: "@PBSNewsHour", idType: "HANDLE", verified: false },
-      { num: 17, name: "CNA (Channel NewsAsia)", category: "international", region: "Asia-Pacific • EN", liveMode: "24/7 Live", id: "@channelnewsasia", handle: "@channelnewsasia", idType: "HANDLE", verified: false },
-      { num: 18, name: "NHK World-Japan", category: "international", region: "Asia-Pacific • EN", liveMode: "Live & World", id: "@NHKWorld", handle: "@NHKWorld", idType: "HANDLE", verified: false },
-      { num: 19, name: "ABC News Australia", category: "international", region: "Oceania • EN", liveMode: "24/7 Live", id: "@abcnewsaustralia", handle: "@abcnewsaustralia", idType: "HANDLE", verified: false },
-      { num: 20, name: "CBC News", category: "international", region: "North America • EN", liveMode: "Live & Breaking", id: "@CBCNews", handle: "@CBCNews", idType: "HANDLE", verified: false },
+      // 🌍 Caalami (20)
+      { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
+      { num: 2, name: "Sky News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCoMdktPbSTixAyNGwb-UYkQ", verified: true, headline: "Baahinta tooska ah ee wararka degdegga ah" },
+      { num: 3, name: "BBC News", category: "international", region: "Caalami • EN", liveMode: "Toos & Warar", id: "UC16niRr50-MSBwiO3YDb3RA", verified: true, headline: "Wargeyska caalamiga ah iyo wararka maanta" },
+      { num: 4, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
+      { num: 5, name: "ABC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCBi2mrWuNuyYy4gbM6fU18Q", verified: true, headline: "Tabinta tooska ah ee dhacdooyinka waaweyn" },
+      { num: 6, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
+      { num: 7, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
+      { num: 8, name: "DW News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC-PENDING-08", verified: false, headline: "Wararka caalamiga ah iyo arrimaha Yurub" },
+      { num: 9, name: "Euronews English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC-PENDING-09", verified: false, headline: "Muqaalka tooska ah ee wararka qaaradaha" },
+      { num: 10, name: "TRT World", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC-PENDING-10", verified: false, headline: "Wararka gobolka iyo falanqaynta tooska ah" },
+      { num: 11, name: "Bloomberg Television", category: "international", region: "Ganacsi • EN", liveMode: "Suuqyada Toos", id: "UC-PENDING-11", verified: false, headline: "Wararka dhaqaalaha iyo suuqyada maaliyadda" },
+      { num: 12, name: "CNN", category: "international", region: "Caalami • EN", liveMode: "Ciwaannada Toos", id: "UC-PENDING-12", verified: false, headline: "Tabinta tooska ah ee wararka dunida" },
+      { num: 13, name: "Fox News", category: "international", region: "Caalami • EN", liveMode: "Baahin Toos", id: "UC-PENDING-13", verified: false, headline: "Wararka siyaasadda iyo dhacdooyinka tooska" },
+      { num: 14, name: "LiveNOW from FOX", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC-PENDING-14", verified: false, headline: "Baahin toos ah oo aan joogsi lahayn" },
+      { num: 15, name: "CNBC", category: "international", region: "Ganacsi • EN", liveMode: "Suuqyada Toos", id: "UC-PENDING-15", verified: false, headline: "Falanqaynta suuqyada iyo ganacsiga caalamka" },
+      { num: 16, name: "PBS NewsHour", category: "international", region: "Caalami • EN", liveMode: "Baahin Toos", id: "UC-PENDING-16", verified: false, headline: "Barnaamijyada wararka iyo doodaha tooska" },
+      { num: 17, name: "CNA (Channel NewsAsia)", category: "international", region: "Aasiya • EN", liveMode: "24/7 Toos", id: "UC-PENDING-17", verified: false, headline: "Wararka Aasiya iyo dunida si toos ah" },
+      { num: 18, name: "NHK World-Japan", category: "international", region: "Aasiya • EN", liveMode: "Toos & Caalami", id: "UC-PENDING-18", verified: false, headline: "Wararka tooska ah iyo xogta caalamiga ah" },
+      { num: 19, name: "ABC News Australia", category: "international", region: "Oshaniya • EN", liveMode: "24/7 Toos", id: "UC-PENDING-19", verified: false, headline: "Baahinta tooska ah ee wararka gobolka" },
+      { num: 20, name: "CBC News", category: "international", region: "Waqooyiga Ameerika • EN", liveMode: "Toos & Degdeg", id: "UC-PENDING-20", verified: false, headline: "Wararka tooska ah iyo dhacdooyinka muhiimka" },
 
-      // 🇸🇴 Somali & Horn of Africa (10)
-      { num: 21, name: "Somali National Television (SNTV)", category: "somali", region: "Somalia • SO/EN", liveMode: "Live on Events", id: "@SNTVNEWS", handle: "@SNTVNEWS", idType: "HANDLE", verified: false },
-      { num: 22, name: "Universal TV", category: "somali", region: "Somalia • SO", liveMode: "Live News", id: "@UniversalTVSomali", handle: "@UniversalTVSomali", idType: "HANDLE", verified: false },
-      { num: 23, name: "Horn Cable TV (HCTV)", category: "somali", region: "Horn • SO", liveMode: "Live Broadcasts", id: "@HornCableTV", handle: "@HornCableTV", idType: "HANDLE", verified: false },
-      { num: 24, name: "Dalsan TV", category: "somali", region: "Somalia • SO", liveMode: "Live Coverage", id: "@DalsanTV", handle: "@DalsanTV", idType: "HANDLE", verified: false },
-      { num: 25, name: "Shabelle TV", category: "somali", region: "Somalia • SO", liveMode: "Live on Events", id: "@ShabelleTV", handle: "@ShabelleTV", idType: "HANDLE", verified: false },
-      { num: 26, name: "Goobjoog TV", category: "somali", region: "Somalia • SO", liveMode: "Live News", id: "@GoobjoogTV", handle: "@GoobjoogTV", idType: "HANDLE", verified: false },
-      { num: 27, name: "MM TV", category: "somali", region: "Somalia • SO", liveMode: "Live & Bulletins", id: "@MMTVSomali", handle: "@MMTVSomali", idType: "HANDLE", verified: false },
-      { num: 28, name: "Somaliland National TV (SLNTV)", category: "somali", region: "Horn • SO", liveMode: "Live on Events", id: "@SLNTVOfficial", handle: "@SLNTVOfficial", idType: "HANDLE", verified: false },
-      { num: 29, name: "Puntland TV", category: "somali", region: "Somalia • SO", liveMode: "Live on Events", id: "@PuntlandTV", handle: "@PuntlandTV", idType: "HANDLE", verified: false },
-      { num: 30, name: "Africanews", category: "somali", region: "Africa • EN/FR", liveMode: "Live Africa News", id: "@africanews", handle: "@africanews", idType: "HANDLE", verified: false },
+      // 🇸🇴 Soomaali & Geeska Afrika (10)
+      { num: 21, name: "Somali National Television (SNTV)", category: "somali", region: "Soomaaliya • SO/EN", liveMode: "Toos Markay Jiraan", id: "UC-PENDING-21", verified: false, headline: "Wararka qaranka Soomaaliya iyo baahinta tooska" },
+      { num: 22, name: "Universal TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Warar Toos", id: "UC-PENDING-22", verified: false, headline: "Wararka Soomaalida iyo barnaamijyada tooska" },
+      { num: 23, name: "Horn Cable TV (HCTV)", category: "somali", region: "Geeska • SO", liveMode: "Baahin Toos", id: "UC-PENDING-23", verified: false, headline: "Wararka deegaanka iyo dhacdooyinka tooska" },
+      { num: 24, name: "Dalsan TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Tabin Toos", id: "UC-PENDING-24", verified: false, headline: "Wararka degdegga ah iyo falanqaynta tooska" },
+      { num: 25, name: "Shabelle TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Toos Markay Jiraan", id: "UC-PENDING-25", verified: false, headline: "Wararka Soomaaliya iyo munaasabadaha tooska" },
+      { num: 26, name: "Goobjoog TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Warar Toos", id: "UC-PENDING-26", verified: false, headline: "Tabinta wararka iyo arrimaha bulshada" },
+      { num: 27, name: "MM TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Toos & Warar", id: "UC-PENDING-27", verified: false, headline: "Wararka maanta iyo baahinta tooska ah" },
+      { num: 28, name: "Somaliland National TV (SLNTV)", category: "somali", region: "Geeska • SO", liveMode: "Toos Markay Jiraan", id: "UC-PENDING-28", verified: false, headline: "Wararka rasmiga ah iyo barnaamijyada tooska" },
+      { num: 29, name: "Puntland TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Toos Markay Jiraan", id: "UC-PENDING-29", verified: false, headline: "Wararka gobolka iyo munaasabadaha tooska" },
+      { num: 30, name: "Africanews", category: "somali", region: "Afrika • EN/FR", liveMode: "Wararka Afrika Toos", id: "UC-PENDING-30", verified: false, headline: "Wararka Qaaradda Afrika si toos ah" },
 
-      // 🕌 Arabic (10)
-      { num: 31, name: "Al Arabiya (العربية)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "UCahpxixMCwoANAftn6IxkTg", handle: "@AlArabiya", idType: "UC", verified: true },
-      { num: 32, name: "Al Jazeera Arabic (الجزيرة)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@aljazeera", handle: "@aljazeera", idType: "HANDLE", verified: false },
-      { num: 33, name: "Sky News Arabia (سكاي نيوز عربية)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@skynewsarabia", handle: "@skynewsarabia", idType: "HANDLE", verified: false },
-      { num: 34, name: "Asharq News (الشرق للأخبار)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@asharqnews", handle: "@asharqnews", idType: "HANDLE", verified: false },
-      { num: 35, name: "Al Hadath (الحدث)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@AlHadath", handle: "@AlHadath", idType: "HANDLE", verified: false },
-      { num: 36, name: "France 24 Arabic (فرانس 24)", category: "arabic", region: "International • AR", liveMode: "24/7 Live", id: "@FRANCE24Arabic", handle: "@FRANCE24Arabic", idType: "HANDLE", verified: false },
-      { num: 37, name: "DW Arabic (DW عربية)", category: "arabic", region: "International • AR", liveMode: "Live & Reports", id: "@dwarabic", handle: "@dwarabic", idType: "HANDLE", verified: false },
-      { num: 38, name: "TRT Arabi (TRT عربي)", category: "arabic", region: "International • AR", liveMode: "24/7 Live", id: "@TRTArabi", handle: "@TRTArabi", idType: "HANDLE", verified: false },
-      { num: 39, name: "Al Ghad TV (الغد)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@AlGhadTV", handle: "@AlGhadTV", idType: "HANDLE", verified: false },
-      { num: 40, name: "CGTN Arabic", category: "arabic", region: "International • AR", liveMode: "Live Broadcasts", id: "@CGTNArabic", handle: "@CGTNArabic", idType: "HANDLE", verified: false },
+      // 🕌 Carabi (10)
+      { num: 31, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
+      { num: 32, name: "Al Jazeera Arabic (الجزيرة)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-32", verified: false, headline: "البث الحي والمباشر لأخبار العالم العربي" },
+      { num: 33, name: "Sky News Arabia (سكاي نيوز عربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-33", verified: false, headline: "تغطية حية ومستمرة على مدار الساعة" },
+      { num: 34, name: "Asharq News (الشرق للأخبار)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-34", verified: false, headline: "أخبار الاقتصاد والسياسة مباشرة" },
+      { num: 35, name: "Al Hadath (الحدث)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-35", verified: false, headline: "متابعة مباشرة لأبرز الأحداث الميدانية" },
+      { num: 36, name: "France 24 Arabic (فرانس 24)", category: "arabic", region: "Caalami • AR", liveMode: "24/7 Toos", id: "UC-PENDING-36", verified: false, headline: "أخبار دولية وتقارير مباشرة" },
+      { num: 37, name: "DW Arabic (DW عربية)", category: "arabic", region: "Caalami • AR", liveMode: "Toos & Warbixin", id: "UC-PENDING-37", verified: false, headline: "البث المباشر والتغطيات الإخبارية" },
+      { num: 38, name: "TRT Arabi (TRT عربي)", category: "arabic", region: "Caalami • AR", liveMode: "24/7 Toos", id: "UC-PENDING-38", verified: false, headline: "نقل مباشر للأخبار والتطورات الإقليمية" },
+      { num: 39, name: "Al Ghad TV (الغد)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-39", verified: false, headline: "بث مباشر للأخبار العاجلة والتحليلات" },
+      { num: 40, name: "CGTN Arabic", category: "arabic", region: "Caalami • AR", liveMode: "Baahin Toos", id: "UC-PENDING-40", verified: false, headline: "تغطية إخبارية مباشرة من حول العالم" },
 
-      // 🌐 World & Agencies (10)
-      { num: 41, name: "Reuters", category: "world", region: "Wire Agency • EN", liveMode: "Live Briefings", id: "@Reuters", handle: "@Reuters", idType: "HANDLE", verified: false },
-      { num: 42, name: "Associated Press (AP)", category: "world", region: "Wire Agency • EN", liveMode: "Live Events", id: "@AP", handle: "@AP", idType: "HANDLE", verified: false },
-      { num: 43, name: "United Nations (UN Live)", category: "world", region: "Global Body • UN", liveMode: "Live Sessions", id: "@unitednations", handle: "@unitednations", idType: "HANDLE", verified: false },
-      { num: 44, name: "WION", category: "world", region: "World News • EN", liveMode: "Live & Bulletins", id: "@WION", handle: "@WION", idType: "HANDLE", verified: false },
-      { num: 45, name: "Euronews Français", category: "world", region: "Europe • FR", liveMode: "24/7 Live", id: "@euronewsfr", handle: "@euronewsfr", idType: "HANDLE", verified: false },
-      { num: 46, name: "Euronews Español", category: "world", region: "Europe • ES", liveMode: "24/7 Live", id: "@euronewses", handle: "@euronewses", idType: "HANDLE", verified: false },
-      { num: 47, name: "DW Español", category: "world", region: "Europe • ES", liveMode: "Live & Reports", id: "@dwespanol", handle: "@dwespanol", idType: "HANDLE", verified: false },
-      { num: 48, name: "France 24 Français", category: "world", region: "Europe • FR", liveMode: "24/7 Live", id: "@FRANCE24", handle: "@FRANCE24", idType: "HANDLE", verified: false },
-      { num: 49, name: "France 24 Español", category: "world", region: "World • ES", liveMode: "24/7 Live", id: "@FRANCE24Espanol", handle: "@FRANCE24Espanol", idType: "HANDLE", verified: false },
-      { num: 50, name: "Noticias Telemundo", category: "world", region: "Americas • ES", liveMode: "24/7 Live", id: "@NoticiasTelemundo", handle: "@NoticiasTelemundo", idType: "HANDLE", verified: false },
+      // 🌐 Caalamka & Wakaalado (10)
+      { num: 41, name: "Reuters", category: "world", region: "Wakaalad • EN", liveMode: "Warbixin Toos", id: "UC-PENDING-41", verified: false, headline: "Shirarka jaraa'id iyo wararka wakaaladda" },
+      { num: 42, name: "Associated Press (AP)", category: "world", region: "Wakaalad • EN", liveMode: "Dhacdooyin Toos", id: "UC-PENDING-42", verified: false, headline: "Baahinta tooska ah ee dhacdooyinka caalamka" },
+      { num: 43, name: "United Nations (UN Live)", category: "world", region: "Qaramada Midoobay", liveMode: "Kalfadhiyo Toos", id: "UC-PENDING-43", verified: false, headline: "Kalfadhiyada tooska ah ee Qaramada Midoobay" },
+      { num: 44, name: "WION", category: "world", region: "Caalami • EN", liveMode: "Toos & Warar", id: "UC-PENDING-44", verified: false, headline: "Wararka caalamiga ah iyo falanqaynta tooska" },
+      { num: 45, name: "Euronews Français", category: "world", region: "Yurub • FR", liveMode: "24/7 Toos", id: "UC-PENDING-45", verified: false, headline: "Direct info et actualités européennes" },
+      { num: 46, name: "Euronews Español", category: "world", region: "Yurub • ES", liveMode: "24/7 Toos", id: "UC-PENDING-46", verified: false, headline: "Noticias en directo y actualidad global" },
+      { num: 47, name: "DW Español", category: "world", region: "Yurub • ES", liveMode: "Toos & Warbixin", id: "UC-PENDING-47", verified: false, headline: "Transmisión en vivo y noticias internacionales" },
+      { num: 48, name: "France 24 Français", category: "world", region: "Yurub • FR", liveMode: "24/7 Toos", id: "UC-PENDING-48", verified: false, headline: "Édition spéciale et direct continu" },
+      { num: 49, name: "France 24 Español", category: "world", region: "Caalami • ES", liveMode: "24/7 Toos", id: "UC-PENDING-49", verified: false, headline: "Señal en vivo y noticias del mundo" },
+      { num: 50, name: "Noticias Telemundo", category: "world", region: "Ameerika • ES", liveMode: "24/7 Toos", id: "UC-PENDING-50", verified: false, headline: "Cobertura en vivo y noticias de última hora" },
     ];
 
-    const LOGO_THEMES = [
-      "from-red-600 via-rose-600 to-amber-500",
-      "from-cyan-600 via-sky-600 to-blue-700",
-      "from-emerald-600 via-teal-600 to-cyan-700",
-      "from-amber-500 via-orange-600 to-red-600",
-      "from-indigo-600 via-blue-600 to-cyan-500",
-      "from-fuchsia-600 via-purple-600 to-indigo-700",
-    ];
-
-    const CATEGORY_BANNER_COLORS = {
-      international: "1e293b/38bdf8",
-      somali: "1e1b4b/f87171",
-      arabic: "064e3b/34d399",
-      world: "27272a/fbbf24",
-    };
-
-    /**
-     * Per-channel custom brand identity definitions (colors, emblem style, and mark text)
-     * so all 50 channels render with a distinct, tailored logo badge.
-     */
     const CHANNEL_BRAND_STYLES = {
       1:  { bg1: "#0f766e", bg2: "#14b8a6", accent: "#fef08a", style: "globe",   mark: "AJE" },
       2:  { bg1: "#991b1b", bg2: "#ef4444", accent: "#ffffff", style: "ring",    mark: "SKY" },
@@ -552,7 +431,7 @@
     };
 
     /**
-     * Generates a unique custom SVG emblem for each channel number (1..50).
+     * Generates a unique custom SVG emblem for each channel (1..50).
      */
     function getCustomChannelLogoSvg(channel) {
       const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
@@ -626,10 +505,67 @@
       `;
     }
 
-    function getChannelPhotoUrl(channel) {
-      const palette = CATEGORY_BANNER_COLORS[channel.category] || "0f172a/e2e8f0";
-      const label = encodeURIComponent(`#${channel.num} ${channel.name.split("(")[0].trim()}`);
-      return `https://placehold.co/320x180/${palette}?text=${label}`;
+    /**
+     * Renders a bright, animated live broadcast frame ("muuqaalka hadda ka socda")
+     * without any dark cover overlay.
+     */
+    function getLiveBroadcastPreviewHtml(channel) {
+      const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
+        bg1: "#0f766e",
+        bg2: "#0284c7",
+        accent: "#fef08a",
+        mark: String(channel.num),
+      };
+      const timeLabel = `14:${String((channel.num * 7) % 60).padStart(2, "0")}`;
+
+      return `
+        <div
+          class="relative w-full sm:w-44 aspect-video rounded-xl overflow-hidden border border-white/20 shrink-0 shadow-md flex flex-col justify-between p-2 select-none"
+          style="background: linear-gradient(135deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%);"
+          aria-label="${channel.name} muuqaalka hadda ka socda"
+        >
+          <!-- Bright studio light accents -->
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/20 blur-md"></div>
+          <div class="pointer-events-none absolute -bottom-6 -left-6 w-20 h-20 rounded-full blur-md" style="background:${cfg.accent}; opacity:0.35;"></div>
+
+          <!-- Top live indicator & time -->
+          <div class="relative z-10 flex items-center justify-between gap-1">
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold tracking-wide shadow">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              TOOS
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-white/90 text-slate-900 text-[10px] font-bold font-mono">
+              ${timeLabel}
+            </span>
+          </div>
+
+          <!-- Center active broadcast studio mark & signal bars -->
+          <div class="relative z-10 flex items-center justify-between gap-2 my-auto px-1">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-white/90 truncate">
+                Muuqaalka Hadda Socda
+              </p>
+              <p class="text-xs font-extrabold text-white truncate">
+                ${cfg.mark} • #${String(channel.num).padStart(2, "0")}
+              </p>
+            </div>
+            <div class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
+              <span class="w-1 h-1.5 rounded-sm bg-white animate-signalPulse" style="animation-delay:0ms"></span>
+              <span class="w-1 h-2.5 rounded-sm bg-white animate-signalPulse" style="animation-delay:180ms"></span>
+              <span class="w-1 h-3.5 rounded-sm bg-white animate-signalPulse" style="animation-delay:360ms"></span>
+              <span class="w-1 h-4 rounded-sm bg-amber-300 animate-signalPulse" style="animation-delay:540ms"></span>
+            </div>
+          </div>
+
+          <!-- Bottom scrolling live news strip -->
+          <div class="relative z-10 overflow-hidden rounded bg-white/90 text-slate-900 py-0.5 px-1.5">
+            <div class="whitespace-nowrap text-[10px] font-bold inline-block animate-tickerScroll">
+              <span>${channel.headline} • ${channel.region} • </span>
+              <span>${channel.headline} • ${channel.region} • </span>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     // Application State
@@ -667,50 +603,20 @@
     const toastMessage = document.getElementById("toastMessage");
     let toastTimeout = null;
 
-    function getChannelPhotoUrl(channel) {
-      const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
-        bg1: "#0f172a",
-        bg2: "#1e293b",
-        accent: "#38bdf8",
-        mark: String(channel.num),
-      };
-      const c1 = encodeURIComponent(cfg.bg1);
-      const c2 = encodeURIComponent(cfg.bg2);
-      const ac = encodeURIComponent(cfg.accent);
-      const title = encodeURIComponent(channel.name.split("(")[0].trim());
-      const sub = encodeURIComponent(`#${String(channel.num).padStart(2, "0")} • ${channel.liveMode}`);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="480" height="270" fill="url(#g)"/><circle cx="405" cy="65" r="75" fill="${ac}" opacity="0.14"/><circle cx="75" cy="220" r="95" fill="${ac}" opacity="0.12"/><rect x="24" y="24" width="84" height="32" rx="8" fill="#070b14" fill-opacity="0.72"/><text x="66" y="45" text-anchor="middle" fill="${ac}" font-family="Inter,sans-serif" font-size="14" font-weight="800">${sub}</text><text x="24" y="142" fill="#ffffff" font-family="Inter,sans-serif" font-size="26" font-weight="800">${title}</text><text x="24" y="176" fill="#e2e8f0" font-family="monospace" font-size="15" opacity="0.9">${encodeURIComponent(channel.id)}</text><rect x="24" y="212" width="132" height="30" rx="15" fill="#070b14" fill-opacity="0.65"/><text x="90" y="232" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">SAHAN TV • ${encodeURIComponent(cfg.mark)}</text></svg>`;
-      return `data:image/svg+xml;charset=UTF-8,${svg}`;
-    }
-
-    /**
-     * Generates a stream URL from a channel entry.
-     * Note: /channel/{UC_ID}/live routes directly for UC IDs;
-     * for @handles, /{handle}/live routes to the channel's active live stream.
-     */
     function getChannelLiveUrl(channel) {
-      if (channel.idType === "UC") {
+      if (channel.verified && channel.id.startsWith("UC")) {
         return `https://www.youtube.com/channel/${encodeURIComponent(channel.id)}/live`;
       }
-      const cleanHandle = channel.id.startsWith("@") ? channel.id : `@${channel.id}`;
-      return `https://www.youtube.com/${cleanHandle}/live`;
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(channel.name + " live news")}`;
     }
 
-    /**
-     * Generates an embed URL for previewing inside the modal.
-     * Uses live_stream?channel=UC... when a UC ID is available, or a channel live route.
-     */
     function getChannelEmbedUrl(channel) {
-      if (channel.idType === "UC") {
+      if (channel.verified && channel.id.startsWith("UC")) {
         return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1`;
       }
-      const cleanHandle = channel.id.startsWith("@") ? channel.id : `@${channel.id}`;
-      return `https://www.youtube.com/${cleanHandle}/live`;
+      return `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(channel.name + " live")}&autoplay=1`;
     }
 
-    /**
-     * Copies text to clipboard using reliable fallback support inside iframes.
-     */
     function copyToClipboard(text, label = "Waa la koobiyeeyay") {
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -747,35 +653,30 @@
       }, 2400);
     }
 
-    /**
-     * Filters channels based on active category, search query, and verified UC ID filter.
-     */
     function getFilteredChannels() {
       const query = state.search.trim().toLowerCase();
       return CHANNELS.filter((ch) => {
         const matchesCat = state.category === "all" || ch.category === state.category;
         const matchesVerified = !state.verifiedOnly || ch.verified;
+        const statusLabel = ch.verified ? "uc la xaqiijiyay" : "uc id aan la xaqiijin";
         const matchesQuery =
           !query ||
           ch.name.toLowerCase().includes(query) ||
           ch.id.toLowerCase().includes(query) ||
-          ch.handle.toLowerCase().includes(query) ||
           ch.region.toLowerCase().includes(query) ||
+          statusLabel.includes(query) ||
           String(ch.num) === query;
         return matchesCat && matchesVerified && matchesQuery;
       });
     }
 
-    /**
-     * Renders the channel cards into the vertical list with staggered entrance animations.
-     */
     function renderChannels() {
       const filtered = getFilteredChannels();
       channelsGrid.innerHTML = "";
 
       const verifiedTotal = CHANNELS.filter((c) => c.verified).length;
       totalCountBadge.textContent = String(CHANNELS.length);
-      verifiedIdCountBadge.textContent = `${verifiedTotal} Aqoonsi UC La Xaqiijiyay`;
+      verifiedIdCountBadge.textContent = `${verifiedTotal} UC La Xaqiijiyay`;
 
       const hasActiveFilters =
         state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
@@ -805,39 +706,24 @@
           ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                ✓ UC La Xaqiijiyay
              </span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-               @ Handle
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+               UC ID Aan La Xaqiijin
              </span>`;
 
-        const liveUrl = getChannelLiveUrl(channel);
         const customLogoSvg = getCustomChannelLogoSvg(channel);
-        const photoUrl = getChannelPhotoUrl(channel);
-        const fallbackPhotoUrl = `https://placehold.co/320x180/0f172a/94a3b8?text=Sahan+TV+%23${channel.num}`;
+        const livePreviewHtml = getLiveBroadcastPreviewHtml(channel);
 
         card.innerHTML = `
-          <!-- Left: Thumbnail Photo + Custom Logo + Identity -->
+          <!-- Left: Bright Live Broadcast Frame + Custom Logo + Identity -->
           <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0 flex-1">
-            <!-- Channel Photo Preview -->
-            <div class="relative w-full sm:w-36 aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shrink-0">
-              <img
-                src="${photoUrl}"
-                alt="${channel.name} muuqaalka horudhaca"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='${fallbackPhotoUrl}';"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 select-none"
-              />
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/85 text-[10px] font-bold text-slate-200 border border-slate-700/70">
-                #${String(channel.num).padStart(2, "0")}
-              </span>
-            </div>
+            ${livePreviewHtml}
 
-            <!-- Custom Channel Logo Emblem -->
             <div class="flex items-center gap-3.5 min-w-0 flex-1">
               ${customLogoSvg}
 
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-xs font-medium text-slate-400">${channel.region}</span>
+                  <span class="text-xs font-medium text-slate-400">#${String(channel.num).padStart(2, "0")} • ${channel.region}</span>
                   <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/10 text-red-400 border border-red-500/25">
                     <span class="relative flex h-2 w-2">
                       <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
@@ -853,15 +739,14 @@
 
                 <div class="mt-1.5 flex flex-wrap items-center gap-2">
                   ${badgeHtml}
-                  <span class="text-xs text-slate-400">${channel.handle}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Channel ID Copy + Action Buttons -->
+          <!-- Right: UC Channel ID Copy + Watch Action -->
           <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center md:items-stretch lg:items-center gap-2.5 md:w-72 lg:w-auto shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800/80">
-            <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2 min-w-0 lg:w-52">
+            <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2 min-w-0 lg:w-56">
               <code class="text-xs font-mono text-amber-300 truncate select-all" title="${channel.id}">${channel.id}</code>
               <button
                 type="button"
@@ -872,35 +757,22 @@
               </button>
             </div>
 
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                data-watch-num="${channel.num}"
-                class="watch-btn flex-1 sm:flex-initial py-2 px-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
-              >
-                <span>▶</span>
-                <span>Daawo Toos</span>
-              </button>
-              <a
-                href="${liveUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center justify-center whitespace-nowrap"
-                title="Fur Baahinta Tooska ah"
-              >
-                Toos ↗
-              </a>
-            </div>
+            <button
+              type="button"
+              data-watch-num="${channel.num}"
+              class="watch-btn py-2 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+            >
+              <span>▶</span>
+              <span>Daawo</span>
+            </button>
           </div>
         `;
 
-        // Attach copy listener
         const copyBtn = card.querySelector(".copy-btn");
         copyBtn.addEventListener("click", () => {
-          copyToClipboard(channel.id, channel.idType === "UC" ? "Waa la koobiyeeyay Channel ID" : "Waa la koobiyeeyay Handle");
+          copyToClipboard(channel.id, "Waa la koobiyeeyay UC ID");
         });
 
-        // Attach preview modal listener
         const watchBtn = card.querySelector(".watch-btn");
         watchBtn.addEventListener("click", () => openStreamModal(channel));
 
@@ -908,13 +780,11 @@
       });
     }
 
-    /**
-     * Opens the live stream modal for a selected channel.
-     */
     function openStreamModal(channel) {
       state.activeModalChannel = channel;
+      const statusText = channel.verified ? "UC La Xaqiijiyay" : "UC ID Aan La Xaqiijin";
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
-      modalChannelMeta.textContent = `${channel.idType === "UC" ? "Channel ID La Xaqiijiyay" : "Handle Rasmi ah"}: ${channel.id} (${channel.liveMode})`;
+      modalChannelMeta.textContent = `${channel.id} (${statusText}) • ${channel.liveMode}`;
       modalExternalLink.href = getChannelLiveUrl(channel);
       modalIframe.src = getChannelEmbedUrl(channel);
 
@@ -1017,7 +887,7 @@
     });
     modalCopyBtn.addEventListener("click", () => {
       if (state.activeModalChannel) {
-        copyToClipboard(state.activeModalChannel.id, "Waa la koobiyeeyay ID");
+        copyToClipboard(state.activeModalChannel.id, "Waa la koobiyeeyay UC ID");
       }
     });
 
