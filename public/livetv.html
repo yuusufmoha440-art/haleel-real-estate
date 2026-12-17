@@ -166,7 +166,7 @@
         <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
           <span class="text-base leading-none mt-0.5">ℹ️</span>
           <span>
-            <strong>Xogta Baahinta:</strong> Kanaallada leh URL gaar ah waxay isticmaalaan xiriirka tooska ah ee YouTube embed, halka kuwa kale ay isticmaalaan kanaalka tooska ah. Haddii baahin ay dib u dhacdo, guji <strong>Beddel Ilaha</strong> ama <strong>Fur YouTube</strong>.
+            <strong>Xogta Baahinta:</strong> Kaliya kanaallada markaas Live ku jira ayaa la fasaxaa. Haddii kanaal uusan Live ku jirin (sida BBC News Somali marka barnaamij toos ah uusan socon), wuxuu u muuqanayaa <strong>Unavailable</strong>.
           </span>
         </div>
       </div>
@@ -271,6 +271,18 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
+
+          <!-- Unavailable Overlay when channel is not live -->
+          <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/95 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xl font-bold mb-3">
+              !
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Unavailable</h3>
+            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-400 max-w-md">
+              Kanaalkani hadda Live kuma jiro. Markuu Live soo galo ayaa si toos ah loo fasaxayaa.
+            </p>
+          </div>
+
           <div class="pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-2">
             <span id="modalOrientationBadge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-700/80 text-[11px] font-bold text-cyan-300 shadow">
               Landscape
@@ -306,15 +318,6 @@
           >
             🔄 Beddel Ilaha
           </button>
-          <a
-            id="openYoutubeDirectLink"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-3 py-1.5 rounded-xl font-semibold transition bg-red-600/20 text-red-300 hover:bg-red-600/30 border border-red-500/30"
-          >
-            ↗ Fur YouTube
-          </a>
         </div>
 
         <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl px-3.5 py-2">
@@ -345,19 +348,19 @@
   <script>
     const CHANNELS = [
       // 🌍 Caalami & Afrika (Verified Available)
-      { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", videoId: "", verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
-      { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", videoId: "", verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
-      { num: 3, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", videoId: "", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
-      { num: 4, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", videoId: "", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
-      { num: 6, name: "Reuters", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UChqUTb7kYRX8-EiaN3XFrSQ", videoId: "3kSRksaxI3U", verified: true, headline: "Wararka caalamka, ganacsiga iyo dhacdooyinka tooska ah" },
-      { num: 8, name: "Sky News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCoMdktPbSTixAyNGwb-UYkQ", videoId: "53SxFKpbKDE", verified: true, headline: "Watch Sky News live and latest breaking news" },
-      { num: 9, name: "Arise News", category: "international", region: "Afrika & Caalami • EN", liveMode: "24/7 Toos", id: "UC_Q4y4k8l8x7_placeholder", videoId: "3Yt__A3PDi8", verified: true, headline: "Arise News Live — Politics, business, sports and interviews" },
-      { num: 10, name: "Africanews", category: "international", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_placeholder", videoId: "NQjabLGdP5g", verified: true, headline: "Africanews english Live — Daily news from Africa" },
-      { num: 11, name: "BBC News Somali", category: "international", region: "Gebi Afrika • SO", liveMode: "Toos & Warar", id: "UC_bbc_somali_placeholder", videoId: "cB34iFZ2IGw", verified: true, headline: "TOOS: Idaacadda Subaxnimo — BBC News Somali" },
+      { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "", videoId: "", isLive: true, verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
+      { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "", videoId: "", isLive: true, verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
+      { num: 3, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", handle: "", videoId: "", isLive: true, verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
+      { num: 4, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", handle: "", videoId: "", isLive: true, verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
+      { num: 6, name: "Reuters", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UChqUTb7kYRX8-EiaN3XFrSQ", handle: "", videoId: "3kSRksaxI3U", isLive: true, verified: true, headline: "Wararka caalamka, ganacsiga iyo dhacdooyinka tooska ah" },
+      { num: 8, name: "Sky News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCoMdktPbSTixAyNGwb-UYkQ", handle: "", videoId: "53SxFKpbKDE", isLive: true, verified: true, headline: "Watch Sky News live and latest breaking news" },
+      { num: 9, name: "Arise News", category: "international", region: "Afrika & Caalami • EN", liveMode: "24/7 Toos", id: "UC_Q4y4k8l8x7_placeholder", handle: "", videoId: "3Yt__A3PDi8", isLive: true, verified: true, headline: "Arise News Live — Politics, business, sports and interviews" },
+      { num: 10, name: "Africanews", category: "international", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_placeholder", handle: "", videoId: "NQjabLGdP5g", isLive: true, verified: true, headline: "Africanews english Live — Daily news from Africa" },
+      { num: 11, name: "BBC News Somali", category: "international", region: "Gebi Afrika • SO", liveMode: "Toos Waqtiga", id: "UC_QuRsbRQpaC4iS8WlxW0NA", handle: "@BBCNewsSomali", videoId: "", isLive: false, verified: true, headline: "BBC News Somali (@BBCNewsSomali) — Baahinta Tooska ah markuu Live socdo" },
 
       // 🕌 Carabi (Verified Available)
-      { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", videoId: "", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
-      { num: 7, name: "AlJazeera Arabic قناة الجزيرة", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCfiwzLy-8yKzIbsmZTzxDgw", videoId: "bNyUyrR0PHo", verified: true, headline: "البث الحي للأخبار العاجلة والبرامج السياسية" },
+      { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", handle: "", videoId: "", isLive: true, verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
+      { num: 7, name: "AlJazeera Arabic قناة الجزيرة", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCfiwzLy-8yKzIbsmZTzxDgw", handle: "", videoId: "bNyUyrR0PHo", isLive: true, verified: true, headline: "البث الحي للأخبار العاجلة والبرامج السياسية" },
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC") && !ch.id.includes("PENDING"));
 
     const CHANNEL_BRAND_STYLES = {
@@ -373,6 +376,12 @@
       10: { bg1: "#0369a1", bg2: "#0ea5e9", accent: "#bae6fd", style: "globe",   mark: "AFR" },
       11: { bg1: "#991b1b", bg2: "#ef4444", accent: "#fecaca", style: "ring",    mark: "BBC" },
     };
+
+    function isChannelCurrentlyLive(channel) {
+      if (!channel) return false;
+      if (channel.liveMode === "24/7 Toos") return true;
+      return Boolean(channel.isLive);
+    }
 
     function getCustomChannelLogoSvg(channel) {
       const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
@@ -395,11 +404,6 @@
         motifSvg = `
           <circle cx="32" cy="32" r="22" fill="none" stroke="${cfg.accent}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.45" />
           <circle cx="50" cy="14" r="3.5" fill="${cfg.accent}" />
-        `;
-      } else if (cfg.style === "blocks") {
-        motifSvg = `
-          <rect x="10" y="10" width="10" height="10" rx="2" fill="${cfg.accent}" opacity="0.35" />
-          <rect x="44" y="44" width="10" height="10" rx="2" fill="${cfg.accent}" opacity="0.35" />
         `;
       } else if (cfg.style === "diamond") {
         motifSvg = `
@@ -454,6 +458,18 @@
         mark: String(channel.num),
       };
       const timeLabel = `14:${String((channel.num * 7) % 60).padStart(2, "0")}`;
+      const liveNow = isChannelCurrentlyLive(channel);
+
+      const statusBadge = liveNow
+        ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold tracking-wide shadow">
+             <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+             TOOS
+           </span>`
+        : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold tracking-wide shadow">
+             UNAVAILABLE
+           </span>`;
+
+      const centerLabel = liveNow ? "Muuqaalka Hadda Socda" : "Unavailable • Ma Jiraan Live";
 
       return `
         <div
@@ -465,10 +481,7 @@
           <div class="pointer-events-none absolute -bottom-6 -left-6 w-20 h-20 rounded-full blur-md" style="background:${cfg.accent}; opacity:0.35;"></div>
 
           <div class="relative z-10 flex items-center justify-between gap-1">
-            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold tracking-wide shadow">
-              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-              TOOS
-            </span>
+            ${statusBadge}
             <span class="px-1.5 py-0.5 rounded bg-white/90 text-slate-900 text-[10px] font-bold font-mono">
               ${timeLabel}
             </span>
@@ -477,17 +490,17 @@
           <div class="relative z-10 flex items-center justify-between gap-2 my-auto px-1">
             <div class="min-w-0">
               <p class="text-[10px] font-bold uppercase tracking-wider text-white/90 truncate">
-                Muuqaalka Hadda Socda
+                ${centerLabel}
               </p>
               <p class="text-xs font-extrabold text-white truncate">
                 ${cfg.mark} • #${String(channel.num).padStart(2, "0")}
               </p>
             </div>
             <div class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
-              <span class="w-1 h-1.5 rounded-sm bg-white animate-signalPulse" style="animation-delay:0ms"></span>
-              <span class="w-1 h-2.5 rounded-sm bg-white animate-signalPulse" style="animation-delay:180ms"></span>
-              <span class="w-1 h-3.5 rounded-sm bg-white animate-signalPulse" style="animation-delay:360ms"></span>
-              <span class="w-1 h-4 rounded-sm bg-amber-300 animate-signalPulse" style="animation-delay:540ms"></span>
+              <span class="w-1 h-1.5 rounded-sm bg-white ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:0ms"></span>
+              <span class="w-1 h-2.5 rounded-sm bg-white ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:180ms"></span>
+              <span class="w-1 h-3.5 rounded-sm bg-white ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:360ms"></span>
+              <span class="w-1 h-4 rounded-sm bg-amber-300 ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:540ms"></span>
             </div>
           </div>
 
@@ -534,12 +547,13 @@
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalPlayerFrame = document.getElementById("modalPlayerFrame");
     const modalIframe = document.getElementById("modalIframe");
+    const modalUnavailableOverlay = document.getElementById("modalUnavailableOverlay");
+    const modalUnavailableReason = document.getElementById("modalUnavailableReason");
     const modalChannelTitle = document.getElementById("modalChannelTitle");
     const modalChannelMeta = document.getElementById("modalChannelMeta");
     const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
     const orientLandscapeBtn = document.getElementById("orientLandscapeBtn");
     const switchStreamSourceBtn = document.getElementById("switchStreamSourceBtn");
-    const openYoutubeDirectLink = document.getElementById("openYoutubeDirectLink");
     const modalOrientationBadge = document.getElementById("modalOrientationBadge");
     const modalMuteBtn = document.getElementById("modalMuteBtn");
     const modalVolumeSlider = document.getElementById("modalVolumeSlider");
@@ -548,19 +562,13 @@
     const modalVolumeHud = document.getElementById("modalVolumeHud");
 
     function getChannelEmbedUrl(channel, forceChannelStream = false) {
+      if (!isChannelCurrentlyLive(channel)) return "";
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       const hasVideoId = channel.videoId && typeof channel.videoId === "string" && channel.videoId.trim().length > 0;
       if (hasVideoId && !forceChannelStream && !state.preferChannelStream) {
         return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?autoplay=1&enablejsapi=1${muteParam}`;
       }
       return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1&enablejsapi=1${muteParam}`;
-    }
-
-    function getYoutubeWatchUrl(channel) {
-      if (channel.videoId && channel.videoId.trim().length > 0 && !state.preferChannelStream) {
-        return `https://youtu.be/${encodeURIComponent(channel.videoId.trim())}`;
-      }
-      return `https://www.youtube.com/channel/${encodeURIComponent(channel.id)}/live`;
     }
 
     function applyModalOrientation(mode) {
@@ -622,6 +630,7 @@
       const totalAvailable = CHANNELS.length;
       const intlCount = CHANNELS.filter((c) => c.category === "international").length;
       const arabicCount = CHANNELS.filter((c) => c.category === "arabic").length;
+      const liveCount = CHANNELS.filter((c) => isChannelCurrentlyLive(c)).length;
 
       headerChannelCount.textContent = String(totalAvailable);
       heroChannelCount.textContent = String(totalAvailable);
@@ -629,18 +638,20 @@
       tabCountInternational.textContent = String(intlCount);
       tabCountArabic.textContent = String(arabicCount);
       totalCountBadge.textContent = String(totalAvailable);
-      verifiedIdCountBadge.textContent = `${totalAvailable} Kanaal Toos ah`;
+      verifiedIdCountBadge.textContent = `${liveCount} Kanaal Live`;
     }
 
     function getFilteredChannels() {
       const query = state.search.trim().toLowerCase();
       return CHANNELS.filter((ch) => {
+        const liveNow = isChannelCurrentlyLive(ch);
         const matchesCat = state.category === "all" || ch.category === state.category;
-        const matchesVerified = !state.verifiedOnly || ch.verified;
-        const statusLabel = ch.verified ? "baahin toos ah" : "warar & dhacdooyin";
+        const matchesVerified = !state.verifiedOnly || liveNow;
+        const statusLabel = liveNow ? "baahin toos ah live" : "unavailable";
         const matchesQuery =
           !query ||
           ch.name.toLowerCase().includes(query) ||
+          (ch.handle && ch.handle.toLowerCase().includes(query)) ||
           ch.region.toLowerCase().includes(query) ||
           statusLabel.includes(query) ||
           String(ch.num) === query;
@@ -659,8 +670,8 @@
       resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
       resultsSummary.textContent =
         filtered.length === CHANNELS.length
-          ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal ee wararka rasmiga ah ee diyaarka ah`
-          : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal oo diyaar ah`;
+          ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal ee wararka rasmiga ah`
+          : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal`;
 
       if (filtered.length === 0) {
         channelsGrid.classList.add("hidden");
@@ -672,19 +683,33 @@
       channelsGrid.classList.remove("hidden");
 
       filtered.forEach((channel, idx) => {
+        const liveNow = isChannelCurrentlyLive(channel);
         const card = document.createElement("article");
         card.className =
           "channel-card group rounded-2xl bg-slate-900/90 hover:bg-slate-900 border border-slate-800/90 hover:border-cyan-500/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300";
         card.style.animationDelay = `${Math.min(idx * 24, 420)}ms`;
 
-        const badgeHtml = channel.verified
+        const badgeHtml = liveNow
           ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                ✓ Baahin Toos ah
              </span>`
           : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-               Warar &amp; Dhacdooyin
+               Unavailable
              </span>`;
 
+        const modePillHtml = liveNow
+          ? `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/10 text-red-400 border border-red-500/25">
+               <span class="relative flex h-2 w-2">
+                 <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                 <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+               </span>
+               ${channel.liveMode}
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-amber-300 border border-amber-500/25">
+               Unavailable
+             </span>`;
+
+        const handleText = channel.handle ? ` • ${channel.handle}` : "";
         const customLogoSvg = getCustomChannelLogoSvg(channel);
         const livePreviewHtml = getLiveBroadcastPreviewHtml(channel);
 
@@ -697,14 +722,8 @@
 
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-xs font-medium text-slate-400">#${String(channel.num).padStart(2, "0")} • ${channel.region}</span>
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/10 text-red-400 border border-red-500/25">
-                    <span class="relative flex h-2 w-2">
-                      <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                    </span>
-                    ${channel.liveMode}
-                  </span>
+                  <span class="text-xs font-medium text-slate-400">#${String(channel.num).padStart(2, "0")} • ${channel.region}${handleText}</span>
+                  ${modePillHtml}
                 </div>
 
                 <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors truncate">
@@ -722,10 +741,14 @@
             <button
               type="button"
               data-watch-num="${channel.num}"
-              class="watch-btn w-full sm:w-auto py-2.5 px-5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+              class="watch-btn w-full sm:w-auto py-2.5 px-5 rounded-xl ${
+                liveNow
+                  ? "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-red-600/20"
+                  : "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30"
+              } text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
             >
-              <span>▶</span>
-              <span>Daawo</span>
+              <span>${liveNow ? "▶" : "•"}</span>
+              <span>${liveNow ? "Daawo" : "Unavailable"}</span>
             </button>
           </div>
         `;
@@ -740,25 +763,35 @@
     function openStreamModal(channel) {
       state.activeModalChannel = channel;
       state.preferChannelStream = false;
-      const statusText = channel.verified ? "Baahin Toos ah" : "Warar & Dhacdooyin";
-      const sourceLabel = channel.videoId ? `Video ID: ${channel.videoId}` : "Channel Live";
-      modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
-      modalChannelMeta.textContent = `${channel.region} • ${statusText} • ${sourceLabel}`;
-      openYoutubeDirectLink.href = getYoutubeWatchUrl(channel);
-      applyModalOrientation(state.orientation);
+      const liveNow = isChannelCurrentlyLive(channel);
+      const handleInfo = channel.handle ? ` (${channel.handle})` : "";
 
+      modalChannelTitle.textContent = `#${channel.num} • ${channel.name}${handleInfo}`;
+      modalChannelMeta.textContent = liveNow
+        ? `${channel.region} • Baahin Toos ah • Live`
+        : `${channel.region} • Unavailable • Ma Jiraan Live`;
+
+      applyModalOrientation(state.orientation);
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
       document.body.style.overflow = "hidden";
-
       updateModalVolumeUI();
-      modalIframe.src = getChannelEmbedUrl(channel, false);
+
+      if (!liveNow) {
+        modalIframe.src = "";
+        modalUnavailableOverlay.classList.remove("hidden");
+        modalUnavailableReason.textContent = `${channel.name}${handleInfo} hadda Live kuma jiro. Markuu Live soo galo ayaa si toos ah loo fasaxayaa.`;
+      } else {
+        modalUnavailableOverlay.classList.add("hidden");
+        modalIframe.src = getChannelEmbedUrl(channel, false);
+      }
     }
 
     function closeStreamModal() {
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
+      modalUnavailableOverlay.classList.add("hidden");
       state.activeModalChannel = null;
       state.preferChannelStream = false;
       document.body.style.overflow = "";
@@ -766,9 +799,15 @@
 
     switchStreamSourceBtn.addEventListener("click", () => {
       if (!state.activeModalChannel) return;
+      if (!isChannelCurrentlyLive(state.activeModalChannel)) {
+        modalUnavailableOverlay.classList.remove("hidden");
+        modalIframe.src = "";
+        return;
+      }
       state.preferChannelStream = !state.preferChannelStream;
-      openYoutubeDirectLink.href = getYoutubeWatchUrl(state.activeModalChannel);
-      const modeText = state.preferChannelStream ? "Channel Live" : (state.activeModalChannel.videoId ? `Video ID: ${state.activeModalChannel.videoId}` : "Channel Live");
+      const modeText = state.preferChannelStream
+        ? "Channel Live"
+        : (state.activeModalChannel.videoId ? `Video ID: ${state.activeModalChannel.videoId}` : "Channel Live");
       modalChannelMeta.textContent = `${state.activeModalChannel.region} • Baahin Toos ah • ${modeText}`;
       modalIframe.src = getChannelEmbedUrl(state.activeModalChannel, state.preferChannelStream);
       updateModalVolumeUI();
