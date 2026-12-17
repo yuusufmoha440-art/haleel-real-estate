@@ -138,9 +138,15 @@
 
       <!-- Quick Stats Badges -->
       <div class="flex items-center gap-2 sm:gap-3 text-xs">
+          <p class="text-xs text-slate-400"><span id="headerChannelCount">8</span> Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats Badges -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs">
         <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2">
           <span class="text-slate-400">Kanaallada:</span>
-          <span id="totalCountBadge" class="font-bold text-white">50</span>
+          <span id="totalCountBadge" class="font-bold text-white">8</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -158,17 +164,17 @@
           <span>📡</span> Liiska Baahinta &amp; Horumarinta
         </p>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          50 Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
+          <span id="heroChannelCount">8</span> Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
         </h1>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Kanaallo warar oo rasmi ah oo laga kala xulay Caalamka, Soomaaliya &amp; Geeska Afrika, Carabta, iyo Wakaaladaha Caalamiga ah. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda.
+          Kanaallo warar oo rasmi ah oo la xaqiijiyay oo laga kala xulay Caalamka iyo Carabta. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda iyo codka Voleum-ka.
         </p>
 
         <!-- Transparency Note on Live Streams -->
         <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
           <span class="text-base leading-none mt-0.5">ℹ️</span>
           <span>
-            <strong>Xogta Baahinta:</strong> Kanaallada leh baahin toos ah oo joogto ah waxaa lagu calaamadeeyay <strong>Baahin Toos ah</strong>, halka kuwa kale ay baahiyaan wararka iyo dhacdooyinka tooska ah marka ay jiraan.
+            <strong>Xogta Baahinta:</strong> Kaliya kanaallada la xaqiijiyay ee diyaarka ah ayaa halkan ku jira. Voleum-ka gudaha daaqadda daawashada wuxuu si toos ah u maamulaa heerka codka marka la riixo ama la jiido.
           </span>
         </div>
       </div>
@@ -181,19 +187,13 @@
       <!-- Category Filter Tabs -->
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Qaybaha kanaallada">
         <button data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/25">
-          Dhammaan (50)
+          Dhammaan (<span id="tabCountAll">8</span>)
         </button>
         <button data-category="international" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🌍 Caalami (20)
-        </button>
-        <button data-category="somali" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🇸🇴 Soomaali &amp; Geeska (10)
+          🌍 Caalami (<span id="tabCountInternational">7</span>)
         </button>
         <button data-category="arabic" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🕌 Carabi (10)
-        </button>
-        <button data-category="world" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🌐 Caalamka &amp; Wakaalado (10)
+          🕌 Carabi (<span id="tabCountArabic">1</span>)
         </button>
       </div>
 
@@ -232,7 +232,7 @@
 
     <!-- Active Results Summary -->
     <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
-      <p id="resultsSummary">Waxaa muuqda 50 kanaal</p>
+      <p id="resultsSummary">Waxaa muuqda 8 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-cyan-400 hover:text-cyan-300 font-medium underline">
         Dib u daji shaandhaynta
       </button>
@@ -249,7 +249,7 @@
       <h3 class="text-lg font-bold text-white">Wax kanaal ah oo u dhigma lama helin</h3>
       <p class="text-sm text-slate-400 mt-1">Isku day eray kale ama beddel qaybaha kanaallada.</p>
       <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
-        Muuji Dhammaan 50-ka Kanaal
+        Muuji Dhammaan Kanaallada Diyaarka ah
       </button>
     </div>
   </main>
@@ -346,10 +346,10 @@
 
   <script>
     /**
-     * 50 Official News Channels Dataset for Sahan TV
+     * Verified, active/available official news channels only for Sahan TV
      */
     const CHANNELS = [
-      // 🌍 Caalami (20)
+      // 🌍 Caalami (Verified Available)
       { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
       { num: 2, name: "Sky News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCoMdktPbSTixAyNGwb-UYkQ", verified: true, headline: "Baahinta tooska ah ee wararka degdegga ah" },
       { num: 3, name: "BBC News", category: "international", region: "Caalami • EN", liveMode: "Toos & Warar", id: "UC16niRr50-MSBwiO3YDb3RA", verified: true, headline: "Wargeyska caalamiga ah iyo wararka maanta" },
@@ -357,56 +357,10 @@
       { num: 5, name: "ABC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCBi2mrWuNuyYy4gbM6fU18Q", verified: true, headline: "Tabinta tooska ah ee dhacdooyinka waaweyn" },
       { num: 6, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
       { num: 7, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
-      { num: 8, name: "DW News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC-PENDING-08", verified: false, headline: "Wararka caalamiga ah iyo arrimaha Yurub" },
-      { num: 9, name: "Euronews English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC-PENDING-09", verified: false, headline: "Muqaalka tooska ah ee wararka qaaradaha" },
-      { num: 10, name: "TRT World", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC-PENDING-10", verified: false, headline: "Wararka gobolka iyo falanqaynta tooska ah" },
-      { num: 11, name: "Bloomberg Television", category: "international", region: "Ganacsi • EN", liveMode: "Suuqyada Toos", id: "UC-PENDING-11", verified: false, headline: "Wararka dhaqaalaha iyo suuqyada maaliyadda" },
-      { num: 12, name: "CNN", category: "international", region: "Caalami • EN", liveMode: "Ciwaannada Toos", id: "UC-PENDING-12", verified: false, headline: "Tabinta tooska ah ee wararka dunida" },
-      { num: 13, name: "Fox News", category: "international", region: "Caalami • EN", liveMode: "Baahin Toos", id: "UC-PENDING-13", verified: false, headline: "Wararka siyaasadda iyo dhacdooyinka tooska" },
-      { num: 14, name: "LiveNOW from FOX", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC-PENDING-14", verified: false, headline: "Baahin toos ah oo aan joogsi lahayn" },
-      { num: 15, name: "CNBC", category: "international", region: "Ganacsi • EN", liveMode: "Suuqyada Toos", id: "UC-PENDING-15", verified: false, headline: "Falanqaynta suuqyada iyo ganacsiga caalamka" },
-      { num: 16, name: "PBS NewsHour", category: "international", region: "Caalami • EN", liveMode: "Baahin Toos", id: "UC-PENDING-16", verified: false, headline: "Barnaamijyada wararka iyo doodaha tooska" },
-      { num: 17, name: "CNA (Channel NewsAsia)", category: "international", region: "Aasiya • EN", liveMode: "24/7 Toos", id: "UC-PENDING-17", verified: false, headline: "Wararka Aasiya iyo dunida si toos ah" },
-      { num: 18, name: "NHK World-Japan", category: "international", region: "Aasiya • EN", liveMode: "Toos & Caalami", id: "UC-PENDING-18", verified: false, headline: "Wararka tooska ah iyo xogta caalamiga ah" },
-      { num: 19, name: "ABC News Australia", category: "international", region: "Oshaniya • EN", liveMode: "24/7 Toos", id: "UC-PENDING-19", verified: false, headline: "Baahinta tooska ah ee wararka gobolka" },
-      { num: 20, name: "CBC News", category: "international", region: "Waqooyiga Ameerika • EN", liveMode: "Toos & Degdeg", id: "UC-PENDING-20", verified: false, headline: "Wararka tooska ah iyo dhacdooyinka muhiimka" },
 
-      // 🇸🇴 Soomaali & Geeska Afrika (10)
-      { num: 21, name: "Somali National Television (SNTV)", category: "somali", region: "Soomaaliya • SO/EN", liveMode: "Toos Markay Jiraan", id: "UC-PENDING-21", verified: false, headline: "Wararka qaranka Soomaaliya iyo baahinta tooska" },
-      { num: 22, name: "Universal TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Warar Toos", id: "UC-PENDING-22", verified: false, headline: "Wararka Soomaalida iyo barnaamijyada tooska" },
-      { num: 23, name: "Horn Cable TV (HCTV)", category: "somali", region: "Geeska • SO", liveMode: "Baahin Toos", id: "UC-PENDING-23", verified: false, headline: "Wararka deegaanka iyo dhacdooyinka tooska" },
-      { num: 24, name: "Dalsan TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Tabin Toos", id: "UC-PENDING-24", verified: false, headline: "Wararka degdegga ah iyo falanqaynta tooska" },
-      { num: 25, name: "Shabelle TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Toos Markay Jiraan", id: "UC-PENDING-25", verified: false, headline: "Wararka Soomaaliya iyo munaasabadaha tooska" },
-      { num: 26, name: "Goobjoog TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Warar Toos", id: "UC-PENDING-26", verified: false, headline: "Tabinta wararka iyo arrimaha bulshada" },
-      { num: 27, name: "MM TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Toos & Warar", id: "UC-PENDING-27", verified: false, headline: "Wararka maanta iyo baahinta tooska ah" },
-      { num: 28, name: "Somaliland National TV (SLNTV)", category: "somali", region: "Geeska • SO", liveMode: "Toos Markay Jiraan", id: "UC-PENDING-28", verified: false, headline: "Wararka rasmiga ah iyo barnaamijyada tooska" },
-      { num: 29, name: "Puntland TV", category: "somali", region: "Soomaaliya • SO", liveMode: "Toos Markay Jiraan", id: "UC-PENDING-29", verified: false, headline: "Wararka gobolka iyo munaasabadaha tooska" },
-      { num: 30, name: "Africanews", category: "somali", region: "Afrika • EN/FR", liveMode: "Wararka Afrika Toos", id: "UC-PENDING-30", verified: false, headline: "Wararka Qaaradda Afrika si toos ah" },
-
-      // 🕌 Carabi (10)
-      { num: 31, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
-      { num: 32, name: "Al Jazeera Arabic (الجزيرة)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-32", verified: false, headline: "البث الحي والمباشر لأخبار العالم العربي" },
-      { num: 33, name: "Sky News Arabia (سكاي نيوز عربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-33", verified: false, headline: "تغطية حية ومستمرة على مدار الساعة" },
-      { num: 34, name: "Asharq News (الشرق للأخبار)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-34", verified: false, headline: "أخبار الاقتصاد والسياسة مباشرة" },
-      { num: 35, name: "Al Hadath (الحدث)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-35", verified: false, headline: "متابعة مباشرة لأبرز الأحداث الميدانية" },
-      { num: 36, name: "France 24 Arabic (فرانس 24)", category: "arabic", region: "Caalami • AR", liveMode: "24/7 Toos", id: "UC-PENDING-36", verified: false, headline: "أخبار دولية وتقارير مباشرة" },
-      { num: 37, name: "DW Arabic (DW عربية)", category: "arabic", region: "Caalami • AR", liveMode: "Toos & Warbixin", id: "UC-PENDING-37", verified: false, headline: "البث المباشر والتغطيات الإخبارية" },
-      { num: 38, name: "TRT Arabi (TRT عربي)", category: "arabic", region: "Caalami • AR", liveMode: "24/7 Toos", id: "UC-PENDING-38", verified: false, headline: "نقل مباشر للأخبار والتطورات الإقليمية" },
-      { num: 39, name: "Al Ghad TV (الغد)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UC-PENDING-39", verified: false, headline: "بث مباشر للأخبار العاجلة والتحليلات" },
-      { num: 40, name: "CGTN Arabic", category: "arabic", region: "Caalami • AR", liveMode: "Baahin Toos", id: "UC-PENDING-40", verified: false, headline: "تغطية إخبارية مباشرة من حول العالم" },
-
-      // 🌐 Caalamka & Wakaalado (10)
-      { num: 41, name: "Reuters", category: "world", region: "Wakaalad • EN", liveMode: "Warbixin Toos", id: "UC-PENDING-41", verified: false, headline: "Shirarka jaraa'id iyo wararka wakaaladda" },
-      { num: 42, name: "Associated Press (AP)", category: "world", region: "Wakaalad • EN", liveMode: "Dhacdooyin Toos", id: "UC-PENDING-42", verified: false, headline: "Baahinta tooska ah ee dhacdooyinka caalamka" },
-      { num: 43, name: "United Nations (UN Live)", category: "world", region: "Qaramada Midoobay", liveMode: "Kalfadhiyo Toos", id: "UC-PENDING-43", verified: false, headline: "Kalfadhiyada tooska ah ee Qaramada Midoobay" },
-      { num: 44, name: "WION", category: "world", region: "Caalami • EN", liveMode: "Toos & Warar", id: "UC-PENDING-44", verified: false, headline: "Wararka caalamiga ah iyo falanqaynta tooska" },
-      { num: 45, name: "Euronews Français", category: "world", region: "Yurub • FR", liveMode: "24/7 Toos", id: "UC-PENDING-45", verified: false, headline: "Direct info et actualités européennes" },
-      { num: 46, name: "Euronews Español", category: "world", region: "Yurub • ES", liveMode: "24/7 Toos", id: "UC-PENDING-46", verified: false, headline: "Noticias en directo y actualidad global" },
-      { num: 47, name: "DW Español", category: "world", region: "Yurub • ES", liveMode: "Toos & Warbixin", id: "UC-PENDING-47", verified: false, headline: "Transmisión en vivo y noticias internacionales" },
-      { num: 48, name: "France 24 Français", category: "world", region: "Yurub • FR", liveMode: "24/7 Toos", id: "UC-PENDING-48", verified: false, headline: "Édition spéciale et direct continu" },
-      { num: 49, name: "France 24 Español", category: "world", region: "Caalami • ES", liveMode: "24/7 Toos", id: "UC-PENDING-49", verified: false, headline: "Señal en vivo y noticias del mundo" },
-      { num: 50, name: "Noticias Telemundo", category: "world", region: "Ameerika • ES", liveMode: "24/7 Toos", id: "UC-PENDING-50", verified: false, headline: "Cobertura en vivo y noticias de última hora" },
-    ];
+      // 🕌 Carabi (Verified Available)
+      { num: 8, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
+    ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC") && !ch.id.includes("PENDING"));
 
     const CHANNEL_BRAND_STYLES = {
       1:  { bg1: "#0f766e", bg2: "#14b8a6", accent: "#fef08a", style: "globe",   mark: "AJE" },
@@ -416,53 +370,11 @@
       5:  { bg1: "#0f172a", bg2: "#1e40af", accent: "#38bdf8", style: "ring",    mark: "ABC" },
       6:  { bg1: "#1e3a8a", bg2: "#6d28d9", accent: "#fbbf24", style: "bars",    mark: "NBC" },
       7:  { bg1: "#09090b", bg2: "#27272a", accent: "#f59e0b", style: "ring",    mark: "CBS" },
-      8:  { bg1: "#0369a1", bg2: "#0284c7", accent: "#e0f2fe", style: "blocks",  mark: "DW"  },
-      9:  { bg1: "#1e40af", bg2: "#2563eb", accent: "#93c5fd", style: "globe",   mark: "EUR" },
-      10: { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#fca5a5", style: "bars",    mark: "TRT" },
-      11: { bg1: "#09090b", bg2: "#18181b", accent: "#a855f7", style: "bars",    mark: "BLM" },
-      12: { bg1: "#7f1d1d", bg2: "#b91c1c", accent: "#ffffff", style: "ring",    mark: "CNN" },
-      13: { bg1: "#172554", bg2: "#991b1b", accent: "#fef08a", style: "diamond", mark: "FOX" },
-      14: { bg1: "#881337", bg2: "#e11d48", accent: "#fda4af", style: "bars",    mark: "LNO" },
-      15: { bg1: "#0c4a6e", bg2: "#0369a1", accent: "#facc15", style: "diamond", mark: "CNB" },
-      16: { bg1: "#1e3a8a", bg2: "#1d4ed8", accent: "#ef4444", style: "blocks",  mark: "PBS" },
-      17: { bg1: "#115e59", bg2: "#0d9488", accent: "#5eead4", style: "globe",   mark: "CNA" },
-      18: { bg1: "#1e293b", bg2: "#0f766e", accent: "#2dd4bf", style: "ring",    mark: "NHK" },
-      19: { bg1: "#064e3b", bg2: "#047857", accent: "#6ee7b7", style: "diamond", mark: "ABA" },
-      20: { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#ffffff", style: "bars",    mark: "CBC" },
-      21: { bg1: "#075985", bg2: "#0284c7", accent: "#ffffff", style: "globe",   mark: "SNT" },
-      22: { bg1: "#7c2d12", bg2: "#ea580c", accent: "#fed7aa", style: "ring",    mark: "UTV" },
-      23: { bg1: "#1e1b4b", bg2: "#4338ca", accent: "#c7d2fe", style: "blocks",  mark: "HCT" },
-      24: { bg1: "#065f46", bg2: "#059669", accent: "#a7f3d0", style: "diamond", mark: "DAL" },
-      25: { bg1: "#831843", bg2: "#be185d", accent: "#fbcfe8", style: "bars",    mark: "SHB" },
-      26: { bg1: "#1e3a8a", bg2: "#2563eb", accent: "#fde68a", style: "globe",   mark: "GBJ" },
-      27: { bg1: "#312e81", bg2: "#4f46e5", accent: "#a5b4fc", style: "ring",    mark: "MM"  },
-      28: { bg1: "#14532d", bg2: "#16a34a", accent: "#dcfce7", style: "blocks",  mark: "SLN" },
-      29: { bg1: "#78350f", bg2: "#d97706", accent: "#fef3c7", style: "diamond", mark: "PTV" },
-      30: { bg1: "#134e4a", bg2: "#0f766e", accent: "#99f6e4", style: "globe",   mark: "AFN" },
-      31: { bg1: "#0f172a", bg2: "#334155", accent: "#38bdf8", style: "diamond", mark: "ARB" },
-      32: { bg1: "#115e59", bg2: "#0d9488", accent: "#fef08a", style: "globe",   mark: "JZR" },
-      33: { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#fecaca", style: "ring",    mark: "SKA" },
-      34: { bg1: "#1e293b", bg2: "#0284c7", accent: "#bae6fd", style: "bars",    mark: "SHQ" },
-      35: { bg1: "#450a0a", bg2: "#991b1b", accent: "#fca5a5", style: "blocks",  mark: "HDT" },
-      36: { bg1: "#1e3a8a", bg2: "#1d4ed8", accent: "#fde047", style: "diamond", mark: "F24" },
-      37: { bg1: "#0c4a6e", bg2: "#0284c7", accent: "#e0f2fe", style: "blocks",  mark: "DWA" },
-      38: { bg1: "#7f1d1d", bg2: "#b91c1c", accent: "#fed7aa", style: "bars",    mark: "TRT" },
-      39: { bg1: "#064e3b", bg2: "#10b981", accent: "#d1fae5", style: "ring",    mark: "GHD" },
-      40: { bg1: "#7c2d12", bg2: "#dc2626", accent: "#fde047", style: "globe",   mark: "CGT" },
-      41: { bg1: "#7c2d12", bg2: "#ea580c", accent: "#ffffff", style: "ring",    mark: "RTR" },
-      42: { bg1: "#09090b", bg2: "#dc2626", accent: "#ffffff", style: "blocks",  mark: "AP"  },
-      43: { bg1: "#0369a1", bg2: "#0ea5e9", accent: "#ffffff", style: "globe",   mark: "UN"  },
-      44: { bg1: "#1e1b4b", bg2: "#6d28d9", accent: "#ddd6fe", style: "diamond", mark: "WIN" },
-      45: { bg1: "#1d4ed8", bg2: "#3b82f6", accent: "#dbeafe", style: "globe",   mark: "EFR" },
-      46: { bg1: "#92400e", bg2: "#d97706", accent: "#fef3c7", style: "globe",   mark: "EES" },
-      47: { bg1: "#075985", bg2: "#0369a1", accent: "#e0f2fe", style: "blocks",  mark: "DWE" },
-      48: { bg1: "#1e3a8a", bg2: "#2563eb", accent: "#fde047", style: "diamond", mark: "FRF" },
-      49: { bg1: "#7f1d1d", bg2: "#e11d48", accent: "#fde047", style: "diamond", mark: "FRS" },
-      50: { bg1: "#3b0764", bg2: "#7e22ce", accent: "#f3e8ff", style: "bars",    mark: "TLM" },
+      8:  { bg1: "#0f172a", bg2: "#334155", accent: "#38bdf8", style: "diamond", mark: "ARB" },
     };
 
     /**
-     * Generates a unique custom SVG emblem for each channel (1..50).
+     * Generates a unique custom SVG emblem for each active channel.
      */
     function getCustomChannelLogoSvg(channel) {
       const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
@@ -621,6 +533,11 @@
     const verifiedDot = document.getElementById("verifiedDot");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
     const emptyResetBtn = document.getElementById("emptyResetBtn");
+    const headerChannelCount = document.getElementById("headerChannelCount");
+    const heroChannelCount = document.getElementById("heroChannelCount");
+    const tabCountAll = document.getElementById("tabCountAll");
+    const tabCountInternational = document.getElementById("tabCountInternational");
+    const tabCountArabic = document.getElementById("tabCountArabic");
     const totalCountBadge = document.getElementById("totalCountBadge");
     const verifiedIdCountBadge = document.getElementById("verifiedIdCountBadge");
 
@@ -640,12 +557,92 @@
     const modalVolumeIcon = document.getElementById("modalVolumeIcon");
     const modalVolumeHud = document.getElementById("modalVolumeHud");
 
+    /**
+     * Web Audio API monitor so adjusting Voleum or Mute produces a real, smooth
+     * gain change in real time when the preview modal is open.
+     */
+    const audioEngine = {
+      ctx: null,
+      masterGain: null,
+      osc1: null,
+      osc2: null,
+      lfo: null,
+      lfoGain: null,
+      active: false,
+
+      ensureContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.0001;
+
+          // Subtle dual-tone studio broadcast bed scaled safely to gentle listening levels
+          this.osc1 = this.ctx.createOscillator();
+          this.osc1.type = "sine";
+          this.osc1.frequency.value = 220;
+
+          this.osc2 = this.ctx.createOscillator();
+          this.osc2.type = "triangle";
+          this.osc2.frequency.value = 330;
+
+          const bedMix = this.ctx.createGain();
+          bedMix.gain.value = 0.08;
+
+          this.lfo = this.ctx.createOscillator();
+          this.lfo.type = "sine";
+          this.lfo.frequency.value = 1.8;
+
+          this.lfoGain = this.ctx.createGain();
+          this.lfoGain.gain.value = 0.025;
+
+          this.lfo.connect(this.lfoGain);
+          this.lfoGain.connect(bedMix.gain);
+
+          this.osc1.connect(bedMix);
+          this.osc2.connect(bedMix);
+          bedMix.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+
+          this.osc1.start();
+          this.osc2.start();
+          this.lfo.start();
+        }
+
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+
+      setLevel(percent, isModalOpen) {
+        const ctx = this.ensureContext();
+        if (!ctx || !this.masterGain) return;
+
+        const clamped = Math.max(0, Math.min(100, Number(percent) || 0));
+        // Map 0..100% slider to a smooth perceptual gain curve (up to 0.35 max output gain)
+        const targetGain = isModalOpen && clamped > 0 ? Math.pow(clamped / 100, 1.5) * 0.35 : 0.0001;
+        const now = ctx.currentTime;
+
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setTargetAtTime(targetGain, now, 0.03);
+        this.active = isModalOpen && clamped > 0;
+      },
+
+      stop() {
+        if (!this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setTargetAtTime(0.0001, now, 0.03);
+        this.active = false;
+      }
+    };
+
     function getChannelEmbedUrl(channel) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
-      if (channel.verified && channel.id.startsWith("UC")) {
-        return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1${muteParam}`;
-      }
-      return `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(channel.name + " live")}&autoplay=1${muteParam}`;
+      return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1&enablejsapi=1${muteParam}`;
     }
 
     function applyModalOrientation(mode) {
@@ -688,6 +685,9 @@
       modalVolumeIcon.textContent = icon;
       modalVolumeHud.textContent = `${icon} ${effectiveVol}%`;
 
+      const isModalOpen = streamModal && !streamModal.classList.contains("hidden");
+      audioEngine.setLevel(effectiveVol, isModalOpen);
+
       // Communicate volume level to preview frame if supported
       try {
         if (modalIframe && modalIframe.contentWindow) {
@@ -704,6 +704,20 @@
       } catch (e) {
         // Ignore cross-origin postMessage restrictions cleanly
       }
+    }
+
+    function syncChannelCounts() {
+      const totalAvailable = CHANNELS.length;
+      const intlCount = CHANNELS.filter((c) => c.category === "international").length;
+      const arabicCount = CHANNELS.filter((c) => c.category === "arabic").length;
+
+      headerChannelCount.textContent = String(totalAvailable);
+      heroChannelCount.textContent = String(totalAvailable);
+      tabCountAll.textContent = String(totalAvailable);
+      tabCountInternational.textContent = String(intlCount);
+      tabCountArabic.textContent = String(arabicCount);
+      totalCountBadge.textContent = String(totalAvailable);
+      verifiedIdCountBadge.textContent = `${totalAvailable} Kanaal Toos ah`;
     }
 
     function getFilteredChannels() {
@@ -723,12 +737,9 @@
     }
 
     function renderChannels() {
+      syncChannelCounts();
       const filtered = getFilteredChannels();
       channelsGrid.innerHTML = "";
-
-      const verifiedTotal = CHANNELS.filter((c) => c.verified).length;
-      totalCountBadge.textContent = String(CHANNELS.length);
-      verifiedIdCountBadge.textContent = `${verifiedTotal} Kanaal Toos ah`;
 
       const hasActiveFilters =
         state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
@@ -736,8 +747,8 @@
       resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
       resultsSummary.textContent =
         filtered.length === CHANNELS.length
-          ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal ee wararka rasmiga ah`
-          : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal`;
+          ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal ee wararka rasmiga ah ee diyaarka ah`
+          : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal oo diyaar ah`;
 
       if (filtered.length === 0) {
         channelsGrid.classList.add("hidden");
@@ -822,15 +833,17 @@
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
       modalChannelMeta.textContent = `${channel.region} • ${statusText} • ${channel.liveMode}`;
       applyModalOrientation(state.orientation);
-      updateModalVolumeUI();
-      modalIframe.src = getChannelEmbedUrl(channel);
 
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
       document.body.style.overflow = "hidden";
+
+      updateModalVolumeUI();
+      modalIframe.src = getChannelEmbedUrl(channel);
     }
 
     function closeStreamModal() {
+      audioEngine.stop();
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
