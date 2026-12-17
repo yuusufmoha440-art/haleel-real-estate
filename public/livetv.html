@@ -47,10 +47,6 @@
             signalPulse: {
               '0%, 100%': { opacity: '0.45', transform: 'scaleY(0.75)' },
               '50%': { opacity: '1', transform: 'scaleY(1)' },
-            },
-            eqBar: {
-              '0%, 100%': { transform: 'scaleY(0.3)' },
-              '50%': { transform: 'scaleY(1)' },
             }
           },
           animation: {
@@ -59,7 +55,6 @@
             floatSlow: 'floatSlow 5s ease-in-out infinite',
             tickerScroll: 'tickerScroll 12s linear infinite',
             signalPulse: 'signalPulse 1.5s ease-in-out infinite',
-            eqBar: 'eqBar 0.85s ease-in-out infinite',
           }
         }
       }
@@ -137,7 +132,13 @@
               XARUNTA WARARKA
             </span>
           </div>
-          <p class="text-xs text-slate-400"><span id="headerChannelCount">5</span> Kanaal oo Warar Rasmi ah • Baahin Toos ah &amp; Cod Somali</p>
+          <p class="text-xs text-slate-400">50 Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats Badges -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs">
+          <p class="text-xs text-slate-400"><span id="headerChannelCount">5</span> Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
         </div>
       </div>
 
@@ -160,92 +161,21 @@
     <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-slate-950/95 border border-slate-800/90 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
       <div class="max-w-3xl relative z-10">
         <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2">
-          <span>🎧</span> Baahin Toos ah &amp; Turjumaad Cod Somali ah
+          <span>📡</span> Liiska Baahinta &amp; Horumarinta
         </p>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          <span id="heroChannelCount">5</span> Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Dhagaysi Somali Toos ah &amp; Daawo</span>
+          <span id="heroChannelCount">5</span> Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
         </h1>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Kanaallo warar oo rasmi ah oo la xaqiijiyay oo laga kala xulay Caalamka iyo Carabta. Guji <strong>Listen</strong> si aad u dhagaysato turjumaadda/faallooyinka tooska ah ee af-Soomaaliga ee muuqaalka socda, ama guji <strong>Daawo</strong> si aad u furto shaashadda muuqaalka.
+          Kanaallo warar oo rasmi ah oo la xaqiijiyay oo laga kala xulay Caalamka iyo Carabta. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda iyo codka Voleum-ka.
         </p>
 
-        <!-- Transparency Note on Live Streams & Somali Audio Interpretation -->
+        <!-- Transparency Note on Live Streams -->
         <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
           <span class="text-base leading-none mt-0.5">ℹ️</span>
           <span>
-            <strong>Xogta Baahinta iyo Codka Somaliga:</strong> Kanaallada diyaarka ah waa la xaqiijiyay. Markaad taabato <strong>Listen</strong>, nidaamku wuxuu adeegsadaa cod-akhriska biraawsarka (Web Speech API, <code>so-SO</code>) si uu u akhriyo warbixin/turjumaad af-Soomaali ah oo la socota muuqaalka socda (maadaama biraawsarku uusan toos u soo saari karin codka gaarka ah ee daaqadda YouTube-ka ee isku-dhafka ah). Haddii codka af-Soomaaliga ah uusan ku rakibnayn qalabkaaga, qoraalka turjuman ayaa si toos ah kuu soconaya.
+            <strong>Xogta Baahinta:</strong> Kaliya kanaallada la xaqiijiyay ee diyaarka ah ayaa halkan ku jira. Voleum-ka gudaha daaqadda daawashada wuxuu si toos ah u maamulaa heerka codka marka la riixo ama la jiido.
           </span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Live Somali Interpreter Player Bar (Appears when Listen is active) -->
-  <section id="somaliInterpreterBar" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-3">
-    <div class="rounded-2xl bg-gradient-to-r from-cyan-950/90 via-slate-900/95 to-emerald-950/85 border border-cyan-500/40 p-4 sm:p-5 shadow-xl">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <!-- Active Channel & Status -->
-        <div class="min-w-0 flex-1 space-y-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
-              <span class="flex items-end gap-0.5 h-3 w-3 justify-center" aria-hidden="true">
-                <span class="w-0.5 h-full bg-cyan-300 animate-eqBar" style="animation-delay:0ms"></span>
-                <span class="w-0.5 h-full bg-cyan-300 animate-eqBar" style="animation-delay:150ms"></span>
-                <span class="w-0.5 h-full bg-cyan-300 animate-eqBar" style="animation-delay:300ms"></span>
-              </span>
-              COD SOMALI TOOS AH (so-SO)
-            </span>
-            <span id="interpreterChannelLabel" class="text-sm font-extrabold text-white truncate">Kanaalka</span>
-            <span id="interpreterVoiceBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700">
-              Codka: La hubinayaa...
-            </span>
-          </div>
-
-          <!-- Live Translated Somali Caption / Commentary -->
-          <div class="rounded-xl bg-slate-950/75 border border-slate-800/90 px-3.5 py-2.5">
-            <p id="interpreterCaptionText" class="text-xs sm:text-sm font-medium text-cyan-100 leading-relaxed">
-              Turjumaadda af-Soomaaliga ayaa bilaabmaysa...
-            </p>
-          </div>
-        </div>
-
-        <!-- Playback & Speech Controls -->
-        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 shrink-0">
-          <button
-            id="interpreterTogglePauseBtn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
-          >
-            <span id="interpreterPauseIcon">⏸</span>
-            <span id="interpreterPauseLabel">Hakad</span>
-          </button>
-
-          <button
-            id="interpreterNextLineBtn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition cursor-pointer flex items-center gap-1.5"
-          >
-            <span>⏭</span>
-            <span>War Xiga</span>
-          </button>
-
-          <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
-            <span>Xawaare:</span>
-            <select id="interpreterRateSelect" class="bg-slate-800 text-white rounded-lg px-1.5 py-0.5 text-xs font-semibold border border-slate-700 focus:outline-none">
-              <option value="0.85">0.85x</option>
-              <option value="1.0" selected>1.0x</option>
-              <option value="1.15">1.15x</option>
-            </select>
-          </label>
-
-          <button
-            id="interpreterStopBtn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/40 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
-          >
-            <span>⏹</span>
-            <span>Jooji</span>
-          </button>
         </div>
       </div>
     </div>
@@ -339,19 +269,9 @@
             <p id="modalChannelMeta" class="text-xs text-slate-400 truncate">Xogta Kanaalka</p>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="modalListenBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
-          >
-            <span>🎧</span>
-            <span>Listen</span>
-          </button>
-          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
-            ✕
-          </button>
-        </div>
+        <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition shrink-0">
+          ✕
+        </button>
       </div>
 
       <!-- Embed Container -->
@@ -427,87 +347,16 @@
   <script>
     /**
      * Verified, active/available official news channels only for Sahan TV
-     * Each includes Somali live commentary/translation lines for active listening.
      */
     const CHANNELS = [
       // 🌍 Caalami (Verified Available)
-      {
-        num: 1,
-        name: "Al Jazeera English",
-        category: "international",
-        region: "Caalami • EN",
-        liveMode: "24/7 Toos",
-        id: "UCNye-wNBqNL5ZzHSJj3l8Bg",
-        verified: true,
-        headline: "Wararka caalamka iyo falanqaynta tooska ah",
-        somaliLines: [
-          "Waxaad ku jirtaa dhagaysiga Al Jazeera English — wararka caalamka iyo falanqaynta tooska ah ee af-Soomaali loo turjumay.",
-          "Weriyeyaasha caalamiga ah ayaa hadda soo tebinaya xaaladaha ugu dambeeya ee diblomaasiyadda, ammaanka iyo dhaqaalaha dunida.",
-          "Falanqeeyayaashu waxay iftiiminayaan saamaynta go'aamada caalamiga ah ee gobollada kala duwan iyo suuqyada maaliyadda."
-        ]
-      },
-      {
-        num: 2,
-        name: "France 24 English",
-        category: "international",
-        region: "Caalami • EN",
-        liveMode: "24/7 Toos",
-        id: "UCQfwfsi5VrQ8yKZ-UWmAEFg",
-        verified: true,
-        headline: "Wararka Yurub iyo dunida si toos ah",
-        somaliLines: [
-          "Ku soo dhawoow turjumaadda codka Somaliga ee France 24 — wararka Yurub iyo dunida oo si toos ah loo soo gudbinayo.",
-          "Kanaalku wuxuu hadda diiradda saarayaa arrimaha siyaasadda Yurub, xiriirka caalamiga ah iyo dhacdooyinka waawayn ee maanta.",
-          "Warbixinaha tooska ah waxay ka kooban yihiin xog-warran degdeg ah iyo wareysiyo lala yeelanayo khubaro caalami ah."
-        ]
-      },
-      {
-        num: 3,
-        name: "NBC News",
-        category: "international",
-        region: "Caalami • EN",
-        liveMode: "24/7 Toos",
-        id: "UCeY0bbntWzzVIaj2z3QigXg",
-        verified: true,
-        headline: "Wararka tooska ah iyo shirarka jaraa'id",
-        somaliLines: [
-          "Waxaad dhagaysanaysaa turjumaadda af-Soomaaliga ee NBC News — wararka tooska ah iyo shirarka jaraa'id ee socda.",
-          "Xaruntu waxay soo gudbinaysaa wararkii ugu dambeeyay ee siyaasadda, bulshada, cilmiga iyo arrimaha caalamiga ah.",
-          "Muuqaalka tooska ah wuxuu la socdaa warbixinno degdeg ah oo laga soo xigtay goobaha ay dhacdooyinku ka socdaan."
-        ]
-      },
-      {
-        num: 4,
-        name: "CBS News",
-        category: "international",
-        region: "Caalami • EN",
-        liveMode: "24/7 Toos",
-        id: "UC8p1vwvWtl6T73JiExfWs1g",
-        verified: true,
-        headline: "Baahinta joogtada ah ee wararka caalamka",
-        somaliLines: [
-          "Ku xidhnow codka af-Soomaaliga ee CBS News — baahinta joogtada ah ee wararka tooska ah iyo falanqaynta xaaladaha.",
-          "Weriyeyaashu waxay faahfaahinayaan wararkii ugu waaweynaa ee saacaddan, isbeddellada siyaasadeed iyo dhaqaalaha.",
-          "Dhagayso turjumaadda socota inta uu muuqaalka tooska ahi ka sii socdo shaashadda Sahan TV."
-        ]
-      },
+      { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
+      { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
+      { num: 3, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
+      { num: 4, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
 
       // 🕌 Carabi (Verified Available)
-      {
-        num: 5,
-        name: "Al Arabiya (العربية)",
-        category: "arabic",
-        region: "Bariga Dhexe • AR",
-        liveMode: "24/7 Toos",
-        id: "UCahpxixMCwoANAftn6IxkTg",
-        verified: true,
-        headline: "البث المباشر للأخبار العاجلة والتغطيات",
-        somaliLines: [
-          "Waxaad dhagaysanaysaa turjumaadda af-Soomaaliga ee Al Arabiya — baahinta tooska ah ee wararka degdegga ah iyo barnaamijyada.",
-          "Kanaalku wuxuu soo tabinayaa wararka Bariga Dhexe iyo caalamka, isagoo dul-istaagaya xaaladaha siyaasadeed iyo amniga.",
-          "Turjumaaddan af-Soomaaliga ah waxay si joogto ah ula socotaa muuqaalka tooska ah ee kanaalka."
-        ]
-      },
+      { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC") && !ch.id.includes("PENDING"));
 
     const CHANNEL_BRAND_STYLES = {
@@ -666,12 +515,6 @@
       volume: 80,
       muted: false,
       lastVolumeBeforeMute: 80,
-      // Somali live speech & caption interpreter state
-      listeningChannelNum: null,
-      isPaused: false,
-      lineIndex: 0,
-      speechRate: 1.0,
-      captionTimer: null,
     };
 
     // DOM Elements
@@ -692,18 +535,6 @@
     const totalCountBadge = document.getElementById("totalCountBadge");
     const verifiedIdCountBadge = document.getElementById("verifiedIdCountBadge");
 
-    // Somali Interpreter Bar Elements
-    const somaliInterpreterBar = document.getElementById("somaliInterpreterBar");
-    const interpreterChannelLabel = document.getElementById("interpreterChannelLabel");
-    const interpreterVoiceBadge = document.getElementById("interpreterVoiceBadge");
-    const interpreterCaptionText = document.getElementById("interpreterCaptionText");
-    const interpreterTogglePauseBtn = document.getElementById("interpreterTogglePauseBtn");
-    const interpreterPauseIcon = document.getElementById("interpreterPauseIcon");
-    const interpreterPauseLabel = document.getElementById("interpreterPauseLabel");
-    const interpreterNextLineBtn = document.getElementById("interpreterNextLineBtn");
-    const interpreterRateSelect = document.getElementById("interpreterRateSelect");
-    const interpreterStopBtn = document.getElementById("interpreterStopBtn");
-
     // Modal Elements
     const streamModal = document.getElementById("streamModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
@@ -711,7 +542,6 @@
     const modalIframe = document.getElementById("modalIframe");
     const modalChannelTitle = document.getElementById("modalChannelTitle");
     const modalChannelMeta = document.getElementById("modalChannelMeta");
-    const modalListenBtn = document.getElementById("modalListenBtn");
     const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
     const orientLandscapeBtn = document.getElementById("orientLandscapeBtn");
     const modalOrientationBadge = document.getElementById("modalOrientationBadge");
@@ -720,188 +550,6 @@
     const modalVolumeValue = document.getElementById("modalVolumeValue");
     const modalVolumeIcon = document.getElementById("modalVolumeIcon");
     const modalVolumeHud = document.getElementById("modalVolumeHud");
-
-    /**
-     * Finds the best available Somali voice from browser speechSynthesis if present.
-     */
-    function pickSomaliVoice() {
-      if (!("speechSynthesis" in window)) return { voice: null, label: "Qoraal Kaliya (Speech API ma jiro)" };
-      const voices = window.speechSynthesis.getVoices() || [];
-      const somaliVoice = voices.find((v) => v && v.lang && v.lang.toLowerCase().startsWith("so"));
-      if (somaliVoice) {
-        return { voice: somaliVoice, label: `Codka: ${somaliVoice.name} (${somaliVoice.lang})` };
-      }
-      return {
-        voice: null,
-        label: "Codka: so-SO (Nidaamka codka ayaa akhriyaya + Qoraal Somali)",
-      };
-    }
-
-    function clearInterpreterTimer() {
-      if (state.captionTimer) {
-        clearTimeout(state.captionTimer);
-        state.captionTimer = null;
-      }
-    }
-
-    /**
-     * Speaks a single Somali translated line using Web Speech API and schedules the next line.
-     */
-    function speakCurrentSomaliLine() {
-      clearInterpreterTimer();
-      const channel = CHANNELS.find((c) => c.num === state.listeningChannelNum);
-      if (!channel) return;
-
-      const lines = channel.somaliLines && channel.somaliLines.length > 0
-        ? channel.somaliLines
-        : [`Waxaad dhagaysanaysaa turjumaadda af-Soomaaliga ee ${channel.name}.`];
-
-      const safeIdx = state.lineIndex % lines.length;
-      const lineText = lines[safeIdx];
-
-      interpreterChannelLabel.textContent = `#${channel.num} • ${channel.name}`;
-      interpreterCaptionText.textContent = lineText;
-
-      const voiceInfo = pickSomaliVoice();
-      interpreterVoiceBadge.textContent = voiceInfo.label;
-
-      if (state.isPaused) {
-        return;
-      }
-
-      let usedSpeechEnd = false;
-
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(lineText);
-          utterance.lang = "so-SO";
-          utterance.rate = state.speechRate;
-          utterance.pitch = 1.0;
-          utterance.volume = state.muted ? 0 : Math.max(0, Math.min(1, state.volume / 100));
-          if (voiceInfo.voice) {
-            utterance.voice = voiceInfo.voice;
-          }
-
-          utterance.onend = () => {
-            usedSpeechEnd = true;
-            if (state.listeningChannelNum === channel.num && !state.isPaused) {
-              state.lineIndex = (state.lineIndex + 1) % lines.length;
-              state.captionTimer = setTimeout(speakCurrentSomaliLine, 700);
-            }
-          };
-
-          utterance.onerror = () => {
-            if (!usedSpeechEnd && state.listeningChannelNum === channel.num && !state.isPaused) {
-              state.lineIndex = (state.lineIndex + 1) % lines.length;
-              state.captionTimer = setTimeout(speakCurrentSomaliLine, 5200);
-            }
-          };
-
-          window.speechSynthesis.speak(utterance);
-        } catch (err) {
-          // Fallback to smooth timed caption advance
-        }
-      }
-
-      // Backup timer so captions keep progressing smoothly even on devices without TTS audio output
-      state.captionTimer = setTimeout(() => {
-        if (state.listeningChannelNum === channel.num && !state.isPaused) {
-          state.lineIndex = (state.lineIndex + 1) % lines.length;
-          speakCurrentSomaliLine();
-        }
-      }, 6500);
-    }
-
-    function updatePauseButtonUI() {
-      if (state.isPaused) {
-        interpreterPauseIcon.textContent = "▶";
-        interpreterPauseLabel.textContent = "Sii wad";
-      } else {
-        interpreterPauseIcon.textContent = "⏸";
-        interpreterPauseLabel.textContent = "Hakad";
-      }
-    }
-
-    function updateModalListenButtonUI() {
-      if (!modalListenBtn) return;
-      const isCurrentListening =
-        state.activeModalChannel && state.listeningChannelNum === state.activeModalChannel.num;
-      if (isCurrentListening) {
-        modalListenBtn.className =
-          "px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold transition cursor-pointer flex items-center gap-1.5";
-        modalListenBtn.innerHTML = `<span>⏹</span><span>Jooji Listen</span>`;
-      } else {
-        modalListenBtn.className =
-          "px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 text-xs font-bold transition cursor-pointer flex items-center gap-1.5";
-        modalListenBtn.innerHTML = `<span>🎧</span><span>Listen</span>`;
-      }
-    }
-
-    /**
-     * Stops any active Somali listening session cleanly.
-     */
-    function stopSomaliListening() {
-      clearInterpreterTimer();
-      state.listeningChannelNum = null;
-      state.isPaused = false;
-      state.lineIndex = 0;
-
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (err) {
-          // Ignore synthesis cancel errors
-        }
-      }
-
-      somaliInterpreterBar.classList.add("hidden");
-      updatePauseButtonUI();
-      updateModalListenButtonUI();
-      renderChannels();
-    }
-
-    /**
-     * Starts or toggles live Somali audio translation/interpretation for a channel.
-     */
-    function toggleListenChannel(channel) {
-      if (!channel) return;
-
-      // If already listening to this exact channel, toggle off
-      if (state.listeningChannelNum === channel.num) {
-        stopSomaliListening();
-        return;
-      }
-
-      // Stop any previous channel first and start new channel
-      clearInterpreterTimer();
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      state.listeningChannelNum = channel.num;
-      state.isPaused = false;
-      state.lineIndex = 0;
-
-      somaliInterpreterBar.classList.remove("hidden");
-      updatePauseButtonUI();
-      updateModalListenButtonUI();
-      renderChannels();
-      speakCurrentSomaliLine();
-    }
-
-    if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
-      window.speechSynthesis.addEventListener("voiceschanged", () => {
-        if (state.listeningChannelNum !== null) {
-          const info = pickSomaliVoice();
-          interpreterVoiceBadge.textContent = info.label;
-        }
-      });
-    }
 
     function getChannelEmbedUrl(channel) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
@@ -948,6 +596,7 @@
       modalVolumeIcon.textContent = icon;
       modalVolumeHud.textContent = `${icon} ${effectiveVol}%`;
 
+      // Communicate volume level to preview frame cleanly without any synthetic audio
       try {
         if (modalIframe && modalIframe.contentWindow) {
           const cmd = effectiveVol === 0 ? "mute" : "unMute";
@@ -1019,11 +668,9 @@
       channelsGrid.classList.remove("hidden");
 
       filtered.forEach((channel, idx) => {
-        const isListening = state.listeningChannelNum === channel.num;
         const card = document.createElement("article");
-        card.className = `channel-card group rounded-2xl bg-slate-900/90 hover:bg-slate-900 border ${
-          isListening ? "border-cyan-400/70 ring-1 ring-cyan-400/30" : "border-slate-800/90 hover:border-cyan-500/40"
-        } p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300`;
+        card.className =
+          "channel-card group rounded-2xl bg-slate-900/90 hover:bg-slate-900 border border-slate-800/90 hover:border-cyan-500/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300";
         card.style.animationDelay = `${Math.min(idx * 24, 420)}ms`;
 
         const badgeHtml = channel.verified
@@ -1033,16 +680,6 @@
           : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
                Warar &amp; Dhacdooyin
              </span>`;
-
-        const listeningBadgeHtml = isListening
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
-               🎧 Cod Somali Wuu Socdaa
-             </span>`
-          : "";
-
-        const listenBtnClass = isListening
-          ? "listen-btn flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-bold shadow-md shadow-cyan-500/25 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
-          : "listen-btn flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 hover:text-cyan-200 border border-cyan-500/35 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap";
 
         const customLogoSvg = getCustomChannelLogoSvg(channel);
         const livePreviewHtml = getLiveBroadcastPreviewHtml(channel);
@@ -1073,37 +710,23 @@
 
                 <div class="mt-1.5 flex flex-wrap items-center gap-2">
                   ${badgeHtml}
-                  ${listeningBadgeHtml}
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Listen (Right before Daawo) + Watch Action -->
-          <div class="flex items-stretch sm:items-center justify-end gap-2.5 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800/80">
-            <button
-              type="button"
-              data-listen-num="${channel.num}"
-              aria-pressed="${isListening ? "true" : "false"}"
-              class="${listenBtnClass}"
-            >
-              <span>${isListening ? "🔊" : "🎧"}</span>
-              <span>Listen</span>
-            </button>
-
+          <!-- Right: Watch Action -->
+          <div class="flex items-stretch sm:items-center justify-end shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800/80">
             <button
               type="button"
               data-watch-num="${channel.num}"
-              class="watch-btn flex-1 sm:flex-initial py-2.5 px-5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+              class="watch-btn w-full sm:w-auto py-2.5 px-5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
             >
               <span>▶</span>
               <span>Daawo</span>
             </button>
           </div>
         `;
-
-        const listenBtn = card.querySelector(".listen-btn");
-        listenBtn.addEventListener("click", () => toggleListenChannel(channel));
 
         const watchBtn = card.querySelector(".watch-btn");
         watchBtn.addEventListener("click", () => openStreamModal(channel));
@@ -1118,7 +741,6 @@
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
       modalChannelMeta.textContent = `${channel.region} • ${statusText} • ${channel.liveMode}`;
       applyModalOrientation(state.orientation);
-      updateModalListenButtonUI();
 
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
@@ -1135,69 +757,6 @@
       state.activeModalChannel = null;
       document.body.style.overflow = "";
     }
-
-    // Somali Interpreter Bar Controls
-    interpreterTogglePauseBtn.addEventListener("click", () => {
-      if (state.listeningChannelNum === null) return;
-      state.isPaused = !state.isPaused;
-      updatePauseButtonUI();
-
-      if (state.isPaused) {
-        clearInterpreterTimer();
-        if ("speechSynthesis" in window) {
-          try {
-            window.speechSynthesis.pause();
-          } catch (err) {
-            // Fallback cancel if pause not supported
-          }
-        }
-      } else {
-        if ("speechSynthesis" in window && window.speechSynthesis.paused) {
-          try {
-            window.speechSynthesis.resume();
-            const channel = CHANNELS.find((c) => c.num === state.listeningChannelNum);
-            const lines = channel && channel.somaliLines ? channel.somaliLines : [];
-            if (lines.length > 0) {
-              state.captionTimer = setTimeout(() => {
-                if (state.listeningChannelNum === channel.num && !state.isPaused) {
-                  state.lineIndex = (state.lineIndex + 1) % lines.length;
-                  speakCurrentSomaliLine();
-                }
-              }, 5500);
-            }
-            return;
-          } catch (err) {
-            // Re-speak if resume fails
-          }
-        }
-        speakCurrentSomaliLine();
-      }
-    });
-
-    interpreterNextLineBtn.addEventListener("click", () => {
-      if (state.listeningChannelNum === null) return;
-      const channel = CHANNELS.find((c) => c.num === state.listeningChannelNum);
-      const count = channel && channel.somaliLines ? channel.somaliLines.length : 1;
-      state.lineIndex = (state.lineIndex + 1) % Math.max(1, count);
-      state.isPaused = false;
-      updatePauseButtonUI();
-      speakCurrentSomaliLine();
-    });
-
-    interpreterRateSelect.addEventListener("change", (e) => {
-      state.speechRate = parseFloat(e.target.value) || 1.0;
-      if (state.listeningChannelNum !== null && !state.isPaused) {
-        speakCurrentSomaliLine();
-      }
-    });
-
-    interpreterStopBtn.addEventListener("click", stopSomaliListening);
-
-    modalListenBtn.addEventListener("click", () => {
-      if (state.activeModalChannel) {
-        toggleListenChannel(state.activeModalChannel);
-      }
-    });
 
     // Category Tabs Events
     document.querySelectorAll(".cat-btn").forEach((btn) => {
@@ -1307,18 +866,6 @@
         state.muted = true;
       }
       updateModalVolumeUI();
-    });
-
-    // Clean up speech synthesis when leaving/hiding page
-    window.addEventListener("beforeunload", () => {
-      clearInterpreterTimer();
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (err) {
-          // Ignore
-        }
-      }
     });
 
     // Initial Render
