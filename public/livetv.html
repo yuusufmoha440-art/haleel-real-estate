@@ -1,1 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sahan TV — Xarunta Kanaallada Wararka Tooska ah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            sahan: {
+              bg: '#070b14',
+              card: '#0f172a',
+              cardHover: '#162038',
+              accent: '#ef4444',
+              cyan: '#06b6d4',
+              gold: '#f59e0b'
+            }
+          },
+          keyframes: {
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px) scale(0.985)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            liveRing: {
+              '0%': { transform: 'scale(0.9)', opacity: '0.85' },
+              '70%': { transform: 'scale(2.1)', opacity: '0' },
+              '100%': { transform: 'scale(2.1)', opacity: '0' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          },
+          animation: {
+            fadeSlideUp: 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            liveRing: 'liveRing 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+            floatSlow: 'floatSlow 5s ease-in-out infinite',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & subtle atmospheric grid background */
+    html, body {
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+    }
 
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070b14;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 10%, rgba(6, 182, 212, 0.12), transparent 38%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .glass-bar {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .channel-card {
+      opacity: 0;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .channel-card:hover {
+      box-shadow: 0 14px 32px -10px rgba(6, 182, 212, 0.16), 0 4px 14px -4px rgba(239, 68, 68, 0.14);
+    }
+
+    .channel-logo-svg {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern min-h-screen flex flex-col">
+
+  <!-- Top Navigation / Brand Header -->
+  <header class="sticky top-0 z-30 glass-bar border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-amber-500 shadow-lg shadow-red-500/20 animate-floatSlow">
+          <!-- TV / Broadcast SVG Icon -->
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 18v3M10 10l4 2-4 2v-4z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-cyan-300 bg-clip-text text-transparent">
+              SAHAN TV
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/15 text-red-400 border border-red-500/30">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+              </span>
+              NEWS HUB
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">50 Official News Channels • Channel IDs &amp; Handles Directory</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats Badges -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2">
+          <span class="text-slate-400">Channels:</span>
+          <span id="totalCountBadge" class="font-bold text-white">50</span>
+        </div>
+        <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 Verified UC IDs</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
+    <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-slate-950/95 border border-slate-800/90 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="max-w-3xl relative z-10">
+        <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2">
+          <span>📡</span> Broadcast &amp; Developer Directory
+        </p>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          50 Official News Channels with <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Channel IDs &amp; Live Streams</span>
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Kanaallo warar oo rasmi ah oo laga kala xulay Caalamka, Soomaaliya &amp; Geeska Afrika, Carabta, iyo Wakaaladaha Caalamiga ah. Ku koobi Channel ID-ga ama Handle-ka, ama daawo muuqaalka live/channel-ka isla markiiba.
+        </p>
+
+        <!-- Transparency Note on IDs vs Handles -->
+        <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
+          <span class="text-base leading-none mt-0.5">ℹ️</span>
+          <span>
+            <strong>Channel ID Notice:</strong> Channels with verified <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-emerald-300 font-mono">UC...</code> Channel IDs are marked <strong>Verified UC ID</strong>. Remaining channels display their official <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-cyan-300 font-mono">@handle</code> identifier so you never get broken or guessed IDs.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search Controls -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Category Filter Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Channel categories">
+        <button data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/25">
+          All (50)
+        </button>
+        <button data-category="international" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+          🌍 International (20)
+        </button>
+        <button data-category="somali" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+          🇸🇴 Somali &amp; Horn (10)
+        </button>
+        <button data-category="arabic" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+          🕌 Arabic (10)
+        </button>
+        <button data-category="world" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+          🌐 World &amp; Agencies (10)
+        </button>
+      </div>
+
+      <!-- Search Input & Verified Only Toggle -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1 sm:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search channel, UC ID, or @handle..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900/95 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+          >
+            ✕
+          </button>
+        </div>
+
+        <button
+          id="verifiedOnlyBtn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center gap-2 transition whitespace-nowrap"
+        >
+          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+          <span>Verified UC IDs</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Results Summary -->
+    <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+      <p id="resultsSummary">Showing 50 channels</p>
+      <button id="resetFiltersBtn" type="button" class="hidden text-cyan-400 hover:text-cyan-300 font-medium underline">
+        Reset filters
+      </button>
+    </div>
+  </section>
+
+  <!-- Top Selected Channel Player Screen -->
+  <section id="topPlayerSection" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4">
+          <p class="text-xs text-slate-400">50 Kanaal oo Warar Rasmi ah • Aqoonsiyada Kanaallada &amp; @Handles</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats Badges -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2">
+          <span class="text-slate-400">Kanaallada:</span>
+          <span id="totalCountBadge" class="font-bold text-white">50</span>
+        </div>
+        <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 Aqoonsi UC La Xaqiijiyay</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
+    <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-slate-950/95 border border-slate-800/90 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="max-w-3xl relative z-10">
+        <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2">
+          <span>📡</span> Liiska Baahinta &amp; Horumarinta
+        </p>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          50 Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Channel IDs &amp; Baahin Toos ah</span>
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Kanaallo warar oo rasmi ah oo laga kala xulay Caalamka, Soomaaliya &amp; Geeska Afrika, Carabta, iyo Wakaaladaha Caalamiga ah. Ku koobi Channel ID-ga ama Handle-ka, ama horay ka eeg muuqaalka tooska ah hal gujis.
+        </p>
+
+        <!-- Transparency Note on IDs vs Handles -->
+        <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
+          <span class="text-base leading-none mt-0.5">ℹ️</span>
+          <span>
+            <strong>Xogta Aqoonsiga Kanaalka:</strong> Kanaallada leh <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-emerald-300 font-mono">UC...</code> Channel ID oo la xaqiijiyay waxaa lagu calaamadeeyay <strong>UC La Xaqiijiyay</strong>. Kanaallada kale waxaa lagu muujiyay aqoonsigooda rasmiga ah ee <code class="px-1.5 py-0.5 rounded bg-slate-950/80 text-cyan-300 font-mono">@handle</code> si looga fogaado aqoonsi khaldan ama aan shaqaynayn.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search Controls -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Category Filter Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Qaybaha kanaallada">
+        <button data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/25">
+          Dhammaan (50)
+        </button>
+        <button data-category="international" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+          🌍 Caalami (20)
+        </button>
+        <button data-category="somali" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+          🇸🇴 Soomaali &amp; Geeska (10)
+        </button>
+        <button data-category="arabic" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+          🕌 Carabi (10)
+        </button>
+        <button data-category="world" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+          🌐 Caalamka &amp; Wakaalado (10)
+        </button>
+      </div>
+
+      <!-- Search Input & Verified Only Toggle -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1 sm:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Raadi kanaal, UC ID, ama @handle..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900/95 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Nadiifi raadinta"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+          >
+            ✕
+          </button>
+        </div>
+
+        <button
+          id="verifiedOnlyBtn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center gap-2 transition whitespace-nowrap"
+        >
+          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+          <span>UC La Xaqiijiyay</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Results Summary -->
+    <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+      <p id="resultsSummary">Waxaa muuqda 50 kanaal</p>
+      <button id="resetFiltersBtn" type="button" class="hidden text-cyan-400 hover:text-cyan-300 font-medium underline">
+        Dib u daji shaandhaynta
+      </button>
+    </div>
+  </section>
+
+  <!-- Channels List -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
+    <div id="channelsGrid" class="flex flex-col gap-3.5 sm:gap-4"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-slate-900/60 border border-slate-800/80 mt-4">
+      <div class="text-4xl mb-3">📺</div>
+      <h3 class="text-lg font-bold text-white">Wax kanaal ah oo u dhigma lama helin</h3>
+      <p class="text-sm text-slate-400 mt-1">Isku day eray kale, Channel ID, ama beddel qaybaha kanaallada.</p>
+      <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
+        Muuji Dhammaan 50-ka Kanaal
+      </button>
+    </div>
+  </main>
+
+  <!-- Live Preview / Channel Modal -->
+  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-4xl rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="relative flex h-3 w-3 shrink-0">
+            <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+          </span>
+          <div class="truncate">
+            <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-white truncate">Magaca Kanaalka</h2>
+            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate font-mono">ID / Handle</p>
+          </div>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Embed Container -->
+      <div class="relative w-full aspect-video bg-black">
+        <iframe
+          id="modalIframe"
+          class="w-full h-full border-0"
+          src=""
+          title="Horay u eegista Baahinta Tooska ah ee Kanaalka"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 bg-slate-950/70 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <p class="text-slate-400">
+          Haddii muuqaalka gudaha uu xaddidan yahay, ka fur xiriirka baahinta tooska ah daaqad cusub.
+        </p>
+        <div class="flex items-center gap-2">
+          <button id="modalCopyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
+            Koobi ID
+          </button>
+          <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold transition">
+            Baahinta Tooska ah ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-2xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
+      <span>✓</span>
+      <span id="toastMessage">Waa la koobiyeeyay</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 50 Official News Channels Dataset for Sahan TV
+     * - Verified UC Channel IDs are explicitly marked with idType: "UC" and verified: true.
+     * - Unverified UC IDs use verified official @handles (idType: "HANDLE", verified: false)
+     *   to prevent invalid or guessed UC channel IDs.
+     */
+    const CHANNELS = [
+      // 🌍 International (20)
+      { num: 1, name: "Al Jazeera English", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "@aljazeeraenglish", idType: "UC", verified: true },
+      { num: 2, name: "Sky News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCoMdktPbSTixAyNGwb-UYkQ", handle: "@SkyNews", idType: "UC", verified: true },
+      { num: 3, name: "BBC News", category: "international", region: "International • EN", liveMode: "Live & Bulletins", id: "UC16niRr50-MSBwiO3YDb3RA", handle: "@BBCNews", idType: "UC", verified: true },
+      { num: 4, name: "France 24 English", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "@FRANCE24English", idType: "UC", verified: true },
+      { num: 5, name: "ABC News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCBi2mrWuNuyYy4gbM6fU18Q", handle: "@ABCNews", idType: "UC", verified: true },
+      { num: 6, name: "NBC News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UCeY0bbntWzzVIaj2z3QigXg", handle: "@NBCNews", idType: "UC", verified: true },
+      { num: 7, name: "CBS News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "UC8p1vwvWtl6T73JiExfWs1g", handle: "@CBSNews", idType: "UC", verified: true },
+      { num: 8, name: "DW News", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "@dwnews", handle: "@dwnews", idType: "HANDLE", verified: false },
+      { num: 9, name: "Euronews English", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "@euronews", handle: "@euronews", idType: "HANDLE", verified: false },
+      { num: 10, name: "TRT World", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "@TRTWorld", handle: "@TRTWorld", idType: "HANDLE", verified: false },
+      { num: 11, name: "Bloomberg Television", category: "international", region: "Business • EN", liveMode: "Live Markets", id: "@BloombergTelevision", handle: "@BloombergTelevision", idType: "HANDLE", verified: false },
+      { num: 12, name: "CNN", category: "international", region: "International • EN", liveMode: "Live Headlines", id: "@CNN", handle: "@CNN", idType: "HANDLE", verified: false },
+      { num: 13, name: "Fox News", category: "international", region: "International • EN", liveMode: "Live Coverage", id: "@FoxNews", handle: "@FoxNews", idType: "HANDLE", verified: false },
+      { num: 14, name: "LiveNOW from FOX", category: "international", region: "International • EN", liveMode: "24/7 Live", id: "@LiveNOWfromFOX", handle: "@LiveNOWfromFOX", idType: "HANDLE", verified: false },
+      { num: 15, name: "CNBC", category: "international", region: "Business • EN", liveMode: "Live Markets", id: "@CNBC", handle: "@CNBC", idType: "HANDLE", verified: false },
+      { num: 16, name: "PBS NewsHour", category: "international", region: "International • EN", liveMode: "Live Broadcasts", id: "@PBSNewsHour", handle: "@PBSNewsHour", idType: "HANDLE", verified: false },
+      { num: 17, name: "CNA (Channel NewsAsia)", category: "international", region: "Asia-Pacific • EN", liveMode: "24/7 Live", id: "@channelnewsasia", handle: "@channelnewsasia", idType: "HANDLE", verified: false },
+      { num: 18, name: "NHK World-Japan", category: "international", region: "Asia-Pacific • EN", liveMode: "Live & World", id: "@NHKWorld", handle: "@NHKWorld", idType: "HANDLE", verified: false },
+      { num: 19, name: "ABC News Australia", category: "international", region: "Oceania • EN", liveMode: "24/7 Live", id: "@abcnewsaustralia", handle: "@abcnewsaustralia", idType: "HANDLE", verified: false },
+      { num: 20, name: "CBC News", category: "international", region: "North America • EN", liveMode: "Live & Breaking", id: "@CBCNews", handle: "@CBCNews", idType: "HANDLE", verified: false },
+
+      // 🇸🇴 Somali & Horn of Africa (10)
+      { num: 21, name: "Somali National Television (SNTV)", category: "somali", region: "Somalia • SO/EN", liveMode: "Live on Events", id: "@SNTVNEWS", handle: "@SNTVNEWS", idType: "HANDLE", verified: false },
+      { num: 22, name: "Universal TV", category: "somali", region: "Somalia • SO", liveMode: "Live News", id: "@UniversalTVSomali", handle: "@UniversalTVSomali", idType: "HANDLE", verified: false },
+      { num: 23, name: "Horn Cable TV (HCTV)", category: "somali", region: "Horn • SO", liveMode: "Live Broadcasts", id: "@HornCableTV", handle: "@HornCableTV", idType: "HANDLE", verified: false },
+      { num: 24, name: "Dalsan TV", category: "somali", region: "Somalia • SO", liveMode: "Live Coverage", id: "@DalsanTV", handle: "@DalsanTV", idType: "HANDLE", verified: false },
+      { num: 25, name: "Shabelle TV", category: "somali", region: "Somalia • SO", liveMode: "Live on Events", id: "@ShabelleTV", handle: "@ShabelleTV", idType: "HANDLE", verified: false },
+      { num: 26, name: "Goobjoog TV", category: "somali", region: "Somalia • SO", liveMode: "Live News", id: "@GoobjoogTV", handle: "@GoobjoogTV", idType: "HANDLE", verified: false },
+      { num: 27, name: "MM TV", category: "somali", region: "Somalia • SO", liveMode: "Live & Bulletins", id: "@MMTVSomali", handle: "@MMTVSomali", idType: "HANDLE", verified: false },
+      { num: 28, name: "Somaliland National TV (SLNTV)", category: "somali", region: "Horn • SO", liveMode: "Live on Events", id: "@SLNTVOfficial", handle: "@SLNTVOfficial", idType: "HANDLE", verified: false },
+      { num: 29, name: "Puntland TV", category: "somali", region: "Somalia • SO", liveMode: "Live on Events", id: "@PuntlandTV", handle: "@PuntlandTV", idType: "HANDLE", verified: false },
+      { num: 30, name: "Africanews", category: "somali", region: "Africa • EN/FR", liveMode: "Live Africa News", id: "@africanews", handle: "@africanews", idType: "HANDLE", verified: false },
+
+      // 🕌 Arabic (10)
+      { num: 31, name: "Al Arabiya (العربية)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "UCahpxixMCwoANAftn6IxkTg", handle: "@AlArabiya", idType: "UC", verified: true },
+      { num: 32, name: "Al Jazeera Arabic (الجزيرة)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@aljazeera", handle: "@aljazeera", idType: "HANDLE", verified: false },
+      { num: 33, name: "Sky News Arabia (سكاي نيوز عربية)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@skynewsarabia", handle: "@skynewsarabia", idType: "HANDLE", verified: false },
+      { num: 34, name: "Asharq News (الشرق للأخبار)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@asharqnews", handle: "@asharqnews", idType: "HANDLE", verified: false },
+      { num: 35, name: "Al Hadath (الحدث)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@AlHadath", handle: "@AlHadath", idType: "HANDLE", verified: false },
+      { num: 36, name: "France 24 Arabic (فرانس 24)", category: "arabic", region: "International • AR", liveMode: "24/7 Live", id: "@FRANCE24Arabic", handle: "@FRANCE24Arabic", idType: "HANDLE", verified: false },
+      { num: 37, name: "DW Arabic (DW عربية)", category: "arabic", region: "International • AR", liveMode: "Live & Reports", id: "@dwarabic", handle: "@dwarabic", idType: "HANDLE", verified: false },
+      { num: 38, name: "TRT Arabi (TRT عربي)", category: "arabic", region: "International • AR", liveMode: "24/7 Live", id: "@TRTArabi", handle: "@TRTArabi", idType: "HANDLE", verified: false },
+      { num: 39, name: "Al Ghad TV (الغد)", category: "arabic", region: "Middle East • AR", liveMode: "24/7 Live", id: "@AlGhadTV", handle: "@AlGhadTV", idType: "HANDLE", verified: false },
+      { num: 40, name: "CGTN Arabic", category: "arabic", region: "International • AR", liveMode: "Live Broadcasts", id: "@CGTNArabic", handle: "@CGTNArabic", idType: "HANDLE", verified: false },
+
+      // 🌐 World & Agencies (10)
+      { num: 41, name: "Reuters", category: "world", region: "Wire Agency • EN", liveMode: "Live Briefings", id: "@Reuters", handle: "@Reuters", idType: "HANDLE", verified: false },
+      { num: 42, name: "Associated Press (AP)", category: "world", region: "Wire Agency • EN", liveMode: "Live Events", id: "@AP", handle: "@AP", idType: "HANDLE", verified: false },
+      { num: 43, name: "United Nations (UN Live)", category: "world", region: "Global Body • UN", liveMode: "Live Sessions", id: "@unitednations", handle: "@unitednations", idType: "HANDLE", verified: false },
+      { num: 44, name: "WION", category: "world", region: "World News • EN", liveMode: "Live & Bulletins", id: "@WION", handle: "@WION", idType: "HANDLE", verified: false },
+      { num: 45, name: "Euronews Français", category: "world", region: "Europe • FR", liveMode: "24/7 Live", id: "@euronewsfr", handle: "@euronewsfr", idType: "HANDLE", verified: false },
+      { num: 46, name: "Euronews Español", category: "world", region: "Europe • ES", liveMode: "24/7 Live", id: "@euronewses", handle: "@euronewses", idType: "HANDLE", verified: false },
+      { num: 47, name: "DW Español", category: "world", region: "Europe • ES", liveMode: "Live & Reports", id: "@dwespanol", handle: "@dwespanol", idType: "HANDLE", verified: false },
+      { num: 48, name: "France 24 Français", category: "world", region: "Europe • FR", liveMode: "24/7 Live", id: "@FRANCE24", handle: "@FRANCE24", idType: "HANDLE", verified: false },
+      { num: 49, name: "France 24 Español", category: "world", region: "World • ES", liveMode: "24/7 Live", id: "@FRANCE24Espanol", handle: "@FRANCE24Espanol", idType: "HANDLE", verified: false },
+      { num: 50, name: "Noticias Telemundo", category: "world", region: "Americas • ES", liveMode: "24/7 Live", id: "@NoticiasTelemundo", handle: "@NoticiasTelemundo", idType: "HANDLE", verified: false },
+    ];
+
+    const LOGO_THEMES = [
+      "from-red-600 via-rose-600 to-amber-500",
+      "from-cyan-600 via-sky-600 to-blue-700",
+      "from-emerald-600 via-teal-600 to-cyan-700",
+      "from-amber-500 via-orange-600 to-red-600",
+      "from-indigo-600 via-blue-600 to-cyan-500",
+      "from-fuchsia-600 via-purple-600 to-indigo-700",
+    ];
+
+    const CATEGORY_BANNER_COLORS = {
+      international: "1e293b/38bdf8",
+      somali: "1e1b4b/f87171",
+      arabic: "064e3b/34d399",
+      world: "27272a/fbbf24",
+    };
+
+    /**
+     * Per-channel custom brand identity definitions (colors, emblem style, and mark text)
+     * so all 50 channels render with a distinct, tailored logo badge.
+     */
+    const CHANNEL_BRAND_STYLES = {
+      1:  { bg1: "#0f766e", bg2: "#14b8a6", accent: "#fef08a", style: "globe",   mark: "AJE" },
+      2:  { bg1: "#991b1b", bg2: "#ef4444", accent: "#ffffff", style: "ring",    mark: "SKY" },
+      3:  { bg1: "#111827", bg2: "#374151", accent: "#f87171", style: "blocks",  mark: "BBC" },
+      4:  { bg1: "#1d4ed8", bg2: "#0284c7", accent: "#fde047", style: "diamond", mark: "F24" },
+      5:  { bg1: "#0f172a", bg2: "#1e40af", accent: "#38bdf8", style: "ring",    mark: "ABC" },
+      6:  { bg1: "#1e3a8a", bg2: "#6d28d9", accent: "#fbbf24", style: "bars",    mark: "NBC" },
+      7:  { bg1: "#09090b", bg2: "#27272a", accent: "#f59e0b", style: "ring",    mark: "CBS" },
+      8:  { bg1: "#0369a1", bg2: "#0284c7", accent: "#e0f2fe", style: "blocks",  mark: "DW"  },
+      9:  { bg1: "#1e40af", bg2: "#2563eb", accent: "#93c5fd", style: "globe",   mark: "EUR" },
+      10: { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#fca5a5", style: "bars",    mark: "TRT" },
+      11: { bg1: "#09090b", bg2: "#18181b", accent: "#a855f7", style: "bars",    mark: "BLM" },
+      12: { bg1: "#7f1d1d", bg2: "#b91c1c", accent: "#ffffff", style: "ring",    mark: "CNN" },
+      13: { bg1: "#172554", bg2: "#991b1b", accent: "#fef08a", style: "diamond", mark: "FOX" },
+      14: { bg1: "#881337", bg2: "#e11d48", accent: "#fda4af", style: "bars",    mark: "LNO" },
+      15: { bg1: "#0c4a6e", bg2: "#0369a1", accent: "#facc15", style: "diamond", mark: "CNB" },
+      16: { bg1: "#1e3a8a", bg2: "#1d4ed8", accent: "#ef4444", style: "blocks",  mark: "PBS" },
+      17: { bg1: "#115e59", bg2: "#0d9488", accent: "#5eead4", style: "globe",   mark: "CNA" },
+      18: { bg1: "#1e293b", bg2: "#0f766e", accent: "#2dd4bf", style: "ring",    mark: "NHK" },
+      19: { bg1: "#064e3b", bg2: "#047857", accent: "#6ee7b7", style: "diamond", mark: "ABA" },
+      20: { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#ffffff", style: "bars",    mark: "CBC" },
+      21: { bg1: "#075985", bg2: "#0284c7", accent: "#ffffff", style: "globe",   mark: "SNT" },
+      22: { bg1: "#7c2d12", bg2: "#ea580c", accent: "#fed7aa", style: "ring",    mark: "UTV" },
+      23: { bg1: "#1e1b4b", bg2: "#4338ca", accent: "#c7d2fe", style: "blocks",  mark: "HCT" },
+      24: { bg1: "#065f46", bg2: "#059669", accent: "#a7f3d0", style: "diamond", mark: "DAL" },
+      25: { bg1: "#831843", bg2: "#be185d", accent: "#fbcfe8", style: "bars",    mark: "SHB" },
+      26: { bg1: "#1e3a8a", bg2: "#2563eb", accent: "#fde68a", style: "globe",   mark: "GBJ" },
+      27: { bg1: "#312e81", bg2: "#4f46e5", accent: "#a5b4fc", style: "ring",    mark: "MM"  },
+      28: { bg1: "#14532d", bg2: "#16a34a", accent: "#dcfce7", style: "blocks",  mark: "SLN" },
+      29: { bg1: "#78350f", bg2: "#d97706", accent: "#fef3c7", style: "diamond", mark: "PTV" },
+      30: { bg1: "#134e4a", bg2: "#0f766e", accent: "#99f6e4", style: "globe",   mark: "AFN" },
+      31: { bg1: "#0f172a", bg2: "#334155", accent: "#38bdf8", style: "diamond", mark: "ARB" },
+      32: { bg1: "#115e59", bg2: "#0d9488", accent: "#fef08a", style: "globe",   mark: "JZR" },
+      33: { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#fecaca", style: "ring",    mark: "SKA" },
+      34: { bg1: "#1e293b", bg2: "#0284c7", accent: "#bae6fd", style: "bars",    mark: "SHQ" },
+      35: { bg1: "#450a0a", bg2: "#991b1b", accent: "#fca5a5", style: "blocks",  mark: "HDT" },
+      36: { bg1: "#1e3a8a", bg2: "#1d4ed8", accent: "#fde047", style: "diamond", mark: "F24" },
+      37: { bg1: "#0c4a6e", bg2: "#0284c7", accent: "#e0f2fe", style: "blocks",  mark: "DWA" },
+      38: { bg1: "#7f1d1d", bg2: "#b91c1c", accent: "#fed7aa", style: "bars",    mark: "TRT" },
+      39: { bg1: "#064e3b", bg2: "#10b981", accent: "#d1fae5", style: "ring",    mark: "GHD" },
+      40: { bg1: "#7c2d12", bg2: "#dc2626", accent: "#fde047", style: "globe",   mark: "CGT" },
+      41: { bg1: "#7c2d12", bg2: "#ea580c", accent: "#ffffff", style: "ring",    mark: "RTR" },
+      42: { bg1: "#09090b", bg2: "#dc2626", accent: "#ffffff", style: "blocks",  mark: "AP"  },
+      43: { bg1: "#0369a1", bg2: "#0ea5e9", accent: "#ffffff", style: "globe",   mark: "UN"  },
+      44: { bg1: "#1e1b4b", bg2: "#6d28d9", accent: "#ddd6fe", style: "diamond", mark: "WIN" },
+      45: { bg1: "#1d4ed8", bg2: "#3b82f6", accent: "#dbeafe", style: "globe",   mark: "EFR" },
+      46: { bg1: "#92400e", bg2: "#d97706", accent: "#fef3c7", style: "globe",   mark: "EES" },
+      47: { bg1: "#075985", bg2: "#0369a1", accent: "#e0f2fe", style: "blocks",  mark: "DWE" },
+      48: { bg1: "#1e3a8a", bg2: "#2563eb", accent: "#fde047", style: "diamond", mark: "FRF" },
+      49: { bg1: "#7f1d1d", bg2: "#e11d48", accent: "#fde047", style: "diamond", mark: "FRS" },
+      50: { bg1: "#3b0764", bg2: "#7e22ce", accent: "#f3e8ff", style: "bars",    mark: "TLM" },
+    };
+
+    /**
+     * Generates a unique custom SVG emblem for each channel number (1..50).
+     */
+    function getCustomChannelLogoSvg(channel) {
+      const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
+        bg1: "#0f172a",
+        bg2: "#1e293b",
+        accent: "#38bdf8",
+        style: "ring",
+        mark: String(channel.num),
+      };
+      const gradId = `logoGrad${channel.num}`;
+      let motifSvg = "";
+
+      if (cfg.style === "globe") {
+        motifSvg = `
+          <circle cx="32" cy="32" r="21" fill="none" stroke="${cfg.accent}" stroke-width="1.4" opacity="0.35" />
+          <ellipse cx="32" cy="32" rx="11" ry="21" fill="none" stroke="${cfg.accent}" stroke-width="1.3" opacity="0.35" />
+          <line x1="11" y1="32" x2="53" y2="32" stroke="${cfg.accent}" stroke-width="1.2" opacity="0.35" />
+        `;
+      } else if (cfg.style === "ring") {
+        motifSvg = `
+          <circle cx="32" cy="32" r="22" fill="none" stroke="${cfg.accent}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.45" />
+          <circle cx="50" cy="14" r="3.5" fill="${cfg.accent}" />
+        `;
+      } else if (cfg.style === "blocks") {
+        motifSvg = `
+          <rect x="10" y="10" width="10" height="10" rx="2" fill="${cfg.accent}" opacity="0.35" />
+          <rect x="44" y="44" width="10" height="10" rx="2" fill="${cfg.accent}" opacity="0.35" />
+        `;
+      } else if (cfg.style === "diamond") {
+        motifSvg = `
+          <polygon points="32,7 57,32 32,57 7,32" fill="none" stroke="${cfg.accent}" stroke-width="1.4" opacity="0.35" />
+        `;
+      } else {
+        motifSvg = `
+          <rect x="13" y="47" width="6" height="7" rx="2" fill="${cfg.accent}" opacity="0.55" />
+          <rect x="23" y="43" width="6" height="11" rx="2" fill="${cfg.accent}" opacity="0.7" />
+          <rect x="33" y="39" width="6" height="15" rx="2" fill="${cfg.accent}" opacity="0.85" />
+          <rect x="43" y="35" width="6" height="19" rx="2" fill="${cfg.accent}" />
+        `;
+      }
+
+      const fontSize = cfg.mark.length <= 2 ? "17" : cfg.mark.length === 3 ? "13.5" : "11.5";
+      const textY = cfg.style === "bars" ? "30" : "37";
+
+      return `
+        <svg
+          class="channel-logo-svg w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shrink-0 shadow-lg border border-white/15"
+          viewBox="0 0 64 64"
+          role="img"
+          aria-label="${channel.name} logo"
+        >
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${cfg.bg1}" />
+              <stop offset="100%" stop-color="${cfg.bg2}" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#${gradId})" />
+          ${motifSvg}
+          <text
+            x="32"
+            y="${textY}"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="Inter, sans-serif"
+            font-weight="800"
+            font-size="${fontSize}"
+            letter-spacing="-0.4"
+          >${cfg.mark}</text>
+        </svg>
+      `;
+    }
+
+    function getChannelPhotoUrl(channel) {
+      const palette = CATEGORY_BANNER_COLORS[channel.category] || "0f172a/e2e8f0";
+      const label = encodeURIComponent(`#${channel.num} ${channel.name.split("(")[0].trim()}`);
+      return `https://placehold.co/320x180/${palette}?text=${label}`;
+    }
+
+    // Application State
+    const state = {
+      category: "all",
+      search: "",
+      verifiedOnly: false,
+      activeModalChannel: null,
+    };
+
+    // DOM Elements
+    const channelsGrid = document.getElementById("channelsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultsSummary = document.getElementById("resultsSummary");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const verifiedOnlyBtn = document.getElementById("verifiedOnlyBtn");
+    const verifiedDot = document.getElementById("verifiedDot");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const emptyResetBtn = document.getElementById("emptyResetBtn");
+    const totalCountBadge = document.getElementById("totalCountBadge");
+    const verifiedIdCountBadge = document.getElementById("verifiedIdCountBadge");
+
+    // Modal Elements
+    const streamModal = document.getElementById("streamModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalIframe = document.getElementById("modalIframe");
+    const modalChannelTitle = document.getElementById("modalChannelTitle");
+    const modalChannelMeta = document.getElementById("modalChannelMeta");
+    const modalExternalLink = document.getElementById("modalExternalLink");
+    const modalCopyBtn = document.getElementById("modalCopyBtn");
+
+    // Toast Elements
+    const toast = document.getElementById("toast");
+    const toastMessage = document.getElementById("toastMessage");
+    let toastTimeout = null;
+
+    function getChannelPhotoUrl(channel) {
+      const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
+        bg1: "#0f172a",
+        bg2: "#1e293b",
+        accent: "#38bdf8",
+        mark: String(channel.num),
+      };
+      const c1 = encodeURIComponent(cfg.bg1);
+      const c2 = encodeURIComponent(cfg.bg2);
+      const ac = encodeURIComponent(cfg.accent);
+      const title = encodeURIComponent(channel.name.split("(")[0].trim());
+      const sub = encodeURIComponent(`#${String(channel.num).padStart(2, "0")} • ${channel.liveMode}`);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="480" height="270" fill="url(#g)"/><circle cx="405" cy="65" r="75" fill="${ac}" opacity="0.14"/><circle cx="75" cy="220" r="95" fill="${ac}" opacity="0.12"/><rect x="24" y="24" width="84" height="32" rx="8" fill="#070b14" fill-opacity="0.72"/><text x="66" y="45" text-anchor="middle" fill="${ac}" font-family="Inter,sans-serif" font-size="14" font-weight="800">${sub}</text><text x="24" y="142" fill="#ffffff" font-family="Inter,sans-serif" font-size="26" font-weight="800">${title}</text><text x="24" y="176" fill="#e2e8f0" font-family="monospace" font-size="15" opacity="0.9">${encodeURIComponent(channel.id)}</text><rect x="24" y="212" width="132" height="30" rx="15" fill="#070b14" fill-opacity="0.65"/><text x="90" y="232" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">SAHAN TV • ${encodeURIComponent(cfg.mark)}</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${svg}`;
+    }
+
+    /**
+     * Generates a stream URL from a channel entry.
+     * Note: /channel/{UC_ID}/live routes directly for UC IDs;
+     * for @handles, /{handle}/live routes to the channel's active live stream.
+     */
+    function getChannelLiveUrl(channel) {
+      if (channel.idType === "UC") {
+        return `https://www.youtube.com/channel/${encodeURIComponent(channel.id)}/live`;
+      }
+      const cleanHandle = channel.id.startsWith("@") ? channel.id : `@${channel.id}`;
+      return `https://www.youtube.com/${cleanHandle}/live`;
+    }
+
+    /**
+     * Generates an embed URL for previewing inside the modal.
+     * Uses live_stream?channel=UC... when a UC ID is available, or a channel live route.
+     */
+    function getChannelEmbedUrl(channel) {
+      if (channel.idType === "UC") {
+        return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1`;
+      }
+      const cleanHandle = channel.id.startsWith("@") ? channel.id : `@${channel.id}`;
+      return `https://www.youtube.com/${cleanHandle}/live`;
+    }
+
+    /**
+     * Copies text to clipboard using reliable fallback support inside iframes.
+     */
+    function copyToClipboard(text, label = "Waa la koobiyeeyay") {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+        showToast(`${label}: ${text}`);
+      } catch (err) {
+        fallbackCopy(text);
+        showToast(`${label}: ${text}`);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2400);
+    }
+
+    /**
+     * Filters channels based on active category, search query, and verified UC ID filter.
+     */
+    function getFilteredChannels() {
+      const query = state.search.trim().toLowerCase();
+      return CHANNELS.filter((ch) => {
+        const matchesCat = state.category === "all" || ch.category === state.category;
+        const matchesVerified = !state.verifiedOnly || ch.verified;
+        const matchesQuery =
+          !query ||
+          ch.name.toLowerCase().includes(query) ||
+          ch.id.toLowerCase().includes(query) ||
+          ch.handle.toLowerCase().includes(query) ||
+          ch.region.toLowerCase().includes(query) ||
+          String(ch.num) === query;
+        return matchesCat && matchesVerified && matchesQuery;
+      });
+    }
+
+    /**
+     * Renders the channel cards into the vertical list with staggered entrance animations.
+     */
+    function renderChannels() {
+      const filtered = getFilteredChannels();
+      channelsGrid.innerHTML = "";
+
+      const verifiedTotal = CHANNELS.filter((c) => c.verified).length;
+      totalCountBadge.textContent = String(CHANNELS.length);
+      verifiedIdCountBadge.textContent = `${verifiedTotal} Aqoonsi UC La Xaqiijiyay`;
+
+      const hasActiveFilters =
+        state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
+
+      resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
+      resultsSummary.textContent =
+        filtered.length === CHANNELS.length
+          ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal ee wararka rasmiga ah`
+          : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal`;
+
+      if (filtered.length === 0) {
+        channelsGrid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      channelsGrid.classList.remove("hidden");
+
+      filtered.forEach((channel, idx) => {
+        const card = document.createElement("article");
+        card.className =
+          "channel-card group rounded-2xl bg-slate-900/90 hover:bg-slate-900 border border-slate-800/90 hover:border-cyan-500/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300";
+        card.style.animationDelay = `${Math.min(idx * 24, 420)}ms`;
+
+        const badgeHtml = channel.verified
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+               ✓ UC La Xaqiijiyay
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+               @ Handle
+             </span>`;
+
+        const liveUrl = getChannelLiveUrl(channel);
+        const customLogoSvg = getCustomChannelLogoSvg(channel);
+        const photoUrl = getChannelPhotoUrl(channel);
+        const fallbackPhotoUrl = `https://placehold.co/320x180/0f172a/94a3b8?text=Sahan+TV+%23${channel.num}`;
+
+        card.innerHTML = `
+          <!-- Left: Thumbnail Photo + Custom Logo + Identity -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0 flex-1">
+            <!-- Channel Photo Preview -->
+            <div class="relative w-full sm:w-36 aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shrink-0">
+              <img
+                src="${photoUrl}"
+                alt="${channel.name} muuqaalka horudhaca"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackPhotoUrl}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 select-none"
+              />
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-slate-950/85 text-[10px] font-bold text-slate-200 border border-slate-700/70">
+                #${String(channel.num).padStart(2, "0")}
+              </span>
+            </div>
+
+            <!-- Custom Channel Logo Emblem -->
+            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+              ${customLogoSvg}
+
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-xs font-medium text-slate-400">${channel.region}</span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/10 text-red-400 border border-red-500/25">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                    ${channel.liveMode}
+                  </span>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors truncate">
+                  ${channel.name}
+                </h3>
+
+                <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                  ${badgeHtml}
+                  <span class="text-xs text-slate-400">${channel.handle}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Channel ID Copy + Action Buttons -->
+          <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center md:items-stretch lg:items-center gap-2.5 md:w-72 lg:w-auto shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800/80">
+            <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2 min-w-0 lg:w-52">
+              <code class="text-xs font-mono text-amber-300 truncate select-all" title="${channel.id}">${channel.id}</code>
+              <button
+                type="button"
+                data-copy-id="${channel.id}"
+                class="copy-btn shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition cursor-pointer"
+              >
+                Koobi
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-watch-num="${channel.num}"
+                class="watch-btn flex-1 sm:flex-initial py-2 px-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+              >
+                <span>▶</span>
+                <span>Daawo Toos</span>
+              </button>
+              <a
+                href="${liveUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center justify-center whitespace-nowrap"
+                title="Fur Baahinta Tooska ah"
+              >
+                Toos ↗
+              </a>
+            </div>
+          </div>
+        `;
+
+        // Attach copy listener
+        const copyBtn = card.querySelector(".copy-btn");
+        copyBtn.addEventListener("click", () => {
+          copyToClipboard(channel.id, channel.idType === "UC" ? "Waa la koobiyeeyay Channel ID" : "Waa la koobiyeeyay Handle");
+        });
+
+        // Attach preview modal listener
+        const watchBtn = card.querySelector(".watch-btn");
+        watchBtn.addEventListener("click", () => openStreamModal(channel));
+
+        channelsGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * Opens the live stream modal for a selected channel.
+     */
+    function openStreamModal(channel) {
+      state.activeModalChannel = channel;
+      modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
+      modalChannelMeta.textContent = `${channel.idType === "UC" ? "Channel ID La Xaqiijiyay" : "Handle Rasmi ah"}: ${channel.id} (${channel.liveMode})`;
+      modalExternalLink.href = getChannelLiveUrl(channel);
+      modalIframe.src = getChannelEmbedUrl(channel);
+
+      streamModal.classList.remove("hidden");
+      streamModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeStreamModal() {
+      streamModal.classList.add("hidden");
+      streamModal.classList.remove("flex");
+      modalIframe.src = "";
+      state.activeModalChannel = null;
+      document.body.style.overflow = "";
+    }
+
+    // Category Tabs Events
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          b.classList.remove("active", "bg-red-600", "text-white", "shadow-md", "shadow-red-600/25");
+          b.classList.add("bg-slate-900", "text-slate-300", "border", "border-slate-800");
+        });
+        btn.classList.add("active", "bg-red-600", "text-white", "shadow-md", "shadow-red-600/25");
+        btn.classList.remove("bg-slate-900", "text-slate-300", "border", "border-slate-800");
+
+        state.category = btn.dataset.category;
+        renderChannels();
+      });
+    });
+
+    // Search Input Events
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", state.search.length === 0);
+      renderChannels();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      clearSearchBtn.classList.add("hidden");
+      renderChannels();
+      searchInput.focus();
+    });
+
+    // Verified UC ID Toggle
+    verifiedOnlyBtn.addEventListener("click", () => {
+      state.verifiedOnly = !state.verifiedOnly;
+      if (state.verifiedOnly) {
+        verifiedDot.classList.remove("bg-slate-600");
+        verifiedDot.classList.add("bg-emerald-400");
+        verifiedOnlyBtn.classList.add("border-emerald-500/50", "text-emerald-300");
+      } else {
+        verifiedDot.classList.add("bg-slate-600");
+        verifiedDot.classList.remove("bg-emerald-400");
+        verifiedOnlyBtn.classList.remove("border-emerald-500/50", "text-emerald-300");
+      }
+      renderChannels();
+    });
+
+    function resetAllFilters() {
+      state.category = "all";
+      state.search = "";
+      state.verifiedOnly = false;
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      verifiedDot.classList.add("bg-slate-600");
+      verifiedDot.classList.remove("bg-emerald-400");
+      verifiedOnlyBtn.classList.remove("border-emerald-500/50", "text-emerald-300");
+
+      document.querySelectorAll(".cat-btn").forEach((b) => {
+        const isAll = b.dataset.category === "all";
+        b.classList.toggle("active", isAll);
+        b.classList.toggle("bg-red-600", isAll);
+        b.classList.toggle("text-white", isAll);
+        b.classList.toggle("shadow-md", isAll);
+        b.classList.toggle("shadow-red-600/25", isAll);
+        b.classList.toggle("bg-slate-900", !isAll);
+        b.classList.toggle("text-slate-300", !isAll);
+        b.classList.toggle("border", !isAll);
+        b.classList.toggle("border-slate-800", !isAll);
+      });
+
+      renderChannels();
+    }
+
+    resetFiltersBtn.addEventListener("click", resetAllFilters);
+    emptyResetBtn.addEventListener("click", resetAllFilters);
+
+    // Modal Events
+    closeModalBtn.addEventListener("click", closeStreamModal);
+    streamModal.addEventListener("click", (e) => {
+      if (e.target === streamModal) closeStreamModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !streamModal.classList.contains("hidden")) {
+        closeStreamModal();
+      }
+    });
+    modalCopyBtn.addEventListener("click", () => {
+      if (state.activeModalChannel) {
+        copyToClipboard(state.activeModalChannel.id, "Waa la koobiyeeyay ID");
+      }
+    });
+
+    // Initial Render
+    renderChannels();
+  </script>
+</body>
+</html>
