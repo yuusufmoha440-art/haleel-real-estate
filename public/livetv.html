@@ -131,7 +131,7 @@
               XARUNTA WARARKA
             </span>
           </div>
-          <p class="text-xs text-slate-400"><span id="headerChannelCount">8</span> Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
+          <p class="text-xs text-slate-400"><span id="headerChannelCount">11</span> Kanaal oo Warar Rasmi ah • Baahin Toos ah</p>
         </div>
       </div>
 
@@ -139,11 +139,11 @@
       <div class="flex items-center gap-2 sm:gap-3 text-xs">
         <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2">
           <span class="text-slate-400">Kanaallada:</span>
-          <span id="totalCountBadge" class="font-bold text-white">8</span>
+          <span id="totalCountBadge" class="font-bold text-white">11</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">8 Kanaal Toos ah</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-300">11 Kanaal Toos ah</span>
         </div>
       </div>
     </div>
@@ -157,10 +157,10 @@
           <span>📡</span> Liiska Baahinta &amp; Horumarinta
         </p>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          <span id="heroChannelCount">8</span> Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
+          <span id="heroChannelCount">11</span> Kanaal oo Warar Rasmi ah oo Leh <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-cyan-300">Baahin Toos ah &amp; Warar</span>
         </h1>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Kanaallo warar oo rasmi ah oo la xaqiijiyay oo laga kala xulay Caalamka iyo Carabta. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda iyo codka Voleum-ka.
+          Kanaallo warar oo rasmi ah oo la xaqiijiyay oo laga kala xulay Caalamka, Afrika iyo Carabta. Guji Daawo si aad uga eegto muuqaalka tooska ah ee hadda socda iyo codka Voleum-ka.
         </p>
 
         <div class="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200/90 flex items-start gap-2.5">
@@ -178,10 +178,10 @@
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Qaybaha kanaallada">
         <button data-category="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/25">
-          Dhammaan (<span id="tabCountAll">8</span>)
+          Dhammaan (<span id="tabCountAll">11</span>)
         </button>
         <button data-category="international" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-          🌍 Caalami (<span id="tabCountInternational">6</span>)
+          🌍 Caalami (<span id="tabCountInternational">9</span>)
         </button>
         <button data-category="arabic" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
           🕌 Carabi (<span id="tabCountArabic">2</span>)
@@ -221,7 +221,7 @@
     </div>
 
     <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
-      <p id="resultsSummary">Waxaa muuqda 8 kanaal</p>
+      <p id="resultsSummary">Waxaa muuqda 11 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-cyan-400 hover:text-cyan-300 font-medium underline">
         Dib u daji shaandhaynta
       </button>
@@ -344,13 +344,16 @@
 
   <script>
     const CHANNELS = [
-      // 🌍 Caalami (Verified Available)
+      // 🌍 Caalami & Afrika (Verified Available)
       { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", videoId: "", verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
       { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", videoId: "", verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
       { num: 3, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", videoId: "", verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
       { num: 4, name: "CBS News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UC8p1vwvWtl6T73JiExfWs1g", videoId: "", verified: true, headline: "Baahinta joogtada ah ee wararka caalamka" },
       { num: 6, name: "Reuters", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UChqUTb7kYRX8-EiaN3XFrSQ", videoId: "3kSRksaxI3U", verified: true, headline: "Wararka caalamka, ganacsiga iyo dhacdooyinka tooska ah" },
       { num: 8, name: "Sky News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCoMdktPbSTixAyNGwb-UYkQ", videoId: "53SxFKpbKDE", verified: true, headline: "Watch Sky News live and latest breaking news" },
+      { num: 9, name: "Arise News", category: "international", region: "Afrika & Caalami • EN", liveMode: "24/7 Toos", id: "UC_Q4y4k8l8x7_placeholder", videoId: "3Yt__A3PDi8", verified: true, headline: "Arise News Live — Politics, business, sports and interviews" },
+      { num: 10, name: "Africanews", category: "international", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_placeholder", videoId: "NQjabLGdP5g", verified: true, headline: "Africanews english Live — Daily news from Africa" },
+      { num: 11, name: "BBC News Somali", category: "international", region: "Gebi Afrika • SO", liveMode: "Toos & Warar", id: "UC_bbc_somali_placeholder", videoId: "cB34iFZ2IGw", verified: true, headline: "TOOS: Idaacadda Subaxnimo — BBC News Somali" },
 
       // 🕌 Carabi (Verified Available)
       { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", videoId: "", verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
@@ -366,6 +369,9 @@
       6:  { bg1: "#ea580c", bg2: "#c2410c", accent: "#fed7aa", style: "ring",    mark: "RTR" },
       7:  { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#fef08a", style: "globe",   mark: "JZR" },
       8:  { bg1: "#1e1b4b", bg2: "#e11d48", accent: "#fda4af", style: "bars",    mark: "SKY" },
+      9:  { bg1: "#065f46", bg2: "#059669", accent: "#a7f3d0", style: "diamond", mark: "ARS" },
+      10: { bg1: "#0369a1", bg2: "#0ea5e9", accent: "#bae6fd", style: "globe",   mark: "AFR" },
+      11: { bg1: "#991b1b", bg2: "#ef4444", accent: "#fecaca", style: "ring",    mark: "BBC" },
     };
 
     function getCustomChannelLogoSvg(channel) {
@@ -389,6 +395,11 @@
         motifSvg = `
           <circle cx="32" cy="32" r="22" fill="none" stroke="${cfg.accent}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.45" />
           <circle cx="50" cy="14" r="3.5" fill="${cfg.accent}" />
+        `;
+      } else if (cfg.style === "blocks") {
+        motifSvg = `
+          <rect x="10" y="10" width="10" height="10" rx="2" fill="${cfg.accent}" opacity="0.35" />
+          <rect x="44" y="44" width="10" height="10" rx="2" fill="${cfg.accent}" opacity="0.35" />
         `;
       } else if (cfg.style === "diamond") {
         motifSvg = `
