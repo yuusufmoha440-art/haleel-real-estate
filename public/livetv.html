@@ -275,29 +275,70 @@
       </div>
 
       <!-- Embed Container -->
-      <div class="relative w-full aspect-video bg-slate-950">
-        <iframe
-          id="modalIframe"
-          class="w-full h-full border-0"
-          src=""
-          title="Horay u eegista Baahinta Tooska ah ee Kanaalka"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
+      <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4 transition-all duration-300">
+        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 transition-all duration-300">
+          <iframe
+            id="modalIframe"
+            class="w-full h-full border-0"
+            src=""
+            title="Horay u eegista Baahinta Tooska ah ee Kanaalka"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          <!-- Live Volume & Orientation HUD Indicator -->
+          <div class="pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-2">
+            <span id="modalOrientationBadge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-700/80 text-[11px] font-bold text-cyan-300 shadow">
+              Landscape
+            </span>
+            <span id="modalVolumeHud" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-700/80 text-[11px] font-bold font-mono text-emerald-300 shadow">
+              🔊 80%
+            </span>
+          </div>
+        </div>
       </div>
 
-      <!-- Modal Footer -->
-      <div class="px-5 py-3.5 bg-slate-950/70 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <p class="text-slate-400">
-          Muujinta tooska ah ee kanaalka wararka ee la doortay.
-        </p>
-        <div class="flex items-center gap-2">
-          <button id="modalCopyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
-            Koobi UC ID
+      <!-- Modal Footer: Orientation (Horizantol & Landscape) & Volume (Voleum) Controls -->
+      <div class="px-4 sm:px-5 py-3.5 bg-slate-950/80 border-t border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
+        <!-- Orientation Choice: Horizantol & Landscape -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
+          <button
+            id="orientHorizontalBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80"
+          >
+            ↔ Horizantol
           </button>
-          <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold transition">
-            Baahinta Tooska ah ↗
-          </a>
+          <button
+            id="orientLandscapeBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30"
+          >
+            🖥 Landscape
+          </button>
+        </div>
+
+        <!-- Volume Control: Voleum -->
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl px-3.5 py-2">
+          <button
+            id="modalMuteBtn"
+            type="button"
+            aria-label="Aamus ama fur Voleum-ka"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span id="modalVolumeIcon">🔊</span>
+            <span class="text-slate-200">Voleum</span>
+          </button>
+          <input
+            id="modalVolumeSlider"
+            type="range"
+            min="0"
+            max="100"
+            value="80"
+            aria-label="Xaddid Voleum-ka"
+            class="w-28 sm:w-36 accent-cyan-400 cursor-pointer"
+          />
+          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-cyan-300">80%</span>
         </div>
       </div>
     </div>
@@ -574,6 +615,10 @@
       search: "",
       verifiedOnly: false,
       activeModalChannel: null,
+      orientation: "landscape",
+      volume: 80,
+      muted: false,
+      lastVolumeBeforeMute: 80,
     };
 
     // DOM Elements
@@ -592,11 +637,18 @@
     // Modal Elements
     const streamModal = document.getElementById("streamModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalPlayerFrame = document.getElementById("modalPlayerFrame");
     const modalIframe = document.getElementById("modalIframe");
     const modalChannelTitle = document.getElementById("modalChannelTitle");
     const modalChannelMeta = document.getElementById("modalChannelMeta");
-    const modalExternalLink = document.getElementById("modalExternalLink");
-    const modalCopyBtn = document.getElementById("modalCopyBtn");
+    const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
+    const orientLandscapeBtn = document.getElementById("orientLandscapeBtn");
+    const modalOrientationBadge = document.getElementById("modalOrientationBadge");
+    const modalMuteBtn = document.getElementById("modalMuteBtn");
+    const modalVolumeSlider = document.getElementById("modalVolumeSlider");
+    const modalVolumeValue = document.getElementById("modalVolumeValue");
+    const modalVolumeIcon = document.getElementById("modalVolumeIcon");
+    const modalVolumeHud = document.getElementById("modalVolumeHud");
 
     // Toast Elements
     const toast = document.getElementById("toast");
@@ -611,23 +663,68 @@
     }
 
     function getChannelEmbedUrl(channel) {
+      const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       if (channel.verified && channel.id.startsWith("UC")) {
-        return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1`;
+        return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1${muteParam}`;
       }
-      return `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(channel.name + " live")}&autoplay=1`;
+      return `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(channel.name + " live")}&autoplay=1${muteParam}`;
     }
 
-    function copyToClipboard(text, label = "Waa la koobiyeeyay") {
+    function applyModalOrientation(mode) {
+      state.orientation = mode === "horizontal" ? "horizontal" : "landscape";
+      const isLandscape = state.orientation === "landscape";
+
+      modalPlayerFrame.classList.remove("aspect-video", "aspect-[21/9]", "max-w-4xl", "max-w-full");
+      if (isLandscape) {
+        modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+        modalOrientationBadge.textContent = "Landscape";
+        orientLandscapeBtn.className =
+          "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
+        orientHorizontalBtn.className =
+          "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80";
+      } else {
+        modalPlayerFrame.classList.add("aspect-[21/9]", "max-w-full");
+        modalOrientationBadge.textContent = "Horizantol";
+        orientHorizontalBtn.className =
+          "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
+        orientLandscapeBtn.className =
+          "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80";
+      }
+
+      if (screen && screen.orientation && typeof screen.orientation.lock === "function") {
+        screen.orientation.lock("landscape").catch(() => {});
+      }
+    }
+
+    function updateModalVolumeUI() {
+      const effectiveVol = state.muted ? 0 : Math.max(0, Math.min(100, Number(state.volume) || 0));
+      modalVolumeSlider.value = String(effectiveVol);
+      modalVolumeValue.textContent = `${effectiveVol}%`;
+
+      let icon = "🔊";
+      if (effectiveVol === 0) {
+        icon = "🔇";
+      } else if (effectiveVol < 45) {
+        icon = "🔉";
+      }
+      modalVolumeIcon.textContent = icon;
+      modalVolumeHud.textContent = `${icon} ${effectiveVol}%`;
+
+      // Communicate volume level to preview frame if supported
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
+        if (modalIframe && modalIframe.contentWindow) {
+          const cmd = effectiveVol === 0 ? "mute" : "unMute";
+          modalIframe.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: cmd, args: [] }),
+            "*"
+          );
+          modalIframe.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: "setVolume", args: [effectiveVol] }),
+            "*"
+          );
         }
-        showToast(`${label}: ${text}`);
-      } catch (err) {
-        fallbackCopy(text);
-        showToast(`${label}: ${text}`);
+      } catch (e) {
+        // Ignore cross-origin postMessage restrictions cleanly
       }
     }
 
@@ -785,7 +882,8 @@
       const statusText = channel.verified ? "UC La Xaqiijiyay" : "UC ID Aan La Xaqiijin";
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
       modalChannelMeta.textContent = `${channel.id} (${statusText}) • ${channel.liveMode}`;
-      modalExternalLink.href = getChannelLiveUrl(channel);
+      applyModalOrientation(state.orientation);
+      updateModalVolumeUI();
       modalIframe.src = getChannelEmbedUrl(channel);
 
       streamModal.classList.remove("hidden");
@@ -885,10 +983,32 @@
         closeStreamModal();
       }
     });
-    modalCopyBtn.addEventListener("click", () => {
-      if (state.activeModalChannel) {
-        copyToClipboard(state.activeModalChannel.id, "Waa la koobiyeeyay UC ID");
+    orientHorizontalBtn.addEventListener("click", () => {
+      applyModalOrientation("horizontal");
+      showToast("Muuqaalka: Horizantol");
+    });
+    orientLandscapeBtn.addEventListener("click", () => {
+      applyModalOrientation("landscape");
+      showToast("Muuqaalka: Landscape");
+    });
+    modalVolumeSlider.addEventListener("input", (e) => {
+      const nextVal = Number(e.target.value);
+      state.volume = nextVal;
+      state.muted = nextVal === 0;
+      if (nextVal > 0) {
+        state.lastVolumeBeforeMute = nextVal;
       }
+      updateModalVolumeUI();
+    });
+    modalMuteBtn.addEventListener("click", () => {
+      if (state.muted || state.volume === 0) {
+        state.muted = false;
+        state.volume = state.lastVolumeBeforeMute > 0 ? state.lastVolumeBeforeMute : 80;
+      } else {
+        state.lastVolumeBeforeMute = state.volume;
+        state.muted = true;
+      }
+      updateModalVolumeUI();
     });
 
     // Initial Render
