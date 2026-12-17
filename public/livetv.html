@@ -446,6 +446,7 @@
       };
       const liveNow = isChannelCurrentlyLive(channel);
       const thumbUrl = getLivePreviewThumbUrl(channel);
+      const timeLabel = `18:${String((channel.num * 5) % 60).padStart(2, "0")}`;
 
       const statusBadge = liveNow
         ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-600/95 text-white text-[11px] font-extrabold tracking-wide shadow-lg backdrop-blur">
@@ -456,28 +457,40 @@
              UNAVAILABLE
            </span>`;
 
-      let mediaContent = "";
-      if (liveNow && thumbUrl) {
-        mediaContent = `
-          <img
-            src="${thumbUrl}"
-            alt="Sawirka muuqaalka hadda ka socda ${channel.name}"
-            loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/40"></div>
-        `;
-      } else {
-        mediaContent = `
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center" style="background: linear-gradient(135deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%);">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center shadow-lg mb-2">
-              <span class="text-xl font-black text-white tracking-tight">${cfg.mark}</span>
+      const fallbackSceneHtml = `
+        <div class="live-fallback-scene absolute inset-0 flex flex-col justify-between p-4 select-none" style="background: linear-gradient(135deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%);">
+          <div class="pointer-events-none absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/20 blur-xl"></div>
+          <div class="pointer-events-none absolute -bottom-8 -left-8 w-28 h-28 rounded-full blur-xl" style="background:${cfg.accent}; opacity:0.35;"></div>
+
+          <div class="mt-7 flex items-center justify-between gap-3 z-10">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-slate-950/55 border border-white/25 flex items-center justify-center shrink-0 shadow-lg">
+                <span class="text-sm font-black text-white tracking-tight">${cfg.mark}</span>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-white/95 truncate">
+                  ${liveNow ? "Muuqaalka Tooska ah" : "Unavailable • Off-Air"}
+                </p>
+                <p class="text-xs font-bold text-white/85 truncate">${channel.name}</p>
+              </div>
             </div>
-            <p class="text-[11px] font-bold uppercase tracking-widest text-white/90">${liveNow ? "Baahin Toos ah • 24/7" : "Hadda Live Kuma Jiro"}</p>
+            <span class="px-2 py-0.5 rounded bg-slate-950/65 border border-white/15 text-[10px] font-mono font-bold text-cyan-200 shrink-0">
+              ${timeLabel}
+            </span>
           </div>
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/35"></div>
-        `;
-      }
+          <div class="h-7"></div>
+        </div>
+      `;
+
+      const imgHtml = thumbUrl
+        ? `<img
+             src="${thumbUrl}"
+             alt="Sawirka muuqaalka hadda ka socda ${channel.name}"
+             loading="lazy"
+             onerror="this.style.display='none'; const fb = this.parentElement.querySelector('.live-fallback-scene'); if (fb) fb.style.display='flex';"
+             class="relative z-[2] w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+           />`
+        : "";
 
       const playOverlay = liveNow
         ? `<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
@@ -493,7 +506,9 @@
           data-open-num="${channel.num}"
           aria-label="Muuqaalka tooska ah ee ${channel.name}"
         >
-          ${mediaContent}
+          ${fallbackSceneHtml}
+          ${imgHtml}
+          <div class="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/40"></div>
           ${playOverlay}
 
           <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
@@ -820,4 +835,3 @@
   </script>
 </body>
 </html>
-Ma wax kale ayaad rabtaa inaan kuu saxo ama kuu beddelo?
