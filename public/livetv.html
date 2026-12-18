@@ -210,6 +210,75 @@
     </div>
   </header>
 
+  <!-- Welcome Card Above Channels (Earth at Night City Lights) -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl">
+      <!-- Fallback Earth-at-night glow vector if external image is blocked -->
+      <svg class="absolute inset-0 w-full h-full object-cover opacity-90" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="spaceGlow" cx="68%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
+            <stop offset="55%" stop-color="#0f172a" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#020617" stop-opacity="1" />
+          </radialGradient>
+          <radialGradient id="earthCurve" cx="72%" cy="95%" r="65%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+            <stop offset="45%" stop-color="#0369a1" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="420" fill="#020617" />
+        <rect width="1200" height="420" fill="url(#spaceGlow)" />
+        <ellipse cx="860" cy="430" rx="640" ry="260" fill="url(#earthCurve)" />
+        <g fill="#fbbf24" opacity="0.85">
+          <circle cx="620" cy="250" r="2.2" /><circle cx="645" cy="238" r="3" /><circle cx="670" cy="258" r="1.8" />
+          <circle cx="710" cy="222" r="3.5" /><circle cx="745" cy="212" r="2.6" /><circle cx="780" cy="232" r="4" />
+          <circle cx="815" cy="205" r="2.5" /><circle cx="850" cy="228" r="3.2" /><circle cx="890" cy="242" r="2.2" />
+          <circle cx="930" cy="218" r="3.8" /><circle cx="970" cy="248" r="2.4" /><circle cx="1015" cy="264" r="3" />
+          <circle cx="695" cy="278" r="2" /><circle cx="760" cy="268" r="2.8" /><circle cx="835" cy="274" r="2.1" />
+        </g>
+        <g fill="#ffffff" opacity="0.65">
+          <circle cx="120" cy="70" r="1.2" /><circle cx="260" cy="120" r="1.5" /><circle cx="410" cy="55" r="1" />
+          <circle cx="530" cy="135" r="1.3" /><circle cx="920" cy="80" r="1.4" /><circle cx="1090" cy="110" r="1.1" />
+        </g>
+      </svg>
+
+      <!-- Real NASA/Wikimedia Earth at night city lights photo -->
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
+        alt="Caalamka xilli habeen ah oo dhulku iftiimayo"
+        loading="eager"
+        onerror="this.style.display='none'"
+        class="relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-85"
+      />
+
+      <!-- Gradient overlay for crisp readability -->
+      <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/35"></div>
+
+      <!-- Welcome Card Content -->
+      <div class="relative z-[3] -mt-56 sm:-mt-64 md:-mt-72 h-56 sm:h-64 md:h-72 p-5 sm:p-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-bold backdrop-blur">
+            <span>🌍</span>
+            <span>EARTH AT NIGHT • LIVE COVERAGE</span>
+          </span>
+          <span class="px-3 py-1 rounded-full bg-slate-950/70 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur">
+            24/7 Wararka Caalamka
+          </span>
+        </div>
+
+        <div class="max-w-2xl">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow">
+            Ku soo dhawoow Sahan TV Live Hub
+          </h1>
+          <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-200/95 leading-relaxed">
+            La soco <span id="heroChannelCount" class="font-bold text-cyan-300">10</span> kanaal oo warar caalami iyo Carabi ah si toos ah, iyadoo dhulka habeenkii iftiimaya uu ku xasuusinayo baahinta aan kala joogsiga lahayn.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Filter & Search Controls -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -279,18 +348,18 @@
     </div>
   </main>
 
-  <!-- Live Preview Modal -->
-  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm">
-    <div class="w-full max-w-4xl rounded-3xl bg-slate-900 border border-white/20 shadow-2xl overflow-hidden animate-fadeSlideUp">
-      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+  <!-- Live Preview Modal (White TV Background) -->
+  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-4xl rounded-3xl bg-white text-slate-900 border border-slate-200 shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="px-5 py-4 border-b border-slate-200 bg-white flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="relative flex h-3 w-3 shrink-0">
             <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
           </span>
           <div class="truncate">
-            <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-white truncate">Magaca Kanaalka</h2>
-            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate">Xogta Kanaalka</p>
+            <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">Magaca Kanaalka</h2>
+            <p id="modalChannelMeta" class="text-xs text-slate-600 truncate">Xogta Kanaalka</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -301,17 +370,17 @@
           >
             📺 Back to TV
           </a>
-          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 transition">
             ✕
           </button>
         </div>
       </div>
 
-      <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4 transition-all duration-300">
-        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 transition-all duration-300">
+      <div class="relative w-full bg-white flex items-center justify-center p-2 sm:p-4 transition-all duration-300">
+        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-200 bg-white transition-all duration-300">
           <iframe
             id="modalIframe"
-            class="w-full h-full border-0"
+            class="w-full h-full border-0 bg-white"
             src=""
             title="Horay u eegista Baahinta Tooska ah ee Kanaalka"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -341,34 +410,34 @@
           </div>
 
           <!-- Unavailable Overlay when channel is not live -->
-          <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/95 flex flex-col items-center justify-center p-6 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xl font-bold mb-3">
+          <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-white/95 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 flex items-center justify-center text-xl font-bold mb-3">
               !
             </div>
-            <h3 class="text-lg font-extrabold text-white">Unavailable</h3>
-            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-400 max-w-md">
+            <h3 class="text-lg font-extrabold text-slate-900">Unavailable</h3>
+            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-600 max-w-md">
               Kanaalkani hadda Live kuma jiro. Markuu Live soo galo ayaa si toos ah loo fasaxayaa.
             </p>
           </div>
 
           <div class="pointer-events-none absolute top-3.5 right-3.5 z-20 flex items-center gap-2">
-            <span id="modalOrientationBadge" class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-400/30 text-[11px] font-bold text-cyan-300 shadow">
+            <span id="modalOrientationBadge" class="px-2.5 py-1 rounded-lg bg-white/95 border border-slate-300 text-[11px] font-bold text-slate-900 shadow">
               Landscape
             </span>
-            <span id="modalVolumeHud" class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-emerald-400/30 text-[11px] font-bold font-mono text-emerald-300 shadow">
+            <span id="modalVolumeHud" class="px-2.5 py-1 rounded-lg bg-white/95 border border-slate-300 text-[11px] font-bold font-mono text-emerald-700 shadow">
               🔊 80%
             </span>
           </div>
         </div>
       </div>
 
-      <div class="px-4 sm:px-5 py-3.5 bg-slate-950/90 border-t border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
+      <div class="px-4 sm:px-5 py-3.5 bg-white border-t border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
+          <span class="text-slate-600 font-semibold mr-1">Muuqaalka:</span>
           <button
             id="orientHorizontalBtn"
             type="button"
-            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80"
+            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300"
           >
             ↔ Horizantol
           </button>
@@ -382,21 +451,21 @@
           <button
             id="modalFullscreenBtn"
             type="button"
-            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-cyan-300 hover:bg-slate-700 border border-cyan-500/40"
+            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-300"
           >
             ⛶ Fullscreen
           </button>
         </div>
 
-        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl px-3.5 py-2">
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2">
           <button
             id="modalMuteBtn"
             type="button"
             aria-label="Aamus ama fur Voleum-ka"
-            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition cursor-pointer flex items-center gap-1.5"
+            class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold transition cursor-pointer flex items-center gap-1.5"
           >
             <span id="modalVolumeIcon">🔊</span>
-            <span class="text-slate-200">Voleum</span>
+            <span class="text-slate-800">Voleum</span>
           </button>
           <input
             id="modalVolumeSlider"
@@ -405,9 +474,9 @@
             max="100"
             value="80"
             aria-label="Xaddid Voleum-ka"
-            class="w-28 sm:w-36 accent-cyan-400 cursor-pointer"
+            class="w-28 sm:w-36 accent-cyan-500 cursor-pointer"
           />
-          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-cyan-300">80%</span>
+          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-slate-900">80%</span>
         </div>
       </div>
     </div>
@@ -624,12 +693,12 @@
         modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
         modalOrientationBadge.textContent = "Landscape";
         orientLandscapeBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
-        orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80";
+        orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300";
       } else {
         modalPlayerFrame.classList.add("aspect-[21/9]", "max-w-full");
         modalOrientationBadge.textContent = "Horizantol";
         orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
-        orientLandscapeBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80";
+        orientLandscapeBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300";
       }
     }
 
@@ -865,4 +934,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
