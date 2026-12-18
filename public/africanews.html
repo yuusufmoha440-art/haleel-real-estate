@@ -289,13 +289,17 @@
       { url: "https://abcnews.com/images/International/HT-Somalia-NicholeSobecki-01-rc-170515_16x9_992.jpg", label: "Muuqaalka Dabiicadda Soomaaliya" },
     ];
 
-    // Kanaallada Wararka Qaaradda Afrika oo keliya
+    // Kanaallada Wararka Qaaradda Afrika oo ay ku jiraan kanaallada Kenya
     const CHANNELS = [
       { num: 1, name: "Africanews English", category: "pan-africa", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_live", handle: "@africanews", videoId: "NQjabLGdP5g", isLive: true, verified: true },
       { num: 2, name: "Arise News Africa", category: "pan-africa", region: "Afrika & Geeska • EN", liveMode: "24/7 Toos", id: "UC_arise_africa", handle: "@ARISE NEWS", videoId: "3Yt__A3PDi8", isLive: true, verified: true },
       { num: 3, name: "France 24 Africa", category: "regional", region: "Galbeedka & Bartamaha Afrika", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "@FRANCE24English", videoId: "", isLive: true, verified: true },
       { num: 4, name: "Al Jazeera Africa Desk", category: "pan-africa", region: "Afrika & Bariga • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "@AlJazeeraEnglish", videoId: "", isLive: true, verified: true },
       { num: 5, name: "DW Africa Coverage", category: "regional", region: "Sub-Saharan Afrika • EN", liveMode: "24/7 Toos", id: "UCknLrEdhRCp1aegoMqRaCZg", handle: "@dwnews", videoId: "", isLive: true, verified: true },
+      { num: 6, name: "🇰🇪 Citizen TV Kenya", category: "regional", region: "Kenya • Bariga Afrika", liveMode: "24/7 Toos", id: "UChBQgieUidXV1CmDxSdRm3g", handle: "@kenyacitizentv", videoId: "", isLive: true, verified: true },
+      { num: 7, name: "🇰🇪 KTN News", category: "regional", region: "Kenya • Bariga Afrika", liveMode: "24/7 Toos", id: "UCKVsdeoHExltrWMuK0hOWmg", handle: "@ktnnews_kenya", videoId: "", isLive: true, verified: true },
+      { num: 8, name: "🇰🇪 NTV Kenya", category: "regional", region: "Kenya • Bariga Afrika", liveMode: "24/7 Toos", id: "UC_ntv_kenya_placeholder", handle: "@ntvkenyaonline", videoId: "", isLive: true, verified: true },
+      { num: 9, name: "🇰🇪 TV47 Kenya", category: "regional", region: "Kenya • Bariga Afrika", liveMode: "24/7 Toos", id: "UC_tv47_kenya_placeholder", handle: "@TV47Kenya", videoId: "", isLive: true, verified: true },
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC"));
 
     const CHANNEL_BRAND_STYLES = {
@@ -304,6 +308,10 @@
       3: { bg1: "#1d4ed8", bg2: "#0284c7", mark: "F24" },
       4: { bg1: "#7f1d1d", bg2: "#dc2626", mark: "AJE" },
       5: { bg1: "#0f766e", bg2: "#14b8a6", mark: "DWA" },
+      6: { bg1: "#047857", bg2: "#dc2626", mark: "CTZ" },
+      7: { bg1: "#991b1b", bg2: "#ef4444", mark: "KTN" },
+      8: { bg1: "#0f172a", bg2: "#0284c7", mark: "NTV" },
+      9: { bg1: "#7c2d12", bg2: "#f97316", mark: "T47" },
     };
 
     const userLocationState = {
