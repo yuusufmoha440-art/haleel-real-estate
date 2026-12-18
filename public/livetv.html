@@ -103,9 +103,14 @@
       pointer-events: auto;
     }
 
-    #modalIframe {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: center center;
+    /* Fullscreen landscape frame styling */
+    #modalPlayerFrame:fullscreen,
+    #modalPlayerFrame:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      border-radius: 0;
+      border: none;
     }
   </style>
 </head>
@@ -268,7 +273,7 @@
             allowfullscreen
           ></iframe>
 
-          <!-- Flat dark top bar inside Frame with Rotate, Rewind (-10s), Forward (+10s) -->
+          <!-- Flat dark top bar inside Frame with Rewind (-10s), Forward (+10s), and Fullscreen Jiif -->
           <div id="ytMasks" class="hidden">
             <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
               <div class="flex items-center gap-2 min-w-0">
@@ -285,8 +290,8 @@
                 <button id="frameForwardBtn" type="button" title="Horay uwad muuqaalka (+10s)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">
                   +10s ⏩
                 </button>
-                <button id="frameRotateBtn" type="button" title="Rog shaashadda" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
-                  ↻ Rog <span id="rotateAngleLabel">0°</span>
+                <button id="frameJiifBtn" type="button" title="Shaashadda dhan ka dhig jiif" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
+                  📱 Jiif
                 </button>
                 <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300">Landscape</span>
                 <span id="modalVolumeHud" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold font-mono text-emerald-300">🔊 80%</span>
@@ -357,7 +362,6 @@
       verifiedOnly: false,
       activeModalChannel: null,
       orientation: "landscape",
-      rotationDeg: 0,
       currentTimeSec: 0,
       volume: 80,
       muted: false,
@@ -394,8 +398,7 @@
     const modalVolumeHud = document.getElementById("modalVolumeHud");
     const frameRewindBtn = document.getElementById("frameRewindBtn");
     const frameForwardBtn = document.getElementById("frameForwardBtn");
-    const frameRotateBtn = document.getElementById("frameRotateBtn");
-    const rotateAngleLabel = document.getElementById("rotateAngleLabel");
+    const frameJiifBtn = document.getElementById("frameJiifBtn");
 
     function isChannelCurrentlyLive(channel) {
       return Boolean(channel && (channel.liveMode === "24/7 Toos" || channel.isLive));
@@ -409,16 +412,23 @@
       } catch (e) {}
     }
 
-    function applyFrameRotation() {
-      const deg = state.rotationDeg % 360;
-      const scale = deg === 90 || deg === 270 ? 0.68 : 1;
-      modalIframe.style.transform = `rotate(${deg}deg) scale(${scale})`;
-      rotateAngleLabel.textContent = `${deg}°`;
-    }
-
     function seekRelative(deltaSeconds) {
       state.currentTimeSec = Math.max(0, state.currentTimeSec + deltaSeconds);
       sendYtCommand("seekTo", [state.currentTimeSec, true]);
+    }
+
+    async function enterJiifLandscape() {
+      applyModalOrientation("landscape");
+      try {
+        if (!document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
+          await modalPlayerFrame.requestFullscreen();
+        }
+      } catch (e) {}
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
+        }
+      } catch (e) {}
     }
 
     function getChannelEmbedUrl(channel) {
@@ -533,9 +543,7 @@
 
     function openStreamModal(channel) {
       state.activeModalChannel = channel;
-      state.rotationDeg = 0;
       state.currentTimeSec = 0;
-      applyFrameRotation();
       const liveNow = isChannelCurrentlyLive(channel);
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
       modalChannelMeta.textContent = `${channel.region} • Baahin Toos ah • Live`;
@@ -563,16 +571,11 @@
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
-      state.rotationDeg = 0;
-      applyFrameRotation();
       state.activeModalChannel = null;
       document.body.style.overflow = "";
     }
 
-    frameRotateBtn.addEventListener("click", () => {
-      state.rotationDeg = (state.rotationDeg + 90) % 360;
-      applyFrameRotation();
-    });
+    frameJiifBtn.addEventListener("click", enterJiifLandscape);
     frameRewindBtn.addEventListener("click", () => seekRelative(-10));
     frameForwardBtn.addEventListener("click", () => seekRelative(10));
 
