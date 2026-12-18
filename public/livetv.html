@@ -73,22 +73,6 @@
       transform: scale(1);
     }
 
-    .slide-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 0.45s ease-in-out, transform 2.2s ease-out;
-      z-index: 1;
-    }
-    .slide-img.active {
-      opacity: 0.9;
-      transform: scale(1);
-    }
     .glass-bar { background: #032544; }
     .glass-card { background: #0b192c; }
     .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
@@ -185,48 +169,53 @@
     </div>
   </header>
 
-  <!-- Welcome Card: 1,000 Automatic World Slides (No Manual Controls, 2s Shuffle) -->
+  <!-- Welcome Card Above Channels (Synced with Day & Night) -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div id="welcomeCard" class="relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl h-56 sm:h-64 md:h-72 transition-colors duration-700">
-      <svg class="absolute inset-0 w-full h-full object-cover opacity-80 z-0" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl transition-colors duration-700">
+      <svg class="absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-700" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <radialGradient id="spaceGlow" cx="68%" cy="45%" r="60%">
             <stop id="glowStop1" offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
             <stop id="glowStop2" offset="55%" stop-color="#0f172a" stop-opacity="0.85" />
             <stop id="glowStop3" offset="100%" stop-color="#020617" stop-opacity="1" />
           </radialGradient>
+          <radialGradient id="earthCurve" cx="72%" cy="95%" r="65%">
+            <stop id="earthStop1" offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+            <stop id="earthStop2" offset="45%" stop-color="#0369a1" stop-opacity="0.22" />
+            <stop id="earthStop3" offset="100%" stop-color="#020617" stop-opacity="0" />
+          </radialGradient>
         </defs>
         <rect id="skyBackdrop" width="1200" height="420" fill="#020617" />
         <rect width="1200" height="420" fill="url(#spaceGlow)" />
+        <ellipse cx="860" cy="430" rx="640" ry="260" fill="url(#earthCurve)" />
+        <g id="cityLightsGroup" fill="#fbbf24" opacity="0.85">
+          <circle cx="620" cy="250" r="2.2" /><circle cx="645" cy="238" r="3" /><circle cx="670" cy="258" r="1.8" />
+          <circle cx="710" cy="222" r="3.5" /><circle cx="745" cy="212" r="2.6" /><circle cx="780" cy="232" r="4" />
+          <circle cx="815" cy="205" r="2.5" /><circle cx="850" cy="228" r="3.2" /><circle cx="890" cy="242" r="2.2" />
+          <circle cx="930" cy="218" r="3.8" /><circle cx="970" cy="248" r="2.4" /><circle cx="1015" cy="264" r="3" />
+        </g>
       </svg>
-
-      <div id="slideshowContainer" class="absolute inset-0 w-full h-full z-[1]">
-        <img id="slideLayerA" alt="Caalamka" class="slide-img active" />
-        <img id="slideLayerB" alt="Caalamka" class="slide-img" />
-      </div>
-
-      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/35 transition-colors duration-700"></div>
-
-      <div class="relative z-[3] h-full p-5 sm:p-8 flex flex-col justify-between">
+      <img
+        id="welcomeEarthImg"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
+        alt="Caalamka oo isku xiran habeen iyo maalin"
+        loading="eager"
+        onerror="this.style.display='none'"
+        class="welcome-earth-img relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-85"
+      />
+      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 z-[2] bg-slate-950/55 transition-colors duration-700"></div>
+      <div class="relative z-[3] -mt-56 sm:-mt-64 md:-mt-72 h-56 sm:h-64 md:h-72 p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold backdrop-blur-sm">
-            <span>🌍</span><span>HABEEN &amp; MAALIN • AUTO 1,000</span>
+          <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold">
+            <span>🌍</span><span>HABEN &amp; MAALIN • LIVE COVERAGE</span>
           </span>
-          <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur-sm">24/7 Wararka Caalamka</span>
+          <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200">24/7 Wararka Caalamka</span>
         </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="max-w-2xl">
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow">Ku soo dhawoow Sahan TV Live Hub</h1>
-            <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-200 leading-relaxed drop-shadow">
-              La soco <span id="heroChannelCount" class="font-bold text-cyan-300">10</span> kanaal oo warar caalami iyo Carabi ah si toos ah.
-            </p>
-          </div>
-          <div class="flex flex-col sm:items-end gap-1 shrink-0">
-            <span id="slideLocationLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/75 border border-white/15 text-[11px] font-medium text-sky-200 backdrop-blur-sm">
-              📍 Caalamka #1 / 1000 • 2s
-            </span>
-          </div>
+        <div class="max-w-2xl">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Ku soo dhawoow Sahan TV Live Hub</h1>
+          <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-200 leading-relaxed">
+            La soco <span id="heroChannelCount" class="font-bold text-cyan-300">10</span> kanaal oo warar caalami iyo Carabi ah si toos ah.
+          </p>
         </div>
       </div>
     </div>
@@ -458,137 +447,393 @@
       lastVolumeBeforeMute: 80,
     };
 
-    const SLIDE_INTERVAL_MS = 2000;
-    const TOTAL_WORLD_SLIDES = 1000;
-
-    const WORLD_URLS_DAY = [
-      { label: "Earth Orbit • Maalin", url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80" },
-      { label: "New York • Maalin", url: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1400&q=80" },
-      { label: "London • Maalin", url: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Dubai • Maalin", url: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Tokyo • Maalin", url: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Paris • Maalin", url: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Istanbul • Maalin", url: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Sydney • Maalin", url: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Cairo • Maalin", url: "https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Nairobi / Savanna • Maalin", url: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Alps Mountains • Maalin", url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Ocean Coast • Maalin", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" }
-    ];
-
-    const WORLD_URLS_NIGHT = [
-      { label: "Earth at Night • NASA", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg" },
-      { label: "New York • Habeen", url: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Tokyo • Habeen", url: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Dubai • Habeen", url: "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1400&q=80" },
-      { label: "City Lights • Habeen", url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Hong Kong • Habeen", url: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Starry Sky • Habeen", url: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1400&q=80" },
-      { label: "Aurora Borealis • Habeen", url: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1400&q=80" }
-    ];
-
-    function shuffleArray(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function buildWorldSlides1000(isDay) {
-      const base = shuffleArray(isDay ? WORLD_URLS_DAY : WORLD_URLS_NIGHT);
-      const half = TOTAL_WORLD_SLIDES / 2;
-      const list = [];
-      for (let i = 0; i < half; i++) {
-        const item = base[i % base.length];
-        list.push({
-          index: i + 1,
-          total: half,
-          label: `${item.label} (${i + 1}/${half})`,
-          url: item.url,
-          fallback: WORLD_URLS_NIGHT[0].url
-        });
-      }
-      return list;
-    }
-
-    const slideLayerA = document.getElementById("slideLayerA");
-    const slideLayerB = document.getElementById("slideLayerB");
-    const slideLocationLabel = document.getElementById("slideLocationLabel");
+    const welcomeCard = document.getElementById("welcomeCard");
     const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
     const dayNightBadge = document.getElementById("dayNightBadge");
     const dayNightClockBadge = document.getElementById("dayNightClockBadge");
     const skyBackdrop = document.getElementById("skyBackdrop");
+    const cityLightsGroup = document.getElementById("cityLightsGroup");
     const glowStop1 = document.getElementById("glowStop1");
     const glowStop2 = document.getElementById("glowStop2");
     const glowStop3 = document.getElementById("glowStop3");
+    const earthStop1 = document.getElementById("earthStop1");
+    const earthStop2 = document.getElementById("earthStop2");
+    const earthStop3 = document.getElementById("earthStop3");
 
-    let activeLayerIsA = true, slideIndex = 0, currentModeIsDay = null, slidesPool = [];
-
-    function preloadSlide(slide) {
-      if (!slide) return;
-      const pre = new Image();
-      pre.src = slide.url;
-    }
-
-    function showSlide(index) {
-      if (!slidesPool.length) return;
-      slideIndex = index % slidesPool.length;
-      const slide = slidesPool[slideIndex];
-      const incoming = activeLayerIsA ? slideLayerB : slideLayerA;
-      const outgoing = activeLayerIsA ? slideLayerA : slideLayerB;
-
-      incoming.onerror = () => { incoming.onerror = null; incoming.src = slide.fallback; };
-      incoming.alt = slide.label;
-      incoming.src = slide.url;
-
-      requestAnimationFrame(() => {
-        incoming.classList.add("active");
-        outgoing.classList.remove("active");
-      });
-
-      activeLayerIsA = !activeLayerIsA;
-      slideLocationLabel.textContent = `📍 ${slide.label} • Auto 1,000 • 2s`;
-      preloadSlide(slidesPool[(slideIndex + 1) % slidesPool.length]);
-    }
-
-    function tickAutoWorldSlideshow(advance = false) {
+    function syncWelcomeDayNight() {
       const now = new Date();
       const hour = now.getHours();
       const isDay = hour >= 6 && hour < 18;
       const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-      if (currentModeIsDay !== isDay) {
-        currentModeIsDay = isDay;
-        slidesPool = buildWorldSlides1000(isDay);
-        slideIndex = 0;
-        showSlide(0);
-      } else if (advance) {
-        showSlide(slideIndex + 1);
-      }
-
       if (isDay) {
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/85 via-sky-950/35 to-sky-900/20 transition-colors duration-700";
+        welcomeCard.classList.remove("welcome-night-mode");
+        welcomeCard.classList.add("welcome-day-mode");
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-sky-300/20 transition-colors duration-700";
         skyBackdrop.setAttribute("fill", "#0284c7");
         glowStop1.setAttribute("stop-color", "#fef08a");
+        glowStop1.setAttribute("stop-opacity", "0.55");
         glowStop2.setAttribute("stop-color", "#38bdf8");
+        glowStop2.setAttribute("stop-opacity", "0.65");
         glowStop3.setAttribute("stop-color", "#0369a1");
-        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • AUTO 1,000 WORLD</span>";
+        glowStop3.setAttribute("stop-opacity", "0.9");
+        earthStop1.setAttribute("stop-color", "#fef9c3");
+        earthStop1.setAttribute("stop-opacity", "0.65");
+        earthStop2.setAttribute("stop-color", "#7dd3fc");
+        earthStop2.setAttribute("stop-opacity", "0.45");
+        earthStop3.setAttribute("stop-color", "#0284c7");
+        earthStop3.setAttribute("stop-opacity", "0");
+        cityLightsGroup.setAttribute("fill", "#fef9c3");
+        cityLightsGroup.setAttribute("opacity", "0.35");
+        dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-amber-200/70 text-amber-100 text-xs font-bold";
+        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • ADUUNKA IFTIIMAYA</span>";
+        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-sky-950/80 border border-white/25 text-[11px] font-semibold text-white";
         dayNightClockBadge.textContent = `${timeStr} • Daylight`;
       } else {
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/35 transition-colors duration-700";
+        welcomeCard.classList.remove("welcome-day-mode");
+        welcomeCard.classList.add("welcome-night-mode");
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-slate-950/55 transition-colors duration-700";
         skyBackdrop.setAttribute("fill", "#020617");
         glowStop1.setAttribute("stop-color", "#0ea5e9");
+        glowStop1.setAttribute("stop-opacity", "0.35");
         glowStop2.setAttribute("stop-color", "#0f172a");
+        glowStop2.setAttribute("stop-opacity", "0.85");
         glowStop3.setAttribute("stop-color", "#020617");
-        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • AUTO 1,000 WORLD</span>";
+        glowStop3.setAttribute("stop-opacity", "1");
+        earthStop1.setAttribute("stop-color", "#38bdf8");
+        earthStop1.setAttribute("stop-opacity", "0.45");
+        earthStop2.setAttribute("stop-color", "#0369a1");
+        earthStop2.setAttribute("stop-opacity", "0.22");
+        earthStop3.setAttribute("stop-color", "#020617");
+        earthStop3.setAttribute("stop-opacity", "0");
+        cityLightsGroup.setAttribute("fill", "#fbbf24");
+        cityLightsGroup.setAttribute("opacity", "0.85");
+        dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold";
+        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • EARTH AT NIGHT</span>";
+        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200";
         dayNightClockBadge.textContent = `${timeStr} • Night`;
       }
     }
 
-    tickAutoWorldSlideshow(false);
-    setInterval(() => tickAutoWorldSlideshow(true), SLIDE_INTERVAL_MS);
+    const channelsGrid = document.getElementById("channelsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultsSummary = document.getElementById("resultsSummary");
+    const searchInput = document.getElementById("searchInput");
+    const verifiedOnlyBtn = document.getElementById("verifiedOnlyBtn");
+    const verifiedDot = document.getElementById("verifiedDot");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const emptyResetBtn = document.getElementById("emptyResetBtn");
+    const streamModal = document.getElementById("streamModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalPlayerFrame = document.getElementById("modalPlayerFrame");
+    const modalIframe = document.getElementById("modalIframe");
+    const ytMasks = document.getElementById("ytMasks");
+    const maskChannelLabel = document.getElementById("maskChannelLabel");
+    const modalUnavailableOverlay = document.getElementById("modalUnavailableOverlay");
+    const modalUnavailableReason = document.getElementById("modalUnavailableReason");
+    const modalChannelTitle = document.getElementById("modalChannelTitle");
+    const modalChannelMeta = document.getElementById("modalChannelMeta");
+    const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
+    const modalFullscreenBtn = document.getElementById("modalFullscreenBtn");
+    const modalMuteBtn = document.getElementById("modalMuteBtn");
+    const modalVolumeSlider = document.getElementById("modalVolumeSlider");
+    const modalVolumeValue = document.getElementById("modalVolumeValue");
+    const modalVolumeIcon = document.getElementById("modalVolumeIcon");
+    const frameRewindBtn = document.getElementById("frameRewindBtn");
+    const frameForwardBtn = document.getElementById("frameForwardBtn");
+    const frameJiifBtn = document.getElementById("frameJiifBtn");
+    const frameQualityBtn = document.getElementById("frameQualityBtn");
+    const qualityStatusText = document.getElementById("qualityStatusText");
+
+    let qualityNoticeTimer = null;
+
+    function isChannelCurrentlyLive(channel) {
+      return Boolean(channel && (channel.liveMode === "24/7 Toos" || channel.isLive));
+    }
+
+    function sendYtCommand(func, args = []) {
+      try {
+        if (modalIframe && modalIframe.contentWindow) {
+          modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+        }
+      } catch (e) {}
+    }
+
+    function seekRelative(deltaSeconds) {
+      state.currentTimeSec = Math.max(0, state.currentTimeSec + deltaSeconds);
+      sendYtCommand("seekTo", [state.currentTimeSec, true]);
+    }
+
+    function cleanStreamOnly() {
+      const ch = state.activeModalChannel;
+      if (!ch || !isChannelCurrentlyLive(ch)) return;
+      sendYtCommand("setPlaybackQuality", ["default"]);
+      const nextUrl = getChannelEmbedUrl(ch);
+      modalIframe.src = "about:blank";
+      requestAnimationFrame(() => {
+        modalIframe.src = nextUrl;
+      });
+      qualityStatusText.textContent = "Nadiif";
+      clearTimeout(qualityNoticeTimer);
+      qualityNoticeTimer = setTimeout(() => {
+        qualityStatusText.textContent = "Quality";
+      }, 1800);
+    }
+
+    function updateJiifToggleButton() {
+      const inFs = Boolean(document.fullscreenElement);
+      state.isJiifActive = inFs || state.orientation === "jiif";
+      if (state.isJiifActive) {
+        frameJiifBtn.textContent = "📱 Taag";
+        frameJiifBtn.title = "Ku celi muuqaalka sidii hore";
+      } else {
+        frameJiifBtn.textContent = "📱 Jiif";
+        frameJiifBtn.title = "Ka dhig jiif / ku celi sidii hore";
+      }
+    }
+
+    async function enterJiifLandscape() {
+      state.orientation = "jiif";
+      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      try {
+        if (!document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
+          await modalPlayerFrame.requestFullscreen();
+        }
+      } catch (e) {}
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
+        }
+      } catch (e) {}
+      updateJiifToggleButton();
+    }
+
+    async function restoreFromJiif() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (e) {}
+      try {
+        if (screen.orientation && screen.orientation.unlock) {
+          screen.orientation.unlock();
+        }
+      } catch (e) {}
+      state.orientation = "default";
+      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
+      updateJiifToggleButton();
+    }
+
+    function toggleJiifMode() {
+      if (state.isJiifActive || document.fullscreenElement) {
+        restoreFromJiif();
+      } else {
+        enterJiifLandscape();
+      }
+    }
+
+    function getChannelEmbedUrl(channel) {
+      if (!isChannelCurrentlyLive(channel)) return "";
+      const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
+      const cleanParams = `&autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
+      if (channel.videoId && channel.videoId.trim().length > 0) {
+        return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?${cleanParams.slice(1)}`;
+      }
+      return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}${cleanParams}`;
+    }
+
+    function applyHorizontalMode() {
+      state.orientation = "horizontal";
+      modalPlayerFrame.classList.remove("aspect-video", "max-w-4xl");
+      modalPlayerFrame.classList.add("aspect-[21/9]", "max-w-full");
+      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950";
+      updateJiifToggleButton();
+    }
+
+    function updateModalVolumeUI() {
+      const effectiveVol = state.muted ? 0 : Math.max(0, Math.min(100, Number(state.volume) || 0));
+      modalVolumeSlider.value = String(effectiveVol);
+      modalVolumeValue.textContent = `${effectiveVol}%`;
+      const icon = effectiveVol === 0 ? "🔇" : effectiveVol < 45 ? "🔉" : "🔊";
+      modalVolumeIcon.textContent = icon;
+      sendYtCommand(effectiveVol === 0 ? "mute" : "unMute", []);
+      sendYtCommand("setVolume", [effectiveVol]);
+    }
+
+    function syncChannelCounts() {
+      const total = CHANNELS.length;
+      const intl = CHANNELS.filter((c) => c.category === "international").length;
+      const arabic = CHANNELS.filter((c) => c.category === "arabic").length;
+      const live = CHANNELS.filter((c) => isChannelCurrentlyLive(c)).length;
+      document.getElementById("headerChannelCount").textContent = String(total);
+      document.getElementById("heroChannelCount").textContent = String(total);
+      document.getElementById("tabCountAll").textContent = String(total);
+      document.getElementById("tabCountInternational").textContent = String(intl);
+      document.getElementById("tabCountArabic").textContent = String(arabic);
+      document.getElementById("totalCountBadge").textContent = String(total);
+      document.getElementById("verifiedIdCountBadge").textContent = `${live} Kanaal Live`;
+    }
+
+    function getFilteredChannels() {
+      const query = state.search.trim().toLowerCase();
+      return CHANNELS.filter((ch) => {
+        const liveNow = isChannelCurrentlyLive(ch);
+        const matchesCat = state.category === "all" || ch.category === state.category;
+        const matchesVerified = !state.verifiedOnly || liveNow;
+        const matchesQuery = !query || ch.name.toLowerCase().includes(query) || ch.region.toLowerCase().includes(query) || String(ch.num) === query;
+        return matchesCat && matchesVerified && matchesQuery;
+      });
+    }
+
+    function getCustomChannelLogoSvg(channel) {
+      const cfg = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#0f172a", bg2: "#1e293b", mark: String(channel.num) };
+      return `<div class="w-11 h-11 rounded-xl shrink-0 border border-white/20 flex items-center justify-center text-xs font-black text-white" style="background:linear-gradient(135deg,${cfg.bg1},${cfg.bg2})">${cfg.mark}</div>`;
+    }
+
+    function renderChannels() {
+      syncChannelCounts();
+      const filtered = getFilteredChannels();
+      channelsGrid.innerHTML = "";
+      const hasActiveFilters = state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
+      resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
+      resultsSummary.textContent = filtered.length === CHANNELS.length ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal` : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal`;
+
+      if (filtered.length === 0) {
+        channelsGrid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+      channelsGrid.classList.remove("hidden");
+
+      filtered.forEach((channel, idx) => {
+        const liveNow = isChannelCurrentlyLive(channel);
+        const card = document.createElement("article");
+        card.className = "channel-card group rounded-3xl glass-card border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
+        card.style.animationDelay = `${Math.min(idx * 35, 380)}ms`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              ${getCustomChannelLogoSvg(channel)}
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-extrabold text-white group-hover:text-cyan-300 truncate">${channel.name}</h3>
+                <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-white/15 text-[10px] font-bold font-mono text-slate-200 shrink-0">#${String(channel.num).padStart(2, "0")}</span>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${liveNow ? "text-emerald-300" : "text-amber-300"}">
+              <span class="w-2 h-2 rounded-full ${liveNow ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}"></span>
+              ${liveNow ? channel.liveMode : "Unavailable"}
+            </span>
+            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer">▶ Daawo Live</button>
+          </div>
+        `;
+        card.querySelector(".watch-btn").addEventListener("click", () => openStreamModal(channel));
+        channelsGrid.appendChild(card);
+      });
+    }
+
+    function openStreamModal(channel) {
+      state.activeModalChannel = channel;
+      state.orientation = "default";
+      state.isJiifActive = false;
+      state.currentTimeSec = 0;
+      const liveNow = isChannelCurrentlyLive(channel);
+      modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
+      modalChannelMeta.textContent = `${channel.region} • Baahin Toos ah • Live`;
+      maskChannelLabel.textContent = `SAHAN TV • ${channel.name.toUpperCase()}`;
+      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
+      qualityStatusText.textContent = "Quality";
+      updateJiifToggleButton();
+      streamModal.classList.remove("hidden");
+      streamModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      updateModalVolumeUI();
+
+      if (!liveNow) {
+        modalIframe.src = "";
+        ytMasks.classList.add("hidden");
+        modalUnavailableOverlay.classList.remove("hidden");
+        modalUnavailableReason.textContent = `${channel.name} hadda Live kuma jiro.`;
+      } else {
+        modalUnavailableOverlay.classList.add("hidden");
+        ytMasks.classList.remove("hidden");
+        modalIframe.src = getChannelEmbedUrl(channel);
+      }
+    }
+
+    function closeStreamModal() {
+      restoreFromJiif();
+      clearTimeout(qualityNoticeTimer);
+      qualityStatusText.textContent = "Quality";
+      streamModal.classList.add("hidden");
+      streamModal.classList.remove("flex");
+      modalIframe.src = "";
+      state.activeModalChannel = null;
+      document.body.style.overflow = "";
+    }
+
+    frameQualityBtn.addEventListener("click", cleanStreamOnly);
+    frameJiifBtn.addEventListener("click", toggleJiifMode);
+    frameRewindBtn.addEventListener("click", () => seekRelative(-10));
+    frameForwardBtn.addEventListener("click", () => seekRelative(10));
+
+    modalFullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) modalPlayerFrame.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && state.orientation === "jiif") {
+        state.orientation = "default";
+      }
+      updateJiifToggleButton();
+    });
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15";
+        });
+        btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white";
+        state.category = btn.dataset.category;
+        renderChannels();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => { state.search = e.target.value; renderChannels(); });
+    verifiedOnlyBtn.addEventListener("click", () => {
+      state.verifiedOnly = !state.verifiedOnly;
+      verifiedDot.className = `w-2.5 h-2.5 rounded-full ${state.verifiedOnly ? "bg-emerald-400" : "bg-slate-500"}`;
+      renderChannels();
+    });
+    resetFiltersBtn.addEventListener("click", () => { state.category = "all"; state.search = ""; state.verifiedOnly = false; searchInput.value = ""; renderChannels(); });
+    emptyResetBtn.addEventListener("click", () => resetFiltersBtn.click());
+    closeModalBtn.addEventListener("click", closeStreamModal);
+    streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !streamModal.classList.contains("hidden")) closeStreamModal(); });
+    orientHorizontalBtn.addEventListener("click", applyHorizontalMode);
+    modalVolumeSlider.addEventListener("input", (e) => {
+      const nextVal = Number(e.target.value);
+      state.volume = nextVal;
+      state.muted = nextVal === 0;
+      if (nextVal > 0) state.lastVolumeBeforeMute = nextVal;
+      updateModalVolumeUI();
+    });
+    modalMuteBtn.addEventListener("click", () => {
+      state.muted = !state.muted;
+      updateModalVolumeUI();
+    });
+
+    syncWelcomeDayNight();
+    setInterval(syncWelcomeDayNight, 60000);
     renderChannels();
   </script>
 </body>
