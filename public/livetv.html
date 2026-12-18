@@ -279,7 +279,7 @@
                 <span id="maskChannelLabel" class="text-xs font-bold text-white truncate">SAHAN TV LIVE</span>
               </div>
 
-              <div class="relative flex items-center gap-1.5 shrink-0">
+              <div class="flex items-center gap-1.5 shrink-0">
                 <button id="frameRewindBtn" type="button" title="Celi muuqaalka (-10s)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">
                   ⏪ -10s
                 </button>
@@ -291,17 +291,10 @@
                 </button>
                 <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300">Caadi</span>
 
-                <button id="frameQualityBtn" type="button" title="Dooro tayada muuqaalka oo nadiifi" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">
-                  ⚙ Quality: <span id="qualityLabel">Auto</span>
+                <!-- Quality Button: cleans/refreshes the stream only without changing layout or orientation -->
+                <button id="frameQualityBtn" type="button" title="Nadiifi muuqaalka kanaalka" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">
+                  ⚙ <span id="qualityStatusText">Quality</span>
                 </button>
-
-                <div id="qualityMenu" class="hidden absolute right-0 top-10 z-30 w-44 rounded-xl bg-slate-900 border border-slate-700 shadow-xl p-1.5 text-[11px]">
-                  <button type="button" data-quality="auto" class="q-opt w-full text-left px-2.5 py-1.5 rounded-lg text-white hover:bg-slate-800 font-semibold">Auto (Nadiif)</button>
-                  <button type="button" data-quality="hd1080" class="q-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-slate-800">1080p HD</button>
-                  <button type="button" data-quality="hd720" class="q-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-slate-800">720p HD</button>
-                  <button type="button" data-quality="large" class="q-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-slate-800">480p</button>
-                  <button type="button" data-quality="medium" class="q-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-slate-800">360p (Xawaare)</button>
-                </div>
               </div>
             </div>
             <div class="yt-mask-bottom"></div>
@@ -363,14 +356,6 @@
       10: { bg1: "#0369a1", bg2: "#0ea5e9", mark: "AFR" },
     };
 
-    const QUALITY_LABELS = {
-      auto: "Auto",
-      hd1080: "1080p",
-      hd720: "720p",
-      large: "480p",
-      medium: "360p",
-    };
-
     const state = {
       category: "all",
       search: "",
@@ -378,7 +363,6 @@
       activeModalChannel: null,
       orientation: "default",
       isJiifActive: false,
-      quality: "auto",
       currentTimeSec: 0,
       volume: 80,
       muted: false,
@@ -414,8 +398,9 @@
     const frameForwardBtn = document.getElementById("frameForwardBtn");
     const frameJiifBtn = document.getElementById("frameJiifBtn");
     const frameQualityBtn = document.getElementById("frameQualityBtn");
-    const qualityMenu = document.getElementById("qualityMenu");
-    const qualityLabel = document.getElementById("qualityLabel");
+    const qualityStatusText = document.getElementById("qualityStatusText");
+
+    let qualityNoticeTimer = null;
 
     function isChannelCurrentlyLive(channel) {
       return Boolean(channel && (channel.liveMode === "24/7 Toos" || channel.isLive));
@@ -434,27 +419,20 @@
       sendYtCommand("seekTo", [state.currentTimeSec, true]);
     }
 
-    function updateQualityUI() {
-      qualityLabel.textContent = QUALITY_LABELS[state.quality] || "Auto";
-      document.querySelectorAll(".q-opt").forEach((btn) => {
-        const active = btn.dataset.quality === state.quality;
-        btn.className = active
-          ? "q-opt w-full text-left px-2.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 font-bold"
-          : "q-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-slate-800";
+    function cleanStreamOnly() {
+      const ch = state.activeModalChannel;
+      if (!ch || !isChannelCurrentlyLive(ch)) return;
+      sendYtCommand("setPlaybackQuality", ["default"]);
+      const nextUrl = getChannelEmbedUrl(ch);
+      modalIframe.src = "about:blank";
+      requestAnimationFrame(() => {
+        modalIframe.src = nextUrl;
       });
-    }
-
-    function applyQualityAndCleanStream(qualityKey) {
-      state.quality = QUALITY_LABELS[qualityKey] ? qualityKey : "auto";
-      updateQualityUI();
-      qualityMenu.classList.add("hidden");
-      if (state.activeModalChannel && isChannelCurrentlyLive(state.activeModalChannel)) {
-        sendYtCommand("setPlaybackQuality", [state.quality]);
-        modalIframe.src = "";
-        requestAnimationFrame(() => {
-          modalIframe.src = getChannelEmbedUrl(state.activeModalChannel);
-        });
-      }
+      qualityStatusText.textContent = "Nadiif";
+      clearTimeout(qualityNoticeTimer);
+      qualityNoticeTimer = setTimeout(() => {
+        qualityStatusText.textContent = "Quality";
+      }, 1800);
     }
 
     function updateJiifToggleButton() {
@@ -517,8 +495,7 @@
     function getChannelEmbedUrl(channel) {
       if (!isChannelCurrentlyLive(channel)) return "";
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
-      const vqParam = state.quality !== "auto" ? `&vq=${encodeURIComponent(state.quality)}` : "";
-      const cleanParams = `&autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${vqParam}${muteParam}`;
+      const cleanParams = `&autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
       if (channel.videoId && channel.videoId.trim().length > 0) {
         return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?${cleanParams.slice(1)}`;
       }
@@ -630,8 +607,7 @@
       modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
       modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
       orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
-      qualityMenu.classList.add("hidden");
-      updateQualityUI();
+      qualityStatusText.textContent = "Quality";
       updateJiifToggleButton();
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
@@ -652,7 +628,8 @@
 
     function closeStreamModal() {
       restoreFromJiif();
-      qualityMenu.classList.add("hidden");
+      clearTimeout(qualityNoticeTimer);
+      qualityStatusText.textContent = "Quality";
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
@@ -660,22 +637,7 @@
       document.body.style.overflow = "";
     }
 
-    frameQualityBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      qualityMenu.classList.toggle("hidden");
-    });
-
-    document.querySelectorAll(".q-opt").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        applyQualityAndCleanStream(btn.dataset.quality);
-      });
-    });
-
-    document.addEventListener("click", () => {
-      qualityMenu.classList.add("hidden");
-    });
-
+    frameQualityBtn.addEventListener("click", cleanStreamOnly);
     frameJiifBtn.addEventListener("click", toggleJiifMode);
     frameRewindBtn.addEventListener("click", () => seekRelative(-10));
     frameForwardBtn.addEventListener("click", () => seekRelative(10));
