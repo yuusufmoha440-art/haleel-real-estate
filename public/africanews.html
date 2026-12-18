@@ -1,1 +1,592 @@
+<!DOCTYPE html>
+<html lang="so" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sahan TV Africa — Xarunta Wararka Qaaradda Afrika</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          keyframes: {
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px) scale(0.97)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            liveRing: {
+              '0%': { transform: 'scale(0.9)', opacity: '0.9' },
+              '70%': { transform: 'scale(2.2)', opacity: '0' },
+              '100%': { transform: 'scale(2.2)', opacity: '0' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          },
+          animation: {
+            fadeSlideUp: 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            liveRing: 'liveRing 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+            floatSlow: 'floatSlow 5s ease-in-out infinite',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', sans-serif; background-color: #064e3b; color: #f8fafc; overflow-x: hidden; }
 
+    @keyframes savannaDrift {
+      0% { background-position: 0% 50%, 0 0, 0 0; }
+      50% { background-position: 100% 50%, 40px 40px, 40px 40px; }
+      100% { background-position: 0% 50%, 80px 80px, 80px 80px; }
+    }
+    .bg-animated-africa {
+      background-color: #064e3b;
+      background-image:
+        linear-gradient(-45deg, #022c22, #065f46, #047857, #0f766e, #064e3b),
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 400% 400%, 40px 40px, 40px 40px;
+      animation: savannaDrift 18s ease-in-out infinite;
+    }
+
+    .welcome-scene-svg {
+      transition: filter 0.8s ease, transform 0.8s ease;
+    }
+    .welcome-day-mode .welcome-scene-svg {
+      filter: brightness(1.08) saturate(1.18);
+      transform: scale(1.02);
+    }
+    .welcome-night-mode .welcome-scene-svg {
+      filter: brightness(0.72) saturate(0.95) contrast(1.08);
+      transform: scale(1);
+    }
+
+    .glass-bar { background: #032544; }
+    .glass-card { background: #0b192c; }
+    .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+    .channel-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(52, 211, 153, 0.45); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .yt-mask-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 58px;
+      background: #0f172a; border-bottom: 1px solid #1e293b; z-index: 15; pointer-events: auto;
+    }
+    .yt-mask-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 56px;
+      background: #0f172a; border-top: 1px solid #1e293b; z-index: 15; pointer-events: auto;
+    }
+    .yt-mask-fs {
+      position: absolute; bottom: 0; right: 0; width: 112px; height: 64px;
+      background: #0f172a; border-top-left-radius: 12px; z-index: 16; pointer-events: auto;
+    }
+    #modalPlayerFrame:fullscreen,
+    #modalPlayerFrame:-webkit-full-screen {
+      width: 100vw; height: 100vh; max-width: 100vw; border-radius: 0; border: none;
+    }
+  </style>
+</head>
+<body class="bg-animated-africa min-h-screen flex flex-col">
+
+  <!-- Top Navigation / Brand Header -->
+  <header class="sticky top-0 z-30 glass-bar border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-600 shadow-lg animate-floatSlow">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 18v3M10 10l4 2-4 2v-4z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">SAHAN TV AFRICA</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600 text-white">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+              </span>
+              AFRICA LIVE
+            </span>
+          </div>
+          <p class="text-xs text-emerald-100/90"><span id="headerChannelCount">0</span> Kanaal oo Wararka Afrika ah • Muuqaalka Tooska ah</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
+        <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 items-center gap-2">
+          <span class="text-emerald-100">Kanaallada:</span>
+          <span id="totalCountBadge" class="font-bold text-white">0</span>
+        </div>
+        <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">0 Kanaal Live</span>
+        </div>
+        <a href="tv.html" id="backToTvBtn" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition cursor-pointer">
+          <span>📺</span><span>Back to TV</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Welcome Card: Beero Afrikaan ah, Maroodi & Geri -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-emerald-300/35 bg-slate-950 shadow-2xl transition-colors duration-700">
+      <svg id="welcomeSceneSvg" class="welcome-scene-svg w-full h-60 sm:h-72 md:h-80 object-cover block" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Beero cagaaran oo Afrikaan ah, xayawaanka maroodiga iyo geriga">
+        <defs>
+          <linearGradient id="africaSky" x1="0" y1="0" x2="0" y2="1">
+            <stop id="skyStop1" offset="0%" stop-color="#0f172a" />
+            <stop id="skyStop2" offset="55%" stop-color="#b45309" />
+            <stop id="skyStop3" offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+          <linearGradient id="farmFieldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#15803d" />
+            <stop offset="100%" stop-color="#052e16" />
+          </linearGradient>
+          <linearGradient id="savannaSoil" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#78350f" />
+            <stop offset="55%" stop-color="#92400e" />
+            <stop offset="100%" stop-color="#451a03" />
+          </linearGradient>
+        </defs>
+
+        <!-- Samada -->
+        <rect width="1200" height="275" fill="url(#africaSky)" />
+        <!-- Qorrax / Day-Night Orb -->
+        <circle id="sunMoonOrb" cx="980" cy="95" r="46" fill="#fde68a" opacity="0.9" />
+
+        <!-- Buuro fog -->
+        <path d="M0,245 Q220,185 460,235 T920,220 L1200,240 L1200,290 L0,290 Z" fill="#14532d" opacity="0.65" />
+
+        <!-- Geedaha Acacia -->
+        <g fill="#052e16" opacity="0.85">
+          <rect x="135" y="180" width="9" height="82" rx="3" />
+          <ellipse cx="140" cy="176" rx="68" ry="18" />
+          <rect x="1080" y="190" width="8" height="72" rx="3" />
+          <ellipse cx="1084" cy="186" rx="56" ry="15" />
+        </g>
+
+        <!-- Beero cagaaran (Safaf dalag ah) -->
+        <path d="M0,260 L1200,255 L1200,420 L0,420 Z" fill="url(#farmFieldGrad)" />
+        <g stroke="#a3e635" stroke-width="2.2" opacity="0.45" fill="none">
+          <path d="M0,295 Q300,282 600,298 T1200,292" />
+          <path d="M0,322 Q320,308 640,325 T1200,318" />
+          <path d="M0,352 Q300,338 620,356 T1200,348" />
+          <path d="M0,386 Q340,372 680,390 T1200,382" />
+        </g>
+
+        <!-- Waddada beerta -->
+        <path d="M470,420 Q560,335 670,265 L750,265 Q680,340 650,420 Z" fill="url(#savannaSoil)" opacity="0.78" />
+
+        <!-- Maroodi (Elephant) -->
+        <g transform="translate(230, 215)" fill="#334155" stroke="#94a3b8" stroke-width="1.5">
+          <!-- Lugaha -->
+          <rect x="18" y="42" width="16" height="58" rx="6" />
+          <rect x="40" y="44" width="16" height="56" rx="6" />
+          <rect x="92" y="42" width="16" height="58" rx="6" />
+          <rect x="114" y="44" width="16" height="56" rx="6" />
+          <!-- Jirka -->
+          <ellipse cx="78" cy="36" rx="68" ry="38" />
+          <!-- Dhegaha -->
+          <ellipse cx="136" cy="40" rx="22" ry="30" fill="#475569" />
+          <!-- Madaxa & Gafka -->
+          <circle cx="152" cy="34" r="24" />
+          <path d="M172,38 Q196,52 184,84 Q178,94 170,88" fill="none" stroke="#475569" stroke-width="12" stroke-linecap="round" />
+          <!-- Faanta -->
+          <path d="M162,48 Q186,58 194,46" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Dabada -->
+          <path d="M10,32 Q-6,52 2,68" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- Geri (Giraffe) -->
+        <g transform="translate(835, 118)">
+          <!-- Lugaha -->
+          <rect x="28" y="135" width="8" height="92" rx="4" fill="#d97706" />
+          <rect x="46" y="135" width="8" height="95" rx="4" fill="#b45309" />
+          <rect x="86" y="135" width="8" height="90" rx="4" fill="#d97706" />
+          <rect x="104" y="135" width="8" height="94" rx="4" fill="#b45309" />
+          <!-- Jirka -->
+          <ellipse cx="70" cy="126" rx="54" ry="26" fill="#f59e0b" />
+          <!-- Qoorta -->
+          <polygon points="94,116 118,116 138,16 114,16" fill="#f59e0b" />
+          <!-- Madaxa -->
+          <ellipse cx="136" cy="16" rx="22" ry="11" fill="#fbbf24" />
+          <!-- Geesaha -->
+          <line x1="126" y1="8" x2="122" y2="-8" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
+          <line x1="138" y1="8" x2="140" y2="-9" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
+          <!-- Dhibcaha geriga -->
+          <g fill="#78350f">
+            <circle cx="52" cy="120" r="7" /><circle cx="76" cy="130" r="8" /><circle cx="96" cy="118" r="6" />
+            <circle cx="122" cy="82" r="6" /><circle cx="126" cy="56" r="5" /><circle cx="130" cy="34" r="4.5" />
+          </g>
+        </g>
+      </svg>
+
+      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 bg-slate-950/45 transition-colors duration-700"></div>
+
+      <div class="relative z-[2] -mt-60 sm:-mt-72 md:-mt-80 h-60 sm:h-72 md:h-80 p-5 sm:p-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-emerald-300/40 text-emerald-200 text-xs font-bold">
+            <span>🌍</span><span>AFRIKA • BEERO &amp; XAYAWAANKA</span>
+          </span>
+          <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold font-mono tabular-nums text-amber-200">00:00:00 Somalia</span>
+        </div>
+        <div class="max-w-2xl">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Wararka Qaaradda Afrika oo Toos ah</h1>
+          <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
+            La soco <span id="heroChannelCount" class="font-bold text-amber-300">0</span> kanaal oo ka warrama siyaasadda, dhaqaalaha, beeraha iyo deegaanka Afrika.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search Controls -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
+    <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white">Dhammaan Afrika (<span id="tabCountAll">0</span>)</button>
+        <button data-category="pan-africa" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🌍 Qaaradda (<span id="tabCountPanAfrica">0</span>)</button>
+        <button data-category="regional" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">📡 Gobollada (<span id="tabCountRegional">0</span>)</button>
+      </div>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1 sm:w-72">
+          <input id="searchInput" type="text" placeholder="Raadi kanaal Afrikaan ah..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-300 transition" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white">✕</button>
+        </div>
+        <button id="verifiedOnlyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition">
+          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span><span>Live Kaliya</span>
+        </button>
+      </div>
+    </div>
+    <div class="mt-3 px-1 flex items-center justify-between text-xs text-emerald-100 font-medium">
+      <p id="resultsSummary">Waxaa muuqda 0 kanaal</p>
+      <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-emerald-200 font-semibold underline">Dib u daji shaandhaynta</button>
+    </div>
+  </section>
+
+  <!-- Channels Grid -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
+    <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-white/15 mt-4">
+      <div class="text-4xl mb-3">🌍</div>
+      <h3 class="text-lg font-bold text-white">Wax kanaal Afrikaan ah oo u dhigma lama helin</h3>
+      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Muuji Dhammaan Kanaallada Afrika</button>
+    </div>
+  </main>
+
+  <!-- Live Preview Modal -->
+  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90">
+    <div class="w-full max-w-4xl rounded-3xl bg-slate-900 text-white border border-slate-700 shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="relative flex h-3 w-3 shrink-0">
+            <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+          </span>
+          <div class="truncate">
+            <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-white truncate">Magaca Kanaalka</h2>
+            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate">Xogta Kanaalka</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="tv.html" id="modalBackToTvBtn" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">📺 Back to TV</a>
+          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">✕</button>
+        </div>
+      </div>
+
+      <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4">
+        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 transition-all duration-300">
+          <iframe id="modalIframe" class="w-full h-full border-0 bg-slate-950" src="" title="Baahinta Tooska ah ee Afrika" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <div id="ytMasks" class="hidden">
+            <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-black tracking-wider shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
+                </span>
+                <span id="maskChannelLabel" class="text-xs font-bold text-white truncate">SAHAN TV AFRICA</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="frameRewindBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">⏪ -10s</button>
+                <button id="frameForwardBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">+10s ⏩</button>
+                <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">📱 Jiif</button>
+                <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">⚙ <span id="qualityStatusText">Quality</span></button>
+              </div>
+            </div>
+            <div class="yt-mask-bottom"></div>
+            <div class="yt-mask-fs"></div>
+          </div>
+          <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xl font-bold mb-3">!</div>
+            <h3 class="text-lg font-extrabold text-white">Unavailable</h3>
+            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-400 max-w-md">Kanaalkani hadda Live kuma jiro.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3.5 bg-slate-900 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
+          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">↔ Horizantol</button>
+          <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700">⛶ Fullscreen</button>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-950 border border-slate-800 rounded-2xl px-3.5 py-2">
+          <button id="modalMuteBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold transition cursor-pointer flex items-center gap-1.5">
+            <span id="modalVolumeIcon">🔊</span><span class="text-slate-200">Voleum</span>
+          </button>
+          <input id="modalVolumeSlider" type="range" min="0" max="100" value="80" class="w-28 sm:w-36 accent-emerald-400 cursor-pointer" />
+          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-emerald-300">80%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Kanaallada Wararka Qaaradda Afrika oo keliya
+    const CHANNELS = [
+      { num: 1, name: "Africanews English", category: "pan-africa", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_live", handle: "@africanews", videoId: "NQjabLGdP5g", isLive: true, verified: true },
+      { num: 2, name: "Arise News Africa", category: "pan-africa", region: "Afrika & Geeska • EN", liveMode: "24/7 Toos", id: "UC_arise_africa", handle: "@ARISE NEWS", videoId: "3Yt__A3PDi8", isLive: true, verified: true },
+      { num: 3, name: "France 24 Africa", category: "regional", region: "Galbeedka & Bartamaha Afrika", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "@FRANCE24English", videoId: "", isLive: true, verified: true },
+      { num: 4, name: "Al Jazeera Africa Desk", category: "pan-africa", region: "Afrika & Bariga • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "@AlJazeeraEnglish", videoId: "", isLive: true, verified: true },
+      { num: 5, name: "DW Africa Coverage", category: "regional", region: "Sub-Saharan Afrika • EN", liveMode: "24/7 Toos", id: "UCknLrEdhRCp1aegoMqRaCZg", handle: "@dwnews", videoId: "", isLive: true, verified: true },
+    ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC"));
+
+    const CHANNEL_BRAND_STYLES = {
+      1: { bg1: "#065f46", bg2: "#10b981", mark: "AFR" },
+      2: { bg1: "#92400e", bg2: "#f59e0b", mark: "ARS" },
+      3: { bg1: "#1d4ed8", bg2: "#0284c7", mark: "F24" },
+      4: { bg1: "#7f1d1d", bg2: "#dc2626", mark: "AJE" },
+      5: { bg1: "#0f766e", bg2: "#14b8a6", mark: "DWA" },
+    };
+
+    const userLocationState = {
+      countryName: "Somalia",
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Mogadishu",
+    };
+
+    const state = {
+      category: "all",
+      search: "",
+      verifiedOnly: false,
+      activeModalChannel: null,
+      orientation: "default",
+      isJiifActive: false,
+      currentTimeSec: 0,
+      volume: 80,
+      muted: false,
+    };
+
+    const welcomeCard = document.getElementById("welcomeCard");
+    const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
+    const dayNightBadge = document.getElementById("dayNightBadge");
+    const dayNightClockBadge = document.getElementById("dayNightClockBadge");
+    const skyStop1 = document.getElementById("skyStop1");
+    const skyStop2 = document.getElementById("skyStop2");
+    const skyStop3 = document.getElementById("skyStop3");
+    const sunMoonOrb = document.getElementById("sunMoonOrb");
+
+    function updateLiveCountryClock() {
+      const now = new Date();
+      let clockText;
+      try {
+        clockText = new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+          timeZone: userLocationState.timeZone,
+        }).format(now);
+      } catch {
+        clockText = now.toTimeString().slice(0, 8);
+      }
+      dayNightClockBadge.textContent = `${clockText} ${userLocationState.countryName}`;
+    }
+
+    function syncWelcomeDayNight() {
+      const hour = new Date().getHours();
+      const isDay = hour >= 6 && hour < 18;
+      if (isDay) {
+        welcomeCard.classList.remove("welcome-night-mode");
+        welcomeCard.classList.add("welcome-day-mode");
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-amber-200/10 transition-colors duration-700";
+        skyStop1.setAttribute("stop-color", "#0284c7");
+        skyStop2.setAttribute("stop-color", "#38bdf8");
+        skyStop3.setAttribute("stop-color", "#fef08a");
+        sunMoonOrb.setAttribute("fill", "#fef08a");
+        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • BEERAHA &amp; SAVANNA AFRIKA</span>";
+      } else {
+        welcomeCard.classList.remove("welcome-day-mode");
+        welcomeCard.classList.add("welcome-night-mode");
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-slate-950/45 transition-colors duration-700";
+        skyStop1.setAttribute("stop-color", "#020617");
+        skyStop2.setAttribute("stop-color", "#78350f");
+        skyStop3.setAttribute("stop-color", "#d97706");
+        sunMoonOrb.setAttribute("fill", "#e2e8f0");
+        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • BEERAHA &amp; SAVANNA AFRIKA</span>";
+      }
+      updateLiveCountryClock();
+    }
+
+    function isChannelCurrentlyLive(ch) {
+      return Boolean(ch && (ch.liveMode === "24/7 Toos" || ch.isLive));
+    }
+
+    function syncChannelCounts() {
+      const total = CHANNELS.length;
+      const pan = CHANNELS.filter((c) => c.category === "pan-africa").length;
+      const reg = CHANNELS.filter((c) => c.category === "regional").length;
+      const live = CHANNELS.filter(isChannelCurrentlyLive).length;
+      document.getElementById("headerChannelCount").textContent = String(total);
+      document.getElementById("heroChannelCount").textContent = String(total);
+      document.getElementById("tabCountAll").textContent = String(total);
+      document.getElementById("tabCountPanAfrica").textContent = String(pan);
+      document.getElementById("tabCountRegional").textContent = String(reg);
+      document.getElementById("totalCountBadge").textContent = String(total);
+      document.getElementById("verifiedIdCountBadge").textContent = `${live} Kanaal Live`;
+    }
+
+    function getFilteredChannels() {
+      const q = state.search.trim().toLowerCase();
+      return CHANNELS.filter((ch) => {
+        const matchesCat = state.category === "all" || ch.category === state.category;
+        const matchesVerified = !state.verifiedOnly || isChannelCurrentlyLive(ch);
+        const matchesQuery = !q || ch.name.toLowerCase().includes(q) || ch.region.toLowerCase().includes(q);
+        return matchesCat && matchesVerified && matchesQuery;
+      });
+    }
+
+    function renderChannels() {
+      syncChannelCounts();
+      const grid = document.getElementById("channelsGrid");
+      const empty = document.getElementById("emptyState");
+      const summary = document.getElementById("resultsSummary");
+      const filtered = getFilteredChannels();
+      grid.innerHTML = "";
+      summary.textContent = `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal oo Afrikaan ah`;
+      document.getElementById("resetFiltersBtn").classList.toggle("hidden", state.category === "all" && !state.search && !state.verifiedOnly);
+
+      if (!filtered.length) {
+        grid.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+      grid.classList.remove("hidden");
+
+      filtered.forEach((channel, idx) => {
+        const style = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#065f46", bg2: "#10b981", mark: "AFR" };
+        const card = document.createElement("article");
+        card.className = "channel-card group rounded-3xl glass-card border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
+        card.style.animationDelay = `${Math.min(idx * 45, 300)}ms`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl shrink-0 border border-white/20 flex items-center justify-center text-xs font-black text-white" style="background:linear-gradient(135deg,${style.bg1},${style.bg2})">${style.mark}</div>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-extrabold text-white group-hover:text-emerald-300 truncate">${channel.name}</h3>
+                <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-white/15 text-[10px] font-bold font-mono text-slate-200 shrink-0">#${String(channel.num).padStart(2, "0")}</span>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>${channel.liveMode}
+            </span>
+            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">▶ Daawo Live</button>
+          </div>
+        `;
+        card.querySelector(".watch-btn").addEventListener("click", () => openStreamModal(channel));
+        grid.appendChild(card);
+      });
+    }
+
+    const streamModal = document.getElementById("streamModal");
+    const modalIframe = document.getElementById("modalIframe");
+    const modalPlayerFrame = document.getElementById("modalPlayerFrame");
+
+    function getChannelEmbedUrl(ch) {
+      const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
+      const params = `autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
+      return ch.videoId
+        ? `https://www.youtube.com/embed/${encodeURIComponent(ch.videoId)}?${params}`
+        : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(ch.id)}&${params}`;
+    }
+
+    function openStreamModal(channel) {
+      state.activeModalChannel = channel;
+      document.getElementById("modalChannelTitle").textContent = `#${channel.num} • ${channel.name}`;
+      document.getElementById("modalChannelMeta").textContent = `${channel.region} • Wararka Afrika Toos`;
+      document.getElementById("maskChannelLabel").textContent = `SAHAN TV AFRICA • ${channel.name.toUpperCase()}`;
+      document.getElementById("ytMasks").classList.remove("hidden");
+      document.getElementById("modalUnavailableOverlay").classList.add("hidden");
+      modalIframe.src = getChannelEmbedUrl(channel);
+      streamModal.classList.remove("hidden");
+      streamModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeStreamModal() {
+      modalIframe.src = "";
+      streamModal.classList.add("hidden");
+      streamModal.classList.remove("flex");
+      state.activeModalChannel = null;
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeStreamModal);
+    streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15");
+        btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white";
+        state.category = btn.dataset.category;
+        renderChannels();
+      });
+    });
+    document.getElementById("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderChannels(); });
+    document.getElementById("verifiedOnlyBtn").addEventListener("click", () => {
+      state.verifiedOnly = !state.verifiedOnly;
+      document.getElementById("verifiedDot").className = `w-2.5 h-2.5 rounded-full ${state.verifiedOnly ? "bg-emerald-400" : "bg-slate-500"}`;
+      renderChannels();
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.category = "all"; state.search = ""; state.verifiedOnly = false;
+      document.getElementById("searchInput").value = ""; renderChannels();
+    });
+    document.getElementById("emptyResetBtn").addEventListener("click", () => document.getElementById("resetFiltersBtn").click());
+    document.getElementById("frameQualityBtn").addEventListener("click", () => {
+      if (!state.activeModalChannel) return;
+      modalIframe.src = "about:blank";
+      requestAnimationFrame(() => { modalIframe.src = getChannelEmbedUrl(state.activeModalChannel); });
+      document.getElementById("qualityStatusText").textContent = "Nadiif";
+      setTimeout(() => { document.getElementById("qualityStatusText").textContent = "Quality"; }, 1800);
+    });
+    document.getElementById("modalFullscreenBtn").addEventListener("click", () => modalPlayerFrame.requestFullscreen?.().catch(() => {}));
+    document.getElementById("orientHorizontalBtn").addEventListener("click", () => {
+      modalPlayerFrame.classList.toggle("aspect-[21/9]");
+      modalPlayerFrame.classList.toggle("max-w-full");
+    });
+    document.getElementById("modalVolumeSlider").addEventListener("input", (e) => {
+      state.volume = Number(e.target.value);
+      state.muted = state.volume === 0;
+      document.getElementById("modalVolumeValue").textContent = `${state.volume}%`;
+      document.getElementById("modalVolumeIcon").textContent = state.volume === 0 ? "🔇" : "🔊";
+    });
+    document.getElementById("modalMuteBtn").addEventListener("click", () => {
+      state.muted = !state.muted;
+      document.getElementById("modalVolumeIcon").textContent = state.muted ? "🔇" : "🔊";
+    });
+
+    syncWelcomeDayNight();
+    setInterval(updateLiveCountryClock, 1000);
+    setInterval(syncWelcomeDayNight, 60000);
+    renderChannels();
+  </script>
+</body>
+</html>
