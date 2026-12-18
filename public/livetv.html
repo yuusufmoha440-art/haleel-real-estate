@@ -197,13 +197,15 @@
       </svg>
       <img
         id="welcomeEarthImg"
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Earth_from_Space.jpg/1280px-Earth_from_Space.jpg"
         alt="Caalamka oo isku xiran habeen iyo maalin"
         loading="eager"
-        onerror="this.style.display='none'"
-        class="welcome-earth-img relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-85"
+        data-day-src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Earth_from_Space.jpg/1280px-Earth_from_Space.jpg"
+        data-night-src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
+        onerror="this.onerror=null; if(this.dataset.fallbackTried){this.style.display='none';}else{this.dataset.fallbackTried='1';this.src=this.dataset.nightSrc;}"
+        class="welcome-earth-img relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-95"
       />
-      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 z-[2] bg-slate-950/55 transition-colors duration-700"></div>
+      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/80 via-slate-950/45 to-slate-950/25 transition-colors duration-700"></div>
       <div class="relative z-[3] -mt-56 sm:-mt-64 md:-mt-72 h-56 sm:h-64 md:h-72 p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold">
@@ -495,15 +497,46 @@
       }
     }
 
-    function syncWelcomeDayNight() {
+    const welcomeEarthImg = document.getElementById("welcomeEarthImg");
+
+    function getLocalHourForLocation() {
       const now = new Date();
-      const hour = now.getHours();
+      const tz = userLocationState.timeZone;
+      if (!tz) return now.getHours();
+      try {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit",
+          hour12: false,
+          timeZone: tz,
+        }).formatToParts(now);
+        const hourPart = parts.find((p) => p.type === "hour");
+        if (hourPart) return Number(hourPart.value);
+      } catch (e) {}
+      return now.getHours();
+    }
+
+    function setWelcomeEarthImage(isDay) {
+      if (!welcomeEarthImg) return;
+      const daySrc = welcomeEarthImg.dataset.daySrc || "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Earth_from_Space.jpg/1280px-Earth_from_Space.jpg";
+      const nightSrc = welcomeEarthImg.dataset.nightSrc || "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg";
+      const targetSrc = isDay ? daySrc : nightSrc;
+      welcomeEarthImg.alt = isDay ? "Maalin — Muuqaalka Dhulka oo iftiimaya" : "Habeen — Muuqaalka Dhulka habeenkii";
+      if (welcomeEarthImg.getAttribute("src") !== targetSrc) {
+        welcomeEarthImg.dataset.fallbackTried = "";
+        welcomeEarthImg.style.display = "";
+        welcomeEarthImg.src = targetSrc;
+      }
+    }
+
+    function syncWelcomeDayNight() {
+      const hour = getLocalHourForLocation();
       const isDay = hour >= 6 && hour < 18;
+      setWelcomeEarthImage(isDay);
 
       if (isDay) {
         welcomeCard.classList.remove("welcome-night-mode");
         welcomeCard.classList.add("welcome-day-mode");
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-sky-300/20 transition-colors duration-700";
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/75 via-sky-900/25 to-sky-400/10 transition-colors duration-700";
         skyBackdrop.setAttribute("fill", "#0284c7");
         glowStop1.setAttribute("stop-color", "#fef08a");
         glowStop1.setAttribute("stop-opacity", "0.55");
@@ -525,7 +558,7 @@
       } else {
         welcomeCard.classList.remove("welcome-day-mode");
         welcomeCard.classList.add("welcome-night-mode");
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-slate-950/55 transition-colors duration-700";
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/80 via-slate-950/45 to-slate-950/25 transition-colors duration-700";
         skyBackdrop.setAttribute("fill", "#020617");
         glowStop1.setAttribute("stop-color", "#0ea5e9");
         glowStop1.setAttribute("stop-opacity", "0.35");
