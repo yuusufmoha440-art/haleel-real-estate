@@ -57,6 +57,22 @@
       animation: blueGridDrift 16s ease-in-out infinite;
     }
 
+    @keyframes dayLightPulse {
+      0%, 100% { filter: brightness(1.38) saturate(1.45) contrast(1.08) hue-rotate(-8deg); }
+      50% { filter: brightness(1.52) saturate(1.6) contrast(1.12) hue-rotate(6deg); }
+    }
+    .welcome-earth-img {
+      transition: filter 0.8s ease, transform 0.8s ease, opacity 0.8s ease;
+    }
+    .welcome-day-mode .welcome-earth-img {
+      animation: dayLightPulse 7s ease-in-out infinite;
+      transform: scale(1.03);
+    }
+    .welcome-night-mode .welcome-earth-img {
+      filter: brightness(0.92) saturate(1.12) contrast(1.06);
+      transform: scale(1);
+    }
+
     .glass-bar { background: #032544; }
     .glass-card { background: #0b192c; }
     .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
@@ -153,26 +169,26 @@
     </div>
   </header>
 
-  <!-- Welcome Card Above Channels -->
+  <!-- Welcome Card Above Channels (Synced with Day & Night) -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div class="relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl">
-      <svg class="absolute inset-0 w-full h-full object-cover opacity-90" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl transition-colors duration-700">
+      <svg class="absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-700" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <radialGradient id="spaceGlow" cx="68%" cy="45%" r="60%">
-            <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
-            <stop offset="55%" stop-color="#0f172a" stop-opacity="0.85" />
-            <stop offset="100%" stop-color="#020617" stop-opacity="1" />
+            <stop id="glowStop1" offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
+            <stop id="glowStop2" offset="55%" stop-color="#0f172a" stop-opacity="0.85" />
+            <stop id="glowStop3" offset="100%" stop-color="#020617" stop-opacity="1" />
           </radialGradient>
           <radialGradient id="earthCurve" cx="72%" cy="95%" r="65%">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
-            <stop offset="45%" stop-color="#0369a1" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+            <stop id="earthStop1" offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+            <stop id="earthStop2" offset="45%" stop-color="#0369a1" stop-opacity="0.22" />
+            <stop id="earthStop3" offset="100%" stop-color="#020617" stop-opacity="0" />
           </radialGradient>
         </defs>
-        <rect width="1200" height="420" fill="#020617" />
+        <rect id="skyBackdrop" width="1200" height="420" fill="#020617" />
         <rect width="1200" height="420" fill="url(#spaceGlow)" />
         <ellipse cx="860" cy="430" rx="640" ry="260" fill="url(#earthCurve)" />
-        <g fill="#fbbf24" opacity="0.85">
+        <g id="cityLightsGroup" fill="#fbbf24" opacity="0.85">
           <circle cx="620" cy="250" r="2.2" /><circle cx="645" cy="238" r="3" /><circle cx="670" cy="258" r="1.8" />
           <circle cx="710" cy="222" r="3.5" /><circle cx="745" cy="212" r="2.6" /><circle cx="780" cy="232" r="4" />
           <circle cx="815" cy="205" r="2.5" /><circle cx="850" cy="228" r="3.2" /><circle cx="890" cy="242" r="2.2" />
@@ -180,19 +196,20 @@
         </g>
       </svg>
       <img
+        id="welcomeEarthImg"
         src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
-        alt="Caalamka xilli habeen ah oo dhulku iftiimayo"
+        alt="Caalamka oo isku xiran habeen iyo maalin"
         loading="eager"
         onerror="this.style.display='none'"
-        class="relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-85"
+        class="welcome-earth-img relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-85"
       />
-      <div class="pointer-events-none absolute inset-0 z-[2] bg-slate-950/55"></div>
+      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 z-[2] bg-slate-950/55 transition-colors duration-700"></div>
       <div class="relative z-[3] -mt-56 sm:-mt-64 md:-mt-72 h-56 sm:h-64 md:h-72 p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold">
-            <span>🌍</span><span>EARTH AT NIGHT • LIVE COVERAGE</span>
+          <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold">
+            <span>🌍</span><span>HABEN &amp; MAALIN • LIVE COVERAGE</span>
           </span>
-          <span class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200">24/7 Wararka Caalamka</span>
+          <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200">24/7 Wararka Caalamka</span>
         </div>
         <div class="max-w-2xl">
           <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Ku soo dhawoow Sahan TV Live Hub</h1>
@@ -367,6 +384,74 @@
       muted: false,
       lastVolumeBeforeMute: 80,
     };
+
+    const welcomeCard = document.getElementById("welcomeCard");
+    const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
+    const dayNightBadge = document.getElementById("dayNightBadge");
+    const dayNightClockBadge = document.getElementById("dayNightClockBadge");
+    const skyBackdrop = document.getElementById("skyBackdrop");
+    const cityLightsGroup = document.getElementById("cityLightsGroup");
+    const glowStop1 = document.getElementById("glowStop1");
+    const glowStop2 = document.getElementById("glowStop2");
+    const glowStop3 = document.getElementById("glowStop3");
+    const earthStop1 = document.getElementById("earthStop1");
+    const earthStop2 = document.getElementById("earthStop2");
+    const earthStop3 = document.getElementById("earthStop3");
+
+    function syncWelcomeDayNight() {
+      const now = new Date();
+      const hour = now.getHours();
+      const isDay = hour >= 6 && hour < 18;
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      if (isDay) {
+        welcomeCard.classList.remove("welcome-night-mode");
+        welcomeCard.classList.add("welcome-day-mode");
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-sky-300/20 transition-colors duration-700";
+        skyBackdrop.setAttribute("fill", "#0284c7");
+        glowStop1.setAttribute("stop-color", "#fef08a");
+        glowStop1.setAttribute("stop-opacity", "0.55");
+        glowStop2.setAttribute("stop-color", "#38bdf8");
+        glowStop2.setAttribute("stop-opacity", "0.65");
+        glowStop3.setAttribute("stop-color", "#0369a1");
+        glowStop3.setAttribute("stop-opacity", "0.9");
+        earthStop1.setAttribute("stop-color", "#fef9c3");
+        earthStop1.setAttribute("stop-opacity", "0.65");
+        earthStop2.setAttribute("stop-color", "#7dd3fc");
+        earthStop2.setAttribute("stop-opacity", "0.45");
+        earthStop3.setAttribute("stop-color", "#0284c7");
+        earthStop3.setAttribute("stop-opacity", "0");
+        cityLightsGroup.setAttribute("fill", "#fef9c3");
+        cityLightsGroup.setAttribute("opacity", "0.35");
+        dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-amber-200/70 text-amber-100 text-xs font-bold";
+        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • ADUUNKA IFTIIMAYA</span>";
+        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-sky-950/80 border border-white/25 text-[11px] font-semibold text-white";
+        dayNightClockBadge.textContent = `${timeStr} • Daylight`;
+      } else {
+        welcomeCard.classList.remove("welcome-day-mode");
+        welcomeCard.classList.add("welcome-night-mode");
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-slate-950/55 transition-colors duration-700";
+        skyBackdrop.setAttribute("fill", "#020617");
+        glowStop1.setAttribute("stop-color", "#0ea5e9");
+        glowStop1.setAttribute("stop-opacity", "0.35");
+        glowStop2.setAttribute("stop-color", "#0f172a");
+        glowStop2.setAttribute("stop-opacity", "0.85");
+        glowStop3.setAttribute("stop-color", "#020617");
+        glowStop3.setAttribute("stop-opacity", "1");
+        earthStop1.setAttribute("stop-color", "#38bdf8");
+        earthStop1.setAttribute("stop-opacity", "0.45");
+        earthStop2.setAttribute("stop-color", "#0369a1");
+        earthStop2.setAttribute("stop-opacity", "0.22");
+        earthStop3.setAttribute("stop-color", "#020617");
+        earthStop3.setAttribute("stop-opacity", "0");
+        cityLightsGroup.setAttribute("fill", "#fbbf24");
+        cityLightsGroup.setAttribute("opacity", "0.85");
+        dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold";
+        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • EARTH AT NIGHT</span>";
+        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200";
+        dayNightClockBadge.textContent = `${timeStr} • Night`;
+      }
+    }
 
     const channelsGrid = document.getElementById("channelsGrid");
     const emptyState = document.getElementById("emptyState");
@@ -685,6 +770,8 @@
       updateModalVolumeUI();
     });
 
+    syncWelcomeDayNight();
+    setInterval(syncWelcomeDayNight, 60000);
     renderChannels();
   </script>
 </body>
