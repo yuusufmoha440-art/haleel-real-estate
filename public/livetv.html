@@ -73,22 +73,6 @@
       transform: scale(1);
     }
 
-    .slide-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 0.45s ease-in-out, transform 2.2s ease-out;
-      z-index: 1;
-    }
-    .slide-img.active {
-      opacity: 0.9;
-      transform: scale(1);
-    }
     .glass-bar { background: #032544; }
     .glass-card { background: #0b192c; }
     .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
@@ -185,10 +169,10 @@
     </div>
   </header>
 
-  <!-- Welcome Card: 50 Automatic Slides (2s Shuffle, Day & Night) -->
+  <!-- Welcome Card Above Channels (Synced with Day & Night) -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl h-56 sm:h-64 md:h-72 transition-colors duration-700">
-      <svg class="absolute inset-0 w-full h-full object-cover opacity-85 z-0" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl transition-colors duration-700">
+      <svg class="absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-700" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <radialGradient id="spaceGlow" cx="68%" cy="45%" r="60%">
             <stop id="glowStop1" offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
@@ -211,32 +195,27 @@
           <circle cx="930" cy="218" r="3.8" /><circle cx="970" cy="248" r="2.4" /><circle cx="1015" cy="264" r="3" />
         </g>
       </svg>
-
-      <div id="slideshowContainer" class="absolute inset-0 w-full h-full z-[1]">
-        <img id="slideLayerA" alt="Caalamka" class="slide-img welcome-earth-img active" />
-        <img id="slideLayerB" alt="Caalamka" class="slide-img welcome-earth-img" />
-      </div>
-
+      <img
+        id="welcomeEarthImg"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
+        alt="Caalamka oo isku xiran habeen iyo maalin"
+        loading="eager"
+        onerror="this.style.display='none'"
+        class="welcome-earth-img relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-85"
+      />
       <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 z-[2] bg-slate-950/55 transition-colors duration-700"></div>
-
-      <div class="relative z-[3] h-full p-5 sm:p-8 flex flex-col justify-between">
+      <div class="relative z-[3] -mt-56 sm:-mt-64 md:-mt-72 h-56 sm:h-64 md:h-72 p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold">
-            <span>🌍</span><span>HABEEN &amp; MAALIN • 50 SLIDES</span>
+            <span>🌍</span><span>HABEN &amp; MAALIN • LIVE COVERAGE</span>
           </span>
           <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200">24/7 Wararka Caalamka</span>
         </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="max-w-2xl">
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Ku soo dhawoow Sahan TV Live Hub</h1>
-            <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-200 leading-relaxed">
-              La soco <span id="heroChannelCount" class="font-bold text-cyan-300">10</span> kanaal oo warar caalami iyo Carabi ah si toos ah.
-            </p>
-          </div>
-          <span id="slideLocationLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/75 border border-white/15 text-[11px] font-medium text-sky-200 shrink-0">
-            📍 Slide #1 / 50 • 2s
-          </span>
+        <div class="max-w-2xl">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Ku soo dhawoow Sahan TV Live Hub</h1>
+          <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-200 leading-relaxed">
+            La soco <span id="heroChannelCount" class="font-bold text-cyan-300">10</span> kanaal oo warar caalami iyo Carabi ah si toos ah.
+          </p>
         </div>
       </div>
     </div>
@@ -468,83 +447,7 @@
       lastVolumeBeforeMute: 80,
     };
 
-    const SLIDE_INTERVAL_MS = 2000;
-    const TOTAL_SLIDES = 50;
-
-    const SLIDE_CITIES = [
-      { city: "Garowe", region: "Somalia" },
-      { city: "Mogadishu", region: "Somalia" },
-      { city: "Hargeisa", region: "Horn of Africa" },
-      { city: "Nairobi", region: "Kenya" },
-      { city: "Cairo", region: "Egypt" },
-      { city: "Dubai", region: "UAE" },
-      { city: "Doha", region: "Qatar" },
-      { city: "Riyadh", region: "Saudi Arabia" },
-      { city: "Istanbul", region: "Turkey" },
-      { city: "London", region: "UK" },
-      { city: "Paris", region: "France" },
-      { city: "Berlin", region: "Germany" },
-      { city: "New York", region: "USA" },
-      { city: "Tokyo", region: "Japan" },
-      { city: "Sydney", region: "Australia" }
-    ];
-
-    function build50SlideSvgUrl(idx, isDay) {
-      const place = SLIDE_CITIES[idx % SLIDE_CITIES.length];
-      const hue1 = (idx * 29 + (isDay ? 190 : 215)) % 360;
-      const hue2 = (hue1 + 48) % 360;
-      const hue3 = (hue1 + 105) % 360;
-      const cx = 160 + ((idx * 89) % 880);
-      const cy = 85 + ((idx * 53) % 230);
-      const r = 75 + ((idx * 23) % 105);
-      const rot = (idx * 31) % 360;
-      const modeText = isDay ? "DAYLIGHT" : "NIGHT";
-
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
-        <defs>
-          <linearGradient id="s${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="hsl(${hue1},76%,${isDay ? 42 : 14}%)"/>
-            <stop offset="55%" stop-color="hsl(${hue2},70%,${isDay ? 30 : 22}%)"/>
-            <stop offset="100%" stop-color="hsl(${hue3},66%,${isDay ? 22 : 9}%)"/>
-          </linearGradient>
-        </defs>
-        <rect width="1280" height="420" fill="url(#s${idx})"/>
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255,255,255,0.16)"/>
-        <g transform="translate(${cx},${cy}) rotate(${rot})">
-          <ellipse cx="0" cy="0" rx="${r * 1.4}" ry="${Math.max(26, r * 0.45)}" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="12 10"/>
-        </g>
-        <path d="M0,340 Q320,${260 + (idx % 70)} 640,${325 - (idx % 55)} T1280,305 L1280,420 L0,420 Z" fill="rgba(2,6,23,0.42)"/>
-        <text x="52" y="384" fill="rgba(255,255,255,0.28)" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="3">#${String(idx + 1).padStart(2, "0")} / 50 • ${place.city.toUpperCase()} • ${place.region.toUpperCase()} • ${modeText}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    function shuffle50(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function buildSlides50(isDay) {
-      const list = [];
-      for (let i = 0; i < TOTAL_SLIDES; i++) {
-        const place = SLIDE_CITIES[i % SLIDE_CITIES.length];
-        list.push({
-          num: i + 1,
-          label: `${place.city}, ${place.region} (${i + 1}/${TOTAL_SLIDES})`,
-          url: build50SlideSvgUrl(i, isDay)
-        });
-      }
-      return shuffle50(list);
-    }
-
     const welcomeCard = document.getElementById("welcomeCard");
-    const slideLayerA = document.getElementById("slideLayerA");
-    const slideLayerB = document.getElementById("slideLayerB");
-    const slideLocationLabel = document.getElementById("slideLocationLabel");
     const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
     const dayNightBadge = document.getElementById("dayNightBadge");
     const dayNightClockBadge = document.getElementById("dayNightClockBadge");
@@ -557,42 +460,11 @@
     const earthStop2 = document.getElementById("earthStop2");
     const earthStop3 = document.getElementById("earthStop3");
 
-    let activeIsA = true;
-    let slideIdx = 0;
-    let currentDayMode = null;
-    let slides50 = [];
-
-    function renderSlideAt(idx) {
-      if (!slides50.length) return;
-      slideIdx = idx % slides50.length;
-      const slide = slides50[slideIdx];
-      const incoming = activeIsA ? slideLayerB : slideLayerA;
-      const outgoing = activeIsA ? slideLayerA : slideLayerB;
-
-      incoming.alt = slide.label;
-      incoming.src = slide.url;
-      requestAnimationFrame(() => {
-        incoming.classList.add("active");
-        outgoing.classList.remove("active");
-      });
-      activeIsA = !activeIsA;
-      slideLocationLabel.textContent = `📍 ${slide.label} • 2s`;
-    }
-
-    function tickSlides50(advance = false) {
+    function syncWelcomeDayNight() {
       const now = new Date();
       const hour = now.getHours();
       const isDay = hour >= 6 && hour < 18;
       const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-      if (currentDayMode !== isDay) {
-        currentDayMode = isDay;
-        slides50 = buildSlides50(isDay);
-        slideIdx = 0;
-        renderSlideAt(0);
-      } else if (advance) {
-        renderSlideAt(slideIdx + 1);
-      }
 
       if (isDay) {
         welcomeCard.classList.remove("welcome-night-mode");
@@ -614,7 +486,7 @@
         cityLightsGroup.setAttribute("fill", "#fef9c3");
         cityLightsGroup.setAttribute("opacity", "0.35");
         dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-amber-200/70 text-amber-100 text-xs font-bold";
-        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • 50 SLIDES</span>";
+        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • ADUUNKA IFTIIMAYA</span>";
         dayNightClockBadge.className = "px-3 py-1 rounded-full bg-sky-950/80 border border-white/25 text-[11px] font-semibold text-white";
         dayNightClockBadge.textContent = `${timeStr} • Daylight`;
       } else {
@@ -637,14 +509,11 @@
         cityLightsGroup.setAttribute("fill", "#fbbf24");
         cityLightsGroup.setAttribute("opacity", "0.85");
         dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold";
-        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • 50 SLIDES</span>";
+        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • EARTH AT NIGHT</span>";
         dayNightClockBadge.className = "px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200";
         dayNightClockBadge.textContent = `${timeStr} • Night`;
       }
     }
-
-    tickSlides50(false);
-    setInterval(() => tickSlides50(true), SLIDE_INTERVAL_MS);
 
     const channelsGrid = document.getElementById("channelsGrid");
     const emptyState = document.getElementById("emptyState");
@@ -963,8 +832,8 @@
       updateModalVolumeUI();
     });
 
-    tickSlides50(false);
-    setInterval(() => tickSlides50(true), SLIDE_INTERVAL_MS);
+    syncWelcomeDayNight();
+    setInterval(syncWelcomeDayNight, 60000);
     renderChannels();
   </script>
 </body>
