@@ -57,15 +57,15 @@
       animation: savannaDrift 18s ease-in-out infinite;
     }
 
-    .welcome-scene-svg {
-      transition: filter 0.8s ease, transform 0.8s ease;
+    .welcome-scene-img {
+      transition: filter 0.8s ease, transform 0.8s ease, opacity 0.45s ease;
     }
-    .welcome-day-mode .welcome-scene-svg {
-      filter: brightness(1.08) saturate(1.18);
+    .welcome-day-mode .welcome-scene-img {
+      filter: brightness(1.04) saturate(1.12);
       transform: scale(1.02);
     }
-    .welcome-night-mode .welcome-scene-svg {
-      filter: brightness(0.72) saturate(0.95) contrast(1.08);
+    .welcome-night-mode .welcome-scene-img {
+      filter: brightness(0.76) saturate(0.98) contrast(1.06);
       transform: scale(1);
     }
 
@@ -137,113 +137,35 @@
     </div>
   </header>
 
-  <!-- Welcome Card: Beero Afrikaan ah, Maroodi & Geri -->
+  <!-- Welcome Card: Magaalooyinka, Xeebaha & Beeraha Qaaradda Afrika -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-emerald-300/35 bg-slate-950 shadow-2xl transition-colors duration-700">
-      <svg id="welcomeSceneSvg" class="welcome-scene-svg w-full h-60 sm:h-72 md:h-80 object-cover block" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Beero cagaaran oo Afrikaan ah, xayawaanka maroodiga iyo geriga">
-        <defs>
-          <linearGradient id="africaSky" x1="0" y1="0" x2="0" y2="1">
-            <stop id="skyStop1" offset="0%" stop-color="#0f172a" />
-            <stop id="skyStop2" offset="55%" stop-color="#b45309" />
-            <stop id="skyStop3" offset="100%" stop-color="#f59e0b" />
-          </linearGradient>
-          <linearGradient id="farmFieldGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#15803d" />
-            <stop offset="100%" stop-color="#052e16" />
-          </linearGradient>
-          <linearGradient id="savannaSoil" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#78350f" />
-            <stop offset="55%" stop-color="#92400e" />
-            <stop offset="100%" stop-color="#451a03" />
-          </linearGradient>
-        </defs>
+      <img
+        id="welcomeSceneImg"
+        src="https://www.geeska.com/sites/default/files/styles/main_664x374/public/2025-09/GettyImages-2235651552.jpg.webp?itok=2lVpIvi6"
+        alt="Magaalooyinka, Xeebaha iyo Beeraha Qaaradda Afrika"
+        class="welcome-scene-img w-full h-60 sm:h-72 md:h-80 object-cover block"
+      />
 
-        <!-- Samada -->
-        <rect width="1200" height="275" fill="url(#africaSky)" />
-        <!-- Qorrax / Day-Night Orb -->
-        <circle id="sunMoonOrb" cx="980" cy="95" r="46" fill="#fde68a" opacity="0.9" />
-
-        <!-- Buuro fog -->
-        <path d="M0,245 Q220,185 460,235 T920,220 L1200,240 L1200,290 L0,290 Z" fill="#14532d" opacity="0.65" />
-
-        <!-- Geedaha Acacia -->
-        <g fill="#052e16" opacity="0.85">
-          <rect x="135" y="180" width="9" height="82" rx="3" />
-          <ellipse cx="140" cy="176" rx="68" ry="18" />
-          <rect x="1080" y="190" width="8" height="72" rx="3" />
-          <ellipse cx="1084" cy="186" rx="56" ry="15" />
-        </g>
-
-        <!-- Beero cagaaran (Safaf dalag ah) -->
-        <path d="M0,260 L1200,255 L1200,420 L0,420 Z" fill="url(#farmFieldGrad)" />
-        <g stroke="#a3e635" stroke-width="2.2" opacity="0.45" fill="none">
-          <path d="M0,295 Q300,282 600,298 T1200,292" />
-          <path d="M0,322 Q320,308 640,325 T1200,318" />
-          <path d="M0,352 Q300,338 620,356 T1200,348" />
-          <path d="M0,386 Q340,372 680,390 T1200,382" />
-        </g>
-
-        <!-- Waddada beerta -->
-        <path d="M470,420 Q560,335 670,265 L750,265 Q680,340 650,420 Z" fill="url(#savannaSoil)" opacity="0.78" />
-
-        <!-- Maroodi (Elephant) -->
-        <g transform="translate(230, 215)" fill="#334155" stroke="#94a3b8" stroke-width="1.5">
-          <!-- Lugaha -->
-          <rect x="18" y="42" width="16" height="58" rx="6" />
-          <rect x="40" y="44" width="16" height="56" rx="6" />
-          <rect x="92" y="42" width="16" height="58" rx="6" />
-          <rect x="114" y="44" width="16" height="56" rx="6" />
-          <!-- Jirka -->
-          <ellipse cx="78" cy="36" rx="68" ry="38" />
-          <!-- Dhegaha -->
-          <ellipse cx="136" cy="40" rx="22" ry="30" fill="#475569" />
-          <!-- Madaxa & Gafka -->
-          <circle cx="152" cy="34" r="24" />
-          <path d="M172,38 Q196,52 184,84 Q178,94 170,88" fill="none" stroke="#475569" stroke-width="12" stroke-linecap="round" />
-          <!-- Faanta -->
-          <path d="M162,48 Q186,58 194,46" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
-          <!-- Dabada -->
-          <path d="M10,32 Q-6,52 2,68" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
-        </g>
-
-        <!-- Geri (Giraffe) -->
-        <g transform="translate(835, 118)">
-          <!-- Lugaha -->
-          <rect x="28" y="135" width="8" height="92" rx="4" fill="#d97706" />
-          <rect x="46" y="135" width="8" height="95" rx="4" fill="#b45309" />
-          <rect x="86" y="135" width="8" height="90" rx="4" fill="#d97706" />
-          <rect x="104" y="135" width="8" height="94" rx="4" fill="#b45309" />
-          <!-- Jirka -->
-          <ellipse cx="70" cy="126" rx="54" ry="26" fill="#f59e0b" />
-          <!-- Qoorta -->
-          <polygon points="94,116 118,116 138,16 114,16" fill="#f59e0b" />
-          <!-- Madaxa -->
-          <ellipse cx="136" cy="16" rx="22" ry="11" fill="#fbbf24" />
-          <!-- Geesaha -->
-          <line x1="126" y1="8" x2="122" y2="-8" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
-          <line x1="138" y1="8" x2="140" y2="-9" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
-          <!-- Dhibcaha geriga -->
-          <g fill="#78350f">
-            <circle cx="52" cy="120" r="7" /><circle cx="76" cy="130" r="8" /><circle cx="96" cy="118" r="6" />
-            <circle cx="122" cy="82" r="6" /><circle cx="126" cy="56" r="5" /><circle cx="130" cy="34" r="4.5" />
-          </g>
-        </g>
-      </svg>
-
-      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 bg-slate-950/45 transition-colors duration-700"></div>
+      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-slate-950/20 transition-colors duration-700"></div>
 
       <div class="relative z-[2] -mt-60 sm:-mt-72 md:-mt-80 h-60 sm:h-72 md:h-80 p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-emerald-300/40 text-emerald-200 text-xs font-bold">
-            <span>🌍</span><span>AFRIKA • BEERO &amp; XAYAWAANKA</span>
+            <span>🌍</span><span>AFRIKA • MAGAALOOYINKA, XEEBAHA &amp; BEERAHA</span>
           </span>
           <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold font-mono tabular-nums text-amber-200">00:00:00 Somalia</span>
         </div>
-        <div class="max-w-2xl">
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Wararka Qaaradda Afrika oo Toos ah</h1>
-          <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
-            La soco <span id="heroChannelCount" class="font-bold text-amber-300">0</span> kanaal oo ka warrama siyaasadda, dhaqaalaha, beeraha iyo deegaanka Afrika.
-          </p>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Wararka Qaaradda Afrika oo Toos ah</h1>
+            <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
+              <span id="heroSlideCaption" class="font-semibold text-amber-300">Magaalooyinka, Xeebaha &amp; Beeraha Afrika</span>
+              • La soco <span id="heroChannelCount" class="font-bold text-amber-300">0</span> kanaal oo ka warrama siyaasadda, dhaqaalaha, beeraha iyo deegaanka Afrika.
+            </p>
+          </div>
+          <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0" aria-label="Dooro sawirka Afrika"></div>
         </div>
       </div>
     </div>
@@ -350,6 +272,18 @@
   </div>
 
   <script>
+    // Sawirrada Welcome Card-ka: Magaalooyinka, Xeebaha & Beeraha Qaaradda Afrika
+    const AFRICA_CARD_IMAGES = [
+      { url: "https://www.geeska.com/sites/default/files/styles/main_664x374/public/2025-09/GettyImages-2235651552.jpg.webp?itok=2lVpIvi6", label: "Muuqaalka Guud ee Afrika" },
+      { url: "https://img.magnific.com/premium-photo/nairobi-city-county-kenyas-capital-cityscapes-skyline-skyscrapers-highrise-buildings-architecture_257688-276.jpg?semt=ais_hybrid&w=740&q=80", label: "Magaalada Nairobi, Kenya" },
+      { url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrnzRzPyS9Dg0MdrOB8nJDLmwKk59wn9QFF3k5AsD2Sxia10ppoOF4iIw&s=10", label: "Xeebaha & Magaalooyinka Afrika" },
+      { url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzawiKoAkrJqnhbRQJOSsL8hMz59F9cO02mmWAp_Z9U52HjIF-8G5mU48p&s=10", label: "Beeraha & Dabiicadda Afrika" },
+      { url: "https://www.africaendeavours.com/wp-content/uploads/2019/03/tanzania-900x600-elephant-kilimanjaro-tanzania-38057242.jpg", label: "Kilimanjaro & Savanna, Tanzania" },
+      { url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7rCtsIw83C0RYVRya3bUYpEtsjvZV5Ga-PfKWE6fogpKn5yMzJTUVvb-8&s=10", label: "Xeebaha Qaaradda Afrika" },
+      { url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX5xMXq9ZKnRBQN0sZHsocCYCVWjp_Sh7SGjSRQtqnvqSkLPwcBaWWQ38&s=10", label: "Beeraha Cagaaran ee Afrika" },
+      { url: "https://media.istockphoto.com/id/2276751357/photo/rainbow-over-simien-mountains-canyon-landscape-in-ethiopia.jpg?s=612x612&w=0&k=20&c=rG476954zQydG854kHB_H8TbRiSVu628NF43vujwPt0=", label: "Buuraha Simien, Itoobiya" },
+    ];
+
     // Kanaallada Wararka Qaaradda Afrika oo keliya
     const CHANNELS = [
       { num: 1, name: "Africanews English", category: "pan-africa", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_live", handle: "@africanews", videoId: "NQjabLGdP5g", isLive: true, verified: true },
@@ -382,16 +316,48 @@
       currentTimeSec: 0,
       volume: 80,
       muted: false,
+      heroImageIndex: 0,
     };
 
     const welcomeCard = document.getElementById("welcomeCard");
+    const welcomeSceneImg = document.getElementById("welcomeSceneImg");
     const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
     const dayNightBadge = document.getElementById("dayNightBadge");
     const dayNightClockBadge = document.getElementById("dayNightClockBadge");
-    const skyStop1 = document.getElementById("skyStop1");
-    const skyStop2 = document.getElementById("skyStop2");
-    const skyStop3 = document.getElementById("skyStop3");
-    const sunMoonOrb = document.getElementById("sunMoonOrb");
+    const heroSlideCaption = document.getElementById("heroSlideCaption");
+    const heroSlideDots = document.getElementById("heroSlideDots");
+
+    function renderHeroDots() {
+      heroSlideDots.innerHTML = "";
+      AFRICA_CARD_IMAGES.forEach((item, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.title = item.label;
+        dot.setAttribute("aria-label", item.label);
+        dot.className = idx === state.heroImageIndex
+          ? "h-2.5 w-6 rounded-full bg-amber-300 transition-all cursor-pointer"
+          : "h-2.5 w-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all cursor-pointer";
+        dot.addEventListener("click", () => setWelcomeSlide(idx));
+        heroSlideDots.appendChild(dot);
+      });
+    }
+
+    function setWelcomeSlide(index) {
+      state.heroImageIndex = (index + AFRICA_CARD_IMAGES.length) % AFRICA_CARD_IMAGES.length;
+      const item = AFRICA_CARD_IMAGES[state.heroImageIndex];
+      welcomeSceneImg.style.opacity = "0.35";
+      welcomeSceneImg.src = item.url;
+      welcomeSceneImg.alt = item.label;
+      heroSlideCaption.textContent = item.label;
+      renderHeroDots();
+    }
+
+    welcomeSceneImg.addEventListener("load", () => {
+      welcomeSceneImg.style.opacity = "1";
+    });
+    welcomeSceneImg.addEventListener("error", () => {
+      setWelcomeSlide(state.heroImageIndex + 1);
+    });
 
     function updateLiveCountryClock() {
       const now = new Date();
@@ -413,21 +379,13 @@
       if (isDay) {
         welcomeCard.classList.remove("welcome-night-mode");
         welcomeCard.classList.add("welcome-day-mode");
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-amber-200/10 transition-colors duration-700";
-        skyStop1.setAttribute("stop-color", "#0284c7");
-        skyStop2.setAttribute("stop-color", "#38bdf8");
-        skyStop3.setAttribute("stop-color", "#fef08a");
-        sunMoonOrb.setAttribute("fill", "#fef08a");
-        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • BEERAHA &amp; SAVANNA AFRIKA</span>";
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-amber-200/10 transition-colors duration-700";
+        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • MAGAALOOYINKA, XEEBAHA &amp; BEERAHA</span>";
       } else {
         welcomeCard.classList.remove("welcome-day-mode");
         welcomeCard.classList.add("welcome-night-mode");
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-slate-950/45 transition-colors duration-700";
-        skyStop1.setAttribute("stop-color", "#020617");
-        skyStop2.setAttribute("stop-color", "#78350f");
-        skyStop3.setAttribute("stop-color", "#d97706");
-        sunMoonOrb.setAttribute("fill", "#e2e8f0");
-        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • BEERAHA &amp; SAVANNA AFRIKA</span>";
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-slate-950/25 transition-colors duration-700";
+        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • MAGAALOOYINKA, XEEBAHA &amp; BEERAHA</span>";
       }
       updateLiveCountryClock();
     }
@@ -583,9 +541,11 @@
       document.getElementById("modalVolumeIcon").textContent = state.muted ? "🔇" : "🔊";
     });
 
+    renderHeroDots();
     syncWelcomeDayNight();
     setInterval(updateLiveCountryClock, 1000);
     setInterval(syncWelcomeDayNight, 60000);
+    setInterval(() => setWelcomeSlide(state.heroImageIndex + 1), 6000);
     renderChannels();
   </script>
 </body>
