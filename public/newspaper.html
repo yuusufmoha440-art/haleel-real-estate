@@ -320,7 +320,7 @@
         </div>
     </footer>
 
-    <!-- 8. ARTICLE READER MODAL -->
+    <!-- 8. ARTICLE READER MODAL (Internal Full Article Only - No External Link) -->
     <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" onclick="closeModalOnBackdrop(event)">
         <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden modal-pop my-auto max-h-[92vh] flex flex-col">
             <!-- Modal Header -->
@@ -341,6 +341,9 @@
                     <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
                         <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> <span id="modal-time"></span></span>
                         <span class="flex items-center gap-1"><i data-lucide="globe" class="w-3.5 h-3.5"></i> Xigasho: <strong id="modal-source-name" class="text-slate-700 dark:text-slate-200"></strong></span>
+                        <span class="flex items-center gap-1 text-amber-600 dark:text-amber-400 font-medium" title="Waqtiga u haray ka hor inta uusan iska masaxmin">
+                            ⏳ Wuxuu dhacayaa: <strong id="modal-expiry"></strong>
+                        </span>
                     </div>
                 </div>
 
@@ -352,19 +355,14 @@
                     <!-- Paragraphs injected via JS -->
                 </div>
 
-                <!-- Modal Footer Actions -->
-                <div class="border-t border-slate-200 dark:border-slate-800 pt-5 flex flex-wrap items-center justify-between gap-3">
-                    <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700 transition">
-                        Ka akhriso boggooda rasmiga ah <i data-lucide="external-link" class="w-4 h-4"></i>
-                    </a>
-                    <div class="flex items-center gap-2">
-                        <button onclick="shareCurrentArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">
-                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> La wadaag
-                        </button>
-                        <button onclick="closeArticleModal()" class="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">
-                            Xir
-                        </button>
-                    </div>
+                <!-- Modal Footer Actions (No external link button) -->
+                <div class="border-t border-slate-200 dark:border-slate-800 pt-5 flex flex-wrap items-center justify-end gap-2">
+                    <button onclick="shareCurrentArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i> La wadaag
+                    </button>
+                    <button onclick="closeArticleModal()" class="px-5 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">
+                        Xir
+                    </button>
                 </div>
             </div>
         </div>
@@ -379,17 +377,13 @@
     <!-- APPLICATION JAVASCRIPT -->
     <script>
         /* =========================================================================
-           1. MODULAR RSS-TO-JSON CONFIGURATION (Loogu talagalay isku-xirka dhabta ah)
-           -------------------------------------------------------------------------
-           Haddii aad rabto inaad wararka si toos ah uga soo qaadato websites-kan,
-           waxaad isticmaali kartaa adeegyo sida rss2json.com ama backend API kuu gaar ah.
+           1. MODULAR RSS-TO-JSON CONFIGURATION
            ========================================================================= */
         const RSS_ENDPOINTS = {
             "BBC News": "https://feeds.bbci.co.uk/news/world/rss.xml",
             "Al Jazeera English": "https://www.aljazeera.com/xml/rss/all.xml",
             "Garowe Online": "https://www.garoweonline.com/en/rss",
             "Hiiraan Online": "https://www.hiiraan.com/rss/news.xml"
-            // Ku dar RSS URLs kale halkan, ka dibna wac fetchLiveRSSFeeds()
         };
 
         // 24-hour expiration constant (24 hours in milliseconds)
@@ -410,7 +404,7 @@
         }
 
         /* =========================================================================
-           2. GLOBAL NEWS SOURCES DIRECTORY (Dhammaan 35-kii il-wareed ee aad codsatay)
+           2. GLOBAL NEWS SOURCES DIRECTORY (35 Il-wareed)
            ========================================================================= */
         const SOURCES_DIRECTORY = [
             {
@@ -491,7 +485,7 @@
         ];
 
         /* =========================================================================
-           3. LIVE MARKET DATA (Simulated Real-Time Rates)
+           3. LIVE MARKET DATA
            ========================================================================= */
         let marketData = [
             { symbol: "S&P 500", price: 6245.30, change: "+0.84%", up: true },
@@ -504,7 +498,7 @@
         ];
 
         /* =========================================================================
-           4. INITIAL SOMALI NEWS DATABASE (December 2026 Context)
+           4. INITIAL SOMALI NEWS DATABASE
            ========================================================================= */
         let articles = [
             {
@@ -515,10 +509,10 @@
                 content: [
                     "Munaasabad ballaaran oo ka dhacday garoonka diyaaradaha caalamiga ah ee Aadan Cadde ayaa lagu daah-furay duulimaadkii ugu horreeyay ee casri ah oo ay samayso shirkadda Soomaali Airlines muddo 35 sano ah ka dib.",
                     "Mas'uuliyiinta wasaaradda gaadiidka iyo duulista hawada ayaa sheegay in dib u soo noolaynta shirkadda qaranku ay tahay guul taariikhi ah oo kor u qaadaysa dhaqaalaha dalka, isu-socodka ganacsatada iyo xiriirka qurba-joogta.",
-                    "Wajiga koowaad, diyaaraduhu waxay si joogto ah u tegi doonaan magaalooyinka Nairobi, Addis Ababa, Dubai iyo Jiddah, iyadoo la qorsheynayo in sannadka 2027 lagu daro magaalooyinka Yurub."
+                    "Wajiga koowaad, diyaaraduhu waxay si joogto ah u tegi doonaan magaalooyinka Nairobi, Addis Ababa, Dubai iyo Jiddah, iyadoo la qorsheynayo in sannadka 2027 lagu daro magaalooyinka Yurub.",
+                    "Shacabka Soomaaliyeed ee gudaha iyo dibadda ku nool ayaa si weyn u soo dhoweeyay soo laabashada astaanta qaranka, iyagoo tilmaamay in qiimaha tikidhada iyo adeegga duulimaadyadu ay noqon doonaan kuwo la tartami kara shirkadaha caalamiga ah."
                 ],
                 source: "Garowe Online",
-                sourceUrl: "https://www.garoweonline.com",
                 image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
                 time: "15 daqiiqo ka hor",
                 featured: true,
@@ -532,10 +526,9 @@
                 content: [
                     "Shirweynihii caalamiga ahaa ee maalgelinta cimilada ayaa lagu ansixiyay mashruuc ballaaran oo Soomaaliya looga hirgelinayo ceelal ku shaqeeya tamarta qorraxda iyo biyo-xireenno waara.",
                     "Mas'uuliyiinta deegaanka ee Soomaaliya ayaa ku tilmaamay tallaabadan mid muhiim u ah bulshooyinka reer guuraaga ah iyo beeraleyda kuwaas oo sanadihii u dambeeyay la kulmayay abaaro soo noqnoqda.",
-                    "Mashruucan oo socon doona muddo shan sano ah ayaa abuuri doona kumanaan fursado shaqo oo dhalinyarada gobollada dalka ah."
+                    "Mashruucan oo socon doona muddo shan sano ah ayaa abuuri doona kumanaan fursado shaqo oo dhalinyarada gobollada dalka ah, isla markaana kor u qaadi doona wax-soo-saarka beeraha."
                 ],
                 source: "SONNA (Somali National News Agency)",
-                sourceUrl: "https://sonna.so",
                 image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80",
                 time: "42 daqiiqo ka hor",
                 featured: false
@@ -551,7 +544,6 @@
                     "Guushan ayaa dhiirrigelin weyn u ah garsoorayaasha dhalinyarada ah ee ka soo jeeda Soomaaliya iyo guud ahaan Bariga Afrika."
                 ],
                 source: "BBC Sport",
-                sourceUrl: "https://www.bbc.com/sport",
                 image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=80",
                 time: "1 saac ka hor",
                 featured: false
@@ -566,7 +558,6 @@
                     "Warbixinta ka soo baxday kulanka ayaa lagu xusay in horumar la taaban karo laga gaaray dhinaca amniga badda iyo la-dagaallanka argagixisada, inkastoo weli loo baahan yahay taageero dhaqaale oo dheeri ah."
                 ],
                 source: "Reuters",
-                sourceUrl: "https://www.reuters.com",
                 image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1000&q=80",
                 time: "2 saac ka hor",
                 featured: false
@@ -581,7 +572,6 @@
                     "Xeerrarkan cusub ayaa shirkadaha ka dalbanaya in ay si cad u shaaciyaan qaabka ay u shaqeeyaan barnaamijyadooda AI, isla markaana laga hortago in lagu faafiyo warar been abuur ah."
                 ],
                 source: "The Guardian",
-                sourceUrl: "https://www.theguardian.com",
                 image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
                 time: "3 saac ka hor",
                 featured: false
@@ -596,7 +586,6 @@
                     "Khubarada dhaqaalaha ayaa sheegay in isku-xirka nidaamyada lacag bixinta ee dalalka gobolku uu fududeeyay ganacsiga xuduudaha ka gudba."
                 ],
                 source: "Business Daily Africa",
-                sourceUrl: "https://www.businessdailyafrica.com",
                 image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80",
                 time: "4 saac ka hor",
                 featured: false
@@ -611,7 +600,6 @@
                     "Qiimaha dahabka ayaa sidoo kale kor u kacay, halka saliidda cayriin ee Brent ay hoos u dhac yar samaysay suuqyada tamarta."
                 ],
                 source: "Bloomberg",
-                sourceUrl: "https://www.bloomberg.com",
                 image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80",
                 time: "5 saac ka hor",
                 featured: false
@@ -619,14 +607,13 @@
             {
                 id: 8,
                 category: "Soomaaliya",
-                title: "Dekedda Boosaaso oo La Ballaaariyay Si Ay U Qaabisho Maraakiibta Waaweyn ee Xamuulka",
+                title: "Dekedda Boosaaso oo La Ballaariyay Si Ay U Qaabisho Maraakiibta Waaweyn ee Xamuulka",
                 summary: "Wajiga cusub ee ballaarinta dekedda ayaa suurtogeliyay in ay ku soo xirtaan maraakiibta waaweyn ee caalamiga ah, taas oo hoos u dhigaysa qiimaha badeecadaha.",
                 content: [
                     "Maamulka dekadda Boosaaso ayaa shaaca ka qaaday in la dhammaystiray qaybtii ugu muhiimsanayd ee qalabka casriga ah ee lagu dejiyo konteenarada.",
                     "Ganacsatada Puntland iyo guud ahaan Soomaaliya ayaa soo dhoweeyay horumarkan oo ay sheegeen inuu dardar-gelinayo dhoofinta xoolaha nool iyo soo dejinta alaabaha."
                 ],
                 source: "SBC Somali TV & Radio",
-                sourceUrl: "https://allsbc.com",
                 image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1000&q=80",
                 time: "6 saac ka hor",
                 featured: false
@@ -641,7 +628,6 @@
                     "Tababarayaasha ayaa sheegay in daalka ciyaartooyda iyo dhaawacyada xilliga qaboobuhu ay go'aamin karaan cidda ku guulaysata koobka sanadkan."
                 ],
                 source: "Sky Sports",
-                sourceUrl: "https://www.skysports.com",
                 image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80",
                 time: "7 saac ka hor",
                 featured: false
@@ -656,7 +642,6 @@
                 summary: "Dalalka Afrika ayaa raadinaya maalgelin ka badan $100 bilyan si loogu beddelo tamarta dabiiciga ah ee qorraxda iyo dabaysha.",
                 content: ["Shirweynaha tamarta nadiifta ah ee Afrika ayaa maanta ka furmay magaalada Nairobi ee dalka Kenya.", "Madaxda ka soo qayb gashay ayaa sheegay in qaaraddu leedahay awoodda ugu badan ee tamarta la cusboonaysiin karo adduunka."],
                 source: "Al Jazeera English",
-                sourceUrl: "https://www.aljazeera.com",
                 image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=80",
                 time: "Hadda uun"
             },
@@ -666,7 +651,6 @@
                 summary: "Kumannaan arday ah ayaa ka qalin-jabiyay xarumaha farsamada gacanta ee lagu hirgeliyay magaalooyinka waaweyn ee dalka.",
                 content: ["Wasaaradda Waxbarashada ayaa shaacisay in ardayda qalin-jabisay ay si toos ah ugu biiri karaan suuqa shaqada ee dalka.", "Barnaamijkan ayaa xoogga saaraya barashada tiknoolajiyadda, korontada, iyo dhismaha casriga ah."],
                 source: "Hiiraan Online",
-                sourceUrl: "https://www.hiiraan.com",
                 image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
                 time: "Hadda uun"
             },
@@ -676,7 +660,6 @@
                 summary: "Maalgashadayaasha caalamiga ah ayaa si weyn u iibsanaya lacagaha dhijitaalka ah iyadoo kororkani yahay kii ugu xoogganaa sanadkan.",
                 content: ["Qiimaha lacagta dhijitaalka ah ee Bitcoin ayaa maanta gaaray rikoor cusub.", "Khubarada CNBC Markets ayaa sheegay in kalsoonida bangiyada waaweyn ay sabab u tahay kororkan."],
                 source: "CNBC Markets",
-                sourceUrl: "https://www.cnbc.com/markets/",
                 image: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1000&q=80",
                 time: "Hadda uun"
             }
@@ -693,12 +676,10 @@
         let incomingIndex = 0;
 
         function initApp() {
-            // Check saved dark mode preference
             if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
             }
 
-            // Initialize articles with timestamps & load/purge from localStorage
             initArticlesWithTimestamps();
             purgeExpiredArticles(false);
 
@@ -713,7 +694,6 @@
 
         function initArticlesWithTimestamps() {
             const now = Date.now();
-            // Assign realistic default publishedAt timestamps to seeded articles
             articles = articles.map((a, idx) => ({
                 ...a,
                 publishedAt: a.publishedAt || (now - (idx * 45 + 15) * 60 * 1000)
@@ -793,7 +773,6 @@
                     <span class="opacity-75 text-[11px] uppercase">[${a.category}]</span> ${a.title}
                 </span>`
             ).join('<span class="opacity-40 mx-4">•</span>');
-            // Duplicate for seamless infinite loop
             ticker.innerHTML = headlines + '<span class="opacity-40 mx-4">•</span>' + headlines;
         }
 
@@ -820,7 +799,6 @@
             const filterText = document.getElementById('filter-status-text');
             const sectionTitle = document.getElementById('section-title');
 
-            // Filter logic
             let filtered = articles.filter(article => {
                 const matchCat = activeCategory === "Dhammaan" || article.category === activeCategory;
                 const matchSrc = !activeSource || article.source === activeSource;
@@ -831,7 +809,6 @@
                 return matchCat && matchSrc && matchSearch;
             });
 
-            // Show/Hide Filter Banner
             if (activeSource || searchQuery) {
                 filterBanner.classList.remove('hidden');
                 if (activeSource && searchQuery) {
@@ -856,7 +833,6 @@
             }
             emptyState.classList.add('hidden');
 
-            // Hero Section only displays on default "Dhammaan" view without search/source filter
             if (activeCategory === "Dhammaan" && !activeSource && !searchQuery && filtered.length >= 3) {
                 heroSection.classList.remove('hidden');
                 const lead = filtered[0];
@@ -878,6 +854,8 @@
                             <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white">
                                 <div class="flex items-center gap-3 text-xs text-slate-200 mb-2 font-medium">
                                     <span>${lead.source}</span>
+                                    <span>•</span>
+                                    <span class="text-amber-300" title="Waqtiga u haray ka hor inta uusan iska masaxmin">⏳ ${getRemainingTimeLabel(lead.publishedAt)}</span>
                                     <span>•</span>
                                     <span>${lead.time}</span>
                                 </div>
@@ -1016,7 +994,6 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 showToast(`Waxaa la shaandheeyay wararka: ${sourceName}`);
             } else {
-                // Open official site if no local mock article is attributed to this source yet
                 window.open(url, '_blank', 'noopener,noreferrer');
                 showToast(`Waxaa la furay bogga rasmiga ah ee ${sourceName}`);
             }
@@ -1042,7 +1019,7 @@
         }
 
         /* =========================================================================
-           7. ARTICLE READER MODAL
+           7. ARTICLE READER MODAL (Internal Only)
            ========================================================================= */
         function openArticleModal(id) {
             const article = articles.find(a => a.id === id);
@@ -1054,8 +1031,8 @@
             document.getElementById('modal-title').textContent = article.title;
             document.getElementById('modal-time').textContent = article.time;
             document.getElementById('modal-source-name').textContent = article.source;
+            document.getElementById('modal-expiry').textContent = getRemainingTimeLabel(article.publishedAt);
             document.getElementById('modal-image').src = article.image;
-            document.getElementById('modal-source-link').href = article.sourceUrl;
 
             const contentDiv = document.getElementById('modal-content');
             contentDiv.innerHTML = article.content.map(p => `<p>${p}</p>`).join('');
@@ -1168,14 +1145,12 @@
         /* =========================================================================
            9. DISABLE PINCH-TO-ZOOM, GESTURE ZOOM & DOUBLE-TAP ZOOM
            ========================================================================= */
-        // Jooji pinch-to-zoom marka laba farood ama ka badan shaashadda la saaro
         document.addEventListener('touchmove', function (event) {
             if (event.touches.length > 1) {
                 event.preventDefault();
             }
         }, { passive: false });
 
-        // Jooji Safari / iOS gesture zoom
         document.addEventListener('gesturestart', function (event) {
             event.preventDefault();
         });
@@ -1186,7 +1161,6 @@
             event.preventDefault();
         });
 
-        // Jooji double-tap zoom
         let lastTouchEnd = 0;
         document.addEventListener('touchend', function (event) {
             const now = Date.now();
