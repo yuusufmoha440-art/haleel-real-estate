@@ -197,10 +197,10 @@
       </svg>
       <img
         id="welcomeEarthImg"
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Earth_from_Space.jpg/1280px-Earth_from_Space.jpg"
+        src="https://static.vecteezy.com/system/resources/previews/067/294/832/non_2x/africa-and-the-middle-east-from-space-free-photo.jpeg"
         alt="Caalamka oo isku xiran habeen iyo maalin"
         loading="eager"
-        data-day-src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Earth_from_Space.jpg/1280px-Earth_from_Space.jpg"
+        data-day-src="https://static.vecteezy.com/system/resources/previews/067/294/832/non_2x/africa-and-the-middle-east-from-space-free-photo.jpeg"
         data-night-src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
         onerror="this.onerror=null; if(this.dataset.fallbackTried){this.style.display='none';}else{this.dataset.fallbackTried='1';this.src=this.dataset.nightSrc;}"
         class="welcome-earth-img relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-95"
@@ -517,7 +517,7 @@
 
     function setWelcomeEarthImage(isDay) {
       if (!welcomeEarthImg) return;
-      const daySrc = welcomeEarthImg.dataset.daySrc || "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Earth_from_Space.jpg/1280px-Earth_from_Space.jpg";
+      const daySrc = welcomeEarthImg.dataset.daySrc || "https://static.vecteezy.com/system/resources/previews/067/294/832/non_2x/africa-and-the-middle-east-from-space-free-photo.jpeg";
       const nightSrc = welcomeEarthImg.dataset.nightSrc || "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg";
       const targetSrc = isDay ? daySrc : nightSrc;
       welcomeEarthImg.alt = isDay ? "Maalin — Muuqaalka Dhulka oo iftiimaya" : "Habeen — Muuqaalka Dhulka habeenkii";
