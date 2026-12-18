@@ -90,72 +90,17 @@
       animation: gentleFloat linear infinite;
     }
 
-    .gc-1 {
-      width: 140px;
-      height: 140px;
-      top: 6%;
-      left: 5%;
-      animation-duration: 24s;
-    }
-
-    .gc-2 {
-      width: 88px;
-      height: 88px;
-      top: 18%;
-      right: 8%;
-      animation-duration: 19s;
-      animation-delay: -5s;
-    }
-
-    .gc-3 {
-      width: 180px;
-      height: 180px;
-      top: 46%;
-      left: 3%;
-      animation-duration: 28s;
-      animation-delay: -11s;
-    }
-
-    .gc-4 {
-      width: 112px;
-      height: 112px;
-      top: 64%;
-      right: 6%;
-      animation-duration: 21s;
-      animation-delay: -7s;
-    }
-
-    .gc-5 {
-      width: 64px;
-      height: 64px;
-      bottom: 14%;
-      left: 48%;
-      animation-duration: 16s;
-      animation-delay: -3s;
-    }
-
-    .gc-6 {
-      width: 126px;
-      height: 126px;
-      bottom: 8%;
-      right: 22%;
-      animation-duration: 25s;
-      animation-delay: -13s;
-    }
+    .gc-1 { width: 140px; height: 140px; top: 6%; left: 5%; animation-duration: 24s; }
+    .gc-2 { width: 88px; height: 88px; top: 18%; right: 8%; animation-duration: 19s; animation-delay: -5s; }
+    .gc-3 { width: 180px; height: 180px; top: 46%; left: 3%; animation-duration: 28s; animation-delay: -11s; }
+    .gc-4 { width: 112px; height: 112px; top: 64%; right: 6%; animation-duration: 21s; animation-delay: -7s; }
+    .gc-5 { width: 64px; height: 64px; bottom: 14%; left: 48%; animation-duration: 16s; animation-delay: -3s; }
+    .gc-6 { width: 126px; height: 126px; bottom: 8%; right: 22%; animation-duration: 25s; animation-delay: -13s; }
 
     @keyframes gentleFloat {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1);
-        opacity: 0.55;
-      }
-      50% {
-        transform: translate3d(14px, -24px, 0) scale(1.06);
-        opacity: 0.9;
-      }
-      100% {
-        transform: translate3d(0, 0, 0) scale(1);
-        opacity: 0.55;
-      }
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate3d(14px, -24px, 0) scale(1.06); opacity: 0.9; }
+      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
     }
 
     /* =========================================================================
@@ -174,36 +119,6 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 8px 22px rgba(7, 26, 46, 0.06);
-    }
-
-    .exit-services-btn {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.15rem;
-      border-radius: 10px;
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: #071A2E;
-      background: linear-gradient(135deg, #FFFFFF 0%, #EAF3FC 100%);
-      border: 1px solid rgba(0, 108, 194, 0.32);
-      box-shadow: 0 6px 16px rgba(0, 108, 194, 0.12);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .exit-services-btn:hover {
-      transform: translateY(-1px) scale(1.02);
-      border-color: #0A84FF;
-      box-shadow: 0 10px 22px rgba(0, 108, 194, 0.2);
-    }
-
-    .exit-services-btn:active {
-      transform: scale(0.98);
     }
 
     /* =========================================================================
@@ -232,9 +147,7 @@
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .welcome-banner-card:hover .welcome-banner-img {
-      transform: scale(1.03);
-    }
+    .welcome-banner-card:hover .welcome-banner-img { transform: scale(1.03); }
 
     .welcome-banner-scrim {
       position: absolute;
@@ -261,9 +174,7 @@
     }
 
     @media (min-width: 768px) {
-      .welcome-banner-content {
-        padding: 2.5rem;
-      }
+      .welcome-banner-content { padding: 2.5rem; }
     }
 
     /* =========================================================================
@@ -305,11 +216,8 @@
       z-index: 0;
     }
 
-    .sahan-card:hover .card-bg-photo {
-      transform: scale(1.06);
-    }
+    .sahan-card:hover .card-bg-photo { transform: scale(1.06); }
 
-    /* Standard dark scrim for crisp white text contrast */
     .card-scrim-overlay {
       position: absolute;
       inset: 0;
@@ -325,7 +233,6 @@
       pointer-events: none;
     }
 
-    /* Enhanced dark Haleel Real Estate blue gradient scrim for Sports & Films & Movies */
     .haleel-deep-blue-scrim {
       position: absolute;
       inset: 0;
@@ -417,12 +324,8 @@
     }
 
     @keyframes buttonShimmer {
-      0% {
-        left: -135%;
-      }
-      55%, 100% {
-        left: 165%;
-      }
+      0% { left: -135%; }
+      55%, 100% { left: 165%; }
     }
 
     .sahan-btn:hover {
@@ -433,9 +336,7 @@
       filter: brightness(1.06);
     }
 
-    .sahan-btn:active {
-      transform: scale(0.98);
-    }
+    .sahan-btn:active { transform: scale(0.98); }
 
     .ripple-wave {
       position: absolute;
@@ -447,10 +348,7 @@
     }
 
     @keyframes rippleExpand {
-      to {
-        transform: scale(3.5);
-        opacity: 0;
-      }
+      to { transform: scale(3.5); opacity: 0; }
     }
 
     /* =========================================================================
@@ -499,25 +397,15 @@
     }
 
     @keyframes spinCircle {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     @keyframes pulseBeacon {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.35);
-        opacity: 0.65;
-      }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
-    .beacon-dot {
-      animation: pulseBeacon 1.7s ease-in-out infinite;
-    }
+    .beacon-dot { animation: pulseBeacon 1.7s ease-in-out infinite; }
   </style>
 </head>
 <body class="antialiased selection:bg-[#0A84FF] selection:text-white">
@@ -548,32 +436,6 @@
             <span class="hidden sm:inline text-xs font-medium text-[#006CC2] ml-2">• Haleel Real Estate</span>
           </div>
         </div>
-
-        <button
-          type="button"
-          id="backToServicesBtn"
-          onclick="startSectionLaunch(this, 'Exiting to Services...', exitToServices)"
-          class="exit-services-btn"
-          aria-label="Back To Services (Exit)"
-        >
-          <!-- Inline Exit / Return Icon SVG -->
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-4 h-4 text-[#006CC2] shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.25"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <polyline points="16 17 21 12 16 7" />
-            <line x1="21" y1="12" x2="9" y2="12" />
-          </svg>
-          <span>Back To Services (Exit)</span>
-        </button>
       </header>
 
       <!-- Featured Top Welcome Banner Card ("Soo Dhaweynta TV-ga") -->
@@ -589,7 +451,6 @@
           <div class="welcome-banner-scrim" aria-hidden="true"></div>
 
           <div class="welcome-banner-content">
-            <!-- Top Badge Row -->
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-md">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#0A84FF] beacon-dot"></span>
@@ -603,7 +464,6 @@
               </span>
             </div>
 
-            <!-- Middle & Bottom Somali Welcome Copy + Right-Aligned Quick Launch Button on Desktop -->
             <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mt-4">
               <div class="max-w-2xl">
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-2.5">
@@ -631,7 +491,7 @@
       <!-- Eight Media Cards Grid -->
       <section aria-label="SAHAN TV Media Sections" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
 
-        <!-- 1. Live TV (launchLiveTV()) -->
+        <!-- 1. Live TV -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80"
@@ -641,28 +501,21 @@
             onerror="this.onerror=null;this.src=createCardFallbackSvg('SAHAN TV Live');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
-
           <div class="card-content-layer">
             <div class="glass-icon-badge" aria-hidden="true">📺</div>
-            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">
-              Live TV
-            </h2>
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">Live TV</h2>
             <p class="text-sm text-slate-200/90 leading-relaxed mb-5 line-clamp-3">
               Daawo kanaallada tooska ah, baahinta studiyaha iyo wararka xilliga dhabta ah ee SAHAN TV wakhti kasta.
             </p>
             <div class="flex justify-start">
-              <button
-                type="button"
-                onclick="window.location.href='livetv.html'"
-                class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center"
-              >
+              <button type="button" onclick="window.location.href='livetv.html'" class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center">
                 <span>Open Live</span>
               </button>
             </div>
           </div>
         </article>
 
-        <!-- 2. Africa News (launchAfricaNews()) -->
+        <!-- 2. Africa News -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=1400&q=80"
@@ -672,28 +525,21 @@
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Africa News');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
-
           <div class="card-content-layer">
             <div class="glass-icon-badge" aria-hidden="true">🌍</div>
-            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">
-              Africa News
-            </h2>
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">Africa News</h2>
             <p class="text-sm text-slate-200/90 leading-relaxed mb-5 line-clamp-3">
               La soco wararka ugu dambeeya ee Qaaradda Afrika, siyaasadda, dhaqaalaha iyo dhacdooyinka muhiimka ah.
             </p>
             <div class="flex justify-start">
-              <button
-                type="button"
-                onclick="startSectionLaunch(this, 'Opening Africa News...', launchAfricaNews)"
-                class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center"
-              >
+              <button type="button" onclick="startSectionLaunch(this, 'Opening Africa News...', launchAfricaNews)" class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center">
                 <span>Open Africa News</span>
               </button>
             </div>
           </div>
         </article>
 
-        <!-- 3. News Paper (launchNewsPaper()) -->
+        <!-- 3. News Paper -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80"
@@ -703,21 +549,14 @@
             onerror="this.onerror=null;this.src=createCardFallbackSvg('News Paper');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
-
           <div class="card-content-layer">
             <div class="glass-icon-badge" aria-hidden="true">📰</div>
-            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">
-              News Paper
-            </h2>
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">News Paper</h2>
             <p class="text-sm text-slate-200/90 leading-relaxed mb-5 line-clamp-3">
               Akhri cinwaannada waaweyn, warbixinnada maalinlaha ah iyo sheekooyinka xulka ah ee daabacaadda SAHAN TV.
             </p>
             <div class="flex justify-start">
-              <button
-                type="button"
-                onclick="startSectionLaunch(this, 'Opening News Paper...', launchNewsPaper)"
-                class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center"
-              >
+              <button type="button" onclick="startSectionLaunch(this, 'Opening News Paper...', launchNewsPaper)" class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center">
                 <span>Open News Paper</span>
               </button>
             </div>
@@ -734,28 +573,21 @@
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Islamic');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
-
           <div class="card-content-layer">
             <div class="glass-icon-badge" aria-hidden="true">🕌</div>
-            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">
-              Islamic
-            </h2>
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">Islamic</h2>
             <p class="text-sm text-slate-200/90 leading-relaxed mb-5 line-clamp-3">
               Daawo muxaadarooyin diini ah, tilaawada Qur'aanka Kariimka iyo barnaamijyo wacyigelin Islaami ah.
             </p>
             <div class="flex justify-start">
-              <button
-                type="button"
-                onclick="startSectionLaunch(this, 'Opening Islamic...', openIslamic)"
-                class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center"
-              >
+              <button type="button" onclick="startSectionLaunch(this, 'Opening Islamic...', openIslamic)" class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center">
                 <span>Open Islamic</span>
               </button>
             </div>
           </div>
         </article>
 
-        <!-- 5. Sports (Stadium Action Photo + Inline SVG Fallback + Dark Haleel Blue Scrim) -->
+        <!-- 5. Sports -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=80"
@@ -765,21 +597,14 @@
             onerror="this.onerror=null;this.src=createSportsFallbackSvg();"
           />
           <div class="haleel-deep-blue-scrim" aria-hidden="true"></div>
-
           <div class="card-content-layer">
             <div class="glass-icon-badge" aria-hidden="true">⚽</div>
-            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">
-              Sports
-            </h2>
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">Sports</h2>
             <p class="text-sm text-slate-100/95 leading-relaxed mb-5 line-clamp-3">
               La soco ciyaaraha tooska ah, natiijooyinka horyaallada, falanqaynta garoomada iyo wararka isboortiga.
             </p>
             <div class="flex justify-start">
-              <button
-                type="button"
-                onclick="startSectionLaunch(this, 'Opening Sports...', openSports)"
-                class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center"
-              >
+              <button type="button" onclick="startSectionLaunch(this, 'Opening Sports...', openSports)" class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center">
                 <span>Open Sports</span>
               </button>
             </div>
@@ -796,21 +621,14 @@
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Kids');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
-
           <div class="card-content-layer">
             <div class="glass-icon-badge" aria-hidden="true">🎈</div>
-            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">
-              Kids
-            </h2>
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">Kids</h2>
             <p class="text-sm text-slate-200/90 leading-relaxed mb-5 line-clamp-3">
               Barnaamijyo waxbarasho, sheekooyin iyo madadaalo ammaan ah oo loogu talagalay carruurta.
             </p>
             <div class="flex justify-start">
-              <button
-                type="button"
-                onclick="startSectionLaunch(this, 'Opening Kids...', openKids)"
-                class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center"
-              >
+              <button type="button" onclick="startSectionLaunch(this, 'Opening Kids...', openKids)" class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center">
                 <span>Open Kids</span>
               </button>
             </div>
@@ -827,28 +645,21 @@
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Entertainment');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
-
           <div class="card-content-layer">
             <div class="glass-icon-badge" aria-hidden="true">🎭</div>
-            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">
-              Entertainment
-            </h2>
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">Entertainment</h2>
             <p class="text-sm text-slate-200/90 leading-relaxed mb-5 line-clamp-3">
               Ku raaxayso bandhigyo faneed, wareysiyo xiiso leh iyo barnaamijyo madadaalo oo xul ah.
             </p>
             <div class="flex justify-start">
-              <button
-                type="button"
-                onclick="startSectionLaunch(this, 'Opening Entertainment...', openEntertainment)"
-                class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center"
-              >
+              <button type="button" onclick="startSectionLaunch(this, 'Opening Entertainment...', openEntertainment)" class="sahan-btn py-2.5 px-6 text-sm font-bold tracking-wide inline-flex items-center justify-center">
                 <span>Open Entertainment</span>
               </button>
             </div>
           </div>
         </article>
 
-        <!-- 8. Films & Movies (Fitting Image + Dark Haleel Blue Gradient Scrim + Clear Open Films & Movies Button) -->
+        <!-- 8. Films & Movies -->
         <article class="sahan-card">
           <img
             src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80"
@@ -858,21 +669,14 @@
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Films & Movies');"
           />
           <div class="haleel-deep-blue-scrim" aria-hidden="true"></div>
-
           <div class="card-content-layer">
             <div class="glass-icon-badge" aria-hidden="true">🎥</div>
-            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">
-              Films &amp; Movies
-            </h2>
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">Films &amp; Movies</h2>
             <p class="text-sm text-slate-100/95 leading-relaxed mb-5 line-clamp-3">
               Daawo filimaan tayo sare leh, musalsallo iyo sheekooyin shaashadda weyn ku habboon.
             </p>
             <div class="flex justify-start">
-              <button
-                type="button"
-                onclick="startSectionLaunch(this, 'Opening Films & Movies...', openFilmsAndMovies)"
-                class="sahan-btn py-2.5 px-5 text-sm font-bold tracking-wide inline-flex items-center justify-center"
-              >
+              <button type="button" onclick="startSectionLaunch(this, 'Opening Films & Movies...', openFilmsAndMovies)" class="sahan-btn py-2.5 px-5 text-sm font-bold tracking-wide inline-flex items-center justify-center">
                 <span>Open Films &amp; Movies</span>
               </button>
             </div>
@@ -909,17 +713,9 @@
     aria-live="polite"
     aria-labelledby="blueLoadingLabel"
   >
-    <!-- Selected Card Background Image -->
-    <img
-      id="loadingBackdropImage"
-      src=""
-      alt=""
-      aria-hidden="true"
-    />
-    <!-- Dark Haleel Real Estate Blue Gradient Scrim (#071A2E, #006CC2, #0A84FF) -->
+    <img id="loadingBackdropImage" src="" alt="" aria-hidden="true" />
     <div id="loadingBackdropScrim" aria-hidden="true"></div>
 
-    <!-- Foreground Loading Card -->
     <div class="relative z-10 bg-[#071A2E]/90 border border-[#0A84FF]/50 rounded-3xl px-8 py-9 sm:px-12 sm:py-10 shadow-2xl flex flex-col items-center gap-5 max-w-sm w-full">
       <div class="blue-spinner" aria-hidden="true"></div>
       <p id="blueLoadingLabel" class="text-lg sm:text-xl font-bold tracking-wide text-white transition-opacity duration-200">
@@ -932,125 +728,45 @@
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * MOBILE & PWA PINCH-TO-ZOOM / MULTI-TOUCH ZOOM PREVENTION
-     * =========================================================================
-     */
     (function preventMobileAndPwaZoom() {
       ['gesturestart', 'gesturechange', 'gestureend'].forEach((eventName) => {
-        document.addEventListener(
-          eventName,
-          function (e) {
-            e.preventDefault();
-          },
-          { passive: false }
-        );
+        document.addEventListener(eventName, function (e) { e.preventDefault(); }, { passive: false });
       });
 
-      document.addEventListener(
-        'touchstart',
-        function (e) {
-          if (e.touches && e.touches.length > 1) {
-            e.preventDefault();
-          }
-        },
-        { passive: false }
-      );
+      document.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
 
-      document.addEventListener(
-        'touchmove',
-        function (e) {
-          if (e.touches && e.touches.length > 1) {
-            e.preventDefault();
-          }
-        },
-        { passive: false }
-      );
+      document.addEventListener('touchmove', function (e) {
+        if (e.touches && e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
 
-      document.addEventListener(
-        'wheel',
-        function (e) {
-          if (e.ctrlKey || e.metaKey) {
-            e.preventDefault();
-          }
-        },
-        { passive: false }
-      );
+      document.addEventListener('wheel', function (e) {
+        if (e.ctrlKey || e.metaKey) e.preventDefault();
+      }, { passive: false });
 
       let lastTouchEndTime = 0;
-      document.addEventListener(
-        'touchend',
-        function (e) {
-          const now = Date.now();
-          if (now - lastTouchEndTime <= 280) {
-            e.preventDefault();
-          }
-          lastTouchEndTime = now;
-        },
-        { passive: false }
-      );
+      document.addEventListener('touchend', function (e) {
+        const now = Date.now();
+        if (now - lastTouchEndTime <= 280) e.preventDefault();
+        lastTouchEndTime = now;
+      }, { passive: false });
     })();
-
-    const SERVICES_URL = 'services.html';
     let isLaunchingSection = false;
 
     function createWelcomeFallbackSvg() {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700">
-          <defs>
-            <linearGradient id="wg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#071A2E"/>
-              <stop offset="55%" stop-color="#006CC2"/>
-              <stop offset="100%" stop-color="#0A84FF"/>
-            </linearGradient>
-          </defs>
-          <rect width="1400" height="700" fill="url(#wg)"/>
-          <circle cx="1120" cy="210" r="170" fill="rgba(255,255,255,0.08)"/>
-          <circle cx="960" cy="510" r="110" fill="rgba(255,255,255,0.06)"/>
-          <rect x="820" y="160" width="440" height="270" rx="22" fill="rgba(7,26,46,0.45)" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
-          <polygon points="1015,245 1015,345 1095,295" fill="#FFFFFF"/>
-        </svg>
-      `.trim();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700"><defs><linearGradient id="wg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071A2E"/><stop offset="55%" stop-color="#006CC2"/><stop offset="100%" stop-color="#0A84FF"/></linearGradient></defs><rect width="1400" height="700" fill="url(#wg)"/></svg>`.trim();
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
     function createSportsFallbackSvg() {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
-          <defs>
-            <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#071A2E"/>
-              <stop offset="50%" stop-color="#006CC2"/>
-              <stop offset="100%" stop-color="#0A84FF"/>
-            </linearGradient>
-          </defs>
-          <rect width="1200" height="800" fill="url(#sg)"/>
-          <ellipse cx="600" cy="440" rx="430" ry="210" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="5"/>
-          <line x1="600" y1="230" x2="600" y2="650" stroke="rgba(255,255,255,0.25)" stroke-width="4"/>
-          <circle cx="600" cy="440" r="85" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4"/>
-          <circle cx="600" cy="440" r="38" fill="#FFFFFF" opacity="0.9"/>
-        </svg>
-      `.trim();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071A2E"/><stop offset="50%" stop-color="#006CC2"/><stop offset="100%" stop-color="#0A84FF"/></linearGradient></defs><rect width="1200" height="800" fill="url(#sg)"/></svg>`.trim();
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
     function createCardFallbackSvg(titleText) {
       const safeLabel = String(titleText || 'SAHAN TV').replace(/[<>&"]/g, '');
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
-          <defs>
-            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#071A2E"/>
-              <stop offset="55%" stop-color="#006CC2"/>
-              <stop offset="100%" stop-color="#0A84FF"/>
-            </linearGradient>
-          </defs>
-          <rect width="1200" height="800" fill="url(#cg)"/>
-          <circle cx="960" cy="220" r="150" fill="rgba(255,255,255,0.08)"/>
-          <text x="80" y="140" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="52" font-weight="800" opacity="0.85">${safeLabel}</text>
-        </svg>
-      `.trim();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071A2E"/><stop offset="55%" stop-color="#006CC2"/><stop offset="100%" stop-color="#0A84FF"/></linearGradient></defs><rect width="1200" height="800" fill="url(#cg)"/><text x="80" y="140" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="52" font-weight="800" opacity="0.85">${safeLabel}</text></svg>`.trim();
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
@@ -1060,27 +776,17 @@
           const parentCard = buttonEl.closest('.sahan-card');
           if (parentCard) {
             const cardImg = parentCard.querySelector('img');
-            if (cardImg && cardImg.currentSrc) {
-              return cardImg.currentSrc;
-            }
-            if (cardImg && cardImg.getAttribute('src')) {
-              return cardImg.getAttribute('src');
-            }
+            if (cardImg && cardImg.currentSrc) return cardImg.currentSrc;
+            if (cardImg && cardImg.getAttribute('src')) return cardImg.getAttribute('src');
           }
-
           const welcomeCard = buttonEl.closest('.welcome-banner-card');
           if (welcomeCard) {
             const welcomeImg = welcomeCard.querySelector('img');
-            if (welcomeImg && welcomeImg.currentSrc) {
-              return welcomeImg.currentSrc;
-            }
+            if (welcomeImg && welcomeImg.currentSrc) return welcomeImg.currentSrc;
           }
         }
-
         const welcomeBanner = document.getElementById('welcomeBannerImg');
-        if (welcomeBanner && welcomeBanner.src) {
-          return welcomeBanner.src;
-        }
+        if (welcomeBanner && welcomeBanner.src) return welcomeBanner.src;
       } catch (err) {
         console.error('Backdrop resolution error:', err);
       }
@@ -1111,9 +817,7 @@
         ripple.style.top = `${posY - rect.top - diameter / 2}px`;
 
         buttonEl.appendChild(ripple);
-        setTimeout(() => {
-          ripple.remove();
-        }, 700);
+        setTimeout(() => ripple.remove(), 700);
       } catch (err) {
         console.error('Ripple error:', err);
       }
@@ -1145,9 +849,7 @@
 
     function updateLoadingScreenText(text) {
       const label = document.getElementById('blueLoadingLabel');
-      if (label) {
-        label.textContent = text;
-      }
+      if (label) label.textContent = text;
     }
 
     function closeLoadingScreen() {
@@ -1181,16 +883,12 @@
         const backdropUrl = resolveBackdropImage(buttonEl);
         openLoadingScreen(backdropUrl);
 
-        setTimeout(() => {
-          updateLoadingScreenText(targetLabel);
-        }, 550);
+        setTimeout(() => updateLoadingScreenText(targetLabel), 550);
 
         setTimeout(() => {
           let navigated = false;
           try {
-            if (typeof handlerFn === 'function') {
-              navigated = handlerFn() === true;
-            }
+            if (typeof handlerFn === 'function') navigated = handlerFn() === true;
           } catch (err) {
             console.error('Section launch error:', err);
             showActionStatus('Unable to open section right now. Please try again.');
@@ -1208,47 +906,14 @@
       }
     }
 
-    /**
-     * Exits SAHAN TV directly to the Services page.
-     */
-    function exitToServices() {
-      showActionStatus('↩ Back To Services — Waxaa laguu wareejinayaa boga Services.');
-      window.location.href = SERVICES_URL;
-      return true;
-    }
-
-    function launchLiveTV() {
-      showActionStatus('📺 Live TV launched — Ready to watch live channels on SAHAN TV.');
-    }
-
-    function launchAfricaNews() {
-      showActionStatus('🌍 Africa News launched — Latest continental stories and broadcasts from SAHAN TV.');
-    }
-
-    function launchNewsPaper() {
-      showActionStatus('📰 News Paper launched — Ready to read the latest SAHAN TV edition.');
-    }
-
-    function openIslamic() {
-      showActionStatus('🕌 Islamic launched — Ready to watch Islamic lectures and recitations on SAHAN TV.');
-    }
-
-    function openSports() {
-      showActionStatus('⚽ Sports launched — Ready to follow live matches and sports highlights on SAHAN TV.');
-    }
-
-    function openKids() {
-      showActionStatus('🎈 Kids launched — Ready for family-friendly kids shows on SAHAN TV.');
-    }
-
-    function openEntertainment() {
-      showActionStatus('🎭 Entertainment launched — Ready to enjoy entertainment shows on SAHAN TV.');
-    }
-
-    function openFilmsAndMovies() {
-      showActionStatus('🎥 Films & Movies launched — Ready to browse films and movies on SAHAN TV.');
-    }
+    function launchLiveTV() { showActionStatus('📺 Live TV launched — Ready to watch live channels on SAHAN TV.'); }
+    function launchAfricaNews() { showActionStatus('🌍 Africa News launched — Latest continental stories and broadcasts from SAHAN TV.'); }
+    function launchNewsPaper() { showActionStatus('📰 News Paper launched — Ready to read the latest SAHAN TV edition.'); }
+    function openIslamic() { showActionStatus('🕌 Islamic launched — Ready to watch Islamic lectures and recitations on SAHAN TV.'); }
+    function openSports() { showActionStatus('⚽ Sports launched — Ready to follow live matches and sports highlights on SAHAN TV.'); }
+    function openKids() { showActionStatus('🎈 Kids launched — Ready for family-friendly kids shows on SAHAN TV.'); }
+    function openEntertainment() { showActionStatus('🎭 Entertainment launched — Ready to enjoy entertainment shows on SAHAN TV.'); }
+    function openFilmsAndMovies() { showActionStatus('🎥 Films & Movies launched — Ready to browse films and movies on SAHAN TV.'); }
   </script>
 </body>
 </html>
-```[cite: 1]
