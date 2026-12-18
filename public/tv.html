@@ -8,12 +8,21 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>SAHAN TV — Haleel Real Estate</title>
 
+  <!-- Preconnect to external image & font CDNs for faster mobile loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="preconnect" href="https://www.replacementremotes.com" crossorigin />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+  <link rel="dns-prefetch" href="https://www.replacementremotes.com" />
+
+  <!-- Preload hero banner image so there is no white flash on mobile -->
+  <link rel="preload" as="image" href="https://www.replacementremotes.com/blog/wp-content/uploads/2018/03/Smart-TV-Remote-Control-1024x651.jpg" fetchpriority="high" />
+
   <!-- Tailwind CSS for responsive layout and utility styling -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Inter Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
@@ -219,6 +228,8 @@
       box-shadow:
         0 20px 44px rgba(7, 26, 46, 0.14),
         0 8px 20px rgba(0, 108, 194, 0.12);
+      transform: translateZ(0);
+      backface-visibility: hidden;
     }
 
     .welcome-banner-img {
@@ -230,6 +241,7 @@
       object-position: center;
       z-index: 0;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateZ(0);
     }
 
     .welcome-banner-card:hover .welcome-banner-img {
@@ -283,6 +295,9 @@
         box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.34s ease;
       overflow: hidden;
+      contain: layout paint style;
+      transform: translateZ(0);
+      backface-visibility: hidden;
     }
 
     .sahan-card:hover {
@@ -303,6 +318,7 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
       z-index: 0;
+      transform: translateZ(0);
     }
 
     .sahan-card:hover .card-bg-photo {
@@ -518,6 +534,74 @@
     .beacon-dot {
       animation: pulseBeacon 1.7s ease-in-out infinite;
     }
+
+    /* =========================================================================
+       MOBILE PERFORMANCE OPTIMIZATIONS (ZERO LAG, ZERO STUTTER, NO WHITE FLASH)
+       ========================================================================= */
+    @media (max-width: 768px) {
+      /* Reduce heavy GPU backdrop-blur and continuous animations on phones */
+      .floating-circles-layer {
+        display: none;
+      }
+
+      .utility-top-bar,
+      .glass-icon-badge,
+      #loadingBackdropScrim {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .utility-top-bar {
+        background: rgba(255, 255, 255, 0.96);
+      }
+
+      .glass-icon-badge {
+        background: rgba(7, 26, 46, 0.55);
+      }
+
+      /* Stop continuous button shimmer and heavy box-shadows on mobile */
+      .sahan-btn::after {
+        animation: none;
+        display: none;
+      }
+
+      .sahan-card {
+        box-shadow: 0 8px 20px rgba(7, 26, 46, 0.10);
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+
+      .sahan-card:hover {
+        transform: none;
+      }
+
+      .sahan-card:active {
+        transform: scale(0.99);
+      }
+
+      .card-bg-photo,
+      .welcome-banner-img {
+        transition: none;
+      }
+
+      .sahan-card:hover .card-bg-photo,
+      .welcome-banner-card:hover .welcome-banner-img {
+        transform: none;
+      }
+
+      .welcome-banner-card {
+        box-shadow: 0 10px 26px rgba(7, 26, 46, 0.12);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#0A84FF] selection:text-white">
@@ -584,6 +668,9 @@
             src="https://www.replacementremotes.com/blog/wp-content/uploads/2018/03/Smart-TV-Remote-Control-1024x651.jpg"
             alt="TV lagu maamulayo remote control — SAHAN TV Haleel Real Estate"
             class="welcome-banner-img"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
             onerror="this.onerror=null;this.src=createWelcomeFallbackSvg();"
           />
           <div class="welcome-banner-scrim" aria-hidden="true"></div>
@@ -620,10 +707,11 @@
         <!-- 1. Live TV (launchLiveTV()) -->
         <article class="sahan-card">
           <img
-            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80"
+            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=75"
             alt="Glowing nighttime world map and illuminated global city lights at night"
             class="card-bg-photo"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             onerror="this.onerror=null;this.src=createCardFallbackSvg('SAHAN TV Live');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
@@ -651,10 +739,11 @@
         <!-- 2. Africa News (launchAfricaNews()) -->
         <article class="sahan-card">
           <img
-            src="https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=1400&q=80"
+            src="https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=800&q=75"
             alt="Africa News broadcast coverage and continental reporting"
             class="card-bg-photo"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Africa News');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
@@ -682,10 +771,11 @@
         <!-- 3. News Paper (launchNewsPaper()) -->
         <article class="sahan-card">
           <img
-            src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80"
+            src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=75"
             alt="Printed newspaper headlines and editorial journalism desk"
             class="card-bg-photo"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             onerror="this.onerror=null;this.src=createCardFallbackSvg('News Paper');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
@@ -713,10 +803,11 @@
         <!-- 4. Islamic -->
         <article class="sahan-card">
           <img
-            src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1200&q=80"
+            src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=800&q=75"
             alt="Islamic mosque architecture and peaceful light"
             class="card-bg-photo"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Islamic');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
@@ -744,10 +835,11 @@
         <!-- 5. Sports (Stadium Action Photo + Inline SVG Fallback + Dark Haleel Blue Scrim) -->
         <article class="sahan-card">
           <img
-            src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=80"
+            src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=75"
             alt="Illuminated stadium pitch and sports match action"
             class="card-bg-photo"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             onerror="this.onerror=null;this.src=createSportsFallbackSvg();"
           />
           <div class="haleel-deep-blue-scrim" aria-hidden="true"></div>
@@ -775,10 +867,11 @@
         <!-- 6. Kids -->
         <article class="sahan-card">
           <img
-            src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=80"
+            src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=75"
             alt="Happy child learning and enjoying colorful kids programs"
             class="card-bg-photo"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Kids');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
@@ -806,10 +899,11 @@
         <!-- 7. Entertainment -->
         <article class="sahan-card">
           <img
-            src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80"
+            src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=75"
             alt="Vibrant stage lighting and live entertainment show"
             class="card-bg-photo"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Entertainment');"
           />
           <div class="card-scrim-overlay" aria-hidden="true"></div>
@@ -837,10 +931,11 @@
         <!-- 8. Films & Movies (Fitting Image + Dark Haleel Blue Gradient Scrim + Clear Open Films & Movies Button) -->
         <article class="sahan-card">
           <img
-            src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80"
+            src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=75"
             alt="Cinema screen and theater seating for films and movies"
             class="card-bg-photo"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             onerror="this.onerror=null;this.src=createCardFallbackSvg('Films & Movies');"
           />
           <div class="haleel-deep-blue-scrim" aria-hidden="true"></div>
