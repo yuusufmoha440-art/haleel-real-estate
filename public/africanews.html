@@ -239,7 +239,7 @@
               <div class="flex items-center gap-1.5 shrink-0">
                 <button id="frameRewindBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">⏪ -10s</button>
                 <button id="frameForwardBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">+10s ⏩</button>
-                <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">🔄 Jiif</button>
+                <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">📱 Jiif</button>
                 <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">⚙ <span id="qualityStatusText">Quality</span></button>
               </div>
             </div>
@@ -317,7 +317,7 @@
       verifiedOnly: false,
       activeModalChannel: null,
       orientation: "default",
-      isJiifActive: true,
+      isJiifActive: false,
       currentTimeSec: 0,
       volume: 80,
       muted: false,
@@ -497,7 +497,11 @@
       document.getElementById("maskChannelLabel").textContent = `SAHAN TV AFRICA • ${channel.name.toUpperCase()}`;
       document.getElementById("ytMasks").classList.remove("hidden");
       document.getElementById("modalUnavailableOverlay").classList.add("hidden");
-      applyOrientation("landscape");
+      state.isJiifActive = false;
+      modalPlayerFrame.classList.remove("aspect-[9/16]", "aspect-[21/9]", "max-w-sm", "max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      frameJiifBtn.textContent = "📱 Jiif";
+      orientHorizontalBtn.textContent = "↔ Jiif";
       modalIframe.src = getChannelEmbedUrl(channel);
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
@@ -545,26 +549,32 @@
     const frameJiifBtn = document.getElementById("frameJiifBtn");
     const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
 
-    function applyOrientation(mode) {
+    async function applyOrientation(mode) {
       modalPlayerFrame.classList.remove("aspect-video", "aspect-[9/16]", "aspect-[21/9]", "max-w-sm", "max-w-4xl", "max-w-full");
 
       if (mode === "portrait") {
-        // Muuqaal Taag ah (Portrait)
+        // Taag: Ku soo celi sidii caadiga ahayd oo ka bax Fullscreen/Landscape
         state.isJiifActive = false;
-        modalPlayerFrame.classList.add("aspect-[9/16]", "max-w-sm");
-        frameJiifBtn.textContent = "📱 Taag";
-        orientHorizontalBtn.textContent = "↕ Taag";
+        modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+        frameJiifBtn.textContent = "📱 Jiif";
+        orientHorizontalBtn.textContent = "↔ Jiif";
         if (screen.orientation?.unlock) {
           try { screen.orientation.unlock(); } catch {}
         }
+        if (document.fullscreenElement) {
+          try { await document.exitFullscreen(); } catch {}
+        }
       } else {
-        // Muuqaal Jiif ah (Landscape)
+        // Jiif: U rog muuqaalka Landscape Fullscreen si jiif loogu daawado
         state.isJiifActive = true;
         modalPlayerFrame.classList.add("aspect-video", "max-w-full");
-        frameJiifBtn.textContent = "🔄 Jiif";
-        orientHorizontalBtn.textContent = "↔ Jiif";
-        if (document.fullscreenElement && screen.orientation?.lock) {
-          screen.orientation.lock("landscape").catch(() => {});
+        frameJiifBtn.textContent = "↕ Taag";
+        orientHorizontalBtn.textContent = "↕ Taag";
+        if (!document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
+          try { await modalPlayerFrame.requestFullscreen(); } catch {}
+        }
+        if (screen.orientation?.lock) {
+          try { await screen.orientation.lock("landscape"); } catch {}
         }
       }
     }
@@ -575,6 +585,19 @@
 
     orientHorizontalBtn.addEventListener("click", () => {
       applyOrientation(state.isJiifActive ? "portrait" : "landscape");
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && state.isJiifActive) {
+        state.isJiifActive = false;
+        modalPlayerFrame.classList.remove("aspect-[9/16]", "aspect-[21/9]", "max-w-sm", "max-w-full");
+        modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+        frameJiifBtn.textContent = "📱 Jiif";
+        orientHorizontalBtn.textContent = "↔ Jiif";
+        if (screen.orientation?.unlock) {
+          try { screen.orientation.unlock(); } catch {}
+        }
+      }
     });
 
     // 2. Fullscreen button
