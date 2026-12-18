@@ -157,7 +157,7 @@
         </div>
       </div>
 
-      <!-- Quick Stats & Navigation Actions -->
+      <!-- Quick Stats & Back to TV Button -->
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
         <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 items-center gap-2">
           <span class="text-sky-100">Kanaallada:</span>
@@ -168,25 +168,15 @@
           <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">10 Kanaal Live</span>
         </div>
 
-        <button
+        <a
+          href="tv.html"
           id="backToTvBtn"
-          type="button"
           class="px-3.5 py-2 rounded-xl font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-md shadow-cyan-500/25 flex items-center gap-1.5 transition cursor-pointer"
-          title="Ku noqo TV-ga"
+          title="Ku noqo bogga tv.html"
         >
           <span>📺</span>
           <span>Back to TV</span>
-        </button>
-
-        <button
-          id="exitAppBtn"
-          type="button"
-          class="px-3.5 py-2 rounded-xl font-bold bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/40 shadow-md shadow-rose-600/25 flex items-center gap-1.5 transition cursor-pointer"
-          title="Ka bax Sahan TV"
-        >
-          <span>⏻</span>
-          <span>Exit</span>
-        </button>
+        </a>
       </div>
     </div>
   </header>
@@ -304,13 +294,13 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button
+          <a
+            href="tv.html"
             id="modalBackToTvBtn"
-            type="button"
             class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition cursor-pointer"
           >
             📺 Back to TV
-          </button>
+          </a>
           <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
             ✕
           </button>
@@ -391,26 +381,6 @@
           <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-cyan-300">80%</span>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Exit Screen (Fallback when browser blocks window.close()) -->
-  <div id="exitScreen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/95 backdrop-blur-md">
-    <div class="max-w-md w-full rounded-3xl glass-card border border-white/20 p-7 text-center shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center text-2xl font-black mb-4">
-        ⏻
-      </div>
-      <h2 class="text-xl font-extrabold text-white">Waxaad ka baxday Sahan TV</h2>
-      <p class="mt-2 text-sm text-slate-300">
-        Baahinta waa la joojiyay. Haddii aad rabto inaad dib ugu noqoto kanaallada, riix badhanka hoose.
-      </p>
-      <button
-        id="exitBackToTvBtn"
-        type="button"
-        class="mt-6 w-full py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition cursor-pointer"
-      >
-        📺 Back to TV
-      </button>
     </div>
   </div>
 
@@ -610,14 +580,8 @@
     const totalCountBadge = document.getElementById("totalCountBadge");
     const verifiedIdCountBadge = document.getElementById("verifiedIdCountBadge");
 
-    const backToTvBtn = document.getElementById("backToTvBtn");
-    const exitAppBtn = document.getElementById("exitAppBtn");
-    const exitScreen = document.getElementById("exitScreen");
-    const exitBackToTvBtn = document.getElementById("exitBackToTvBtn");
-
     const streamModal = document.getElementById("streamModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
-    const modalBackToTvBtn = document.getElementById("modalBackToTvBtn");
     const modalPlayerFrame = document.getElementById("modalPlayerFrame");
     const modalIframe = document.getElementById("modalIframe");
     const modalUnavailableOverlay = document.getElementById("modalUnavailableOverlay");
@@ -799,25 +763,6 @@
       document.body.style.overflow = "";
     }
 
-    function backToTv() {
-      exitScreen.classList.add("hidden");
-      exitScreen.classList.remove("flex");
-      if (!streamModal.classList.contains("hidden")) {
-        closeStreamModal();
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function exitApp() {
-      closeStreamModal();
-      try {
-        window.close();
-      } catch (e) {}
-      exitScreen.classList.remove("hidden");
-      exitScreen.classList.add("flex");
-      document.body.style.overflow = "hidden";
-    }
-
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach((b) => {
@@ -880,10 +825,6 @@
 
     resetFiltersBtn.addEventListener("click", resetAllFilters);
     emptyResetBtn.addEventListener("click", resetAllFilters);
-    backToTvBtn.addEventListener("click", backToTv);
-    modalBackToTvBtn.addEventListener("click", backToTv);
-    exitBackToTvBtn.addEventListener("click", backToTv);
-    exitAppBtn.addEventListener("click", exitApp);
     closeModalBtn.addEventListener("click", closeStreamModal);
     streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !streamModal.classList.contains("hidden")) closeStreamModal(); });
