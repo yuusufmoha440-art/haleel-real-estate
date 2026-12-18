@@ -65,8 +65,8 @@
       object-fit: cover;
       object-position: center;
       opacity: 0;
-      transform: scale(1.04);
-      transition: opacity 1.4s ease-in-out, transform 6s ease-out;
+      transform: scale(1.03);
+      transition: opacity 0.45s ease-in-out, transform 2.2s ease-out;
       z-index: 1;
     }
     .slide-img.active {
@@ -180,7 +180,7 @@
           </div>
           <div class="flex flex-col sm:items-end gap-1 shrink-0">
             <span id="slideLocationLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/75 border border-white/15 text-[11px] font-medium text-sky-200 backdrop-blur-sm">
-              📍 Caalamka #1 / 1000
+              📍 Caalamka #1 / 1000 • 2s
             </span>
           </div>
         </div>
@@ -333,7 +333,7 @@
       volume: 80, muted: false, lastVolumeBeforeMute: 80
     };
 
-    const SLIDE_INTERVAL_MS = 60000;
+    const SLIDE_INTERVAL_MS = 2000;
     const TOTAL_WORLD_SLIDES = 1000;
 
     const WORLD_SEEDS_DAY = [
@@ -417,7 +417,7 @@
       });
 
       activeLayerIsA = !activeLayerIsA;
-      slideLocationLabel.textContent = `📍 ${slide.label} • Auto 1,000`;
+      slideLocationLabel.textContent = `📍 ${slide.label} • Auto 1,000 • 2s`;
       preloadSlide(slidesPool[(slideIndex + 1) % slidesPool.length]);
     }
 
