@@ -74,15 +74,9 @@
     }
 
     @keyframes blueGridDrift {
-      0% {
-        background-position: 0% 50%, 0 0, 0 0;
-      }
-      50% {
-        background-position: 100% 50%, 40px 40px, 40px 40px;
-      }
-      100% {
-        background-position: 0% 50%, 80px 80px, 80px 80px;
-      }
+      0% { background-position: 0% 50%, 0 0, 0 0; }
+      50% { background-position: 100% 50%, 40px 40px, 40px 40px; }
+      100% { background-position: 0% 50%, 80px 80px, 80px 80px; }
     }
 
     .bg-animated-blue {
@@ -119,12 +113,41 @@
       box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.45);
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Masks to cover YouTube top header, bottom bar & fullscreen icon */
+    .yt-mask-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16%;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.98) 70%, rgba(2, 6, 23, 0) 100%);
+      z-index: 12;
+      pointer-events: auto;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .yt-mask-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 17%;
+      background: linear-gradient(0deg, rgba(2, 6, 23, 0.98) 72%, rgba(2, 6, 23, 0) 100%);
+      z-index: 12;
+      pointer-events: auto;
+    }
+
+    .yt-mask-fs {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 18%;
+      height: 22%;
+      background: rgba(2, 6, 23, 0.98);
+      z-index: 13;
+      pointer-events: auto;
     }
   </style>
 </head>
@@ -157,7 +180,6 @@
         </div>
       </div>
 
-      <!-- Quick Stats & Back to TV Button -->
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
         <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 items-center gap-2">
           <span class="text-sky-100">Kanaallada:</span>
@@ -318,6 +340,15 @@
             allowfullscreen
           ></iframe>
 
+          <!-- Overlay masks hiding YouTube header, progress bar & fullscreen button -->
+          <div id="ytMasks" class="hidden">
+            <div class="yt-mask-top flex items-center px-4 text-[11px] font-bold text-slate-300/90">
+              <span id="maskChannelLabel">SAHAN TV LIVE</span>
+            </div>
+            <div class="yt-mask-bottom"></div>
+            <div class="yt-mask-fs"></div>
+          </div>
+
           <!-- Unavailable Overlay when channel is not live -->
           <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/95 flex flex-col items-center justify-center p-6 text-center">
             <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xl font-bold mb-3">
@@ -329,7 +360,7 @@
             </p>
           </div>
 
-          <div class="pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-2">
+          <div class="pointer-events-none absolute top-3 right-3 z-20 flex items-center gap-2">
             <span id="modalOrientationBadge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-700/80 text-[11px] font-bold text-cyan-300 shadow">
               Landscape
             </span>
@@ -356,6 +387,13 @@
             class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30"
           >
             🖥 Landscape
+          </button>
+          <button
+            id="modalFullscreenBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-cyan-300 hover:bg-slate-700 border border-cyan-500/40"
+          >
+            ⛶ Fullscreen
           </button>
         </div>
 
@@ -386,7 +424,6 @@
 
   <script>
     const CHANNELS = [
-      // 🌍 Caalami & Afrika (Verified Available)
       { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "", videoId: "", isLive: true, verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
       { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "", videoId: "", isLive: true, verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
       { num: 3, name: "NBC News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", handle: "", videoId: "", isLive: true, verified: true, headline: "Wararka tooska ah iyo shirarka jaraa'id" },
@@ -395,8 +432,6 @@
       { num: 8, name: "Sky News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCoMdktPbSTixAyNGwb-UYkQ", handle: "", videoId: "53SxFKpbKDE", isLive: true, verified: true, headline: "Watch Sky News live and latest breaking news" },
       { num: 9, name: "Arise News", category: "international", region: "Afrika & Caalami • EN", liveMode: "24/7 Toos", id: "UC_Q4y4k8l8x7_placeholder", handle: "", videoId: "3Yt__A3PDi8", isLive: true, verified: true, headline: "Arise News Live — Politics, business, sports and interviews" },
       { num: 10, name: "Africanews", category: "international", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_placeholder", handle: "", videoId: "NQjabLGdP5g", isLive: true, verified: true, headline: "Africanews english Live — Daily news from Africa" },
-
-      // 🕌 Carabi (Verified Available)
       { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", handle: "", videoId: "", isLive: true, verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
       { num: 7, name: "AlJazeera Arabic قناة الجزيرة", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCfiwzLy-8yKzIbsmZTzxDgw", handle: "", videoId: "bNyUyrR0PHo", isLive: true, verified: true, headline: "البث الحي للأخبار العاجلة والبرامج السياسية" },
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC") && !ch.id.includes("PENDING"));
@@ -421,9 +456,7 @@
     }
 
     function getCustomChannelLogoSvg(channel) {
-      const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
-        bg1: "#0f172a", bg2: "#1e293b", accent: "#38bdf8", style: "ring", mark: String(channel.num)
-      };
+      const cfg = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#0f172a", bg2: "#1e293b", accent: "#38bdf8", style: "ring", mark: String(channel.num) };
       const gradId = `logoGrad${channel.num}`;
       let motifSvg = "";
       if (cfg.style === "globe") {
@@ -458,9 +491,7 @@
     }
 
     function getLiveCardMediaHtml(channel) {
-      const cfg = CHANNEL_BRAND_STYLES[channel.num] || {
-        bg1: "#0f766e", bg2: "#0284c7", accent: "#fef08a", mark: String(channel.num)
-      };
+      const cfg = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#0f766e", bg2: "#0284c7", accent: "#fef08a", mark: String(channel.num) };
       const liveNow = isChannelCurrentlyLive(channel);
       const thumbUrl = getLivePreviewThumbUrl(channel);
       const timeLabel = `18:${String((channel.num * 5) % 60).padStart(2, "0")}`;
@@ -478,7 +509,6 @@
         <div class="live-fallback-scene absolute inset-0 flex flex-col justify-between p-4 select-none" style="background: linear-gradient(135deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%);">
           <div class="pointer-events-none absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/20 blur-xl"></div>
           <div class="pointer-events-none absolute -bottom-8 -left-8 w-28 h-28 rounded-full blur-xl" style="background:${cfg.accent}; opacity:0.35;"></div>
-
           <div class="mt-7 flex items-center justify-between gap-3 z-10">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-11 h-11 rounded-2xl bg-slate-950/55 border border-white/25 flex items-center justify-center shrink-0 shadow-lg">
@@ -491,22 +521,14 @@
                 <p class="text-xs font-bold text-white/85 truncate">${channel.name}</p>
               </div>
             </div>
-            <span class="px-2 py-0.5 rounded bg-slate-950/65 border border-white/15 text-[10px] font-mono font-bold text-cyan-200 shrink-0">
-              ${timeLabel}
-            </span>
+            <span class="px-2 py-0.5 rounded bg-slate-950/65 border border-white/15 text-[10px] font-mono font-bold text-cyan-200 shrink-0">${timeLabel}</span>
           </div>
           <div class="h-7"></div>
         </div>
       `;
 
       const imgHtml = thumbUrl
-        ? `<img
-             src="${thumbUrl}"
-             alt="Sawirka muuqaalka hadda ka socda ${channel.name}"
-             loading="lazy"
-             onerror="this.style.display='none'; const fb = this.parentElement.querySelector('.live-fallback-scene'); if (fb) fb.style.display='flex';"
-             class="relative z-[2] w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-           />`
+        ? `<img src="${thumbUrl}" alt="Sawirka muuqaalka hadda ka socda ${channel.name}" loading="lazy" onerror="this.style.display='none'; const fb = this.parentElement.querySelector('.live-fallback-scene'); if (fb) fb.style.display='flex';" class="relative z-[2] w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />`
         : "";
 
       const playOverlay = liveNow
@@ -518,23 +540,15 @@
         : "";
 
       return `
-        <div
-          class="relative w-full aspect-video rounded-t-3xl overflow-hidden bg-slate-950 cursor-pointer"
-          data-open-num="${channel.num}"
-          aria-label="Muuqaalka tooska ah ee ${channel.name}"
-        >
+        <div class="relative w-full aspect-video rounded-t-3xl overflow-hidden bg-slate-950 cursor-pointer" data-open-num="${channel.num}" aria-label="Muuqaalka tooska ah ee ${channel.name}">
           ${fallbackSceneHtml}
           ${imgHtml}
           <div class="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/40"></div>
           ${playOverlay}
-
           <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
             ${statusBadge}
-            <span class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-white/15 text-[10px] font-bold font-mono text-white backdrop-blur">
-              #${String(channel.num).padStart(2, "0")}
-            </span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-white/15 text-[10px] font-bold font-mono text-white backdrop-blur">#${String(channel.num).padStart(2, "0")}</span>
           </div>
-
           <div class="absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2">
             <div class="overflow-hidden rounded-lg bg-slate-950/80 border border-white/15 px-2.5 py-1 flex-1 backdrop-blur">
               <div class="whitespace-nowrap text-[11px] font-semibold text-sky-100 inline-block animate-tickerScroll">
@@ -584,12 +598,15 @@
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalPlayerFrame = document.getElementById("modalPlayerFrame");
     const modalIframe = document.getElementById("modalIframe");
+    const ytMasks = document.getElementById("ytMasks");
+    const maskChannelLabel = document.getElementById("maskChannelLabel");
     const modalUnavailableOverlay = document.getElementById("modalUnavailableOverlay");
     const modalUnavailableReason = document.getElementById("modalUnavailableReason");
     const modalChannelTitle = document.getElementById("modalChannelTitle");
     const modalChannelMeta = document.getElementById("modalChannelMeta");
     const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
     const orientLandscapeBtn = document.getElementById("orientLandscapeBtn");
+    const modalFullscreenBtn = document.getElementById("modalFullscreenBtn");
     const modalOrientationBadge = document.getElementById("modalOrientationBadge");
     const modalMuteBtn = document.getElementById("modalMuteBtn");
     const modalVolumeSlider = document.getElementById("modalVolumeSlider");
@@ -600,11 +617,12 @@
     function getChannelEmbedUrl(channel) {
       if (!isChannelCurrentlyLive(channel)) return "";
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
+      const cleanParams = `&autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
       const hasVideoId = channel.videoId && typeof channel.videoId === "string" && channel.videoId.trim().length > 0;
       if (hasVideoId) {
-        return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?autoplay=1&enablejsapi=1${muteParam}`;
+        return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?${cleanParams.slice(1)}`;
       }
-      return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}&autoplay=1&enablejsapi=1${muteParam}`;
+      return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}${cleanParams}`;
     }
 
     function applyModalOrientation(mode) {
@@ -689,12 +707,10 @@
         const card = document.createElement("article");
         card.className = "channel-card group rounded-3xl glass-card border border-white/15 flex flex-col overflow-hidden transition-all duration-300";
         card.style.animationDelay = `${Math.min(idx * 35, 380)}ms`;
-
         const handleText = channel.handle ? ` • ${channel.handle}` : "";
 
         card.innerHTML = `
           ${getLiveCardMediaHtml(channel)}
-
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="flex items-start gap-3">
               ${getCustomChannelLogoSvg(channel)}
@@ -703,21 +719,12 @@
                 <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}${handleText}</p>
               </div>
             </div>
-
             <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
               <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${liveNow ? "text-emerald-300" : "text-amber-300"}">
                 <span class="w-2 h-2 rounded-full ${liveNow ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}"></span>
                 ${liveNow ? channel.liveMode : "Unavailable"}
               </span>
-              <button
-                type="button"
-                data-watch-num="${channel.num}"
-                class="watch-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
-                  liveNow
-                    ? "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-red-600/25"
-                    : "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30"
-                }"
-              >
+              <button type="button" data-watch-num="${channel.num}" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${liveNow ? "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-red-600/25" : "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30"}">
                 <span>${liveNow ? "▶" : "•"}</span>
                 <span>${liveNow ? "Daawo Live" : "Unavailable"}</span>
               </button>
@@ -737,6 +744,7 @@
       const handleInfo = channel.handle ? ` (${channel.handle})` : "";
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}${handleInfo}`;
       modalChannelMeta.textContent = liveNow ? `${channel.region} • Baahin Toos ah • Live` : `${channel.region} • Unavailable`;
+      maskChannelLabel.textContent = `SAHAN TV • ${channel.name.toUpperCase()}`;
 
       applyModalOrientation(state.orientation);
       streamModal.classList.remove("hidden");
@@ -746,22 +754,36 @@
 
       if (!liveNow) {
         modalIframe.src = "";
+        ytMasks.classList.add("hidden");
         modalUnavailableOverlay.classList.remove("hidden");
         modalUnavailableReason.textContent = `${channel.name}${handleInfo} hadda Live kuma jiro. Markuu Live soo galo ayaa si toos ah loo fasaxayaa.`;
       } else {
         modalUnavailableOverlay.classList.add("hidden");
+        ytMasks.classList.remove("hidden");
         modalIframe.src = getChannelEmbedUrl(channel);
       }
     }
 
     function closeStreamModal() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
+      ytMasks.classList.add("hidden");
       modalUnavailableOverlay.classList.add("hidden");
       state.activeModalChannel = null;
       document.body.style.overflow = "";
     }
+
+    modalFullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        modalPlayerFrame.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
 
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
