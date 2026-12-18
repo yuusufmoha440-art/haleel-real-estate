@@ -121,6 +121,35 @@
       box-shadow: 0 8px 22px rgba(7, 26, 46, 0.06);
     }
 
+    .exit-page-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #071A2E;
+      background: linear-gradient(135deg, #FFFFFF 0%, #EAF3FC 100%);
+      border: 1px solid rgba(0, 108, 194, 0.32);
+      box-shadow: 0 6px 16px rgba(0, 108, 194, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .exit-page-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      border-color: #0A84FF;
+      box-shadow: 0 10px 22px rgba(0, 108, 194, 0.2);
+    }
+
+    .exit-page-btn:active { transform: scale(0.98); }
+
+
     /* =========================================================================
        WELCOME BANNER CARD ("SOO DHAWEYNTA TV-GA")
        ========================================================================= */
@@ -436,7 +465,31 @@
             <span class="hidden sm:inline text-xs font-medium text-[#006CC2] ml-2">• Haleel Real Estate</span>
           </div>
         </div>
-      </header>
+        <button
+          type="button"
+          id="exitPageBtn"
+          onclick="startSectionLaunch(this, 'Exiting page...', exitPage)"
+          class="exit-page-btn"
+          aria-label="Exit Page"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-4 h-4 text-[#006CC2] shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Exit Page</span>
+        </button>
+</header>
 
       <!-- Featured Top Welcome Banner Card ("Soo Dhaweynta TV-ga") -->
       <section aria-label="Soo Dhaweynta TV-ga">
@@ -905,6 +958,20 @@
         isLaunchingSection = false;
       }
     }
+    function exitPage() {
+      showActionStatus('↩ Exit Page — Waxaa laga baxayaa boggan...');
+      if (window.history.length > 1) {
+        window.history.back();
+        return true;
+      }
+      try {
+        window.close();
+      } catch (e) {}
+      window.location.replace('about:blank');
+      return true;
+    }
+
+
 
     function launchLiveTV() { showActionStatus('📺 Live TV launched — Ready to watch live channels on SAHAN TV.'); }
     function launchAfricaNews() { showActionStatus('🌍 Africa News launched — Latest continental stories and broadcasts from SAHAN TV.'); }
