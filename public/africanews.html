@@ -61,7 +61,7 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transform: scale(1.04);
+      transform: scale(1.05);
       transition: opacity 0.9s ease, transform 5.5s ease;
       pointer-events: none;
     }
@@ -69,9 +69,16 @@
       opacity: 1;
       transform: scale(1);
     }
+    .slide-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
 
-    .welcome-day-mode .welcome-overlay-tint { background: rgba(254, 243, 199, 0.08); }
-    .welcome-night-mode .welcome-overlay-tint { background: rgba(2, 6, 23, 0.42); }
+    .welcome-day-mode .welcome-overlay-tint { background: linear-gradient(to top, rgba(2,6,23,0.72), rgba(2,6,23,0.18)); }
+    .welcome-night-mode .welcome-overlay-tint { background: linear-gradient(to top, rgba(2,6,23,0.82), rgba(2,6,23,0.38)); }
 
     .glass-bar { background: #032544; }
     .glass-card { background: #0b192c; }
@@ -141,7 +148,7 @@
     </div>
   </header>
 
-  <!-- Welcome Card: 10 Sawir oo Afrika ku saabsan oo is bedbeddelaya -->
+  <!-- Welcome Card: 10 Sawir oo Caadi ah oo Afrika ku saabsan oo is bedbeddelaya -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-emerald-300/35 bg-slate-950 shadow-2xl h-64 sm:h-72 md:h-80 transition-colors duration-700">
       <div id="africaSlidesContainer" class="relative w-full h-full"></div>
@@ -154,8 +161,8 @@
             <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-emerald-300/40 text-emerald-200 text-xs font-bold">
               <span>🌍</span><span>AFRIKA • 10 SAWIR OO IS BEDBEDDELAYA</span>
             </span>
-            <span id="slideCaptionBadge" class="px-3 py-1 rounded-full bg-amber-400/90 text-slate-950 text-xs font-extrabold">
-              1 / 10 • Beero &amp; Maroodi
+            <span id="slideCaptionBadge" class="px-3 py-1 rounded-full bg-amber-400/95 text-slate-950 text-xs font-extrabold">
+              1 / 10 • Cape Town • Magaalo
             </span>
           </div>
           <div class="flex items-center gap-2">
@@ -167,9 +174,9 @@
 
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="max-w-2xl">
-            <h1 id="slideTitle" class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow">Wararka Qaaradda Afrika oo Toos ah</h1>
+            <h1 id="slideTitle" class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow">Magaalooyinka Quruxda Badan ee Afrika</h1>
             <p id="slideSubtitle" class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed drop-shadow">
-              Beero cagaaran, maroodi iyo geri — muuqaal ka tarjumaya nolosha iyo horumarka Afrika.
+              Muqaalka Cape Town iyo buurta Table Mountain — isku-dhafka horumarka iyo dabeecadda.
             </p>
           </div>
           <div id="slideDots" class="flex items-center gap-1.5 shrink-0"></div>
@@ -279,156 +286,78 @@
   </div>
 
   <script>
-    // 10 Sawir oo Afrika ku saabsan oo is bedbeddelaya (SVG Scenes)
     const AFRICA_SLIDES = [
       {
-        label: "Beero & Maroodi",
-        title: "Wararka Qaaradda Afrika oo Toos ah",
-        subtitle: "Beero cagaaran, maroodi iyo geedo acacia ah oo ka tarjumaya nolosha Afrika.",
-        sky: ["#0f172a", "#b45309", "#f59e0b"],
-        ground: ["#15803d", "#052e16"],
-        motif: "farm-elephant"
+        label: "Cape Town • Magaalo",
+        title: "Magaalooyinka Quruxda Badan ee Afrika",
+        subtitle: "Muqaalka Cape Town iyo buurta Table Mountain — isku-dhafka horumarka iyo dabeecadda.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Table_Mountain_from_Bloubergstrand.jpg/1280px-Table_Mountain_from_Bloubergstrand.jpg",
+        fallbackGrad: "linear-gradient(135deg, #0f172a, #0284c7, #065f46)"
       },
       {
-        label: "Geriga Savanna",
-        title: "Dabeecadda & Deegaanka Bariga Afrika",
-        subtitle: "Geri jooga bannaanada savanna ee Kenya, Tanzania iyo Geeska Afrika.",
-        sky: ["#1e3a8a", "#ea580c", "#fde047"],
-        ground: ["#65a30d", "#14532d"],
-        motif: "giraffe"
+        label: "Nairobi • Magaalo",
+        title: "Xarunta Dhaqaalaha Bariga Afrika",
+        subtitle: "Magaalada Nairobi oo ay ka muuqato dabeecadda iyo dhismayaasha casriga ah.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Nairobi_skyline_from_KICC.jpg/1280px-Nairobi_skyline_from_KICC.jpg",
+        fallbackGrad: "linear-gradient(135deg, #1e3a8a, #0f766e, #0f172a)"
       },
       {
-        label: "Beeraha Galleyda",
-        title: "Dhaqaalaha Beeraha & Cuntada",
-        subtitle: "Wax-soo-saarka beeraha iyo xoojinta isku-filnaanshaha cuntada ee qaaradda.",
-        sky: ["#0369a1", "#38bdf8", "#fef08a"],
-        ground: ["#16a34a", "#064e3b"],
-        motif: "crops"
+        label: "Kigali • Magaalo",
+        title: "Nadaafadda & Horumarka Magaalooyinka",
+        subtitle: "Kigali — mid ka mid ah magaalooyinka ugu nadiifsan ee qaaradda Afrika.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Kigali_City_Tower_and_surroundings.jpg/1280px-Kigali_City_Tower_and_surroundings.jpg",
+        fallbackGrad: "linear-gradient(135deg, #064e3b, #047857, #0f172a)"
       },
       {
-        label: "Kilimanjaro & Baraf",
-        title: "Buuraha & Hal-abuurka Deegaanka",
-        subtitle: "Buurta Kilimanjaro iyo dalagyada ku hareeraysan ee Bariga Afrika.",
-        sky: ["#0f172a", "#0284c7", "#bae6fd"],
-        ground: ["#15803d", "#022c22"],
-        motif: "mountain"
+        label: "Zanzibar • Xeeb",
+        title: "Xeebaha Quruxda Badan ee Badweynta",
+        subtitle: "Xeebaha cagaaran iyo biyaha nadiifka ah ee Badweynta Hindiya.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Nungwi_Beach_Zanzibar.jpg/1280px-Nungwi_Beach_Zanzibar.jpg",
+        fallbackGrad: "linear-gradient(135deg, #0369a1, #06b6d4, #0f172a)"
       },
       {
-        label: "Wabiga Niil",
-        title: "Wabiyada & Biyaha Nolosha",
-        subtitle: "Wabiga Niil iyo beeraha waraabka leh ee Waqooyi-bari iyo Bariga Afrika.",
-        sky: ["#0c4a6e", "#0ea5e9", "#fde68a"],
-        ground: ["#0d9488", "#042f2e"],
-        motif: "river"
+        label: "Lamu • Xeeb",
+        title: "Taariikhda & Xeebaha Geeska Afrika",
+        subtitle: "Doonyaha dhaqameed iyo xeebaha degan ee xeebta Afrika.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Dhow_in_Lamu.jpg/1280px-Dhow_in_Lamu.jpg",
+        fallbackGrad: "linear-gradient(135deg, #0c4a6e, #0284c7, #d97706)"
       },
       {
-        label: "Saxaraha Dahabiga",
-        title: "Tamarta Qorraxda & Waqooyiga Afrika",
-        subtitle: "Mashaariicda tamarta qorraxda iyo isku-xirka ganacsiga gobolka.",
-        sky: ["#451a03", "#d97706", "#fef08a"],
-        ground: ["#b45309", "#451a03"],
-        motif: "desert"
+        label: "Mogadishu / Liido • Xeeb",
+        title: "Xeebaha Cad ee Badweynta",
+        subtitle: "Biyo buluug ah iyo ciid cad oo ku xeeran xeebaha qaaradda.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Indian_Ocean_coast_beach.jpg/1280px-Indian_Ocean_coast_beach.jpg",
+        fallbackGrad: "linear-gradient(135deg, #075985, #38bdf8, #0f172a)"
       },
       {
-        label: "Xeebaha Badweynta",
-        title: "Dekedaha & Ganacsiga Badda",
-        subtitle: "Xeebaha Badweynta Hindiya iyo Atlantigga ee xoojiya ganacsiga Afrika.",
-        sky: ["#0f172a", "#0284c7", "#67e8f9"],
-        ground: ["#0369a1", "#082f49"],
-        motif: "coast"
+        label: "Xoola-dhaqato • Geel & Lo'",
+        title: "Xoola-dhaqatada Qaaradda Afrika",
+        subtitle: "Xoolaha dhaqanka ah iyo nolosha reer guuraaga ee ka tiirsan dhulka daaqsinka.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Cattle_herding_in_Africa.jpg/1280px-Cattle_herding_in_Africa.jpg",
+        fallbackGrad: "linear-gradient(135deg, #78350f, #b45309, #064e3b)"
       },
       {
-        label: "Magaalooyinka Casriga",
-        title: "Magaalooyinka & Tiknoolajiyada",
-        subtitle: "Nairobi, Kigali, Lagos, Accra iyo Muqdisho — horumarka magaalooyinka Afrika.",
-        sky: ["#1e1b4b", "#4f46e5", "#f59e0b"],
-        ground: ["#0f172a", "#020617"],
-        motif: "city"
+        label: "Xoola-dhaqato • Savanna",
+        title: "Daaqsinka & Dhaqanka Xoolaha",
+        subtitle: "Ilaalinta xoolaha iyo isku-xirka suuqyada xoolaha ee Afrika.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Maasai_herding_cattle.jpg/1280px-Maasai_herding_cattle.jpg",
+        fallbackGrad: "linear-gradient(135deg, #92400e, #d97706, #14532d)"
       },
       {
-        label: "Kaymaha Kongo",
-        title: "Kaymaha Roobka & Cimilada",
-        subtitle: "Dooxada Kongo oo ah sambabka labaad ee ugu weyn ee dunida.",
-        sky: ["#064e3b", "#10b981", "#a7f3d0"],
-        ground: ["#047857", "#022c22"],
-        motif: "forest"
+        label: "Beeralley • Dalag",
+        title: "Beeralleyda & Wax-soo-saarka Cuntada",
+        subtitle: "Beeraha cagaaran, shaqaalaha beeraha iyo tacabka dhulka Afrika.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Rice_terraces_Africa.jpg/1280px-Rice_terraces_Africa.jpg",
+        fallbackGrad: "linear-gradient(135deg, #14532d, #16a34a, #064e3b)"
       },
       {
-        label: "Midnimada Afrika",
-        title: "Iskaashiga & Mustaqbalka Qaaradda",
-        subtitle: "Ganacsiga xorta ah, dhalinyarada iyo nabadda Afrika.",
-        sky: ["#065f46", "#d97706", "#dc2626"],
-        ground: ["#15803d", "#052e16"],
-        motif: "unity"
+        label: "Beeralley • Goosasho",
+        title: "Beeraha Casriga & Dhaqaalaha",
+        subtitle: "Goosashada dalagga iyo horumarinta beeraha ee qaaradda Afrika.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Tea_plantation_Kenya.jpg/1280px-Tea_plantation_Kenya.jpg",
+        fallbackGrad: "linear-gradient(135deg, #065f46, #10b981, #022c22)"
       }
     ];
-
-    function buildSlideSvg(slide, idx) {
-      const [s1, s2, s3] = slide.sky;
-      const [g1, g2] = slide.ground;
-      const gradId = `skyGrad${idx}`;
-      const gndId = `gndGrad${idx}`;
-
-      const elephantSvg = `
-        <g transform="translate(210, 212)" fill="#334155" stroke="#94a3b8" stroke-width="1.5">
-          <rect x="18" y="42" width="16" height="58" rx="6" />
-          <rect x="40" y="44" width="16" height="56" rx="6" />
-          <rect x="92" y="42" width="16" height="58" rx="6" />
-          <rect x="114" y="44" width="16" height="56" rx="6" />
-          <ellipse cx="78" cy="36" rx="68" ry="38" />
-          <ellipse cx="136" cy="40" rx="22" ry="30" fill="#475569" />
-          <circle cx="152" cy="34" r="24" />
-          <path d="M172,38 Q196,52 184,84 Q178,94 170,88" fill="none" stroke="#475569" stroke-width="12" stroke-linecap="round" />
-          <path d="M162,48 Q186,58 194,46" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
-        </g>`;
-
-      const giraffeSvg = `
-        <g transform="translate(820, 110)">
-          <rect x="28" y="135" width="8" height="92" rx="4" fill="#d97706" />
-          <rect x="46" y="135" width="8" height="95" rx="4" fill="#b45309" />
-          <rect x="86" y="135" width="8" height="90" rx="4" fill="#d97706" />
-          <rect x="104" y="135" width="8" height="94" rx="4" fill="#b45309" />
-          <ellipse cx="70" cy="126" rx="54" ry="26" fill="#f59e0b" />
-          <polygon points="94,116 118,116 138,16 114,16" fill="#f59e0b" />
-          <ellipse cx="136" cy="16" rx="22" ry="11" fill="#fbbf24" />
-          <line x1="126" y1="8" x2="122" y2="-8" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
-          <line x1="138" y1="8" x2="140" y2="-9" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
-          <g fill="#78350f">
-            <circle cx="52" cy="120" r="7" /><circle cx="76" cy="130" r="8" /><circle cx="96" cy="118" r="6" />
-            <circle cx="122" cy="82" r="6" /><circle cx="126" cy="56" r="5" /><circle cx="130" cy="34" r="4.5" />
-          </g>
-        </g>`;
-
-      let extras = "";
-      if (slide.motif === "farm-elephant") extras = elephantSvg + giraffeSvg;
-      else if (slide.motif === "giraffe") extras = giraffeSvg;
-      else if (slide.motif === "crops") extras = `<g stroke="#bef264" stroke-width="3" opacity="0.55" fill="none"><path d="M0,295 Q300,275 600,296 T1200,288"/><path d="M0,335 Q300,315 600,336 T1200,328"/><path d="M0,375 Q300,355 600,376 T1200,368"/></g>` + elephantSvg;
-      else if (slide.motif === "mountain") extras = `<polygon points="560,260 760,95 960,260" fill="#e2e8f0" opacity="0.85"/><polygon points="700,145 760,95 820,145" fill="#ffffff"/>` + giraffeSvg;
-      else if (slide.motif === "river") extras = `<path d="M0,310 Q320,275 620,330 T1200,305 L1200,385 Q820,400 540,355 T0,360 Z" fill="#38bdf8" opacity="0.55"/>`;
-      else if (slide.motif === "desert") extras = `<circle cx="940" cy="120" r="56" fill="#fef08a" opacity="0.9"/><path d="M0,275 Q360,210 740,270 T1200,245 L1200,420 L0,420 Z" fill="#d97706" opacity="0.55"/>`;
-      else if (slide.motif === "coast") extras = `<rect x="0" y="275" width="1200" height="145" fill="#0284c7" opacity="0.65"/><path d="M760,265 L860,185 L880,265 Z" fill="#f8fafc" opacity="0.85"/>`;
-      else if (slide.motif === "city") extras = `<g fill="#0f172a" opacity="0.85"><rect x="680" y="135" width="58" height="145" rx="4"/><rect x="752" y="105" width="70" height="175" rx="4"/><rect x="836" y="150" width="54" height="130" rx="4"/><rect x="904" y="120" width="64" height="160" rx="4"/></g>`;
-      else if (slide.motif === "forest") extras = `<g fill="#065f46" opacity="0.85"><circle cx="220" cy="220" r="75"/><circle cx="320" cy="235" r="65"/><circle cx="880" cy="215" r="82"/><circle cx="980" cy="230" r="70"/></g>`;
-      else extras = elephantSvg + giraffeSvg;
-
-      return `
-        <svg class="w-full h-full object-cover" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${s1}" />
-              <stop offset="55%" stop-color="${s2}" />
-              <stop offset="100%" stop-color="${s3}" />
-            </linearGradient>
-            <linearGradient id="${gndId}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${g1}" />
-              <stop offset="100%" stop-color="${g2}" />
-            </linearGradient>
-          </defs>
-          <rect width="1200" height="275" fill="url(#${gradId})" />
-          <path d="M0,260 L1200,255 L1200,420 L0,420 Z" fill="url(#${gndId})" />
-          ${extras}
-        </svg>`;
-    }
 
     const slidesContainer = document.getElementById("africaSlidesContainer");
     const slideDots = document.getElementById("slideDots");
@@ -437,7 +366,8 @@
     AFRICA_SLIDES.forEach((slide, idx) => {
       const div = document.createElement("div");
       div.className = `slide-layer ${idx === 0 ? "active" : ""}`;
-      div.innerHTML = buildSlideSvg(slide, idx);
+      div.style.background = slide.fallbackGrad;
+      div.innerHTML = `<img src="${slide.img}" alt="${slide.label}" loading="${idx === 0 ? "eager" : "lazy"}" onerror="this.style.display='none'" />`;
       slidesContainer.appendChild(div);
 
       const dot = document.createElement("button");
@@ -471,7 +401,7 @@
       { num: 3, name: "France 24 Africa", category: "regional", region: "Galbeedka & Bartamaha Afrika", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "@FRANCE24English", videoId: "", isLive: true, verified: true },
       { num: 4, name: "Al Jazeera Africa Desk", category: "pan-africa", region: "Afrika & Bariga • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "@AlJazeeraEnglish", videoId: "", isLive: true, verified: true },
       { num: 5, name: "DW Africa Coverage", category: "regional", region: "Sub-Saharan Afrika • EN", liveMode: "24/7 Toos", id: "UCknLrEdhRCp1aegoMqRaCZg", handle: "@dwnews", videoId: "", isLive: true, verified: true },
-    ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC"));
+    ]].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC"));
 
     const CHANNEL_BRAND_STYLES = {
       1: { bg1: "#065f46", bg2: "#10b981", mark: "AFR" },
