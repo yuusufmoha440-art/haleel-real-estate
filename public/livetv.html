@@ -289,7 +289,6 @@
                 <button id="frameJiifBtn" type="button" title="Ka dhig jiif / ku celi sidii hore" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
                   📱 Jiif
                 </button>
-                <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300">Caadi</span>
 
                 <!-- Quality Button: cleans/refreshes the stream only without changing layout or orientation -->
                 <button id="frameQualityBtn" type="button" title="Nadiifi muuqaalka kanaalka" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">
@@ -389,7 +388,6 @@
     const modalChannelMeta = document.getElementById("modalChannelMeta");
     const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
     const modalFullscreenBtn = document.getElementById("modalFullscreenBtn");
-    const modalOrientationBadge = document.getElementById("modalOrientationBadge");
     const modalMuteBtn = document.getElementById("modalMuteBtn");
     const modalVolumeSlider = document.getElementById("modalVolumeSlider");
     const modalVolumeValue = document.getElementById("modalVolumeValue");
@@ -441,11 +439,9 @@
       if (state.isJiifActive) {
         frameJiifBtn.textContent = "📱 Taag";
         frameJiifBtn.title = "Ku celi muuqaalka sidii hore";
-        modalOrientationBadge.textContent = "Jiif";
       } else {
         frameJiifBtn.textContent = "📱 Jiif";
         frameJiifBtn.title = "Ka dhig jiif / ku celi sidii hore";
-        modalOrientationBadge.textContent = state.orientation === "horizontal" ? "Horizantol" : "Caadi";
       }
     }
 
