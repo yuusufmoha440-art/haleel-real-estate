@@ -1,1 +1,1078 @@
+<!DOCTYPE html>
+<html lang="so" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARARKA MAANTA | Wargeyska Dhijitaalka Ah ee Soomaalida</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fef2f2',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Custom Animations & Ticker */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 35s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        .animate-marquee-slow {
+            display: flex;
+            width: max-content;
+            animation: marquee 45s linear infinite;
+        }
+        .animate-marquee-slow:hover {
+            animation-play-state: paused;
+        }
 
+        /* Fade & Slide Up Entry Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Modal Pop-in */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Hide Scrollbar for Horizontal Category Bar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle Image Zoom */
+        .news-card-img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .news-card:hover .news-card-img {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- 1. BREAKING NEWS TICKER ("DEGDEG") -->
+    <div class="bg-brand-700 text-white text-xs sm:text-sm font-medium overflow-hidden relative z-50 border-b border-brand-800">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <div class="bg-brand-900 px-3 sm:px-4 py-2 font-bold tracking-wider uppercase flex items-center gap-2 shrink-0 z-10 shadow-md">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-300 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                </span>
+                DEGDEG:
+            </div>
+            <div class="overflow-hidden whitespace-nowrap flex-1 py-2">
+                <div id="breaking-ticker" class="animate-marquee gap-12 pr-12">
+                    <!-- Dynamic Breaking News injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STICKY HEADER & MASTHEAD -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Meta Row: Date, Live Update Timer, Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400">
+                <div class="flex items-center gap-3">
+                    <span id="live-date-time" class="font-medium flex items-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-600"></i>
+                        Jimce, 18 Diseembar 2026 - Garowe, Soomaaliya
+                    </span>
+                    <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+                    <span class="hidden sm:flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Cusboonaysiinta xigta: <span id="countdown-timer" class="tabular-nums">30</span>s
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Manual Refresh Button -->
+                    <button id="refresh-btn" onclick="manualRefreshNews()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium transition">
+                        <i data-lucide="refresh-cw" id="refresh-icon" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Cusboonaysii</span>
+                    </button>
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" onclick="toggleDarkMode()" aria-label="Beddel Muuqaalka" class="p-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition">
+                        <i data-lucide="moon" id="theme-icon-dark" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="sun" id="theme-icon-light" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Masthead Row: Logo & Search -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between py-4 gap-4">
+                <a href="#" onclick="resetFilters()" class="flex items-baseline gap-3 group">
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                        WARARKA <span class="text-brand-600">MAANTA</span>
+                    </h1>
+                    <span class="hidden lg:inline-block text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 border-l border-slate-300 dark:border-slate-700 pl-3 font-medium">
+                        Codka Runta &amp; Xaqiiqada
+                    </span>
+                </a>
+
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-80 lg:w-96">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="Raadi warar, ciwaano, ama ilo wareed..." 
+                        class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-full focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white dark:focus:bg-slate-900 transition"
+                    >
+                </div>
+            </div>
+
+            <!-- Category Navigation Tabs -->
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar pb-3 -mb-px" id="category-tabs">
+                <!-- Tabs populated via JS -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- 3. LIVE MARKETS & RATES TICKER ("SUUQYADA & SICIRKA") -->
+    <div class="bg-slate-900 text-slate-200 dark:bg-slate-950 border-b border-slate-800 text-xs overflow-hidden">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <div class="bg-slate-800 px-3 py-2 font-bold text-amber-400 uppercase tracking-wider shrink-0 flex items-center gap-1.5 border-r border-slate-700 z-10">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">SUUQYADA &amp; SICIRKA</span>
+                <span class="sm:hidden">SUUQYADA</span>
+            </div>
+            <div class="overflow-hidden whitespace-nowrap flex-1 py-2">
+                <div id="market-ticker" class="animate-marquee-slow gap-8 pr-8">
+                    <!-- Dynamic Market Rates injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+
+        <!-- Active Filter Notification Banner (Hidden by default) -->
+        <div id="active-filter-banner" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-2 text-sm">
+                <i data-lucide="filter" class="w-4 h-4 text-brand-600"></i>
+                <span id="filter-status-text" class="font-medium"></span>
+            </div>
+            <button onclick="resetFilters()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 underline">
+                Tirtir shaandhada
+            </button>
+        </div>
+
+        <!-- 4. HERO SECTION: Lead Story + Secondary Stories -->
+        <section id="hero-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Populated dynamically via JS -->
+        </section>
+
+        <!-- 5. NEWS FEED GRID SECTION -->
+        <section>
+            <div class="flex items-center justify-between border-b-2 border-slate-900 dark:border-slate-100 pb-2 mb-6">
+                <h2 id="section-title" class="font-serif text-2xl sm:text-3xl font-bold flex items-center gap-2">
+                    Wararkii Ugu Dambeeyay
+                </h2>
+                <span id="article-count" class="text-xs font-semibold px-2.5 py-1 bg-slate-200 dark:bg-slate-800 rounded-full text-slate-700 dark:text-slate-300">
+                    0 War
+                </span>
+            </div>
+
+            <!-- Responsive Cards Grid -->
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards populated dynamically via JS -->
+            </div>
+
+            <!-- Empty State when Search has no results -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <i data-lucide="newspaper" class="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3"></i>
+                <h3 class="font-serif text-xl font-bold mb-1">Wax war ah lagama helin</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Isku day inaad beddesho ereyada raadinta ama dooro qayb kale.</p>
+                <button onclick="resetFilters()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-full transition">
+                    Ku noqo Dhammaan Wararka
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. GLOBAL NEWS SOURCES DIRECTORY ("Ilaha Wararka Caalamiga Ah") -->
+        <section id="sources-directory" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-brand-600">Iskaashiga Warbaahinta</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Ilaha Wararka Caalamiga Ah</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                        Guji mid kasta oo ka mid ah ilaha wararka hoos ku qoran si aad u shaandhayso wararkooda ama u booqato bogaggooda.
+                    </p>
+                </div>
+                <span class="text-xs font-medium bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 self-start sm:self-auto">
+                    35 Il-wareed oo La Xaqiijiyay
+                </span>
+            </div>
+
+            <div id="sources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Directory columns generated via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-3">
+                        WARARKA <span class="text-brand-600">MAANTA</span>
+                    </h3>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        Waa wargeys dhijitaal ah oo casri ah kaas oo si toos ah u soo gudbiya wararka Caalamka, Afrika, Soomaaliya, Ciyaaraha, Tiknoolajiyadda, iyo Sicirka Suuqyada Ganacsiga iyadoo la soo xiganayo ilaha ugu lagu kalsoon yahay dunida.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Qaybaha</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button onclick="selectCategory('Caalamka')" class="hover:text-white transition">🌍 Caalamka</button></li>
+                        <li><button onclick="selectCategory('Afrika')" class="hover:text-white transition">🌍 Afrika</button></li>
+                        <li><button onclick="selectCategory('Soomaaliya')" class="hover:text-white transition">🇸🇴 Soomaaliya</button></li>
+                        <li><button onclick="selectCategory('Ciyaaraha')" class="hover:text-white transition">⚽ Ciyaaraha</button></li>
+                        <li><button onclick="selectCategory('Tiknoolajiyadda')" class="hover:text-white transition">💻 Tiknoolajiyadda</button></li>
+                        <li><button onclick="selectCategory('Ganacsiga')" class="hover:text-white transition">💹 Ganacsiga &amp; Suuqyada</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Xiriir &amp; Macluumaad</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-600"></i> Garowe, Puntland, Soomaaliya</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-brand-600"></i> redaction@wararkamaanta.so</li>
+                        <li class="flex items-center gap-2"><i data-lucide="radio" class="w-4 h-4 text-brand-600"></i> Warar Toos Ah 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 WARARKA MAANTA. Xuquuqda oo dhan way dhowran tahay.</p>
+                <p>Loo dhisay si casri ah — HTML, Tailwind CSS &amp; JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. ARTICLE READER MODAL -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden modal-pop my-auto max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 sticky top-0 z-10">
+                <div class="flex items-center gap-2">
+                    <span id="modal-category-badge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-600 text-white"></span>
+                    <span id="modal-source-badge" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></span>
+                </div>
+                <button onclick="closeArticleModal()" class="p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500 transition" aria-label="Xir">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="overflow-y-auto p-5 sm:p-8 space-y-6">
+                <div>
+                    <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold leading-tight text-slate-900 dark:text-white mb-3"></h2>
+                    <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> <span id="modal-time"></span></span>
+                        <span class="flex items-center gap-1"><i data-lucide="globe" class="w-3.5 h-3.5"></i> Xigasho: <strong id="modal-source-name" class="text-slate-700 dark:text-slate-200"></strong></span>
+                    </div>
+                </div>
+
+                <div class="rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 aspect-video">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x450/1e293b/f8fafc?text=WARARKA+MAANTA'">
+                </div>
+
+                <div id="modal-content" class="prose prose-slate dark:prose-invert max-w-none space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+                    <!-- Paragraphs injected via JS -->
+                </div>
+
+                <!-- Modal Footer Actions -->
+                <div class="border-t border-slate-200 dark:border-slate-800 pt-5 flex flex-wrap items-center justify-between gap-3">
+                    <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700 transition">
+                        Ka akhriso boggooda rasmiga ah <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                    <div class="flex items-center gap-2">
+                        <button onclick="shareCurrentArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> La wadaag
+                        </button>
+                        <button onclick="closeArticleModal()" class="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">
+                            Xir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION (Replaces alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl border border-slate-700 dark:border-slate-200 text-sm font-medium flex items-center gap-2 transition-all">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script>
+        /* =========================================================================
+           1. MODULAR RSS-TO-JSON CONFIGURATION (Loogu talagalay isku-xirka dhabta ah)
+           -------------------------------------------------------------------------
+           Haddii aad rabto inaad wararka si toos ah uga soo qaadato websites-kan,
+           waxaad isticmaali kartaa adeegyo sida rss2json.com ama backend API kuu gaar ah.
+           ========================================================================= */
+        const RSS_ENDPOINTS = {
+            "BBC News": "https://feeds.bbci.co.uk/news/world/rss.xml",
+            "Al Jazeera English": "https://www.aljazeera.com/xml/rss/all.xml",
+            "Garowe Online": "https://www.garoweonline.com/en/rss",
+            "Hiiraan Online": "https://www.hiiraan.com/rss/news.xml"
+            // Ku dar RSS URLs kale halkan, ka dibna wac fetchLiveRSSFeeds()
+        };
+
+        async function fetchLiveRSSFeeds(rssUrl) {
+            // Tusaale: const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+            try {
+                // const response = await fetch(apiUrl);
+                // const data = await response.json();
+                // return data.items;
+                return null;
+            } catch (error) {
+                console.warn("RSS Fetcher: Waxaa la isticmaalayaa kaydka wararka ee gudaha.", error);
+                return null;
+            }
+        }
+
+        /* =========================================================================
+           2. GLOBAL NEWS SOURCES DIRECTORY (Dhammaan 35-kii il-wareed ee aad codsatay)
+           ========================================================================= */
+        const SOURCES_DIRECTORY = [
+            {
+                category: "Caalamka",
+                label: "🌍 Caalamka",
+                items: [
+                    { name: "Reuters", url: "https://www.reuters.com" },
+                    { name: "AP News", url: "https://apnews.com" },
+                    { name: "BBC News", url: "https://www.bbc.com/news" },
+                    { name: "The New York Times", url: "https://www.nytimes.com" },
+                    { name: "The Guardian", url: "https://www.theguardian.com" },
+                    { name: "The Washington Post", url: "https://www.washingtonpost.com" },
+                    { name: "CNN", url: "https://www.cnn.com" },
+                    { name: "Al Jazeera English", url: "https://www.aljazeera.com" },
+                    { name: "France 24", url: "https://www.france24.com" },
+                    { name: "Sky News", url: "https://news.sky.com" }
+                ]
+            },
+            {
+                category: "Afrika",
+                label: "🌍 Afrika",
+                items: [
+                    { name: "Daily Nation (Kenya)", url: "https://nation.africa" },
+                    { name: "The Standard (Kenya)", url: "https://www.standardmedia.co.ke" },
+                    { name: "The East African", url: "https://www.theeastafrican.co.ke" },
+                    { name: "Citizen Digital (Kenya)", url: "https://www.citizen.digital" },
+                    { name: "Daily Monitor (Uganda)", url: "https://www.monitor.co.ug" },
+                    { name: "New Vision (Uganda)", url: "https://www.newvision.co.ug" },
+                    { name: "Mail & Guardian (South Africa)", url: "https://mg.co.za" },
+                    { name: "The Namibian (Namibia)", url: "https://www.namibian.com.na" },
+                    { name: "Vanguard Nigeria", url: "https://www.vanguardngr.com" },
+                    { name: "Business Daily Africa", url: "https://www.businessdailyafrica.com" }
+                ]
+            },
+            {
+                category: "Soomaaliya",
+                label: "🇸🇴 Soomaaliya",
+                items: [
+                    { name: "Hiiraan Online", url: "https://www.hiiraan.com" },
+                    { name: "Garowe Online", url: "https://www.garoweonline.com" },
+                    { name: "SONNA (Somali National News Agency)", url: "https://sonna.so" },
+                    { name: "Shabelle Media Network", url: "https://shabellemedia.com" },
+                    { name: "SBC Somali TV & Radio", url: "https://allsbc.com" }
+                ]
+            },
+            {
+                category: "Ciyaaraha",
+                label: "⚽ Ciyaaraha",
+                items: [
+                    { name: "ESPN", url: "https://www.espn.com" },
+                    { name: "Sky Sports", url: "https://www.skysports.com" },
+                    { name: "BBC Sport", url: "https://www.bbc.com/sport" },
+                    { name: "Goal.com", url: "https://www.goal.com" },
+                    { name: "Flashscore News", url: "https://www.flashscore.com" }
+                ]
+            },
+            {
+                category: "Ganacsiga",
+                label: "💹 Ganacsiga & Suuqyada",
+                items: [
+                    { name: "Bloomberg", url: "https://www.bloomberg.com" },
+                    { name: "CNBC Markets", url: "https://www.cnbc.com/markets/" },
+                    { name: "Financial Times", url: "https://www.ft.com" },
+                    { name: "MarketWatch", url: "https://www.marketwatch.com" },
+                    { name: "Yahoo Finance", url: "https://finance.yahoo.com" }
+                ]
+            }
+        ];
+
+        const CATEGORIES = [
+            { id: "Dhammaan", label: "Dhammaan" },
+            { id: "Caalamka", label: "🌍 Caalamka" },
+            { id: "Afrika", label: "🌍 Afrika" },
+            { id: "Soomaaliya", label: "🇸🇴 Soomaaliya" },
+            { id: "Ciyaaraha", label: "⚽ Ciyaaraha" },
+            { id: "Tiknoolajiyadda", label: "💻 Tiknoolajiyadda" },
+            { id: "Ganacsiga", label: "💹 Ganacsiga & Suuqyada" }
+        ];
+
+        /* =========================================================================
+           3. LIVE MARKET DATA (Simulated Real-Time Rates)
+           ========================================================================= */
+        let marketData = [
+            { symbol: "S&P 500", price: 6245.30, change: "+0.84%", up: true },
+            { symbol: "NASDAQ", price: 21120.45, change: "+1.12%", up: true },
+            { symbol: "DAHAB (Gold)", price: 2745.80, change: "+0.45%", up: true },
+            { symbol: "SALIIDDA (Brent)", price: 78.20, change: "-0.32%", up: false },
+            { symbol: "USD / SOS", price: 571.50, change: "0.00%", up: true },
+            { symbol: "EUR / USD", price: 1.0842, change: "+0.18%", up: true },
+            { symbol: "BTC / USD", price: 104350, change: "+2.65%", up: true }
+        ];
+
+        /* =========================================================================
+           4. INITIAL SOMALI NEWS DATABASE (December 2026 Context)
+           ========================================================================= */
+        let articles = [
+            {
+                id: 1,
+                category: "Soomaaliya",
+                title: "Soomaali Airlines oo 35 Sano Ka Dib Si Rasmi Ah Dib Ugu Soo Laabatay Duulimaadyada Caalamiga Ah",
+                summary: "Shirkadda diyaaradaha qaranka Soomaaliya ayaa maanta shaacisay inay dib u bilaabayso duulimaadyada tooska ah ee isku xira Muqdisho, Garowe, Nairobi iyo Dubai ka dib 35 sano.",
+                content: [
+                    "Munaasabad ballaaran oo ka dhacday garoonka diyaaradaha caalamiga ah ee Aadan Cadde ayaa lagu daah-furay duulimaadkii ugu horreeyay ee casri ah oo ay samayso shirkadda Soomaali Airlines muddo 35 sano ah ka dib.",
+                    "Mas'uuliyiinta wasaaradda gaadiidka iyo duulista hawada ayaa sheegay in dib u soo noolaynta shirkadda qaranku ay tahay guul taariikhi ah oo kor u qaadaysa dhaqaalaha dalka, isu-socodka ganacsatada iyo xiriirka qurba-joogta.",
+                    "Wajiga koowaad, diyaaraduhu waxay si joogto ah u tegi doonaan magaalooyinka Nairobi, Addis Ababa, Dubai iyo Jiddah, iyadoo la qorsheynayo in sannadka 2027 lagu daro magaalooyinka Yurub."
+                ],
+                source: "Garowe Online",
+                sourceUrl: "https://www.garoweonline.com",
+                image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
+                time: "15 daqiiqo ka hor",
+                featured: true,
+                isNew: true
+            },
+            {
+                id: 2,
+                category: "Soomaaliya",
+                title: "Sanduuqa Cimilada Adduunka oo Soomaaliya U Ansixiyay Mashaariic Biyo-qabatineed iyo Tamarta Cadceedda",
+                summary: "In ka badan 85 milyan oo dollar ayaa loo qorsheeyay gobollada Puntland, Galmudug iyo Koonfur Galbeed si looga hortago saamaynta isbeddelka cimilada.",
+                content: [
+                    "Shirweynihii caalamiga ahaa ee maalgelinta cimilada ayaa lagu ansixiyay mashruuc ballaaran oo Soomaaliya looga hirgelinayo ceelal ku shaqeeya tamarta qorraxda iyo biyo-xireenno waara.",
+                    "Mas'uuliyiinta deegaanka ee Soomaaliya ayaa ku tilmaamay tallaabadan mid muhiim u ah bulshooyinka reer guuraaga ah iyo beeraleyda kuwaas oo sanadihii u dambeeyay la kulmayay abaaro soo noqnoqda.",
+                    "Mashruucan oo socon doona muddo shan sano ah ayaa abuuri doona kumanaan fursado shaqo oo dhalinyarada gobollada dalka ah."
+                ],
+                source: "SONNA (Somali National News Agency)",
+                sourceUrl: "https://sonna.so",
+                image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80",
+                time: "42 daqiiqo ka hor",
+                featured: false
+            },
+            {
+                id: 3,
+                category: "Ciyaaraha",
+                title: "Garsooraha Soomaaliyeed Cumar Cartan oo Taariikh Ka Dhigay Tartanka UEFA Conference League",
+                summary: "Cumar Cartan ayaa si cajiib ah u maamulay ciyaar xiiso badan oo ka tirsan wareegga is-aragga kooxaha Yurub, isagoo ammaan ballaaran ka helay saxaafadda caalamka.",
+                content: [
+                    "Garsooraha caalamiga ah ee Soomaaliya u dhashay, Cumar Cartan, ayaa markii ugu horreysay qabtay ciyaar muhiim ah oo ka tirsan tartanka kooxaha Yurub ee UEFA Conference League.",
+                    "Falanqeeyayaasha kubadda cagta ee BBC Sport iyo Sky Sports ayaa ku ammaanay Cumar degenaanshaha, xukunnada degdegga ah iyo maamulka wanaagsan ee uu muujiyay intii ay ciyaartu socotay.",
+                    "Guushan ayaa dhiirrigelin weyn u ah garsoorayaasha dhalinyarada ah ee ka soo jeeda Soomaaliya iyo guud ahaan Bariga Afrika."
+                ],
+                source: "BBC Sport",
+                sourceUrl: "https://www.bbc.com/sport",
+                image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=80",
+                time: "1 saac ka hor",
+                featured: false
+            },
+            {
+                id: 4,
+                category: "Caalamka",
+                title: "Golaha Ammaanka ee Qaramada Midoobay oo Kulan Degdeg Ah Ka Yeeshay Nabadda & Amniga Geeska Afrika",
+                summary: "Wakiillada dalalka caalamka ayaa isla gartay in la xoojiyo iskaashiga diblomaasiyadeed iyo taageerada ciidamada qalabka sida ee gobolka.",
+                content: [
+                    "Xarunta Qaramada Midoobay ee New York ayaa lagu qabtay kulan muhiim ah oo diiradda lagu saaray sidii loo xasillin lahaa gobolka Geeska Afrika loona dardar-gelin lahaa wadahadallada nabadda.",
+                    "Warbixinta ka soo baxday kulanka ayaa lagu xusay in horumar la taaban karo laga gaaray dhinaca amniga badda iyo la-dagaallanka argagixisada, inkastoo weli loo baahan yahay taageero dhaqaale oo dheeri ah."
+                ],
+                source: "Reuters",
+                sourceUrl: "https://www.reuters.com",
+                image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1000&q=80",
+                time: "2 saac ka hor",
+                featured: false
+            },
+            {
+                id: 5,
+                category: "Tiknoolajiyadda",
+                title: "Heshiis Caalami Ah oo Lagu Xakameynayo Sirdoonka Macmalka Ah (AI) oo Lagu Saxiixay Geneva",
+                summary: "In ka badan 60 waddan iyo shirkadaha waaweyn ee tiknoolajiyadda ayaa saxiixay xeerar cusub oo lagu ilaalinayo xogta dadweynaha iyo badqabka AI.",
+                content: [
+                    "Magaalada Geneva ee dalka Switzerland ayaa lagu soo gabagabeeyay shirweynihii caalamiga ahaa ee maamulka Sirdoonka Macmalka Ah (AI Governance).",
+                    "Xeerrarkan cusub ayaa shirkadaha ka dalbanaya in ay si cad u shaaciyaan qaabka ay u shaqeeyaan barnaamijyadooda AI, isla markaana laga hortago in lagu faafiyo warar been abuur ah."
+                ],
+                source: "The Guardian",
+                sourceUrl: "https://www.theguardian.com",
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
+                time: "3 saac ka hor",
+                featured: false
+            },
+            {
+                id: 6,
+                category: "Afrika",
+                title: "Kobaca Tiknoolajiyadda Maaliyadda (Fintech) ee Bariga Afrika oo Gaaray Heerkii Ugu Sareeyay",
+                summary: "Shirkadaha lacagaha la isugu diro moobilka ee Kenya, Soomaaliya, iyo Uganda ayaa diiwaangeliyay koror dhan 34% sanadkii 2026.",
+                content: [
+                    "Warbixin ay si wadajir ah u soo saareen Business Daily Africa iyo The East African ayaa muujinaysa in Bariga Afrika uu weli hoggaanka u hayo dunida dhinaca isticmaalka lacagaha dhijitaalka ah.",
+                    "Khubarada dhaqaalaha ayaa sheegay in isku-xirka nidaamyada lacag bixinta ee dalalka gobolku uu fududeeyay ganacsiga xuduudaha ka gudba."
+                ],
+                source: "Business Daily Africa",
+                sourceUrl: "https://www.businessdailyafrica.com",
+                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80",
+                time: "4 saac ka hor",
+                featured: false
+            },
+            {
+                id: 7,
+                category: "Ganacsiga",
+                title: "Suuqyada Saamiyada Caalamka oo Kor U Kacay Ka Dib Go'aankii Bangiga Dhexe ee Maraykanka",
+                summary: "Tusmooyinka S&P 500 iyo NASDAQ ayaa gaaray heerar cusub iyadoo maalgashadayaashu si weyn u soo dhoweeyeen hoos u dhaca sicir-bararka.",
+                content: [
+                    "Suuqyada maaliyadda ee Wall Street iyo Yurub ayaa maanta ku xirmay koror muuqda ka dib markii lagu dhawaaqay in qiimaha maciishadda uu sii degayo.",
+                    "Qiimaha dahabka ayaa sidoo kale kor u kacay, halka saliidda cayriin ee Brent ay hoos u dhac yar samaysay suuqyada tamarta."
+                ],
+                source: "Bloomberg",
+                sourceUrl: "https://www.bloomberg.com",
+                image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80",
+                time: "5 saac ka hor",
+                featured: false
+            },
+            {
+                id: 8,
+                category: "Soomaaliya",
+                title: "Dekedda Boosaaso oo La Ballaaariyay Si Ay U Qaabisho Maraakiibta Waaweyn ee Xamuulka",
+                summary: "Wajiga cusub ee ballaarinta dekedda ayaa suurtogeliyay in ay ku soo xirtaan maraakiibta waaweyn ee caalamiga ah, taas oo hoos u dhigaysa qiimaha badeecadaha.",
+                content: [
+                    "Maamulka dekadda Boosaaso ayaa shaaca ka qaaday in la dhammaystiray qaybtii ugu muhiimsanayd ee qalabka casriga ah ee lagu dejiyo konteenarada.",
+                    "Ganacsatada Puntland iyo guud ahaan Soomaaliya ayaa soo dhoweeyay horumarkan oo ay sheegeen inuu dardar-gelinayo dhoofinta xoolaha nool iyo soo dejinta alaabaha."
+                ],
+                source: "SBC Somali TV & Radio",
+                sourceUrl: "https://allsbc.com",
+                image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1000&q=80",
+                time: "6 saac ka hor",
+                featured: false
+            },
+            {
+                id: 9,
+                category: "Ciyaaraha",
+                title: "Horyaalka Ingiriiska: Tartanka Kaalinta Koowaad oo Cirka Isku Shareeray Xilli Ciyaareedkan",
+                summary: "Kooxaha ugu waaweyn ee Premier League ayaa kulamo adag ku leh dhammaadka toddobaadkan iyadoo farqiga dhibcuhu aad u yar yahay.",
+                content: [
+                    "Kulamada 17-aad ee horyaalka Ingiriiska ayaa laga filayaa xamaasad iyo goolal badan, iyadoo kooxaha Arsenal, Liverpool iyo Manchester City ay isku hayaan hoggaanka.",
+                    "Tababarayaasha ayaa sheegay in daalka ciyaartooyda iyo dhaawacyada xilliga qaboobuhu ay go'aamin karaan cidda ku guulaysata koobka sanadkan."
+                ],
+                source: "Sky Sports",
+                sourceUrl: "https://www.skysports.com",
+                image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80",
+                time: "7 saac ka hor",
+                featured: false
+            }
+        ];
+
+        // Incoming news pool for Automatic Update Simulation
+        const incomingPool = [
+            {
+                category: "Caalamka",
+                title: "Shirweynaha Tamarta Nadiifta Ah oo Ka Furmay Nairobi oo Lagu Casuumay Madaxda Afrika",
+                summary: "Dalalka Afrika ayaa raadinaya maalgelin ka badan $100 bilyan si loogu beddelo tamarta dabiiciga ah ee qorraxda iyo dabaysha.",
+                content: ["Shirweynaha tamarta nadiifta ah ee Afrika ayaa maanta ka furmay magaalada Nairobi ee dalka Kenya.", "Madaxda ka soo qayb gashay ayaa sheegay in qaaraddu leedahay awoodda ugu badan ee tamarta la cusboonaysiin karo adduunka."],
+                source: "Al Jazeera English",
+                sourceUrl: "https://www.aljazeera.com",
+                image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=80",
+                time: "Hadda uun"
+            },
+            {
+                category: "Soomaaliya",
+                title: "Wasaaradda Waxbarashada oo Shaacisay Natiijada Barnaamijka Waxbarashada Farsamada ee Dhalinyarada",
+                summary: "Kumannaan arday ah ayaa ka qalin-jabiyay xarumaha farsamada gacanta ee lagu hirgeliyay magaalooyinka waaweyn ee dalka.",
+                content: ["Wasaaradda Waxbarashada ayaa shaacisay in ardayda qalin-jabisay ay si toos ah ugu biiri karaan suuqa shaqada ee dalka.", "Barnaamijkan ayaa xoogga saaraya barashada tiknoolajiyadda, korontada, iyo dhismaha casriga ah."],
+                source: "Hiiraan Online",
+                sourceUrl: "https://www.hiiraan.com",
+                image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
+                time: "Hadda uun"
+            },
+            {
+                category: "Ganacsiga",
+                title: "Bitcoin oo Markii Ugu Horreysay Ka Tallaabtay $104,000 Suuqyada Lacagaha Dhijitaalka Ah",
+                summary: "Maalgashadayaasha caalamiga ah ayaa si weyn u iibsanaya lacagaha dhijitaalka ah iyadoo kororkani yahay kii ugu xoogganaa sanadkan.",
+                content: ["Qiimaha lacagta dhijitaalka ah ee Bitcoin ayaa maanta gaaray rikoor cusub.", "Khubarada CNBC Markets ayaa sheegay in kalsoonida bangiyada waaweyn ay sabab u tahay kororkan."],
+                source: "CNBC Markets",
+                sourceUrl: "https://www.cnbc.com/markets/",
+                image: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1000&q=80",
+                time: "Hadda uun"
+            }
+        ];
+
+        /* =========================================================================
+           5. STATE & UI RENDERING
+           ========================================================================= */
+        let activeCategory = "Dhammaan";
+        let activeSource = null;
+        let searchQuery = "";
+        let countdown = 30;
+        let currentModalArticle = null;
+        let incomingIndex = 0;
+
+        function initApp() {
+            // Check saved dark mode preference
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+            
+            renderCategoryTabs();
+            renderBreakingTicker();
+            renderMarketTicker();
+            renderSourcesDirectory();
+            renderNews();
+            startAutoUpdater();
+            lucide.createIcons();
+        }
+
+        function renderCategoryTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat.id && !activeSource;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat.id}')"
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
+                            isActive 
+                            ? 'bg-brand-600 text-white shadow-sm' 
+                            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        }"
+                    >
+                        ${cat.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderBreakingTicker() {
+            const ticker = document.getElementById('breaking-ticker');
+            const headlines = articles.slice(0, 6).map(a => 
+                `<span onclick="openArticleModal(${a.id})" class="cursor-pointer hover:underline inline-flex items-center gap-2">
+                    <span class="opacity-75 text-[11px] uppercase">[${a.category}]</span> ${a.title}
+                </span>`
+            ).join('<span class="opacity-40 mx-4">•</span>');
+            // Duplicate for seamless infinite loop
+            ticker.innerHTML = headlines + '<span class="opacity-40 mx-4">•</span>' + headlines;
+        }
+
+        function renderMarketTicker() {
+            const ticker = document.getElementById('market-ticker');
+            const itemsHtml = marketData.map(m => `
+                <span class="inline-flex items-center gap-2 font-medium tabular-nums">
+                    <span class="text-slate-400 font-bold">${m.symbol}:</span>
+                    <span class="text-white">${m.price.toLocaleString()}</span>
+                    <span class="${m.up ? 'text-emerald-400' : 'text-rose-400'} font-semibold flex items-center">
+                        ${m.up ? '▲' : '▼'} ${m.change}
+                    </span>
+                </span>
+            `).join('<span class="text-slate-700 mx-2">|</span>');
+            ticker.innerHTML = itemsHtml + '<span class="text-slate-700 mx-2">|</span>' + itemsHtml;
+        }
+
+        function renderNews() {
+            const heroSection = document.getElementById('hero-section');
+            const grid = document.getElementById('news-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countBadge = document.getElementById('article-count');
+            const filterBanner = document.getElementById('active-filter-banner');
+            const filterText = document.getElementById('filter-status-text');
+            const sectionTitle = document.getElementById('section-title');
+
+            // Filter logic
+            let filtered = articles.filter(article => {
+                const matchCat = activeCategory === "Dhammaan" || article.category === activeCategory;
+                const matchSrc = !activeSource || article.source === activeSource;
+                const matchSearch = !searchQuery || 
+                    article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    article.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    article.source.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSrc && matchSearch;
+            });
+
+            // Show/Hide Filter Banner
+            if (activeSource || searchQuery) {
+                filterBanner.classList.remove('hidden');
+                if (activeSource && searchQuery) {
+                    filterText.textContent = `Waxaad raadinaysaa "${searchQuery}" gudaha "${activeSource}"`;
+                } else if (activeSource) {
+                    filterText.textContent = `Wararka laga soo xigtay: ${activeSource}`;
+                } else {
+                    filterText.textContent = `Natiijada raadinta: "${searchQuery}"`;
+                }
+            } else {
+                filterBanner.classList.add('hidden');
+            }
+
+            sectionTitle.textContent = activeSource ? activeSource : (activeCategory === "Dhammaan" ? "Wararkii Ugu Dambeeyay" : activeCategory);
+            countBadge.textContent = `${filtered.length} War`;
+
+            if (filtered.length === 0) {
+                heroSection.innerHTML = "";
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            // Hero Section only displays on default "Dhammaan" view without search/source filter
+            if (activeCategory === "Dhammaan" && !activeSource && !searchQuery && filtered.length >= 3) {
+                heroSection.classList.remove('hidden');
+                const lead = filtered[0];
+                const secondary = filtered.slice(1, 3);
+                const rest = filtered.slice(3);
+
+                heroSection.innerHTML = `
+                    <!-- Main Lead Story -->
+                    <article onclick="openArticleModal(${lead.id})" class="news-card lg:col-span-8 group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative overflow-hidden aspect-[16/9] bg-slate-200 dark:bg-slate-800">
+                            <img src="${lead.image}" alt="${lead.title}" class="news-card-img w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x675/1e293b/f8fafc?text=WARARKA+MAANTA'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex items-center gap-2">
+                                <span class="bg-brand-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                    ${lead.category}
+                                </span>
+                                ${lead.isNew ? '<span class="bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full animate-pulse">CUSUB</span>' : ''}
+                            </div>
+                            <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white">
+                                <div class="flex items-center gap-3 text-xs text-slate-200 mb-2 font-medium">
+                                    <span>${lead.source}</span>
+                                    <span>•</span>
+                                    <span>${lead.time}</span>
+                                </div>
+                                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-2 group-hover:text-red-300 transition">
+                                    ${lead.title}
+                                </h2>
+                                <p class="text-sm sm:text-base text-slate-200 line-clamp-2 max-w-2xl">
+                                    ${lead.summary}
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Secondary Stories Column -->
+                    <div class="lg:col-span-4 flex flex-col gap-6">
+                        ${secondary.map(art => `
+                            <article onclick="openArticleModal(${art.id})" class="news-card flex-1 group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                                <div class="relative overflow-hidden h-44 bg-slate-200 dark:bg-slate-800">
+                                    <img src="${art.image}" alt="${art.title}" class="news-card-img w-full h-full object-cover" onerror="this.src='https://placehold.co/800x450/1e293b/f8fafc?text=WARARKA+MAANTA'">
+                                    <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+                                        ${art.category}
+                                    </span>
+                                </div>
+                                <div class="p-4 flex flex-col justify-between flex-1">
+                                    <div>
+                                        <h3 class="font-serif text-lg font-bold leading-snug group-hover:text-brand-600 transition line-clamp-2 mb-2">
+                                            ${art.title}
+                                        </h3>
+                                        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-3">
+                                            ${art.summary}
+                                        </p>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                                        <span class="font-semibold text-slate-700 dark:text-slate-300">${art.source}</span>
+                                        <span>${art.time}</span>
+                                    </div>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                `;
+                renderGridCards(rest);
+            } else {
+                heroSection.classList.add('hidden');
+                renderGridCards(filtered);
+            }
+            lucide.createIcons();
+        }
+
+        function renderGridCards(list) {
+            const grid = document.getElementById('news-grid');
+            grid.innerHTML = list.map((art, index) => `
+                <article 
+                    onclick="openArticleModal(${art.id})" 
+                    style="animation-delay: ${index * 60}ms"
+                    class="news-card fade-in-up group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col opacity-0"
+                >
+                    <div class="relative overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-slate-800">
+                        <img src="${art.image}" alt="${art.title}" class="news-card-img w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/1e293b/f8fafc?text=WARARKA+MAANTA'">
+                        <div class="absolute top-3 left-3 flex items-center gap-2">
+                            <span class="bg-slate-900/85 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                                ${art.category}
+                            </span>
+                            ${art.isNew ? '<span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-pulse">CUSUB</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold leading-snug text-slate-900 dark:text-white group-hover:text-brand-600 transition mb-2.5 line-clamp-2">
+                                ${art.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 mb-4 leading-relaxed">
+                                ${art.summary}
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs pt-3 border-t border-slate-100 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                            <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
+                                <i data-lucide="globe" class="w-3 h-3 text-brand-600"></i> ${art.source}
+                            </span>
+                            <span>${art.time}</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderSourcesDirectory() {
+            const grid = document.getElementById('sources-grid');
+            grid.innerHTML = SOURCES_DIRECTORY.map(group => `
+                <div class="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-5 border border-slate-200/70 dark:border-slate-800">
+                    <h3 class="font-serif text-lg font-bold mb-3 pb-2 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                        <span>${group.label}</span>
+                        <span class="text-xs font-sans font-semibold text-slate-400">${group.items.length}</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        ${group.items.map(src => `
+                            <button 
+                                onclick="filterBySource('${src.name.replace(/'/g, "\\'")}', '${src.url}')"
+                                class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-600 hover:text-brand-600 dark:hover:border-brand-500 transition shadow-sm"
+                                title="Guji si aad u aragto wararka ${src.name}"
+                            >
+                                ${src.name}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* =========================================================================
+           6. INTERACTION & FILTER FUNCTIONS
+           ========================================================================= */
+        function selectCategory(catId) {
+            activeCategory = catId;
+            activeSource = null;
+            renderCategoryTabs();
+            renderNews();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterBySource(sourceName, url) {
+            const hasArticles = articles.some(a => a.source === sourceName);
+            if (hasArticles) {
+                activeSource = sourceName;
+                activeCategory = "Dhammaan";
+                renderCategoryTabs();
+                renderNews();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast(`Waxaa la shaandheeyay wararka: ${sourceName}`);
+            } else {
+                // Open official site if no local mock article is attributed to this source yet
+                window.open(url, '_blank', 'noopener,noreferrer');
+                showToast(`Waxaa la furay bogga rasmiga ah ee ${sourceName}`);
+            }
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim();
+            renderNews();
+        }
+
+        function resetFilters() {
+            activeCategory = "Dhammaan";
+            activeSource = null;
+            searchQuery = "";
+            document.getElementById('search-input').value = "";
+            renderCategoryTabs();
+            renderNews();
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        /* =========================================================================
+           7. ARTICLE READER MODAL
+           ========================================================================= */
+        function openArticleModal(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+            currentModalArticle = article;
+
+            document.getElementById('modal-category-badge').textContent = article.category;
+            document.getElementById('modal-source-badge').textContent = article.source;
+            document.getElementById('modal-title').textContent = article.title;
+            document.getElementById('modal-time').textContent = article.time;
+            document.getElementById('modal-source-name').textContent = article.source;
+            document.getElementById('modal-image').src = article.image;
+            document.getElementById('modal-source-link').href = article.sourceUrl;
+
+            const contentDiv = document.getElementById('modal-content');
+            contentDiv.innerHTML = article.content.map(p => `<p>${p}</p>`).join('');
+
+            const modal = document.getElementById('article-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'article-modal') {
+                closeArticleModal();
+            }
+        }
+
+        function shareCurrentArticle() {
+            if (!currentModalArticle) return;
+            const shareText = `${currentModalArticle.title} — Wararka Maanta (${currentModalArticle.source})`;
+            const tempInput = document.createElement('input');
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("Ciwaanka warka waa la koobiyeeyay!");
+        }
+
+        /* =========================================================================
+           8. AUTOMATIC NEWS UPDATER & MARKET FLUCTUATION
+           ========================================================================= */
+        function startAutoUpdater() {
+            setInterval(() => {
+                countdown--;
+                if (countdown <= 0) {
+                    countdown = 30;
+                    simulateIncomingUpdate();
+                    simulateMarketMove();
+                }
+                document.getElementById('countdown-timer').textContent = countdown;
+            }, 1000);
+        }
+
+        function manualRefreshNews() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('animate-spin');
+            setTimeout(() => {
+                countdown = 30;
+                simulateIncomingUpdate();
+                simulateMarketMove();
+                icon.classList.remove('animate-spin');
+                showToast("Wararka iyo suuqyada waa la cusboonaysiiyay!");
+            }, 600);
+        }
+
+        function simulateIncomingUpdate() {
+            if (incomingIndex < incomingPool.length) {
+                const newItem = {
+                    ...incomingPool[incomingIndex],
+                    id: Date.now(),
+                    isNew: true
+                };
+                incomingIndex++;
+                articles.unshift(newItem);
+                renderBreakingTicker();
+                renderNews();
+                showToast(`War cusub: ${newItem.source}`);
+            } else {
+                renderNews();
+            }
+        }
+
+        function simulateMarketMove() {
+            marketData = marketData.map(m => {
+                const delta = (Math.random() - 0.45) * (m.price * 0.004);
+                const newPrice = +(m.price + delta).toFixed(m.price > 100 ? 2 : 4);
+                const pct = ((delta / m.price) * 100).toFixed(2);
+                return {
+                    ...m,
+                    price: newPrice,
+                    change: `${delta >= 0 ? '+' : ''}${pct}%`,
+                    up: delta >= 0
+                };
+            });
+            renderMarketTicker();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        // Launch App on DOM Ready
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
