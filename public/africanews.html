@@ -239,7 +239,7 @@
               <div class="flex items-center gap-1.5 shrink-0">
                 <button id="frameRewindBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">⏪ -10s</button>
                 <button id="frameForwardBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">+10s ⏩</button>
-                <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">📱 Jiif</button>
+                <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">🔄 Jiif</button>
                 <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">⚙ <span id="qualityStatusText">Quality</span></button>
               </div>
             </div>
@@ -257,7 +257,7 @@
       <div class="px-4 sm:px-5 py-3.5 bg-slate-900 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
-          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">↔ Horizantol</button>
+          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">↔ Jiif</button>
           <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700">⛶ Fullscreen</button>
         </div>
         <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-950 border border-slate-800 rounded-2xl px-3.5 py-2">
@@ -317,7 +317,7 @@
       verifiedOnly: false,
       activeModalChannel: null,
       orientation: "default",
-      isJiifActive: false,
+      isJiifActive: true,
       currentTimeSec: 0,
       volume: 80,
       muted: false,
@@ -473,6 +473,15 @@
     const modalIframe = document.getElementById("modalIframe");
     const modalPlayerFrame = document.getElementById("modalPlayerFrame");
 
+    // Helper: U dir amar toos ah YouTube IFrame-ka (Volume, Mute, Unmute)
+    function sendYTCommand(func, args = []) {
+      if (!modalIframe.contentWindow) return;
+      modalIframe.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func, args }),
+        "*"
+      );
+    }
+
     function getChannelEmbedUrl(ch) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       const params = `autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
@@ -488,6 +497,7 @@
       document.getElementById("maskChannelLabel").textContent = `SAHAN TV AFRICA • ${channel.name.toUpperCase()}`;
       document.getElementById("ytMasks").classList.remove("hidden");
       document.getElementById("modalUnavailableOverlay").classList.add("hidden");
+      applyOrientation("landscape");
       modalIframe.src = getChannelEmbedUrl(channel);
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
@@ -530,20 +540,105 @@
       document.getElementById("qualityStatusText").textContent = "Nadiif";
       setTimeout(() => { document.getElementById("qualityStatusText").textContent = "Quality"; }, 1800);
     });
-    document.getElementById("modalFullscreenBtn").addEventListener("click", () => modalPlayerFrame.requestFullscreen?.().catch(() => {}));
-    document.getElementById("orientHorizontalBtn").addEventListener("click", () => {
-      modalPlayerFrame.classList.toggle("aspect-[21/9]");
-      modalPlayerFrame.classList.toggle("max-w-full");
+
+    // 1. Button-ka Jiif / Taag (Shaashadda sare: #frameJiifBtn & hoose: #orientHorizontalBtn)
+    const frameJiifBtn = document.getElementById("frameJiifBtn");
+    const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
+
+    function applyOrientation(mode) {
+      modalPlayerFrame.classList.remove("aspect-video", "aspect-[9/16]", "aspect-[21/9]", "max-w-sm", "max-w-4xl", "max-w-full");
+
+      if (mode === "portrait") {
+        // Muuqaal Taag ah (Portrait)
+        state.isJiifActive = false;
+        modalPlayerFrame.classList.add("aspect-[9/16]", "max-w-sm");
+        frameJiifBtn.textContent = "📱 Taag";
+        orientHorizontalBtn.textContent = "↕ Taag";
+        if (screen.orientation?.unlock) {
+          try { screen.orientation.unlock(); } catch {}
+        }
+      } else {
+        // Muuqaal Jiif ah (Landscape)
+        state.isJiifActive = true;
+        modalPlayerFrame.classList.add("aspect-video", "max-w-full");
+        frameJiifBtn.textContent = "🔄 Jiif";
+        orientHorizontalBtn.textContent = "↔ Jiif";
+        if (document.fullscreenElement && screen.orientation?.lock) {
+          screen.orientation.lock("landscape").catch(() => {});
+        }
+      }
+    }
+
+    frameJiifBtn.addEventListener("click", () => {
+      applyOrientation(state.isJiifActive ? "portrait" : "landscape");
     });
-    document.getElementById("modalVolumeSlider").addEventListener("input", (e) => {
+
+    orientHorizontalBtn.addEventListener("click", () => {
+      applyOrientation(state.isJiifActive ? "portrait" : "landscape");
+    });
+
+    // 2. Fullscreen button
+    document.getElementById("modalFullscreenBtn").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await modalPlayerFrame.requestFullscreen();
+          if (state.isJiifActive && screen.orientation?.lock) {
+            screen.orientation.lock("landscape").catch(() => {});
+          }
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        console.warn("Fullscreen ma shaqeynin:", err);
+      }
+    });
+
+    // 3. Voleum Slider (Si dhab ah ayuu codka YouTube u kordhiyaa/yareeyaa)
+    const modalVolumeSlider = document.getElementById("modalVolumeSlider");
+    const modalVolumeValue = document.getElementById("modalVolumeValue");
+    const modalVolumeIcon = document.getElementById("modalVolumeIcon");
+
+    modalVolumeSlider.addEventListener("input", (e) => {
       state.volume = Number(e.target.value);
       state.muted = state.volume === 0;
-      document.getElementById("modalVolumeValue").textContent = `${state.volume}%`;
-      document.getElementById("modalVolumeIcon").textContent = state.volume === 0 ? "🔇" : "🔊";
+      modalVolumeValue.textContent = `${state.volume}%`;
+      modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
+
+      if (state.muted) {
+        sendYTCommand("mute");
+      } else {
+        sendYTCommand("unMute");
+        sendYTCommand("setVolume", [state.volume]);
+      }
     });
+
+    // 4. Mute / Unmute Button
     document.getElementById("modalMuteBtn").addEventListener("click", () => {
       state.muted = !state.muted;
-      document.getElementById("modalVolumeIcon").textContent = state.muted ? "🔇" : "🔊";
+      modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
+      if (state.muted) {
+        sendYTCommand("mute");
+      } else {
+        if (state.volume === 0) {
+          state.volume = 80;
+          modalVolumeSlider.value = "80";
+          modalVolumeValue.textContent = "80%";
+        }
+        sendYTCommand("unMute");
+        sendYTCommand("setVolume", [state.volume]);
+      }
+    });
+
+    // Marka iframe-ku soo kaco, u dir heerka codka hadda jira
+    modalIframe.addEventListener("load", () => {
+      setTimeout(() => {
+        if (state.muted || state.volume === 0) {
+          sendYTCommand("mute");
+        } else {
+          sendYTCommand("unMute");
+          sendYTCommand("setVolume", [state.volume]);
+        }
+      }, 800);
     });
 
     renderHeroDots();
