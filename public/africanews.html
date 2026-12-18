@@ -220,7 +220,6 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <a id="modalYoutubeChannelLink" href="https://youtube.com/@bbcnewssomali?si=is9ForpO3Xf_zjNy" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">▶ YouTube Live</a>
           <a href="tv.html" id="modalBackToTvBtn" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">📺 Back to TV</a>
           <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">✕</button>
         </div>
@@ -228,7 +227,7 @@
 
       <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4">
         <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 transition-all duration-300">
-          <iframe id="modalIframe" class="w-full h-full border-0 bg-slate-950" src="" title="Baahinta Tooska ah ee BBC News Somali" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <iframe id="modalIframe" class="w-full h-full border-0 bg-slate-950" src="" title="Baahinta Tooska ah ee Afrika" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           <div id="ytMasks" class="hidden">
             <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
               <div class="flex items-center gap-2 min-w-0">
@@ -241,7 +240,7 @@
                 <button id="frameRewindBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">⏪ -10s</button>
                 <button id="frameForwardBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">+10s ⏩</button>
                 <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">📱 Jiif</button>
-                <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">🔄 <span id="qualityStatusText">Refresh Live</span></button>
+                <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">⚙ <span id="qualityStatusText">Quality</span></button>
               </div>
             </div>
             <div class="yt-mask-bottom"></div>
@@ -290,25 +289,21 @@
       { url: "https://abcnews.com/images/International/HT-Somalia-NicholeSobecki-01-rc-170515_16x9_992.jpg", label: "Muuqaalka Dabiicadda Soomaaliya" },
     ];
 
-    // BBC News Somali kaliya
+    // Kanaallada Wararka Qaaradda Afrika oo keliya
     const CHANNELS = [
-      {
-        num: 1,
-        name: "BBC News Somali",
-        category: "regional",
-        region: "Soomaaliya & Geeska Afrika • SO",
-        liveMode: "24/7 Toos",
-        id: "UC_bbc_news_somali",
-        handle: "@bbcnewssomali",
-        channelUrl: "https://youtube.com/@bbcnewssomali?si=is9ForpO3Xf_zjNy",
-        videoId: "",
-        isLive: true,
-        verified: true,
-      },
+      { num: 1, name: "Africanews English", category: "pan-africa", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_live", handle: "@africanews", videoId: "NQjabLGdP5g", isLive: true, verified: true },
+      { num: 2, name: "Arise News Africa", category: "pan-africa", region: "Afrika & Geeska • EN", liveMode: "24/7 Toos", id: "UC_arise_africa", handle: "@ARISE NEWS", videoId: "3Yt__A3PDi8", isLive: true, verified: true },
+      { num: 3, name: "France 24 Africa", category: "regional", region: "Galbeedka & Bartamaha Afrika", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "@FRANCE24English", videoId: "", isLive: true, verified: true },
+      { num: 4, name: "Al Jazeera Africa Desk", category: "pan-africa", region: "Afrika & Bariga • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "@AlJazeeraEnglish", videoId: "", isLive: true, verified: true },
+      { num: 5, name: "DW Africa Coverage", category: "regional", region: "Sub-Saharan Afrika • EN", liveMode: "24/7 Toos", id: "UCknLrEdhRCp1aegoMqRaCZg", handle: "@dwnews", videoId: "", isLive: true, verified: true },
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC"));
 
     const CHANNEL_BRAND_STYLES = {
-      1: { bg1: "#991b1b", bg2: "#dc2626", mark: "BBC" },
+      1: { bg1: "#065f46", bg2: "#10b981", mark: "AFR" },
+      2: { bg1: "#92400e", bg2: "#f59e0b", mark: "ARS" },
+      3: { bg1: "#1d4ed8", bg2: "#0284c7", mark: "F24" },
+      4: { bg1: "#7f1d1d", bg2: "#dc2626", mark: "AJE" },
+      5: { bg1: "#0f766e", bg2: "#14b8a6", mark: "DWA" },
     };
 
     const userLocationState = {
@@ -447,7 +442,7 @@
       grid.classList.remove("hidden");
 
       filtered.forEach((channel, idx) => {
-        const style = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#991b1b", bg2: "#dc2626", mark: "BBC" };
+        const style = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#065f46", bg2: "#10b981", mark: "AFR" };
         const card = document.createElement("article");
         card.className = "channel-card group rounded-3xl glass-card border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
         card.style.animationDelay = `${Math.min(idx * 45, 300)}ms`;
@@ -480,8 +475,7 @@
 
     function getChannelEmbedUrl(ch) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
-      const cacheBust = `&_t=${Date.now()}`;
-      const params = `autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}${cacheBust}`;
+      const params = `autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
       return ch.videoId
         ? `https://www.youtube.com/embed/${encodeURIComponent(ch.videoId)}?${params}`
         : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(ch.id)}&${params}`;
@@ -490,9 +484,8 @@
     function openStreamModal(channel) {
       state.activeModalChannel = channel;
       document.getElementById("modalChannelTitle").textContent = `#${channel.num} • ${channel.name}`;
-      document.getElementById("modalChannelMeta").textContent = `${channel.region} • ${channel.handle}`;
+      document.getElementById("modalChannelMeta").textContent = `${channel.region} • Wararka Afrika Toos`;
       document.getElementById("maskChannelLabel").textContent = `SAHAN TV AFRICA • ${channel.name.toUpperCase()}`;
-      document.getElementById("modalYoutubeChannelLink").href = channel.channelUrl;
       document.getElementById("ytMasks").classList.remove("hidden");
       document.getElementById("modalUnavailableOverlay").classList.add("hidden");
       modalIframe.src = getChannelEmbedUrl(channel);
@@ -535,7 +528,7 @@
       modalIframe.src = "about:blank";
       requestAnimationFrame(() => { modalIframe.src = getChannelEmbedUrl(state.activeModalChannel); });
       document.getElementById("qualityStatusText").textContent = "Nadiif";
-      setTimeout(() => { document.getElementById("qualityStatusText").textContent = "Refresh Live"; }, 1800);
+      setTimeout(() => { document.getElementById("qualityStatusText").textContent = "Quality"; }, 1800);
     });
     document.getElementById("modalFullscreenBtn").addEventListener("click", () => modalPlayerFrame.requestFullscreen?.().catch(() => {}));
     document.getElementById("orientHorizontalBtn").addEventListener("click", () => {
