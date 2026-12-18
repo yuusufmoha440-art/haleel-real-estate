@@ -293,7 +293,7 @@
                 <button id="frameJiifBtn" type="button" title="Shaashadda dhan ka dhig jiif" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
                   📱 Jiif
                 </button>
-                <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300">Landscape</span>
+                <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300">Taag</span>
                 <span id="modalVolumeHud" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold font-mono text-emerald-300">🔊 80%</span>
               </div>
             </div>
@@ -314,7 +314,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
           <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">↔ Horizantol</button>
-          <button id="orientLandscapeBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950">🖥 Landscape</button>
+          <button id="orientTaagBtn" type="button" title="Ku celi qaabkii hore ee taagga" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950">📱 Taag</button>
           <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-cyan-300 hover:bg-slate-700 border border-slate-700">⛶ Fullscreen</button>
         </div>
 
@@ -361,7 +361,7 @@
       search: "",
       verifiedOnly: false,
       activeModalChannel: null,
-      orientation: "landscape",
+      orientation: "taag",
       currentTimeSec: 0,
       volume: 80,
       muted: false,
@@ -372,7 +372,6 @@
     const emptyState = document.getElementById("emptyState");
     const resultsSummary = document.getElementById("resultsSummary");
     const searchInput = document.getElementById("searchInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
     const verifiedOnlyBtn = document.getElementById("verifiedOnlyBtn");
     const verifiedDot = document.getElementById("verifiedDot");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
@@ -388,7 +387,7 @@
     const modalChannelTitle = document.getElementById("modalChannelTitle");
     const modalChannelMeta = document.getElementById("modalChannelMeta");
     const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
-    const orientLandscapeBtn = document.getElementById("orientLandscapeBtn");
+    const orientTaagBtn = document.getElementById("orientTaagBtn");
     const modalFullscreenBtn = document.getElementById("modalFullscreenBtn");
     const modalOrientationBadge = document.getElementById("modalOrientationBadge");
     const modalMuteBtn = document.getElementById("modalMuteBtn");
@@ -418,7 +417,6 @@
     }
 
     async function enterJiifLandscape() {
-      applyModalOrientation("landscape");
       try {
         if (!document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
           await modalPlayerFrame.requestFullscreen();
@@ -429,6 +427,21 @@
           await screen.orientation.lock("landscape");
         }
       } catch (e) {}
+      modalOrientationBadge.textContent = "Jiif";
+    }
+
+    async function restoreTaagMode() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (e) {}
+      try {
+        if (screen.orientation && screen.orientation.unlock) {
+          screen.orientation.unlock();
+        }
+      } catch (e) {}
+      applyModalOrientation("taag");
     }
 
     function getChannelEmbedUrl(channel) {
@@ -442,15 +455,15 @@
     }
 
     function applyModalOrientation(mode) {
-      state.orientation = mode === "horizontal" ? "horizontal" : "landscape";
-      const isLandscape = state.orientation === "landscape";
+      state.orientation = mode === "horizontal" ? "horizontal" : "taag";
+      const isTaag = state.orientation === "taag";
       modalPlayerFrame.classList.remove("aspect-video", "aspect-[21/9]", "max-w-4xl", "max-w-full");
-      modalPlayerFrame.classList.add(isLandscape ? "aspect-video" : "aspect-[21/9]", isLandscape ? "max-w-4xl" : "max-w-full");
-      modalOrientationBadge.textContent = isLandscape ? "Landscape" : "Horizantol";
-      orientLandscapeBtn.className = isLandscape
+      modalPlayerFrame.classList.add(isTaag ? "aspect-video" : "aspect-[21/9]", isTaag ? "max-w-4xl" : "max-w-full");
+      modalOrientationBadge.textContent = isTaag ? "Taag" : "Horizantol";
+      orientTaagBtn.className = isTaag
         ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950"
         : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
-      orientHorizontalBtn.className = !isLandscape
+      orientHorizontalBtn.className = !isTaag
         ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950"
         : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
     }
@@ -567,7 +580,7 @@
     }
 
     function closeStreamModal() {
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      restoreTaagMode();
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
@@ -576,12 +589,19 @@
     }
 
     frameJiifBtn.addEventListener("click", enterJiifLandscape);
+    orientTaagBtn.addEventListener("click", restoreTaagMode);
     frameRewindBtn.addEventListener("click", () => seekRelative(-10));
     frameForwardBtn.addEventListener("click", () => seekRelative(10));
 
     modalFullscreenBtn.addEventListener("click", () => {
       if (!document.fullscreenElement) modalPlayerFrame.requestFullscreen?.().catch(() => {});
       else document.exitFullscreen?.().catch(() => {});
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && state.orientation === "taag") {
+        modalOrientationBadge.textContent = "Taag";
+      }
     });
 
     document.querySelectorAll(".cat-btn").forEach((btn) => {
@@ -607,7 +627,6 @@
     streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !streamModal.classList.contains("hidden")) closeStreamModal(); });
     orientHorizontalBtn.addEventListener("click", () => applyModalOrientation("horizontal"));
-    orientLandscapeBtn.addEventListener("click", () => applyModalOrientation("landscape"));
     modalVolumeSlider.addEventListener("input", (e) => {
       const nextVal = Number(e.target.value);
       state.volume = nextVal;
