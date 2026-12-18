@@ -57,7 +57,6 @@
       animation: blueGridDrift 16s ease-in-out infinite;
     }
 
-    /* Flat, uniform header without blur/buufis */
     .glass-bar { background: #032544; }
     .glass-card { background: #0b192c; }
     .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
@@ -65,7 +64,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Flat, uniform dark top bar covering YouTube header */
     .yt-mask-top {
       position: absolute;
       top: 0;
@@ -78,7 +76,6 @@
       pointer-events: auto;
     }
 
-    /* Uniform bottom & fullscreen masks */
     .yt-mask-bottom {
       position: absolute;
       bottom: 0;
@@ -103,7 +100,6 @@
       pointer-events: auto;
     }
 
-    /* Fullscreen landscape frame styling */
     #modalPlayerFrame:fullscreen,
     #modalPlayerFrame:-webkit-full-screen {
       width: 100vw;
@@ -116,7 +112,7 @@
 </head>
 <body class="bg-animated-blue min-h-screen flex flex-col">
 
-  <!-- Top Navigation / Brand Header (Flat) -->
+  <!-- Top Navigation / Brand Header -->
   <header class="sticky top-0 z-30 glass-bar border-b border-white/15 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -232,7 +228,7 @@
     </div>
   </section>
 
-  <!-- Channels Grid (No live video thumbnails) -->
+  <!-- Channels Grid -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
     <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-white/15 mt-4">
@@ -242,7 +238,7 @@
     </div>
   </main>
 
-  <!-- Live Preview Modal (Dark Screen Background + Flat Header) -->
+  <!-- Live Preview Modal -->
   <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90">
     <div class="w-full max-w-4xl rounded-3xl bg-slate-900 text-white border border-slate-700 shadow-2xl overflow-hidden animate-fadeSlideUp">
       <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-3">
@@ -273,7 +269,7 @@
             allowfullscreen
           ></iframe>
 
-          <!-- Flat dark top bar inside Frame with Rewind (-10s), Forward (+10s), and Fullscreen Jiif -->
+          <!-- Flat dark top bar inside Frame -->
           <div id="ytMasks" class="hidden">
             <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
               <div class="flex items-center gap-2 min-w-0">
@@ -290,10 +286,10 @@
                 <button id="frameForwardBtn" type="button" title="Horay uwad muuqaalka (+10s)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">
                   +10s ⏩
                 </button>
-                <button id="frameJiifBtn" type="button" title="Shaashadda dhan ka dhig jiif" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
+                <button id="frameJiifBtn" type="button" title="Ka dhig jiif / ku celi sidii hore" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
                   📱 Jiif
                 </button>
-                <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300">Taag</span>
+                <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300">Caadi</span>
                 <span id="modalVolumeHud" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold font-mono text-emerald-300">🔊 80%</span>
               </div>
             </div>
@@ -310,11 +306,11 @@
         </div>
       </div>
 
+      <!-- Footer: Taag button removed; Jiif acts as toggle to restore -->
       <div class="px-4 sm:px-5 py-3.5 bg-slate-900 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
           <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">↔ Horizantol</button>
-          <button id="orientTaagBtn" type="button" title="Ku celi qaabkii hore ee taagga" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950">📱 Taag</button>
           <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-cyan-300 hover:bg-slate-700 border border-slate-700">⛶ Fullscreen</button>
         </div>
 
@@ -361,7 +357,8 @@
       search: "",
       verifiedOnly: false,
       activeModalChannel: null,
-      orientation: "taag",
+      orientation: "default",
+      isJiifActive: false,
       currentTimeSec: 0,
       volume: 80,
       muted: false,
@@ -387,7 +384,6 @@
     const modalChannelTitle = document.getElementById("modalChannelTitle");
     const modalChannelMeta = document.getElementById("modalChannelMeta");
     const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
-    const orientTaagBtn = document.getElementById("orientTaagBtn");
     const modalFullscreenBtn = document.getElementById("modalFullscreenBtn");
     const modalOrientationBadge = document.getElementById("modalOrientationBadge");
     const modalMuteBtn = document.getElementById("modalMuteBtn");
@@ -416,7 +412,24 @@
       sendYtCommand("seekTo", [state.currentTimeSec, true]);
     }
 
+    function updateJiifToggleButton() {
+      const inFs = Boolean(document.fullscreenElement);
+      state.isJiifActive = inFs || state.orientation === "jiif";
+      if (state.isJiifActive) {
+        frameJiifBtn.textContent = "📱 Taag";
+        frameJiifBtn.title = "Ku celi muuqaalka sidii hore";
+        modalOrientationBadge.textContent = "Jiif";
+      } else {
+        frameJiifBtn.textContent = "📱 Jiif";
+        frameJiifBtn.title = "Ka dhig jiif / ku celi sidii hore";
+        modalOrientationBadge.textContent = state.orientation === "horizontal" ? "Horizantol" : "Caadi";
+      }
+    }
+
     async function enterJiifLandscape() {
+      state.orientation = "jiif";
+      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
       try {
         if (!document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
           await modalPlayerFrame.requestFullscreen();
@@ -427,10 +440,10 @@
           await screen.orientation.lock("landscape");
         }
       } catch (e) {}
-      modalOrientationBadge.textContent = "Jiif";
+      updateJiifToggleButton();
     }
 
-    async function restoreTaagMode() {
+    async function restoreFromJiif() {
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
           await document.exitFullscreen();
@@ -441,7 +454,19 @@
           screen.orientation.unlock();
         }
       } catch (e) {}
-      applyModalOrientation("taag");
+      state.orientation = "default";
+      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
+      updateJiifToggleButton();
+    }
+
+    function toggleJiifMode() {
+      if (state.isJiifActive || document.fullscreenElement) {
+        restoreFromJiif();
+      } else {
+        enterJiifLandscape();
+      }
     }
 
     function getChannelEmbedUrl(channel) {
@@ -454,18 +479,12 @@
       return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}${cleanParams}`;
     }
 
-    function applyModalOrientation(mode) {
-      state.orientation = mode === "horizontal" ? "horizontal" : "taag";
-      const isTaag = state.orientation === "taag";
-      modalPlayerFrame.classList.remove("aspect-video", "aspect-[21/9]", "max-w-4xl", "max-w-full");
-      modalPlayerFrame.classList.add(isTaag ? "aspect-video" : "aspect-[21/9]", isTaag ? "max-w-4xl" : "max-w-full");
-      modalOrientationBadge.textContent = isTaag ? "Taag" : "Horizantol";
-      orientTaagBtn.className = isTaag
-        ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950"
-        : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
-      orientHorizontalBtn.className = !isTaag
-        ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950"
-        : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
+    function applyHorizontalMode() {
+      state.orientation = "horizontal";
+      modalPlayerFrame.classList.remove("aspect-video", "max-w-4xl");
+      modalPlayerFrame.classList.add("aspect-[21/9]", "max-w-full");
+      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950";
+      updateJiifToggleButton();
     }
 
     function updateModalVolumeUI() {
@@ -556,12 +575,17 @@
 
     function openStreamModal(channel) {
       state.activeModalChannel = channel;
+      state.orientation = "default";
+      state.isJiifActive = false;
       state.currentTimeSec = 0;
       const liveNow = isChannelCurrentlyLive(channel);
       modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
       modalChannelMeta.textContent = `${channel.region} • Baahin Toos ah • Live`;
       maskChannelLabel.textContent = `SAHAN TV • ${channel.name.toUpperCase()}`;
-      applyModalOrientation(state.orientation);
+      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
+      updateJiifToggleButton();
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
       document.body.style.overflow = "hidden";
@@ -580,7 +604,7 @@
     }
 
     function closeStreamModal() {
-      restoreTaagMode();
+      restoreFromJiif();
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
@@ -588,8 +612,7 @@
       document.body.style.overflow = "";
     }
 
-    frameJiifBtn.addEventListener("click", enterJiifLandscape);
-    orientTaagBtn.addEventListener("click", restoreTaagMode);
+    frameJiifBtn.addEventListener("click", toggleJiifMode);
     frameRewindBtn.addEventListener("click", () => seekRelative(-10));
     frameForwardBtn.addEventListener("click", () => seekRelative(10));
 
@@ -599,9 +622,10 @@
     });
 
     document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement && state.orientation === "taag") {
-        modalOrientationBadge.textContent = "Taag";
+      if (!document.fullscreenElement && state.orientation === "jiif") {
+        state.orientation = "default";
       }
+      updateJiifToggleButton();
     });
 
     document.querySelectorAll(".cat-btn").forEach((btn) => {
@@ -626,7 +650,7 @@
     closeModalBtn.addEventListener("click", closeStreamModal);
     streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !streamModal.classList.contains("hidden")) closeStreamModal(); });
-    orientHorizontalBtn.addEventListener("click", () => applyModalOrientation("horizontal"));
+    orientHorizontalBtn.addEventListener("click", applyHorizontalMode);
     modalVolumeSlider.addEventListener("input", (e) => {
       const nextVal = Number(e.target.value);
       state.volume = nextVal;
