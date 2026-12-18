@@ -57,17 +57,21 @@
       animation: savannaDrift 18s ease-in-out infinite;
     }
 
-    .welcome-scene-svg {
-      transition: filter 0.8s ease, transform 0.8s ease;
+    .slide-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.9s ease, transform 5.5s ease;
+      pointer-events: none;
     }
-    .welcome-day-mode .welcome-scene-svg {
-      filter: brightness(1.08) saturate(1.18);
-      transform: scale(1.02);
-    }
-    .welcome-night-mode .welcome-scene-svg {
-      filter: brightness(0.72) saturate(0.95) contrast(1.08);
+    .slide-layer.active {
+      opacity: 1;
       transform: scale(1);
     }
+
+    .welcome-day-mode .welcome-overlay-tint { background: rgba(254, 243, 199, 0.08); }
+    .welcome-night-mode .welcome-overlay-tint { background: rgba(2, 6, 23, 0.42); }
 
     .glass-bar { background: #032544; }
     .glass-card { background: #0b192c; }
@@ -137,113 +141,38 @@
     </div>
   </header>
 
-  <!-- Welcome Card: Beero Afrikaan ah, Maroodi & Geri -->
+  <!-- Welcome Card: 10 Sawir oo Afrika ku saabsan oo is bedbeddelaya -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-emerald-300/35 bg-slate-950 shadow-2xl transition-colors duration-700">
-      <svg id="welcomeSceneSvg" class="welcome-scene-svg w-full h-60 sm:h-72 md:h-80 object-cover block" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Beero cagaaran oo Afrikaan ah, xayawaanka maroodiga iyo geriga">
-        <defs>
-          <linearGradient id="africaSky" x1="0" y1="0" x2="0" y2="1">
-            <stop id="skyStop1" offset="0%" stop-color="#0f172a" />
-            <stop id="skyStop2" offset="55%" stop-color="#b45309" />
-            <stop id="skyStop3" offset="100%" stop-color="#f59e0b" />
-          </linearGradient>
-          <linearGradient id="farmFieldGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#15803d" />
-            <stop offset="100%" stop-color="#052e16" />
-          </linearGradient>
-          <linearGradient id="savannaSoil" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#78350f" />
-            <stop offset="55%" stop-color="#92400e" />
-            <stop offset="100%" stop-color="#451a03" />
-          </linearGradient>
-        </defs>
+    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-emerald-300/35 bg-slate-950 shadow-2xl h-64 sm:h-72 md:h-80 transition-colors duration-700">
+      <div id="africaSlidesContainer" class="relative w-full h-full"></div>
 
-        <!-- Samada -->
-        <rect width="1200" height="275" fill="url(#africaSky)" />
-        <!-- Qorrax / Day-Night Orb -->
-        <circle id="sunMoonOrb" cx="980" cy="95" r="46" fill="#fde68a" opacity="0.9" />
+      <div class="welcome-overlay-tint pointer-events-none absolute inset-0 z-[2] transition-colors duration-700"></div>
 
-        <!-- Buuro fog -->
-        <path d="M0,245 Q220,185 460,235 T920,220 L1200,240 L1200,290 L0,290 Z" fill="#14532d" opacity="0.65" />
-
-        <!-- Geedaha Acacia -->
-        <g fill="#052e16" opacity="0.85">
-          <rect x="135" y="180" width="9" height="82" rx="3" />
-          <ellipse cx="140" cy="176" rx="68" ry="18" />
-          <rect x="1080" y="190" width="8" height="72" rx="3" />
-          <ellipse cx="1084" cy="186" rx="56" ry="15" />
-        </g>
-
-        <!-- Beero cagaaran (Safaf dalag ah) -->
-        <path d="M0,260 L1200,255 L1200,420 L0,420 Z" fill="url(#farmFieldGrad)" />
-        <g stroke="#a3e635" stroke-width="2.2" opacity="0.45" fill="none">
-          <path d="M0,295 Q300,282 600,298 T1200,292" />
-          <path d="M0,322 Q320,308 640,325 T1200,318" />
-          <path d="M0,352 Q300,338 620,356 T1200,348" />
-          <path d="M0,386 Q340,372 680,390 T1200,382" />
-        </g>
-
-        <!-- Waddada beerta -->
-        <path d="M470,420 Q560,335 670,265 L750,265 Q680,340 650,420 Z" fill="url(#savannaSoil)" opacity="0.78" />
-
-        <!-- Maroodi (Elephant) -->
-        <g transform="translate(230, 215)" fill="#334155" stroke="#94a3b8" stroke-width="1.5">
-          <!-- Lugaha -->
-          <rect x="18" y="42" width="16" height="58" rx="6" />
-          <rect x="40" y="44" width="16" height="56" rx="6" />
-          <rect x="92" y="42" width="16" height="58" rx="6" />
-          <rect x="114" y="44" width="16" height="56" rx="6" />
-          <!-- Jirka -->
-          <ellipse cx="78" cy="36" rx="68" ry="38" />
-          <!-- Dhegaha -->
-          <ellipse cx="136" cy="40" rx="22" ry="30" fill="#475569" />
-          <!-- Madaxa & Gafka -->
-          <circle cx="152" cy="34" r="24" />
-          <path d="M172,38 Q196,52 184,84 Q178,94 170,88" fill="none" stroke="#475569" stroke-width="12" stroke-linecap="round" />
-          <!-- Faanta -->
-          <path d="M162,48 Q186,58 194,46" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
-          <!-- Dabada -->
-          <path d="M10,32 Q-6,52 2,68" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
-        </g>
-
-        <!-- Geri (Giraffe) -->
-        <g transform="translate(835, 118)">
-          <!-- Lugaha -->
-          <rect x="28" y="135" width="8" height="92" rx="4" fill="#d97706" />
-          <rect x="46" y="135" width="8" height="95" rx="4" fill="#b45309" />
-          <rect x="86" y="135" width="8" height="90" rx="4" fill="#d97706" />
-          <rect x="104" y="135" width="8" height="94" rx="4" fill="#b45309" />
-          <!-- Jirka -->
-          <ellipse cx="70" cy="126" rx="54" ry="26" fill="#f59e0b" />
-          <!-- Qoorta -->
-          <polygon points="94,116 118,116 138,16 114,16" fill="#f59e0b" />
-          <!-- Madaxa -->
-          <ellipse cx="136" cy="16" rx="22" ry="11" fill="#fbbf24" />
-          <!-- Geesaha -->
-          <line x1="126" y1="8" x2="122" y2="-8" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
-          <line x1="138" y1="8" x2="140" y2="-9" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
-          <!-- Dhibcaha geriga -->
-          <g fill="#78350f">
-            <circle cx="52" cy="120" r="7" /><circle cx="76" cy="130" r="8" /><circle cx="96" cy="118" r="6" />
-            <circle cx="122" cy="82" r="6" /><circle cx="126" cy="56" r="5" /><circle cx="130" cy="34" r="4.5" />
-          </g>
-        </g>
-      </svg>
-
-      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 bg-slate-950/45 transition-colors duration-700"></div>
-
-      <div class="relative z-[2] -mt-60 sm:-mt-72 md:-mt-80 h-60 sm:h-72 md:h-80 p-5 sm:p-8 flex flex-col justify-between">
+      <div class="relative z-[3] h-full p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-emerald-300/40 text-emerald-200 text-xs font-bold">
-            <span>🌍</span><span>AFRIKA • BEERO &amp; XAYAWAANKA</span>
-          </span>
-          <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold font-mono tabular-nums text-amber-200">00:00:00 Somalia</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-emerald-300/40 text-emerald-200 text-xs font-bold">
+              <span>🌍</span><span>AFRIKA • 10 SAWIR OO IS BEDBEDDELAYA</span>
+            </span>
+            <span id="slideCaptionBadge" class="px-3 py-1 rounded-full bg-amber-400/90 text-slate-950 text-xs font-extrabold">
+              1 / 10 • Beero &amp; Maroodi
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="prevSlideBtn" type="button" aria-label="Sawirka hore" class="px-2.5 py-1 rounded-full bg-slate-950/85 hover:bg-slate-900 border border-white/20 text-white text-xs font-bold cursor-pointer">‹</button>
+            <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold font-mono tabular-nums text-amber-200">00:00:00 Somalia</span>
+            <button id="nextSlideBtn" type="button" aria-label="Sawirka xiga" class="px-2.5 py-1 rounded-full bg-slate-950/85 hover:bg-slate-900 border border-white/20 text-white text-xs font-bold cursor-pointer">›</button>
+          </div>
         </div>
-        <div class="max-w-2xl">
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Wararka Qaaradda Afrika oo Toos ah</h1>
-          <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
-            La soco <span id="heroChannelCount" class="font-bold text-amber-300">0</span> kanaal oo ka warrama siyaasadda, dhaqaalaha, beeraha iyo deegaanka Afrika.
-          </p>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <h1 id="slideTitle" class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow">Wararka Qaaradda Afrika oo Toos ah</h1>
+            <p id="slideSubtitle" class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed drop-shadow">
+              Beero cagaaran, maroodi iyo geri — muuqaal ka tarjumaya nolosha iyo horumarka Afrika.
+            </p>
+          </div>
+          <div id="slideDots" class="flex items-center gap-1.5 shrink-0"></div>
         </div>
       </div>
     </div>
@@ -350,6 +279,191 @@
   </div>
 
   <script>
+    // 10 Sawir oo Afrika ku saabsan oo is bedbeddelaya (SVG Scenes)
+    const AFRICA_SLIDES = [
+      {
+        label: "Beero & Maroodi",
+        title: "Wararka Qaaradda Afrika oo Toos ah",
+        subtitle: "Beero cagaaran, maroodi iyo geedo acacia ah oo ka tarjumaya nolosha Afrika.",
+        sky: ["#0f172a", "#b45309", "#f59e0b"],
+        ground: ["#15803d", "#052e16"],
+        motif: "farm-elephant"
+      },
+      {
+        label: "Geriga Savanna",
+        title: "Dabeecadda & Deegaanka Bariga Afrika",
+        subtitle: "Geri jooga bannaanada savanna ee Kenya, Tanzania iyo Geeska Afrika.",
+        sky: ["#1e3a8a", "#ea580c", "#fde047"],
+        ground: ["#65a30d", "#14532d"],
+        motif: "giraffe"
+      },
+      {
+        label: "Beeraha Galleyda",
+        title: "Dhaqaalaha Beeraha & Cuntada",
+        subtitle: "Wax-soo-saarka beeraha iyo xoojinta isku-filnaanshaha cuntada ee qaaradda.",
+        sky: ["#0369a1", "#38bdf8", "#fef08a"],
+        ground: ["#16a34a", "#064e3b"],
+        motif: "crops"
+      },
+      {
+        label: "Kilimanjaro & Baraf",
+        title: "Buuraha & Hal-abuurka Deegaanka",
+        subtitle: "Buurta Kilimanjaro iyo dalagyada ku hareeraysan ee Bariga Afrika.",
+        sky: ["#0f172a", "#0284c7", "#bae6fd"],
+        ground: ["#15803d", "#022c22"],
+        motif: "mountain"
+      },
+      {
+        label: "Wabiga Niil",
+        title: "Wabiyada & Biyaha Nolosha",
+        subtitle: "Wabiga Niil iyo beeraha waraabka leh ee Waqooyi-bari iyo Bariga Afrika.",
+        sky: ["#0c4a6e", "#0ea5e9", "#fde68a"],
+        ground: ["#0d9488", "#042f2e"],
+        motif: "river"
+      },
+      {
+        label: "Saxaraha Dahabiga",
+        title: "Tamarta Qorraxda & Waqooyiga Afrika",
+        subtitle: "Mashaariicda tamarta qorraxda iyo isku-xirka ganacsiga gobolka.",
+        sky: ["#451a03", "#d97706", "#fef08a"],
+        ground: ["#b45309", "#451a03"],
+        motif: "desert"
+      },
+      {
+        label: "Xeebaha Badweynta",
+        title: "Dekedaha & Ganacsiga Badda",
+        subtitle: "Xeebaha Badweynta Hindiya iyo Atlantigga ee xoojiya ganacsiga Afrika.",
+        sky: ["#0f172a", "#0284c7", "#67e8f9"],
+        ground: ["#0369a1", "#082f49"],
+        motif: "coast"
+      },
+      {
+        label: "Magaalooyinka Casriga",
+        title: "Magaalooyinka & Tiknoolajiyada",
+        subtitle: "Nairobi, Kigali, Lagos, Accra iyo Muqdisho — horumarka magaalooyinka Afrika.",
+        sky: ["#1e1b4b", "#4f46e5", "#f59e0b"],
+        ground: ["#0f172a", "#020617"],
+        motif: "city"
+      },
+      {
+        label: "Kaymaha Kongo",
+        title: "Kaymaha Roobka & Cimilada",
+        subtitle: "Dooxada Kongo oo ah sambabka labaad ee ugu weyn ee dunida.",
+        sky: ["#064e3b", "#10b981", "#a7f3d0"],
+        ground: ["#047857", "#022c22"],
+        motif: "forest"
+      },
+      {
+        label: "Midnimada Afrika",
+        title: "Iskaashiga & Mustaqbalka Qaaradda",
+        subtitle: "Ganacsiga xorta ah, dhalinyarada iyo nabadda Afrika.",
+        sky: ["#065f46", "#d97706", "#dc2626"],
+        ground: ["#15803d", "#052e16"],
+        motif: "unity"
+      }
+    ];
+
+    function buildSlideSvg(slide, idx) {
+      const [s1, s2, s3] = slide.sky;
+      const [g1, g2] = slide.ground;
+      const gradId = `skyGrad${idx}`;
+      const gndId = `gndGrad${idx}`;
+
+      const elephantSvg = `
+        <g transform="translate(210, 212)" fill="#334155" stroke="#94a3b8" stroke-width="1.5">
+          <rect x="18" y="42" width="16" height="58" rx="6" />
+          <rect x="40" y="44" width="16" height="56" rx="6" />
+          <rect x="92" y="42" width="16" height="58" rx="6" />
+          <rect x="114" y="44" width="16" height="56" rx="6" />
+          <ellipse cx="78" cy="36" rx="68" ry="38" />
+          <ellipse cx="136" cy="40" rx="22" ry="30" fill="#475569" />
+          <circle cx="152" cy="34" r="24" />
+          <path d="M172,38 Q196,52 184,84 Q178,94 170,88" fill="none" stroke="#475569" stroke-width="12" stroke-linecap="round" />
+          <path d="M162,48 Q186,58 194,46" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
+        </g>`;
+
+      const giraffeSvg = `
+        <g transform="translate(820, 110)">
+          <rect x="28" y="135" width="8" height="92" rx="4" fill="#d97706" />
+          <rect x="46" y="135" width="8" height="95" rx="4" fill="#b45309" />
+          <rect x="86" y="135" width="8" height="90" rx="4" fill="#d97706" />
+          <rect x="104" y="135" width="8" height="94" rx="4" fill="#b45309" />
+          <ellipse cx="70" cy="126" rx="54" ry="26" fill="#f59e0b" />
+          <polygon points="94,116 118,116 138,16 114,16" fill="#f59e0b" />
+          <ellipse cx="136" cy="16" rx="22" ry="11" fill="#fbbf24" />
+          <line x1="126" y1="8" x2="122" y2="-8" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
+          <line x1="138" y1="8" x2="140" y2="-9" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
+          <g fill="#78350f">
+            <circle cx="52" cy="120" r="7" /><circle cx="76" cy="130" r="8" /><circle cx="96" cy="118" r="6" />
+            <circle cx="122" cy="82" r="6" /><circle cx="126" cy="56" r="5" /><circle cx="130" cy="34" r="4.5" />
+          </g>
+        </g>`;
+
+      let extras = "";
+      if (slide.motif === "farm-elephant") extras = elephantSvg + giraffeSvg;
+      else if (slide.motif === "giraffe") extras = giraffeSvg;
+      else if (slide.motif === "crops") extras = `<g stroke="#bef264" stroke-width="3" opacity="0.55" fill="none"><path d="M0,295 Q300,275 600,296 T1200,288"/><path d="M0,335 Q300,315 600,336 T1200,328"/><path d="M0,375 Q300,355 600,376 T1200,368"/></g>` + elephantSvg;
+      else if (slide.motif === "mountain") extras = `<polygon points="560,260 760,95 960,260" fill="#e2e8f0" opacity="0.85"/><polygon points="700,145 760,95 820,145" fill="#ffffff"/>` + giraffeSvg;
+      else if (slide.motif === "river") extras = `<path d="M0,310 Q320,275 620,330 T1200,305 L1200,385 Q820,400 540,355 T0,360 Z" fill="#38bdf8" opacity="0.55"/>`;
+      else if (slide.motif === "desert") extras = `<circle cx="940" cy="120" r="56" fill="#fef08a" opacity="0.9"/><path d="M0,275 Q360,210 740,270 T1200,245 L1200,420 L0,420 Z" fill="#d97706" opacity="0.55"/>`;
+      else if (slide.motif === "coast") extras = `<rect x="0" y="275" width="1200" height="145" fill="#0284c7" opacity="0.65"/><path d="M760,265 L860,185 L880,265 Z" fill="#f8fafc" opacity="0.85"/>`;
+      else if (slide.motif === "city") extras = `<g fill="#0f172a" opacity="0.85"><rect x="680" y="135" width="58" height="145" rx="4"/><rect x="752" y="105" width="70" height="175" rx="4"/><rect x="836" y="150" width="54" height="130" rx="4"/><rect x="904" y="120" width="64" height="160" rx="4"/></g>`;
+      else if (slide.motif === "forest") extras = `<g fill="#065f46" opacity="0.85"><circle cx="220" cy="220" r="75"/><circle cx="320" cy="235" r="65"/><circle cx="880" cy="215" r="82"/><circle cx="980" cy="230" r="70"/></g>`;
+      else extras = elephantSvg + giraffeSvg;
+
+      return `
+        <svg class="w-full h-full object-cover" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${s1}" />
+              <stop offset="55%" stop-color="${s2}" />
+              <stop offset="100%" stop-color="${s3}" />
+            </linearGradient>
+            <linearGradient id="${gndId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${g1}" />
+              <stop offset="100%" stop-color="${g2}" />
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="275" fill="url(#${gradId})" />
+          <path d="M0,260 L1200,255 L1200,420 L0,420 Z" fill="url(#${gndId})" />
+          ${extras}
+        </svg>`;
+    }
+
+    const slidesContainer = document.getElementById("africaSlidesContainer");
+    const slideDots = document.getElementById("slideDots");
+    let currentSlideIdx = 0;
+
+    AFRICA_SLIDES.forEach((slide, idx) => {
+      const div = document.createElement("div");
+      div.className = `slide-layer ${idx === 0 ? "active" : ""}`;
+      div.innerHTML = buildSlideSvg(slide, idx);
+      slidesContainer.appendChild(div);
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.ariaLabel = `Sawirka ${idx + 1}`;
+      dot.className = `h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? "w-6 bg-amber-400" : "w-2 bg-white/50 hover:bg-white/80"}`;
+      dot.addEventListener("click", () => goToSlide(idx));
+      slideDots.appendChild(dot);
+    });
+
+    function goToSlide(idx) {
+      currentSlideIdx = (idx + AFRICA_SLIDES.length) % AFRICA_SLIDES.length;
+      const slide = AFRICA_SLIDES[currentSlideIdx];
+      document.querySelectorAll(".slide-layer").forEach((el, i) => el.classList.toggle("active", i === currentSlideIdx));
+      Array.from(slideDots.children).forEach((dot, i) => {
+        dot.className = `h-2 rounded-full transition-all cursor-pointer ${i === currentSlideIdx ? "w-6 bg-amber-400" : "w-2 bg-white/50 hover:bg-white/80"}`;
+      });
+      document.getElementById("slideCaptionBadge").textContent = `${currentSlideIdx + 1} / ${AFRICA_SLIDES.length} • ${slide.label}`;
+      document.getElementById("slideTitle").textContent = slide.title;
+      document.getElementById("slideSubtitle").textContent = slide.subtitle;
+    }
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => goToSlide(currentSlideIdx - 1));
+    document.getElementById("nextSlideBtn").addEventListener("click", () => goToSlide(currentSlideIdx + 1));
+    setInterval(() => goToSlide(currentSlideIdx + 1), 4500);
+
     // Kanaallada Wararka Qaaradda Afrika oo keliya
     const CHANNELS = [
       { num: 1, name: "Africanews English", category: "pan-africa", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_live", handle: "@africanews", videoId: "NQjabLGdP5g", isLive: true, verified: true },
@@ -377,21 +491,9 @@
       search: "",
       verifiedOnly: false,
       activeModalChannel: null,
-      orientation: "default",
-      isJiifActive: false,
-      currentTimeSec: 0,
       volume: 80,
       muted: false,
     };
-
-    const welcomeCard = document.getElementById("welcomeCard");
-    const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
-    const dayNightBadge = document.getElementById("dayNightBadge");
-    const dayNightClockBadge = document.getElementById("dayNightClockBadge");
-    const skyStop1 = document.getElementById("skyStop1");
-    const skyStop2 = document.getElementById("skyStop2");
-    const skyStop3 = document.getElementById("skyStop3");
-    const sunMoonOrb = document.getElementById("sunMoonOrb");
 
     function updateLiveCountryClock() {
       const now = new Date();
@@ -404,30 +506,22 @@
       } catch {
         clockText = now.toTimeString().slice(0, 8);
       }
-      dayNightClockBadge.textContent = `${clockText} ${userLocationState.countryName}`;
+      document.getElementById("dayNightClockBadge").textContent = `${clockText} ${userLocationState.countryName}`;
     }
 
     function syncWelcomeDayNight() {
       const hour = new Date().getHours();
       const isDay = hour >= 6 && hour < 18;
+      const card = document.getElementById("welcomeCard");
+      const badge = document.getElementById("dayNightBadge");
       if (isDay) {
-        welcomeCard.classList.remove("welcome-night-mode");
-        welcomeCard.classList.add("welcome-day-mode");
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-amber-200/10 transition-colors duration-700";
-        skyStop1.setAttribute("stop-color", "#0284c7");
-        skyStop2.setAttribute("stop-color", "#38bdf8");
-        skyStop3.setAttribute("stop-color", "#fef08a");
-        sunMoonOrb.setAttribute("fill", "#fef08a");
-        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • BEERAHA &amp; SAVANNA AFRIKA</span>";
+        card.classList.remove("welcome-night-mode");
+        card.classList.add("welcome-day-mode");
+        badge.innerHTML = "<span>☀️</span><span>MAALIN • 10 SAWIR OO AFRIKA AH</span>";
       } else {
-        welcomeCard.classList.remove("welcome-day-mode");
-        welcomeCard.classList.add("welcome-night-mode");
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-slate-950/45 transition-colors duration-700";
-        skyStop1.setAttribute("stop-color", "#020617");
-        skyStop2.setAttribute("stop-color", "#78350f");
-        skyStop3.setAttribute("stop-color", "#d97706");
-        sunMoonOrb.setAttribute("fill", "#e2e8f0");
-        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • BEERAHA &amp; SAVANNA AFRIKA</span>";
+        card.classList.remove("welcome-day-mode");
+        card.classList.add("welcome-night-mode");
+        badge.innerHTML = "<span>🌙</span><span>HABEEN • 10 SAWIR OO AFRIKA AH</span>";
       }
       updateLiveCountryClock();
     }
@@ -442,7 +536,6 @@
       const reg = CHANNELS.filter((c) => c.category === "regional").length;
       const live = CHANNELS.filter(isChannelCurrentlyLive).length;
       document.getElementById("headerChannelCount").textContent = String(total);
-      document.getElementById("heroChannelCount").textContent = String(total);
       document.getElementById("tabCountAll").textContent = String(total);
       document.getElementById("tabCountPanAfrica").textContent = String(pan);
       document.getElementById("tabCountRegional").textContent = String(reg);
