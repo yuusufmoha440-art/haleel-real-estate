@@ -201,7 +201,7 @@
         alt="Caalamka oo isku xiran habeen iyo maalin"
         loading="eager"
         data-day-src="https://static.vecteezy.com/system/resources/previews/067/294/832/non_2x/africa-and-the-middle-east-from-space-free-photo.jpeg"
-        data-night-src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
+        data-night-src="https://assets.weforum.org/article/image/fSFFPjj59It2bcZo_5kR9kbwVpKb-A7uARBA0f219MM.jpg?w=1440"
         onerror="this.onerror=null; if(this.dataset.fallbackTried){this.style.display='none';}else{this.dataset.fallbackTried='1';this.src=this.dataset.nightSrc;}"
         class="welcome-earth-img relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-95"
       />
@@ -518,7 +518,7 @@
     function setWelcomeEarthImage(isDay) {
       if (!welcomeEarthImg) return;
       const daySrc = welcomeEarthImg.dataset.daySrc || "https://static.vecteezy.com/system/resources/previews/067/294/832/non_2x/africa-and-the-middle-east-from-space-free-photo.jpeg";
-      const nightSrc = welcomeEarthImg.dataset.nightSrc || "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg";
+      const nightSrc = welcomeEarthImg.dataset.nightSrc || "https://assets.weforum.org/article/image/fSFFPjj59It2bcZo_5kR9kbwVpKb-A7uARBA0f219MM.jpg?w=1440";
       const targetSrc = isDay ? daySrc : nightSrc;
       welcomeEarthImg.alt = isDay ? "Maalin — Muuqaalka Dhulka oo iftiimaya" : "Habeen — Muuqaalka Dhulka habeenkii";
       if (welcomeEarthImg.getAttribute("src") !== targetSrc) {
@@ -528,9 +528,38 @@
       }
     }
 
+    function getLocalSecondsSinceMidnight() {
+      const now = new Date();
+      const tz = userLocationState.timeZone;
+      if (!tz) {
+        return now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      }
+      try {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+          timeZone: tz,
+        }).formatToParts(now);
+        const h = Number(parts.find((p) => p.type === "hour")?.value ?? now.getHours());
+        const m = Number(parts.find((p) => p.type === "minute")?.value ?? now.getMinutes());
+        const s = Number(parts.find((p) => p.type === "second")?.value ?? now.getSeconds());
+        return h * 3600 + m * 60 + s;
+      } catch (e) {
+        return now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      }
+    }
+
+    function isDaytimeBySchedule() {
+      const sec = getLocalSecondsSinceMidnight();
+      const dayStartSec = 5 * 3600;   // 05:00:00 AM
+      const nightStartSec = 18 * 3600; // 06:00:00 PM (18:00:00)
+      return sec >= dayStartSec && sec < nightStartSec;
+    }
+
     function syncWelcomeDayNight() {
-      const hour = getLocalHourForLocation();
-      const isDay = hour >= 6 && hour < 18;
+      const isDay = isDaytimeBySchedule();
       setWelcomeEarthImage(isDay);
 
       if (isDay) {
@@ -900,8 +929,10 @@
 
     syncWelcomeDayNight();
     detectUserCountry();
-    setInterval(updateLiveCountryClock, 1000);
-    setInterval(syncWelcomeDayNight, 60000);
+    setInterval(() => {
+      updateLiveCountryClock();
+      syncWelcomeDayNight();
+    }, 1000);
     renderChannels();
   </script>
 </body>
