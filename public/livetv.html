@@ -13,19 +13,7 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            sahan: {
-              bg: '#006CC2',
-              card: '#08182e',
-              cardHover: '#0c2342',
-              accent: '#ef4444',
-              cyan: '#38bdf8',
-              gold: '#fbbf24'
-            }
-          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           keyframes: {
             fadeSlideUp: {
               '0%': { opacity: '0', transform: 'translateY(18px) scale(0.97)' },
@@ -61,24 +49,14 @@
     };
   </script>
   <style>
-    html, body {
-      touch-action: pan-y;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #006CC2;
-      color: #f8fafc;
-      overflow-x: hidden;
-    }
+    html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', sans-serif; background-color: #006CC2; color: #f8fafc; overflow-x: hidden; }
 
     @keyframes blueGridDrift {
       0% { background-position: 0% 50%, 0 0, 0 0; }
       50% { background-position: 100% 50%, 40px 40px, 40px 40px; }
       100% { background-position: 0% 50%, 80px 80px, 80px 80px; }
     }
-
     .bg-animated-blue {
       background-color: #006CC2;
       background-image:
@@ -88,47 +66,23 @@
       background-size: 400% 400%, 40px 40px, 40px 40px;
       animation: blueGridDrift 16s ease-in-out infinite;
     }
-
-    .glass-bar {
-      background: rgba(0, 48, 94, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    .glass-card {
-      background: linear-gradient(160deg, rgba(10, 25, 47, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .channel-card {
-      opacity: 0;
-      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      touch-action: pan-y;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .channel-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.45);
-    }
-
+    .glass-bar { background: rgba(0, 48, 94, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .glass-card { background: linear-gradient(160deg, rgba(10, 25, 47, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+    .channel-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.45); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Clean, uniform frame covering YouTube header */
+    /* Clean, uniform white-framed top bar covering YouTube header */
     .yt-mask-top {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 68px;
-      background: linear-gradient(180deg, rgba(2, 6, 23, 0.96) 0%, rgba(8, 24, 46, 0.92) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      z-index: 12;
+      height: 58px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      z-index: 15;
       pointer-events: auto;
     }
 
@@ -138,10 +92,10 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 64px;
-      background: linear-gradient(0deg, rgba(2, 6, 23, 0.97) 0%, rgba(2, 6, 23, 0.85) 65%, rgba(2, 6, 23, 0) 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      z-index: 12;
+      height: 56px;
+      background: linear-gradient(0deg, #ffffff 0%, rgba(255, 255, 255, 0.92) 70%, rgba(255, 255, 255, 0) 100%);
+      border-top: 1px solid #e2e8f0;
+      z-index: 15;
       pointer-events: auto;
     }
 
@@ -150,11 +104,16 @@
       bottom: 0;
       right: 0;
       width: 112px;
-      height: 76px;
-      background: linear-gradient(135deg, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.99) 100%);
-      border-top-left-radius: 14px;
-      z-index: 13;
+      height: 64px;
+      background: #ffffff;
+      border-top-left-radius: 12px;
+      z-index: 16;
       pointer-events: auto;
+    }
+
+    #modalIframe {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
     }
   </style>
 </head>
@@ -172,9 +131,7 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-100 to-cyan-200 bg-clip-text text-transparent">
-              SAHAN TV
-            </span>
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-100 to-cyan-200 bg-clip-text text-transparent">SAHAN TV</span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600/90 text-white shadow">
               <span class="relative flex h-2 w-2">
                 <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
@@ -196,24 +153,16 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">10 Kanaal Live</span>
         </div>
-
-        <a
-          href="tv.html"
-          id="backToTvBtn"
-          class="px-3.5 py-2 rounded-xl font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-md shadow-cyan-500/25 flex items-center gap-1.5 transition cursor-pointer"
-          title="Ku noqo bogga tv.html"
-        >
-          <span>📺</span>
-          <span>Back to TV</span>
+        <a href="tv.html" id="backToTvBtn" class="px-3.5 py-2 rounded-xl font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-md shadow-cyan-500/25 flex items-center gap-1.5 transition cursor-pointer">
+          <span>📺</span><span>Back to TV</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Welcome Card Above Channels (Earth at Night City Lights) -->
+  <!-- Welcome Card Above Channels -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div class="relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl">
-      <!-- Fallback Earth-at-night glow vector if external image is blocked -->
       <svg class="absolute inset-0 w-full h-full object-cover opacity-90" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <radialGradient id="spaceGlow" cx="68%" cy="45%" r="60%">
@@ -235,15 +184,8 @@
           <circle cx="710" cy="222" r="3.5" /><circle cx="745" cy="212" r="2.6" /><circle cx="780" cy="232" r="4" />
           <circle cx="815" cy="205" r="2.5" /><circle cx="850" cy="228" r="3.2" /><circle cx="890" cy="242" r="2.2" />
           <circle cx="930" cy="218" r="3.8" /><circle cx="970" cy="248" r="2.4" /><circle cx="1015" cy="264" r="3" />
-          <circle cx="695" cy="278" r="2" /><circle cx="760" cy="268" r="2.8" /><circle cx="835" cy="274" r="2.1" />
-        </g>
-        <g fill="#ffffff" opacity="0.65">
-          <circle cx="120" cy="70" r="1.2" /><circle cx="260" cy="120" r="1.5" /><circle cx="410" cy="55" r="1" />
-          <circle cx="530" cy="135" r="1.3" /><circle cx="920" cy="80" r="1.4" /><circle cx="1090" cy="110" r="1.1" />
         </g>
       </svg>
-
-      <!-- Real NASA/Wikimedia Earth at night city lights photo -->
       <img
         src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
         alt="Caalamka xilli habeen ah oo dhulku iftiimayo"
@@ -251,28 +193,18 @@
         onerror="this.style.display='none'"
         class="relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-85"
       />
-
-      <!-- Gradient overlay for crisp readability -->
       <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/35"></div>
-
-      <!-- Welcome Card Content -->
       <div class="relative z-[3] -mt-56 sm:-mt-64 md:-mt-72 h-56 sm:h-64 md:h-72 p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-bold backdrop-blur">
-            <span>🌍</span>
-            <span>EARTH AT NIGHT • LIVE COVERAGE</span>
+            <span>🌍</span><span>EARTH AT NIGHT • LIVE COVERAGE</span>
           </span>
-          <span class="px-3 py-1 rounded-full bg-slate-950/70 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur">
-            24/7 Wararka Caalamka
-          </span>
+          <span class="px-3 py-1 rounded-full bg-slate-950/70 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur">24/7 Wararka Caalamka</span>
         </div>
-
         <div class="max-w-2xl">
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow">
-            Ku soo dhawoow Sahan TV Live Hub
-          </h1>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow">Ku soo dhawoow Sahan TV Live Hub</h1>
           <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-200/95 leading-relaxed">
-            La soco <span id="heroChannelCount" class="font-bold text-cyan-300">10</span> kanaal oo warar caalami iyo Carabi ah si toos ah, iyadoo dhulka habeenkii iftiimaya uu ku xasuusinayo baahinta aan kala joogsiga lahayn.
+            La soco <span id="heroChannelCount" class="font-bold text-cyan-300">10</span> kanaal oo warar caalami iyo Carabi ah si toos ah.
           </p>
         </div>
       </div>
@@ -282,76 +214,41 @@
   <!-- Filter & Search Controls -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Qaybaha kanaallada">
-        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/30">
-          Dhammaan (<span id="tabCountAll">10</span>)
-        </button>
-        <button data-category="international" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">
-          🌍 Caalami (<span id="tabCountInternational">8</span>)
-        </button>
-        <button data-category="arabic" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">
-          🕌 Carabi (<span id="tabCountArabic">2</span>)
-        </button>
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/30">Dhammaan (<span id="tabCountAll">10</span>)</button>
+        <button data-category="international" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">🌍 Caalami (<span id="tabCountInternational">8</span>)</button>
+        <button data-category="arabic" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">🕌 Carabi (<span id="tabCountArabic">2</span>)</button>
       </div>
-
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Raadi kanaal ama gobol..."
-            class="w-full pl-10 pr-9 py-2 rounded-xl bg-slate-950/75 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/25 transition"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            aria-label="Nadiifi raadinta"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-          >
-            ✕
-          </button>
+          <input id="searchInput" type="text" placeholder="Raadi kanaal ama gobol..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950/75 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 transition" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white">✕</button>
         </div>
-
-        <button
-          id="verifiedOnlyBtn"
-          type="button"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition whitespace-nowrap"
-        >
-          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-          <span>Live Kaliya</span>
+        <button id="verifiedOnlyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition">
+          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span><span>Live Kaliya</span>
         </button>
       </div>
     </div>
-
     <div class="mt-3 px-1 flex items-center justify-between text-xs text-sky-100 font-medium">
       <p id="resultsSummary">Waxaa muuqda 10 kanaal</p>
-      <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-cyan-200 font-semibold underline">
-        Dib u daji shaandhaynta
-      </button>
+      <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-cyan-200 font-semibold underline">Dib u daji shaandhaynta</button>
     </div>
   </section>
 
-  <!-- Modern Responsive Grid of Live Channel Cards -->
+  <!-- Channels Grid -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
     <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-white/15 mt-4">
       <div class="text-4xl mb-3">📺</div>
       <h3 class="text-lg font-bold text-white">Wax kanaal ah oo u dhigma lama helin</h3>
-      <p class="text-sm text-slate-300 mt-1">Isku day eray kale ama beddel qaybaha kanaallada.</p>
-      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition">
-        Muuji Dhammaan Kanaallada
-      </button>
+      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition">Muuji Dhammaan Kanaallada</button>
     </div>
   </main>
 
-  <!-- Live Preview Modal (White TV Background) -->
+  <!-- Live Preview Modal (White TV Frame + Clean Controls Inside Frame) -->
   <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-4xl rounded-3xl bg-white text-slate-900 border border-slate-200 shadow-2xl overflow-hidden animate-fadeSlideUp">
-      <div class="px-5 py-4 border-b border-slate-200 bg-white flex items-center justify-between gap-3">
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-white flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="relative flex h-3 w-3 shrink-0">
             <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
@@ -363,20 +260,12 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <a
-            href="tv.html"
-            id="modalBackToTvBtn"
-            class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition cursor-pointer"
-          >
-            📺 Back to TV
-          </a>
-          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 transition">
-            ✕
-          </button>
+          <a href="tv.html" id="modalBackToTvBtn" class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition">📺 Back to TV</a>
+          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 transition">✕</button>
         </div>
       </div>
 
-      <div class="relative w-full bg-white flex items-center justify-center p-2 sm:p-4 transition-all duration-300">
+      <div class="relative w-full bg-white flex items-center justify-center p-2 sm:p-4">
         <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-200 bg-white transition-all duration-300">
           <iframe
             id="modalIframe"
@@ -387,46 +276,39 @@
             allowfullscreen
           ></iframe>
 
-          <!-- Clean overlay masks hiding YouTube header, progress bar & fullscreen button -->
+          <!-- Clean white header mask with Rotate, Rewind (-10s), Forward (+10s) inside Frame -->
           <div id="ytMasks" class="hidden">
-            <div class="yt-mask-top flex items-center justify-between px-4 pr-44">
-              <div class="flex items-center gap-2.5 min-w-0">
+            <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
+              <div class="flex items-center gap-2 min-w-0">
                 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-black tracking-wider shrink-0">
-                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                  LIVE
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
                 </span>
-                <span id="maskChannelLabel" class="text-xs font-bold text-white/95 tracking-wide truncate">
-                  SAHAN TV LIVE
-                </span>
+                <span id="maskChannelLabel" class="text-xs font-bold text-slate-900 truncate">SAHAN TV LIVE</span>
               </div>
-              <div class="hidden sm:flex items-end gap-0.5 h-3.5 shrink-0" aria-hidden="true">
-                <span class="w-1 h-1.5 rounded-sm bg-cyan-300 animate-signalPulse" style="animation-delay:0ms"></span>
-                <span class="w-1 h-2.5 rounded-sm bg-cyan-300 animate-signalPulse" style="animation-delay:180ms"></span>
-                <span class="w-1 h-3.5 rounded-sm bg-emerald-300 animate-signalPulse" style="animation-delay:360ms"></span>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="frameRewindBtn" type="button" title="Celi muuqaalka (-10s)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 text-[11px] font-bold transition cursor-pointer">
+                  ⏪ -10s
+                </button>
+                <button id="frameForwardBtn" type="button" title="Horay uwad muuqaalka (+10s)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 text-[11px] font-bold transition cursor-pointer">
+                  +10s ⏩
+                </button>
+                <button id="frameRotateBtn" type="button" title="Rog shaashadda" class="px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
+                  ↻ Rog <span id="rotateAngleLabel">0°</span>
+                </button>
+                <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-800">Landscape</span>
+                <span id="modalVolumeHud" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[11px] font-bold font-mono text-emerald-700">🔊 80%</span>
               </div>
             </div>
             <div class="yt-mask-bottom"></div>
             <div class="yt-mask-fs"></div>
           </div>
 
-          <!-- Unavailable Overlay when channel is not live -->
+          <!-- Unavailable Overlay -->
           <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-white/95 flex flex-col items-center justify-center p-6 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 flex items-center justify-center text-xl font-bold mb-3">
-              !
-            </div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 flex items-center justify-center text-xl font-bold mb-3">!</div>
             <h3 class="text-lg font-extrabold text-slate-900">Unavailable</h3>
-            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-600 max-w-md">
-              Kanaalkani hadda Live kuma jiro. Markuu Live soo galo ayaa si toos ah loo fasaxayaa.
-            </p>
-          </div>
-
-          <div class="pointer-events-none absolute top-3.5 right-3.5 z-20 flex items-center gap-2">
-            <span id="modalOrientationBadge" class="px-2.5 py-1 rounded-lg bg-white/95 border border-slate-300 text-[11px] font-bold text-slate-900 shadow">
-              Landscape
-            </span>
-            <span id="modalVolumeHud" class="px-2.5 py-1 rounded-lg bg-white/95 border border-slate-300 text-[11px] font-bold font-mono text-emerald-700 shadow">
-              🔊 80%
-            </span>
+            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-600 max-w-md">Kanaalkani hadda Live kuma jiro.</p>
           </div>
         </div>
       </div>
@@ -434,48 +316,16 @@
       <div class="px-4 sm:px-5 py-3.5 bg-white border-t border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-slate-600 font-semibold mr-1">Muuqaalka:</span>
-          <button
-            id="orientHorizontalBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300"
-          >
-            ↔ Horizantol
-          </button>
-          <button
-            id="orientLandscapeBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30"
-          >
-            🖥 Landscape
-          </button>
-          <button
-            id="modalFullscreenBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-300"
-          >
-            ⛶ Fullscreen
-          </button>
+          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300">↔ Horizantol</button>
+          <button id="orientLandscapeBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30">🖥 Landscape</button>
+          <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-300">⛶ Fullscreen</button>
         </div>
 
         <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2">
-          <button
-            id="modalMuteBtn"
-            type="button"
-            aria-label="Aamus ama fur Voleum-ka"
-            class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold transition cursor-pointer flex items-center gap-1.5"
-          >
-            <span id="modalVolumeIcon">🔊</span>
-            <span class="text-slate-800">Voleum</span>
+          <button id="modalMuteBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold transition cursor-pointer flex items-center gap-1.5">
+            <span id="modalVolumeIcon">🔊</span><span class="text-slate-800">Voleum</span>
           </button>
-          <input
-            id="modalVolumeSlider"
-            type="range"
-            min="0"
-            max="100"
-            value="80"
-            aria-label="Xaddid Voleum-ka"
-            class="w-28 sm:w-36 accent-cyan-500 cursor-pointer"
-          />
+          <input id="modalVolumeSlider" type="range" min="0" max="100" value="80" class="w-28 sm:w-36 accent-cyan-500 cursor-pointer" />
           <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-slate-900">80%</span>
         </div>
       </div>
@@ -509,129 +359,14 @@
       10: { bg1: "#0369a1", bg2: "#0ea5e9", accent: "#bae6fd", style: "globe",   mark: "AFR" },
     };
 
-    function isChannelCurrentlyLive(channel) {
-      if (!channel) return false;
-      if (channel.liveMode === "24/7 Toos") return true;
-      return Boolean(channel.isLive);
-    }
-
-    function getCustomChannelLogoSvg(channel) {
-      const cfg = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#0f172a", bg2: "#1e293b", accent: "#38bdf8", style: "ring", mark: String(channel.num) };
-      const gradId = `logoGrad${channel.num}`;
-      let motifSvg = "";
-      if (cfg.style === "globe") {
-        motifSvg = `<circle cx="32" cy="32" r="21" fill="none" stroke="${cfg.accent}" stroke-width="1.4" opacity="0.35" /><ellipse cx="32" cy="32" rx="11" ry="21" fill="none" stroke="${cfg.accent}" stroke-width="1.3" opacity="0.35" />`;
-      } else if (cfg.style === "ring") {
-        motifSvg = `<circle cx="32" cy="32" r="22" fill="none" stroke="${cfg.accent}" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.45" /><circle cx="50" cy="14" r="3.5" fill="${cfg.accent}" />`;
-      } else if (cfg.style === "diamond") {
-        motifSvg = `<polygon points="32,7 57,32 32,57 7,32" fill="none" stroke="${cfg.accent}" stroke-width="1.4" opacity="0.35" />`;
-      } else {
-        motifSvg = `<rect x="13" y="47" width="6" height="7" rx="2" fill="${cfg.accent}" opacity="0.55" /><rect x="23" y="43" width="6" height="11" rx="2" fill="${cfg.accent}" opacity="0.7" /><rect x="33" y="39" width="6" height="15" rx="2" fill="${cfg.accent}" opacity="0.85" /><rect x="43" y="35" width="6" height="19" rx="2" fill="${cfg.accent}" />`;
-      }
-      return `
-        <svg class="w-10 h-10 rounded-xl shrink-0 shadow border border-white/20" viewBox="0 0 64 64" role="img" aria-label="${channel.name} logo">
-          <defs>
-            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${cfg.bg1}" />
-              <stop offset="100%" stop-color="${cfg.bg2}" />
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="url(#${gradId})" />
-          ${motifSvg}
-          <text x="32" y="${cfg.style === "bars" ? "30" : "37"}" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="13.5">${cfg.mark}</text>
-        </svg>
-      `;
-    }
-
-    function getLivePreviewThumbUrl(channel) {
-      if (channel.videoId && channel.videoId.trim().length > 0) {
-        return `https://i.ytimg.com/vi/${encodeURIComponent(channel.videoId.trim())}/hqdefault.jpg`;
-      }
-      return "";
-    }
-
-    function getLiveCardMediaHtml(channel) {
-      const cfg = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#0f766e", bg2: "#0284c7", accent: "#fef08a", mark: String(channel.num) };
-      const liveNow = isChannelCurrentlyLive(channel);
-      const thumbUrl = getLivePreviewThumbUrl(channel);
-      const timeLabel = `18:${String((channel.num * 5) % 60).padStart(2, "0")}`;
-
-      const statusBadge = liveNow
-        ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-600/95 text-white text-[11px] font-extrabold tracking-wide shadow-lg backdrop-blur">
-             <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-             LIVE
-           </span>`
-        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950/90 text-amber-300 border border-amber-400/50 text-[11px] font-extrabold tracking-wide shadow-lg">
-             UNAVAILABLE
-           </span>`;
-
-      const fallbackSceneHtml = `
-        <div class="live-fallback-scene absolute inset-0 flex flex-col justify-between p-4 select-none" style="background: linear-gradient(135deg, ${cfg.bg1} 0%, ${cfg.bg2} 100%);">
-          <div class="pointer-events-none absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/20 blur-xl"></div>
-          <div class="pointer-events-none absolute -bottom-8 -left-8 w-28 h-28 rounded-full blur-xl" style="background:${cfg.accent}; opacity:0.35;"></div>
-          <div class="mt-7 flex items-center justify-between gap-3 z-10">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-slate-950/55 border border-white/25 flex items-center justify-center shrink-0 shadow-lg">
-                <span class="text-sm font-black text-white tracking-tight">${cfg.mark}</span>
-              </div>
-              <div class="min-w-0">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-white/95 truncate">
-                  ${liveNow ? "Muuqaalka Tooska ah" : "Unavailable • Off-Air"}
-                </p>
-                <p class="text-xs font-bold text-white/85 truncate">${channel.name}</p>
-              </div>
-            </div>
-            <span class="px-2 py-0.5 rounded bg-slate-950/65 border border-white/15 text-[10px] font-mono font-bold text-cyan-200 shrink-0">${timeLabel}</span>
-          </div>
-          <div class="h-7"></div>
-        </div>
-      `;
-
-      const imgHtml = thumbUrl
-        ? `<img src="${thumbUrl}" alt="Sawirka muuqaalka hadda ka socda ${channel.name}" loading="lazy" onerror="this.style.display='none'; const fb = this.parentElement.querySelector('.live-fallback-scene'); if (fb) fb.style.display='flex';" class="relative z-[2] w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />`
-        : "";
-
-      const playOverlay = liveNow
-        ? `<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
-             <div class="w-14 h-14 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-2xl border-2 border-white/80 transform scale-90 group-hover:scale-100 transition-transform">
-               <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-             </div>
-           </div>`
-        : "";
-
-      return `
-        <div class="relative w-full aspect-video rounded-t-3xl overflow-hidden bg-slate-950 cursor-pointer" data-open-num="${channel.num}" aria-label="Muuqaalka tooska ah ee ${channel.name}">
-          ${fallbackSceneHtml}
-          ${imgHtml}
-          <div class="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/40"></div>
-          ${playOverlay}
-          <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
-            ${statusBadge}
-            <span class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-white/15 text-[10px] font-bold font-mono text-white backdrop-blur">#${String(channel.num).padStart(2, "0")}</span>
-          </div>
-          <div class="absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2">
-            <div class="overflow-hidden rounded-lg bg-slate-950/80 border border-white/15 px-2.5 py-1 flex-1 backdrop-blur">
-              <div class="whitespace-nowrap text-[11px] font-semibold text-sky-100 inline-block animate-tickerScroll">
-                <span>${channel.headline} • ${channel.region} • </span>
-                <span>${channel.headline} • ${channel.region} • </span>
-              </div>
-            </div>
-            <div class="flex items-end gap-0.5 h-5 px-2 py-1 rounded-lg bg-slate-950/80 border border-white/15 shrink-0" aria-hidden="true">
-              <span class="w-1 h-1.5 rounded-sm bg-cyan-300 ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:0ms"></span>
-              <span class="w-1 h-2.5 rounded-sm bg-cyan-300 ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:180ms"></span>
-              <span class="w-1 h-3.5 rounded-sm bg-amber-300 ${liveNow ? "animate-signalPulse" : "opacity-35"}" style="animation-delay:360ms"></span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
     const state = {
       category: "all",
       search: "",
       verifiedOnly: false,
       activeModalChannel: null,
       orientation: "landscape",
+      rotationDeg: 0,
+      currentTimeSec: 0,
       volume: 80,
       muted: false,
       lastVolumeBeforeMute: 80,
@@ -646,14 +381,6 @@
     const verifiedDot = document.getElementById("verifiedDot");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
     const emptyResetBtn = document.getElementById("emptyResetBtn");
-    const headerChannelCount = document.getElementById("headerChannelCount");
-    const heroChannelCount = document.getElementById("heroChannelCount");
-    const tabCountAll = document.getElementById("tabCountAll");
-    const tabCountInternational = document.getElementById("tabCountInternational");
-    const tabCountArabic = document.getElementById("tabCountArabic");
-    const totalCountBadge = document.getElementById("totalCountBadge");
-    const verifiedIdCountBadge = document.getElementById("verifiedIdCountBadge");
-
     const streamModal = document.getElementById("streamModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalPlayerFrame = document.getElementById("modalPlayerFrame");
@@ -673,13 +400,40 @@
     const modalVolumeValue = document.getElementById("modalVolumeValue");
     const modalVolumeIcon = document.getElementById("modalVolumeIcon");
     const modalVolumeHud = document.getElementById("modalVolumeHud");
+    const frameRewindBtn = document.getElementById("frameRewindBtn");
+    const frameForwardBtn = document.getElementById("frameForwardBtn");
+    const frameRotateBtn = document.getElementById("frameRotateBtn");
+    const rotateAngleLabel = document.getElementById("rotateAngleLabel");
+
+    function isChannelCurrentlyLive(channel) {
+      return Boolean(channel && (channel.liveMode === "24/7 Toos" || channel.isLive));
+    }
+
+    function sendYtCommand(func, args = []) {
+      try {
+        if (modalIframe && modalIframe.contentWindow) {
+          modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+        }
+      } catch (e) {}
+    }
+
+    function applyFrameRotation() {
+      const deg = state.rotationDeg % 360;
+      const scale = deg === 90 || deg === 270 ? 0.68 : 1;
+      modalIframe.style.transform = `rotate(${deg}deg) scale(${scale})`;
+      rotateAngleLabel.textContent = `${deg}°`;
+    }
+
+    function seekRelative(deltaSeconds) {
+      state.currentTimeSec = Math.max(0, state.currentTimeSec + deltaSeconds);
+      sendYtCommand("seekTo", [state.currentTimeSec, true]);
+    }
 
     function getChannelEmbedUrl(channel) {
       if (!isChannelCurrentlyLive(channel)) return "";
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       const cleanParams = `&autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
-      const hasVideoId = channel.videoId && typeof channel.videoId === "string" && channel.videoId.trim().length > 0;
-      if (hasVideoId) {
+      if (channel.videoId && channel.videoId.trim().length > 0) {
         return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?${cleanParams.slice(1)}`;
       }
       return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}${cleanParams}`;
@@ -689,32 +443,25 @@
       state.orientation = mode === "horizontal" ? "horizontal" : "landscape";
       const isLandscape = state.orientation === "landscape";
       modalPlayerFrame.classList.remove("aspect-video", "aspect-[21/9]", "max-w-4xl", "max-w-full");
-      if (isLandscape) {
-        modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
-        modalOrientationBadge.textContent = "Landscape";
-        orientLandscapeBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
-        orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300";
-      } else {
-        modalPlayerFrame.classList.add("aspect-[21/9]", "max-w-full");
-        modalOrientationBadge.textContent = "Horizantol";
-        orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30";
-        orientLandscapeBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300";
-      }
+      modalPlayerFrame.classList.add(isLandscape ? "aspect-video" : "aspect-[21/9]", isLandscape ? "max-w-4xl" : "max-w-full");
+      modalOrientationBadge.textContent = isLandscape ? "Landscape" : "Horizantol";
+      orientLandscapeBtn.className = isLandscape
+        ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30"
+        : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300";
+      orientHorizontalBtn.className = !isLandscape
+        ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30"
+        : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300";
     }
 
     function updateModalVolumeUI() {
       const effectiveVol = state.muted ? 0 : Math.max(0, Math.min(100, Number(state.volume) || 0));
       modalVolumeSlider.value = String(effectiveVol);
       modalVolumeValue.textContent = `${effectiveVol}%`;
-      let icon = effectiveVol === 0 ? "🔇" : effectiveVol < 45 ? "🔉" : "🔊";
+      const icon = effectiveVol === 0 ? "🔇" : effectiveVol < 45 ? "🔉" : "🔊";
       modalVolumeIcon.textContent = icon;
       modalVolumeHud.textContent = `${icon} ${effectiveVol}%`;
-      try {
-        if (modalIframe && modalIframe.contentWindow) {
-          modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: effectiveVol === 0 ? "mute" : "unMute", args: [] }), "*");
-          modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [effectiveVol] }), "*");
-        }
-      } catch (e) {}
+      sendYtCommand(effectiveVol === 0 ? "mute" : "unMute", []);
+      sendYtCommand("setVolume", [effectiveVol]);
     }
 
     function syncChannelCounts() {
@@ -722,14 +469,13 @@
       const intl = CHANNELS.filter((c) => c.category === "international").length;
       const arabic = CHANNELS.filter((c) => c.category === "arabic").length;
       const live = CHANNELS.filter((c) => isChannelCurrentlyLive(c)).length;
-
-      if (headerChannelCount) headerChannelCount.textContent = String(total);
-      if (heroChannelCount) heroChannelCount.textContent = String(total);
-      if (tabCountAll) tabCountAll.textContent = String(total);
-      if (tabCountInternational) tabCountInternational.textContent = String(intl);
-      if (tabCountArabic) tabCountArabic.textContent = String(arabic);
-      if (totalCountBadge) totalCountBadge.textContent = String(total);
-      if (verifiedIdCountBadge) verifiedIdCountBadge.textContent = `${live} Kanaal Live`;
+      document.getElementById("headerChannelCount").textContent = String(total);
+      document.getElementById("heroChannelCount").textContent = String(total);
+      document.getElementById("tabCountAll").textContent = String(total);
+      document.getElementById("tabCountInternational").textContent = String(intl);
+      document.getElementById("tabCountArabic").textContent = String(arabic);
+      document.getElementById("totalCountBadge").textContent = String(total);
+      document.getElementById("verifiedIdCountBadge").textContent = `${live} Kanaal Live`;
     }
 
     function getFilteredChannels() {
@@ -738,17 +484,20 @@
         const liveNow = isChannelCurrentlyLive(ch);
         const matchesCat = state.category === "all" || ch.category === state.category;
         const matchesVerified = !state.verifiedOnly || liveNow;
-        const statusLabel = liveNow ? "baahin toos ah live" : "unavailable";
-        const matchesQuery = !query || ch.name.toLowerCase().includes(query) || (ch.handle && ch.handle.toLowerCase().includes(query)) || ch.region.toLowerCase().includes(query) || statusLabel.includes(query) || String(ch.num) === query;
+        const matchesQuery = !query || ch.name.toLowerCase().includes(query) || ch.region.toLowerCase().includes(query) || String(ch.num) === query;
         return matchesCat && matchesVerified && matchesQuery;
       });
+    }
+
+    function getCustomChannelLogoSvg(channel) {
+      const cfg = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#0f172a", bg2: "#1e293b", mark: String(channel.num) };
+      return `<div class="w-10 h-10 rounded-xl shrink-0 shadow border border-white/20 flex items-center justify-center text-xs font-black text-white" style="background:linear-gradient(135deg,${cfg.bg1},${cfg.bg2})">${cfg.mark}</div>`;
     }
 
     function renderChannels() {
       syncChannelCounts();
       const filtered = getFilteredChannels();
       channelsGrid.innerHTML = "";
-
       const hasActiveFilters = state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
       resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
       resultsSummary.textContent = filtered.length === CHANNELS.length ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal` : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal`;
@@ -758,40 +507,34 @@
         emptyState.classList.remove("hidden");
         return;
       }
-
       emptyState.classList.add("hidden");
       channelsGrid.classList.remove("hidden");
 
       filtered.forEach((channel, idx) => {
         const liveNow = isChannelCurrentlyLive(channel);
+        const thumbUrl = channel.videoId ? `https://i.ytimg.com/vi/${encodeURIComponent(channel.videoId)}/hqdefault.jpg` : "";
         const card = document.createElement("article");
         card.className = "channel-card group rounded-3xl glass-card border border-white/15 flex flex-col overflow-hidden transition-all duration-300";
         card.style.animationDelay = `${Math.min(idx * 35, 380)}ms`;
-        const handleText = channel.handle ? ` • ${channel.handle}` : "";
-
         card.innerHTML = `
-          ${getLiveCardMediaHtml(channel)}
+          <div class="relative w-full aspect-video overflow-hidden bg-slate-950 cursor-pointer" data-open-num="${channel.num}">
+            ${thumbUrl ? `<img src="${thumbUrl}" alt="${channel.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />` : `<div class="w-full h-full flex items-center justify-center text-sm font-black text-white/80">${channel.name}</div>`}
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-red-600/95 text-white text-[11px] font-extrabold">LIVE</div>
+          </div>
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="flex items-start gap-3">
               ${getCustomChannelLogoSvg(channel)}
               <div class="min-w-0 flex-1">
-                <h3 class="text-base font-extrabold text-white group-hover:text-cyan-300 transition-colors truncate">${channel.name}</h3>
-                <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}${handleText}</p>
+                <h3 class="text-base font-extrabold text-white group-hover:text-cyan-300 truncate">${channel.name}</h3>
+                <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}</p>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${liveNow ? "text-emerald-300" : "text-amber-300"}">
-                <span class="w-2 h-2 rounded-full ${liveNow ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}"></span>
-                ${liveNow ? channel.liveMode : "Unavailable"}
-              </span>
-              <button type="button" data-watch-num="${channel.num}" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${liveNow ? "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-red-600/25" : "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30"}">
-                <span>${liveNow ? "▶" : "•"}</span>
-                <span>${liveNow ? "Daawo Live" : "Unavailable"}</span>
-              </button>
+            <div class="flex items-center justify-between pt-3 border-t border-white/10">
+              <span class="text-[11px] font-semibold text-emerald-300">${channel.liveMode}</span>
+              <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer">▶ Daawo Live</button>
             </div>
           </div>
         `;
-
         card.querySelector(".watch-btn").addEventListener("click", () => openStreamModal(channel));
         card.querySelector("[data-open-num]").addEventListener("click", () => openStreamModal(channel));
         channelsGrid.appendChild(card);
@@ -800,12 +543,13 @@
 
     function openStreamModal(channel) {
       state.activeModalChannel = channel;
+      state.rotationDeg = 0;
+      state.currentTimeSec = 0;
+      applyFrameRotation();
       const liveNow = isChannelCurrentlyLive(channel);
-      const handleInfo = channel.handle ? ` (${channel.handle})` : "";
-      modalChannelTitle.textContent = `#${channel.num} • ${channel.name}${handleInfo}`;
-      modalChannelMeta.textContent = liveNow ? `${channel.region} • Baahin Toos ah • Live` : `${channel.region} • Unavailable`;
+      modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
+      modalChannelMeta.textContent = `${channel.region} • Baahin Toos ah • Live`;
       maskChannelLabel.textContent = `SAHAN TV • ${channel.name.toUpperCase()}`;
-
       applyModalOrientation(state.orientation);
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
@@ -816,7 +560,7 @@
         modalIframe.src = "";
         ytMasks.classList.add("hidden");
         modalUnavailableOverlay.classList.remove("hidden");
-        modalUnavailableReason.textContent = `${channel.name}${handleInfo} hadda Live kuma jiro. Markuu Live soo galo ayaa si toos ah loo fasaxayaa.`;
+        modalUnavailableReason.textContent = `${channel.name} hadda Live kuma jiro.`;
       } else {
         modalUnavailableOverlay.classList.add("hidden");
         ytMasks.classList.remove("hidden");
@@ -825,88 +569,47 @@
     }
 
     function closeStreamModal() {
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      }
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
       modalIframe.src = "";
-      ytMasks.classList.add("hidden");
-      modalUnavailableOverlay.classList.add("hidden");
+      state.rotationDeg = 0;
+      applyFrameRotation();
       state.activeModalChannel = null;
       document.body.style.overflow = "";
     }
 
+    frameRotateBtn.addEventListener("click", () => {
+      state.rotationDeg = (state.rotationDeg + 90) % 360;
+      applyFrameRotation();
+    });
+    frameRewindBtn.addEventListener("click", () => seekRelative(-10));
+    frameForwardBtn.addEventListener("click", () => seekRelative(10));
+
     modalFullscreenBtn.addEventListener("click", () => {
-      if (!document.fullscreenElement) {
-        modalPlayerFrame.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
+      if (!document.fullscreenElement) modalPlayerFrame.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     });
 
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach((b) => {
-          b.classList.remove("active", "bg-red-600", "text-white", "shadow-md", "shadow-red-600/30");
-          b.classList.add("bg-slate-900/80", "text-slate-200", "hover:bg-slate-800", "border", "border-white/15");
+          b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15";
         });
-        btn.classList.add("active", "bg-red-600", "text-white", "shadow-md", "shadow-red-600/30");
-        btn.classList.remove("bg-slate-900/80", "text-slate-200", "hover:bg-slate-800", "border", "border-white/15");
+        btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/30";
         state.category = btn.dataset.category;
         renderChannels();
       });
     });
 
-    searchInput.addEventListener("input", (e) => {
-      state.search = e.target.value;
-      clearSearchBtn.classList.toggle("hidden", state.search.length === 0);
-      renderChannels();
-    });
-
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      state.search = "";
-      clearSearchBtn.classList.add("hidden");
-      renderChannels();
-      searchInput.focus();
-    });
-
+    searchInput.addEventListener("input", (e) => { state.search = e.target.value; renderChannels(); });
     verifiedOnlyBtn.addEventListener("click", () => {
       state.verifiedOnly = !state.verifiedOnly;
-      verifiedDot.classList.toggle("bg-emerald-400", state.verifiedOnly);
-      verifiedDot.classList.toggle("bg-slate-500", !state.verifiedOnly);
-      verifiedOnlyBtn.classList.toggle("border-emerald-400/60", state.verifiedOnly);
-      verifiedOnlyBtn.classList.toggle("text-emerald-200", state.verifiedOnly);
+      verifiedDot.className = `w-2.5 h-2.5 rounded-full ${state.verifiedOnly ? "bg-emerald-400" : "bg-slate-500"}`;
       renderChannels();
     });
-
-    function resetAllFilters() {
-      state.category = "all";
-      state.search = "";
-      state.verifiedOnly = false;
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
-      verifiedDot.classList.add("bg-slate-500");
-      verifiedDot.classList.remove("bg-emerald-400");
-      verifiedOnlyBtn.classList.remove("border-emerald-400/60", "text-emerald-200");
-      document.querySelectorAll(".cat-btn").forEach((b) => {
-        const isAll = b.dataset.category === "all";
-        b.classList.toggle("active", isAll);
-        b.classList.toggle("bg-red-600", isAll);
-        b.classList.toggle("text-white", isAll);
-        b.classList.toggle("shadow-md", isAll);
-        b.classList.toggle("shadow-red-600/30", isAll);
-        b.classList.toggle("bg-slate-900/80", !isAll);
-        b.classList.toggle("text-slate-200", !isAll);
-        b.classList.toggle("border", !isAll);
-        b.classList.toggle("border-white/15", !isAll);
-      });
-      renderChannels();
-    }
-
-    resetFiltersBtn.addEventListener("click", resetAllFilters);
-    emptyResetBtn.addEventListener("click", resetAllFilters);
+    resetFiltersBtn.addEventListener("click", () => { state.category = "all"; state.search = ""; state.verifiedOnly = false; searchInput.value = ""; renderChannels(); });
+    emptyResetBtn.addEventListener("click", () => resetFiltersBtn.click());
     closeModalBtn.addEventListener("click", closeStreamModal);
     streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !streamModal.classList.contains("hidden")) closeStreamModal(); });
@@ -920,13 +623,7 @@
       updateModalVolumeUI();
     });
     modalMuteBtn.addEventListener("click", () => {
-      if (state.muted || state.volume === 0) {
-        state.muted = false;
-        state.volume = state.lastVolumeBeforeMute > 0 ? state.lastVolumeBeforeMute : 80;
-      } else {
-        state.lastVolumeBeforeMute = state.volume;
-        state.muted = true;
-      }
+      state.muted = !state.muted;
       updateModalVolumeUI();
     });
 
@@ -934,3 +631,4 @@
   </script>
 </body>
 </html>
+```[cite: 1, 2]
