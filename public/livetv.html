@@ -27,22 +27,12 @@
             floatSlow: {
               '0%, 100%': { transform: 'translateY(0px)' },
               '50%': { transform: 'translateY(-6px)' },
-            },
-            tickerScroll: {
-              '0%': { transform: 'translateX(0%)' },
-              '100%': { transform: 'translateX(-50%)' },
-            },
-            signalPulse: {
-              '0%, 100%': { opacity: '0.45', transform: 'scaleY(0.7)' },
-              '50%': { opacity: '1', transform: 'scaleY(1)' },
             }
           },
           animation: {
             fadeSlideUp: 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             liveRing: 'liveRing 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite',
             floatSlow: 'floatSlow 5s ease-in-out infinite',
-            tickerScroll: 'tickerScroll 16s linear infinite',
-            signalPulse: 'signalPulse 1.4s ease-in-out infinite',
           }
         }
       }
@@ -66,22 +56,24 @@
       background-size: 400% 400%, 40px 40px, 40px 40px;
       animation: blueGridDrift 16s ease-in-out infinite;
     }
-    .glass-bar { background: rgba(0, 48, 94, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-    .glass-card { background: linear-gradient(160deg, rgba(10, 25, 47, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    /* Flat, uniform header without blur/buufis */
+    .glass-bar { background: #032544; }
+    .glass-card { background: #0b192c; }
     .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
     .channel-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.45); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Clean, uniform white-framed top bar covering YouTube header */
+    /* Flat, uniform dark top bar covering YouTube header */
     .yt-mask-top {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       height: 58px;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
       z-index: 15;
       pointer-events: auto;
     }
@@ -93,8 +85,8 @@
       left: 0;
       right: 0;
       height: 56px;
-      background: linear-gradient(0deg, #ffffff 0%, rgba(255, 255, 255, 0.92) 70%, rgba(255, 255, 255, 0) 100%);
-      border-top: 1px solid #e2e8f0;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
       z-index: 15;
       pointer-events: auto;
     }
@@ -105,7 +97,7 @@
       right: 0;
       width: 112px;
       height: 64px;
-      background: #ffffff;
+      background: #0f172a;
       border-top-left-radius: 12px;
       z-index: 16;
       pointer-events: auto;
@@ -119,11 +111,11 @@
 </head>
 <body class="bg-animated-blue min-h-screen flex flex-col">
 
-  <!-- Top Navigation / Brand Header -->
+  <!-- Top Navigation / Brand Header (Flat) -->
   <header class="sticky top-0 z-30 glass-bar border-b border-white/15 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-amber-500 shadow-lg shadow-red-600/30 animate-floatSlow">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-red-600 shadow-lg animate-floatSlow">
           <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 18v3M10 10l4 2-4 2v-4z" />
@@ -131,8 +123,8 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-100 to-cyan-200 bg-clip-text text-transparent">SAHAN TV</span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600/90 text-white shadow">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">SAHAN TV</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600 text-white">
               <span class="relative flex h-2 w-2">
                 <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
@@ -153,7 +145,7 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">10 Kanaal Live</span>
         </div>
-        <a href="tv.html" id="backToTvBtn" class="px-3.5 py-2 rounded-xl font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-md shadow-cyan-500/25 flex items-center gap-1.5 transition cursor-pointer">
+        <a href="tv.html" id="backToTvBtn" class="px-3.5 py-2 rounded-xl font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 flex items-center gap-1.5 transition cursor-pointer">
           <span>📺</span><span>Back to TV</span>
         </a>
       </div>
@@ -193,17 +185,17 @@
         onerror="this.style.display='none'"
         class="relative z-[1] w-full h-56 sm:h-64 md:h-72 object-cover object-center opacity-85"
       />
-      <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/35"></div>
+      <div class="pointer-events-none absolute inset-0 z-[2] bg-slate-950/55"></div>
       <div class="relative z-[3] -mt-56 sm:-mt-64 md:-mt-72 h-56 sm:h-64 md:h-72 p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-200 text-xs font-bold backdrop-blur">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold">
             <span>🌍</span><span>EARTH AT NIGHT • LIVE COVERAGE</span>
           </span>
-          <span class="px-3 py-1 rounded-full bg-slate-950/70 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur">24/7 Wararka Caalamka</span>
+          <span class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200">24/7 Wararka Caalamka</span>
         </div>
         <div class="max-w-2xl">
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow">Ku soo dhawoow Sahan TV Live Hub</h1>
-          <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-200/95 leading-relaxed">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Ku soo dhawoow Sahan TV Live Hub</h1>
+          <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-200 leading-relaxed">
             La soco <span id="heroChannelCount" class="font-bold text-cyan-300">10</span> kanaal oo warar caalami iyo Carabi ah si toos ah.
           </p>
         </div>
@@ -215,16 +207,16 @@
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
-        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/30">Dhammaan (<span id="tabCountAll">10</span>)</button>
-        <button data-category="international" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">🌍 Caalami (<span id="tabCountInternational">8</span>)</button>
-        <button data-category="arabic" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">🕌 Carabi (<span id="tabCountArabic">2</span>)</button>
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white">Dhammaan (<span id="tabCountAll">10</span>)</button>
+        <button data-category="international" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🌍 Caalami (<span id="tabCountInternational">8</span>)</button>
+        <button data-category="arabic" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🕌 Carabi (<span id="tabCountArabic">2</span>)</button>
       </div>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
-          <input id="searchInput" type="text" placeholder="Raadi kanaal ama gobol..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950/75 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 transition" />
+          <input id="searchInput" type="text" placeholder="Raadi kanaal ama gobol..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-300 transition" />
           <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white">✕</button>
         </div>
-        <button id="verifiedOnlyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition">
+        <button id="verifiedOnlyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition">
           <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span><span>Live Kaliya</span>
         </button>
       </div>
@@ -235,7 +227,7 @@
     </div>
   </section>
 
-  <!-- Channels Grid -->
+  <!-- Channels Grid (No live video thumbnails) -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
     <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-white/15 mt-4">
@@ -245,59 +237,59 @@
     </div>
   </main>
 
-  <!-- Live Preview Modal (White TV Frame + Clean Controls Inside Frame) -->
-  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-4xl rounded-3xl bg-white text-slate-900 border border-slate-200 shadow-2xl overflow-hidden animate-fadeSlideUp">
-      <div class="px-5 py-3.5 border-b border-slate-200 bg-white flex items-center justify-between gap-3">
+  <!-- Live Preview Modal (Dark Screen Background + Flat Header) -->
+  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90">
+    <div class="w-full max-w-4xl rounded-3xl bg-slate-900 text-white border border-slate-700 shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="relative flex h-3 w-3 shrink-0">
             <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
           </span>
           <div class="truncate">
-            <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">Magaca Kanaalka</h2>
-            <p id="modalChannelMeta" class="text-xs text-slate-600 truncate">Xogta Kanaalka</p>
+            <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-white truncate">Magaca Kanaalka</h2>
+            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate">Xogta Kanaalka</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <a href="tv.html" id="modalBackToTvBtn" class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition">📺 Back to TV</a>
-          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 transition">✕</button>
+          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">✕</button>
         </div>
       </div>
 
-      <div class="relative w-full bg-white flex items-center justify-center p-2 sm:p-4">
-        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-200 bg-white transition-all duration-300">
+      <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4">
+        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 transition-all duration-300">
           <iframe
             id="modalIframe"
-            class="w-full h-full border-0 bg-white"
+            class="w-full h-full border-0 bg-slate-950"
             src=""
             title="Horay u eegista Baahinta Tooska ah ee Kanaalka"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
 
-          <!-- Clean white header mask with Rotate, Rewind (-10s), Forward (+10s) inside Frame -->
+          <!-- Flat dark top bar inside Frame with Rotate, Rewind (-10s), Forward (+10s) -->
           <div id="ytMasks" class="hidden">
             <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-black tracking-wider shrink-0">
                   <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
                 </span>
-                <span id="maskChannelLabel" class="text-xs font-bold text-slate-900 truncate">SAHAN TV LIVE</span>
+                <span id="maskChannelLabel" class="text-xs font-bold text-white truncate">SAHAN TV LIVE</span>
               </div>
 
               <div class="flex items-center gap-1.5 shrink-0">
-                <button id="frameRewindBtn" type="button" title="Celi muuqaalka (-10s)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 text-[11px] font-bold transition cursor-pointer">
+                <button id="frameRewindBtn" type="button" title="Celi muuqaalka (-10s)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">
                   ⏪ -10s
                 </button>
-                <button id="frameForwardBtn" type="button" title="Horay uwad muuqaalka (+10s)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 text-[11px] font-bold transition cursor-pointer">
+                <button id="frameForwardBtn" type="button" title="Horay uwad muuqaalka (+10s)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">
                   +10s ⏩
                 </button>
-                <button id="frameRotateBtn" type="button" title="Rog shaashadda" class="px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
+                <button id="frameRotateBtn" type="button" title="Rog shaashadda" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
                   ↻ Rog <span id="rotateAngleLabel">0°</span>
                 </button>
-                <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-800">Landscape</span>
-                <span id="modalVolumeHud" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[11px] font-bold font-mono text-emerald-700">🔊 80%</span>
+                <span id="modalOrientationBadge" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300">Landscape</span>
+                <span id="modalVolumeHud" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold font-mono text-emerald-300">🔊 80%</span>
               </div>
             </div>
             <div class="yt-mask-bottom"></div>
@@ -305,28 +297,28 @@
           </div>
 
           <!-- Unavailable Overlay -->
-          <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-white/95 flex flex-col items-center justify-center p-6 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 flex items-center justify-center text-xl font-bold mb-3">!</div>
-            <h3 class="text-lg font-extrabold text-slate-900">Unavailable</h3>
-            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-600 max-w-md">Kanaalkani hadda Live kuma jiro.</p>
+          <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xl font-bold mb-3">!</div>
+            <h3 class="text-lg font-extrabold text-white">Unavailable</h3>
+            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-400 max-w-md">Kanaalkani hadda Live kuma jiro.</p>
           </div>
         </div>
       </div>
 
-      <div class="px-4 sm:px-5 py-3.5 bg-white border-t border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
+      <div class="px-4 sm:px-5 py-3.5 bg-slate-900 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-slate-600 font-semibold mr-1">Muuqaalka:</span>
-          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300">↔ Horizantol</button>
-          <button id="orientLandscapeBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30">🖥 Landscape</button>
-          <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-300">⛶ Fullscreen</button>
+          <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
+          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">↔ Horizantol</button>
+          <button id="orientLandscapeBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950">🖥 Landscape</button>
+          <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-cyan-300 hover:bg-slate-700 border border-slate-700">⛶ Fullscreen</button>
         </div>
 
-        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2">
-          <button id="modalMuteBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold transition cursor-pointer flex items-center gap-1.5">
-            <span id="modalVolumeIcon">🔊</span><span class="text-slate-800">Voleum</span>
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-950 border border-slate-800 rounded-2xl px-3.5 py-2">
+          <button id="modalMuteBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold transition cursor-pointer flex items-center gap-1.5">
+            <span id="modalVolumeIcon">🔊</span><span class="text-slate-200">Voleum</span>
           </button>
-          <input id="modalVolumeSlider" type="range" min="0" max="100" value="80" class="w-28 sm:w-36 accent-cyan-500 cursor-pointer" />
-          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-slate-900">80%</span>
+          <input id="modalVolumeSlider" type="range" min="0" max="100" value="80" class="w-28 sm:w-36 accent-cyan-400 cursor-pointer" />
+          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-cyan-300">80%</span>
         </div>
       </div>
     </div>
@@ -347,16 +339,16 @@
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC") && !ch.id.includes("PENDING"));
 
     const CHANNEL_BRAND_STYLES = {
-      1:  { bg1: "#0f766e", bg2: "#14b8a6", accent: "#fef08a", style: "globe",   mark: "AJE" },
-      2:  { bg1: "#1d4ed8", bg2: "#0284c7", accent: "#fde047", style: "diamond", mark: "F24" },
-      3:  { bg1: "#1e3a8a", bg2: "#6d28d9", accent: "#fbbf24", style: "bars",    mark: "NBC" },
-      4:  { bg1: "#09090b", bg2: "#27272a", accent: "#f59e0b", style: "ring",    mark: "CBS" },
-      5:  { bg1: "#0f172a", bg2: "#334155", accent: "#38bdf8", style: "diamond", mark: "ARB" },
-      6:  { bg1: "#ea580c", bg2: "#c2410c", accent: "#fed7aa", style: "ring",    mark: "RTR" },
-      7:  { bg1: "#7f1d1d", bg2: "#dc2626", accent: "#fef08a", style: "globe",   mark: "JZR" },
-      8:  { bg1: "#1e1b4b", bg2: "#e11d48", accent: "#fda4af", style: "bars",    mark: "SKY" },
-      9:  { bg1: "#065f46", bg2: "#059669", accent: "#a7f3d0", style: "diamond", mark: "ARS" },
-      10: { bg1: "#0369a1", bg2: "#0ea5e9", accent: "#bae6fd", style: "globe",   mark: "AFR" },
+      1:  { bg1: "#0f766e", bg2: "#14b8a6", mark: "AJE" },
+      2:  { bg1: "#1d4ed8", bg2: "#0284c7", mark: "F24" },
+      3:  { bg1: "#1e3a8a", bg2: "#6d28d9", mark: "NBC" },
+      4:  { bg1: "#09090b", bg2: "#27272a", mark: "CBS" },
+      5:  { bg1: "#0f172a", bg2: "#334155", mark: "ARB" },
+      6:  { bg1: "#ea580c", bg2: "#c2410c", mark: "RTR" },
+      7:  { bg1: "#7f1d1d", bg2: "#dc2626", mark: "JZR" },
+      8:  { bg1: "#1e1b4b", bg2: "#e11d48", mark: "SKY" },
+      9:  { bg1: "#065f46", bg2: "#059669", mark: "ARS" },
+      10: { bg1: "#0369a1", bg2: "#0ea5e9", mark: "AFR" },
     };
 
     const state = {
@@ -446,11 +438,11 @@
       modalPlayerFrame.classList.add(isLandscape ? "aspect-video" : "aspect-[21/9]", isLandscape ? "max-w-4xl" : "max-w-full");
       modalOrientationBadge.textContent = isLandscape ? "Landscape" : "Horizantol";
       orientLandscapeBtn.className = isLandscape
-        ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30"
-        : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300";
+        ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950"
+        : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
       orientHorizontalBtn.className = !isLandscape
-        ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30"
-        : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300";
+        ? "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950"
+        : "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
     }
 
     function updateModalVolumeUI() {
@@ -491,7 +483,7 @@
 
     function getCustomChannelLogoSvg(channel) {
       const cfg = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#0f172a", bg2: "#1e293b", mark: String(channel.num) };
-      return `<div class="w-10 h-10 rounded-xl shrink-0 shadow border border-white/20 flex items-center justify-center text-xs font-black text-white" style="background:linear-gradient(135deg,${cfg.bg1},${cfg.bg2})">${cfg.mark}</div>`;
+      return `<div class="w-11 h-11 rounded-xl shrink-0 border border-white/20 flex items-center justify-center text-xs font-black text-white" style="background:linear-gradient(135deg,${cfg.bg1},${cfg.bg2})">${cfg.mark}</div>`;
     }
 
     function renderChannels() {
@@ -512,31 +504,29 @@
 
       filtered.forEach((channel, idx) => {
         const liveNow = isChannelCurrentlyLive(channel);
-        const thumbUrl = channel.videoId ? `https://i.ytimg.com/vi/${encodeURIComponent(channel.videoId)}/hqdefault.jpg` : "";
         const card = document.createElement("article");
-        card.className = "channel-card group rounded-3xl glass-card border border-white/15 flex flex-col overflow-hidden transition-all duration-300";
+        card.className = "channel-card group rounded-3xl glass-card border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
         card.style.animationDelay = `${Math.min(idx * 35, 380)}ms`;
         card.innerHTML = `
-          <div class="relative w-full aspect-video overflow-hidden bg-slate-950 cursor-pointer" data-open-num="${channel.num}">
-            ${thumbUrl ? `<img src="${thumbUrl}" alt="${channel.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />` : `<div class="w-full h-full flex items-center justify-center text-sm font-black text-white/80">${channel.name}</div>`}
-            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-red-600/95 text-white text-[11px] font-extrabold">LIVE</div>
-          </div>
-          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-            <div class="flex items-start gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
               ${getCustomChannelLogoSvg(channel)}
               <div class="min-w-0 flex-1">
                 <h3 class="text-base font-extrabold text-white group-hover:text-cyan-300 truncate">${channel.name}</h3>
                 <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}</p>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-3 border-t border-white/10">
-              <span class="text-[11px] font-semibold text-emerald-300">${channel.liveMode}</span>
-              <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer">▶ Daawo Live</button>
-            </div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-white/15 text-[10px] font-bold font-mono text-slate-200 shrink-0">#${String(channel.num).padStart(2, "0")}</span>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${liveNow ? "text-emerald-300" : "text-amber-300"}">
+              <span class="w-2 h-2 rounded-full ${liveNow ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}"></span>
+              ${liveNow ? channel.liveMode : "Unavailable"}
+            </span>
+            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer">▶ Daawo Live</button>
           </div>
         `;
         card.querySelector(".watch-btn").addEventListener("click", () => openStreamModal(channel));
-        card.querySelector("[data-open-num]").addEventListener("click", () => openStreamModal(channel));
         channelsGrid.appendChild(card);
       });
     }
@@ -594,9 +584,9 @@
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach((b) => {
-          b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15";
+          b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15";
         });
-        btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/30";
+        btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white";
         state.category = btn.dataset.category;
         renderChannels();
       });
@@ -631,4 +621,3 @@
   </script>
 </body>
 </html>
-```[cite: 1, 2]
