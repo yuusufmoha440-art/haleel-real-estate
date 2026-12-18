@@ -153,20 +153,40 @@
               LIVE HUB
             </span>
           </div>
-          <p class="text-xs text-sky-100/90"><span id="headerChannelCount">11</span> Kanaal oo Warar Rasmi ah • Muuqaalka Tooska ah</p>
+          <p class="text-xs text-sky-100/90"><span id="headerChannelCount">10</span> Kanaal oo Warar Rasmi ah • Muuqaalka Tooska ah</p>
         </div>
       </div>
 
-      <!-- Quick Stats Badges -->
-      <div class="flex items-center gap-2 sm:gap-3 text-xs">
-        <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2">
+      <!-- Quick Stats & Navigation Actions -->
+      <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
+        <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 items-center gap-2">
           <span class="text-sky-100">Kanaallada:</span>
-          <span id="totalCountBadge" class="font-bold text-white">11</span>
+          <span id="totalCountBadge" class="font-bold text-white">10</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">10 Kanaal Live</span>
         </div>
+
+        <button
+          id="backToTvBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-md shadow-cyan-500/25 flex items-center gap-1.5 transition cursor-pointer"
+          title="Ku noqo TV-ga"
+        >
+          <span>📺</span>
+          <span>Back to TV</span>
+        </button>
+
+        <button
+          id="exitAppBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl font-bold bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/40 shadow-md shadow-rose-600/25 flex items-center gap-1.5 transition cursor-pointer"
+          title="Ka bax Sahan TV"
+        >
+          <span>⏻</span>
+          <span>Exit</span>
+        </button>
       </div>
     </div>
   </header>
@@ -183,7 +203,7 @@
             <span>📺</span> Xarunta Baahinta Casriga ah
           </p>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-            Daawo <span id="heroChannelCount">11</span> Kanaal oo <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-amber-300">Toos u Socda</span> Hadda
+            Daawo <span id="heroChannelCount">10</span> Kanaal oo <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-amber-300">Toos u Socda</span> Hadda
           </h1>
           <p class="mt-2.5 text-sm sm:text-base text-slate-200 leading-relaxed">
             Kanaal walba wuxuu ku tusayaa sawirka iyo muuqaalka tooska ah ee hadda ka socda. Guji <strong>Daawo Live</strong> si aad ugu daawato shaashad weyn oo cod leh.
@@ -205,10 +225,10 @@
     <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Qaybaha kanaallada">
         <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-md shadow-red-600/30">
-          Dhammaan (<span id="tabCountAll">11</span>)
+          Dhammaan (<span id="tabCountAll">10</span>)
         </button>
         <button data-category="international" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">
-          🌍 Caalami (<span id="tabCountInternational">9</span>)
+          🌍 Caalami (<span id="tabCountInternational">8</span>)
         </button>
         <button data-category="arabic" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/80 text-slate-200 hover:bg-slate-800 border border-white/15">
           🕌 Carabi (<span id="tabCountArabic">2</span>)
@@ -248,7 +268,7 @@
     </div>
 
     <div class="mt-3 px-1 flex items-center justify-between text-xs text-sky-100 font-medium">
-      <p id="resultsSummary">Waxaa muuqda 11 kanaal</p>
+      <p id="resultsSummary">Waxaa muuqda 10 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-cyan-200 font-semibold underline">
         Dib u daji shaandhaynta
       </button>
@@ -283,9 +303,18 @@
             <p id="modalChannelMeta" class="text-xs text-slate-400 truncate">Xogta Kanaalka</p>
           </div>
         </div>
-        <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition shrink-0">
-          ✕
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="modalBackToTvBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold transition cursor-pointer"
+          >
+            📺 Back to TV
+          </button>
+          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+            ✕
+          </button>
+        </div>
       </div>
 
       <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4 transition-all duration-300">
@@ -365,6 +394,26 @@
     </div>
   </div>
 
+  <!-- Exit Screen (Fallback when browser blocks window.close()) -->
+  <div id="exitScreen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/95 backdrop-blur-md">
+    <div class="max-w-md w-full rounded-3xl glass-card border border-white/20 p-7 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center text-2xl font-black mb-4">
+        ⏻
+      </div>
+      <h2 class="text-xl font-extrabold text-white">Waxaad ka baxday Sahan TV</h2>
+      <p class="mt-2 text-sm text-slate-300">
+        Baahinta waa la joojiyay. Haddii aad rabto inaad dib ugu noqoto kanaallada, riix badhanka hoose.
+      </p>
+      <button
+        id="exitBackToTvBtn"
+        type="button"
+        class="mt-6 w-full py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition cursor-pointer"
+      >
+        📺 Back to TV
+      </button>
+    </div>
+  </div>
+
   <script>
     const CHANNELS = [
       // 🌍 Caalami & Afrika (Verified Available)
@@ -376,7 +425,6 @@
       { num: 8, name: "Sky News", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCoMdktPbSTixAyNGwb-UYkQ", handle: "", videoId: "53SxFKpbKDE", isLive: true, verified: true, headline: "Watch Sky News live and latest breaking news" },
       { num: 9, name: "Arise News", category: "international", region: "Afrika & Caalami • EN", liveMode: "24/7 Toos", id: "UC_Q4y4k8l8x7_placeholder", handle: "", videoId: "3Yt__A3PDi8", isLive: true, verified: true, headline: "Arise News Live — Politics, business, sports and interviews" },
       { num: 10, name: "Africanews", category: "international", region: "Afrika • EN", liveMode: "24/7 Toos", id: "UC_africanews_placeholder", handle: "", videoId: "NQjabLGdP5g", isLive: true, verified: true, headline: "Africanews english Live — Daily news from Africa" },
-      { num: 11, name: "BBC News Somali", category: "international", region: "Gebi Afrika • SO", liveMode: "Toos Waqtiga", id: "UC_QuRsbRQpaC4iS8WlxW0NA", handle: "@BBCNewsSomali", videoId: "", isLive: false, verified: true, headline: "BBC News Somali (@BBCNewsSomali) — Baahinta Tooska ah markuu Live socdo" },
 
       // 🕌 Carabi (Verified Available)
       { num: 5, name: "Al Arabiya (العربية)", category: "arabic", region: "Bariga Dhexe • AR", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", handle: "", videoId: "", isLive: true, verified: true, headline: "البث المباشر للأخبار العاجلة والتغطيات" },
@@ -394,7 +442,6 @@
       8:  { bg1: "#1e1b4b", bg2: "#e11d48", accent: "#fda4af", style: "bars",    mark: "SKY" },
       9:  { bg1: "#065f46", bg2: "#059669", accent: "#a7f3d0", style: "diamond", mark: "ARS" },
       10: { bg1: "#0369a1", bg2: "#0ea5e9", accent: "#bae6fd", style: "globe",   mark: "AFR" },
-      11: { bg1: "#991b1b", bg2: "#ef4444", accent: "#fecaca", style: "ring",    mark: "BBC" },
     };
 
     function isChannelCurrentlyLive(channel) {
@@ -563,8 +610,14 @@
     const totalCountBadge = document.getElementById("totalCountBadge");
     const verifiedIdCountBadge = document.getElementById("verifiedIdCountBadge");
 
+    const backToTvBtn = document.getElementById("backToTvBtn");
+    const exitAppBtn = document.getElementById("exitAppBtn");
+    const exitScreen = document.getElementById("exitScreen");
+    const exitBackToTvBtn = document.getElementById("exitBackToTvBtn");
+
     const streamModal = document.getElementById("streamModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalBackToTvBtn = document.getElementById("modalBackToTvBtn");
     const modalPlayerFrame = document.getElementById("modalPlayerFrame");
     const modalIframe = document.getElementById("modalIframe");
     const modalUnavailableOverlay = document.getElementById("modalUnavailableOverlay");
@@ -746,6 +799,25 @@
       document.body.style.overflow = "";
     }
 
+    function backToTv() {
+      exitScreen.classList.add("hidden");
+      exitScreen.classList.remove("flex");
+      if (!streamModal.classList.contains("hidden")) {
+        closeStreamModal();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exitApp() {
+      closeStreamModal();
+      try {
+        window.close();
+      } catch (e) {}
+      exitScreen.classList.remove("hidden");
+      exitScreen.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach((b) => {
@@ -808,6 +880,10 @@
 
     resetFiltersBtn.addEventListener("click", resetAllFilters);
     emptyResetBtn.addEventListener("click", resetAllFilters);
+    backToTvBtn.addEventListener("click", backToTv);
+    modalBackToTvBtn.addEventListener("click", backToTv);
+    exitBackToTvBtn.addEventListener("click", backToTv);
+    exitAppBtn.addEventListener("click", exitApp);
     closeModalBtn.addEventListener("click", closeStreamModal);
     streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !streamModal.classList.contains("hidden")) closeStreamModal(); });
