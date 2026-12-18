@@ -392,13 +392,17 @@
             // Ku dar RSS URLs kale halkan, ka dibna wac fetchLiveRSSFeeds()
         };
 
+        // 24-hour expiration constant (24 hours in milliseconds)
+        const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+        const STORAGE_KEY = 'wararka_maanta_articles_v1';
+
         async function fetchLiveRSSFeeds(rssUrl) {
-            // Tusaale: const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
             try {
-                // const response = await fetch(apiUrl);
-                // const data = await response.json();
-                // return data.items;
-                return null;
+                const response = await fetch(apiUrl);
+                if (!response.ok) return null;
+                const data = await response.json();
+                return data.status === 'ok' ? data.items : null;
             } catch (error) {
                 console.warn("RSS Fetcher: Waxaa la isticmaalayaa kaydka wararka ee gudaha.", error);
                 return null;
@@ -693,7 +697,11 @@
             if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
             }
-            
+
+            // Initialize articles with timestamps & load/purge from localStorage
+            initArticlesWithTimestamps();
+            purgeExpiredArticles(false);
+
             renderCategoryTabs();
             renderBreakingTicker();
             renderMarketTicker();
@@ -701,6 +709,62 @@
             renderNews();
             startAutoUpdater();
             lucide.createIcons();
+        }
+
+        function initArticlesWithTimestamps() {
+            const now = Date.now();
+            // Assign realistic default publishedAt timestamps to seeded articles
+            articles = articles.map((a, idx) => ({
+                ...a,
+                publishedAt: a.publishedAt || (now - (idx * 45 + 15) * 60 * 1000)
+            }));
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        articles = parsed;
+                    }
+                } else {
+                    saveArticlesToStorage();
+                }
+            } catch (e) {
+                console.warn("localStorage load failed:", e);
+            }
+        }
+
+        function saveArticlesToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+            } catch (e) {
+                console.warn("localStorage save failed:", e);
+            }
+        }
+
+        function purgeExpiredArticles(notify = true) {
+            const now = Date.now();
+            const beforeCount = articles.length;
+            articles = articles.filter(a => {
+                const ts = a.publishedAt || now;
+                return (now - ts) < TWENTY_FOUR_HOURS_MS;
+            });
+            const removed = beforeCount - articles.length;
+            if (removed > 0) {
+                saveArticlesToStorage();
+                if (notify) {
+                    showToast(`${removed} war oo dhaafay 24 saac si toos ah ayaa loo masaxay.`);
+                }
+            }
+        }
+
+        function getRemainingTimeLabel(publishedAt) {
+            if (!publishedAt) return "24s 0d";
+            const elapsed = Date.now() - publishedAt;
+            const remaining = Math.max(0, TWENTY_FOUR_HOURS_MS - elapsed);
+            const hours = Math.floor(remaining / (1000 * 60 * 60));
+            const mins = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+            return `${hours}s ${mins}d`;
         }
 
         function renderCategoryTabs() {
@@ -848,7 +912,11 @@
                                     </div>
                                     <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
                                         <span class="font-semibold text-slate-700 dark:text-slate-300">${art.source}</span>
-                                        <span>${art.time}</span>
+                                        <span class="flex items-center gap-1.5">
+                                            <span class="text-amber-600 dark:text-amber-400" title="Waqtiga u haray ka hor inta uusan iska masaxmin">⏳ ${getRemainingTimeLabel(art.publishedAt)}</span>
+                                            <span>•</span>
+                                            <span>${art.time}</span>
+                                        </span>
                                     </div>
                                 </div>
                             </article>
@@ -893,7 +961,11 @@
                             <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
                                 <i data-lucide="globe" class="w-3 h-3 text-brand-600"></i> ${art.source}
                             </span>
-                            <span>${art.time}</span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="text-[11px] font-medium text-amber-600 dark:text-amber-400" title="Waqtiga u haray ka hor inta uusan iska masaxmin">⏳ ${getRemainingTimeLabel(art.publishedAt)}</span>
+                                <span>•</span>
+                                <span>${art.time}</span>
+                            </span>
                         </div>
                     </div>
                 </article>
@@ -1028,6 +1100,7 @@
                 countdown--;
                 if (countdown <= 0) {
                     countdown = 30;
+                    purgeExpiredArticles(true);
                     simulateIncomingUpdate();
                     simulateMarketMove();
                 }
@@ -1040,6 +1113,7 @@
             icon.classList.add('animate-spin');
             setTimeout(() => {
                 countdown = 30;
+                purgeExpiredArticles(true);
                 simulateIncomingUpdate();
                 simulateMarketMove();
                 icon.classList.remove('animate-spin');
@@ -1052,10 +1126,12 @@
                 const newItem = {
                     ...incomingPool[incomingIndex],
                     id: Date.now(),
+                    publishedAt: Date.now(),
                     isNew: true
                 };
                 incomingIndex++;
                 articles.unshift(newItem);
+                saveArticlesToStorage();
                 renderBreakingTicker();
                 renderNews();
                 showToast(`War cusub: ${newItem.source}`);
