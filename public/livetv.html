@@ -57,7 +57,22 @@
       animation: blueGridDrift 16s ease-in-out infinite;
     }
 
-    /* Slider Smooth Ken Burns / Fade Effect */
+    @keyframes dayLightPulse {
+      0%, 100% { filter: brightness(1.38) saturate(1.45) contrast(1.08) hue-rotate(-8deg); }
+      50% { filter: brightness(1.52) saturate(1.6) contrast(1.12) hue-rotate(6deg); }
+    }
+    .welcome-earth-img {
+      transition: filter 0.8s ease, transform 0.8s ease, opacity 0.8s ease;
+    }
+    .welcome-day-mode .welcome-earth-img {
+      animation: dayLightPulse 7s ease-in-out infinite;
+      transform: scale(1.03);
+    }
+    .welcome-night-mode .welcome-earth-img {
+      filter: brightness(0.92) saturate(1.12) contrast(1.06);
+      transform: scale(1);
+    }
+
     .slide-img {
       position: absolute;
       inset: 0;
@@ -74,7 +89,6 @@
       opacity: 0.9;
       transform: scale(1);
     }
-
     .glass-bar { background: #032544; }
     .glass-card { background: #0b192c; }
     .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
@@ -84,26 +98,47 @@
 
     .yt-mask-top {
       position: absolute;
-      top: 0; left: 0; right: 0; height: 58px;
-      background: #0f172a; border-bottom: 1px solid #1e293b;
-      z-index: 15; pointer-events: auto;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      z-index: 15;
+      pointer-events: auto;
     }
+
     .yt-mask-bottom {
       position: absolute;
-      bottom: 0; left: 0; right: 0; height: 56px;
-      background: #0f172a; border-top: 1px solid #1e293b;
-      z-index: 15; pointer-events: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      z-index: 15;
+      pointer-events: auto;
     }
+
     .yt-mask-fs {
       position: absolute;
-      bottom: 0; right: 0; width: 112px; height: 64px;
-      background: #0f172a; border-top-left-radius: 12px;
-      z-index: 16; pointer-events: auto;
+      bottom: 0;
+      right: 0;
+      width: 112px;
+      height: 64px;
+      background: #0f172a;
+      border-top-left-radius: 12px;
+      z-index: 16;
+      pointer-events: auto;
     }
 
     #modalPlayerFrame:fullscreen,
     #modalPlayerFrame:-webkit-full-screen {
-      width: 100vw; height: 100vh; max-width: 100vw; border-radius: 0; border: none;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      border-radius: 0;
+      border: none;
     }
   </style>
 </head>
@@ -150,11 +185,9 @@
     </div>
   </header>
 
-  <!-- Welcome Card with World Background Slideshow (Synced with Day & Night) -->
+  <!-- Welcome Card: 1,000 Automatic World Slides (No Manual Controls) -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div id="welcomeCard" class="group relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl h-56 sm:h-64 md:h-72 transition-colors duration-700">
-      
-      <!-- Fallback SVG Space Background -->
+    <div id="welcomeCard" class="relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl h-56 sm:h-64 md:h-72 transition-colors duration-700">
       <svg class="absolute inset-0 w-full h-full object-cover opacity-80 z-0" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <radialGradient id="spaceGlow" cx="68%" cy="45%" r="60%">
@@ -167,25 +200,17 @@
         <rect width="1200" height="420" fill="url(#spaceGlow)" />
       </svg>
 
-      <!-- Dynamic Slideshow Container (Filled by JS) -->
-      <div id="slideshowContainer" class="absolute inset-0 w-full h-full z-[1]"></div>
+      <div id="slideshowContainer" class="absolute inset-0 w-full h-full z-[1]">
+        <img id="slideLayerA" alt="Caalamka" class="slide-img active" />
+        <img id="slideLayerB" alt="Caalamka" class="slide-img" />
+      </div>
 
-      <!-- Gradient Overlay for Crisp Text Readability -->
       <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/35 transition-colors duration-700"></div>
 
-      <!-- Prev / Next Arrows (Visible on hover or touch) -->
-      <button id="slidePrevBtn" type="button" aria-label="Sawirkii hore" class="absolute left-3 top-1/2 -translate-y-1/2 z-[4] w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/90 border border-white/20 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition cursor-pointer">
-        ‹
-      </button>
-      <button id="slideNextBtn" type="button" aria-label="Sawirka xiga" class="absolute right-3 top-1/2 -translate-y-1/2 z-[4] w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/90 border border-white/20 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition cursor-pointer">
-        ›
-      </button>
-
-      <!-- Foreground Content -->
       <div class="relative z-[3] h-full p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold backdrop-blur-sm">
-            <span>🌍</span><span>HABEN &amp; MAALIN • LIVE COVERAGE</span>
+            <span>🌍</span><span>HABEEN &amp; MAALIN • AUTO 1,000</span>
           </span>
           <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur-sm">24/7 Wararka Caalamka</span>
         </div>
@@ -198,12 +223,10 @@
             </p>
           </div>
 
-          <!-- Location Label & Carousel Dots -->
-          <div class="flex flex-col sm:items-end gap-2 shrink-0">
+          <div class="flex flex-col sm:items-end gap-1 shrink-0">
             <span id="slideLocationLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/75 border border-white/15 text-[11px] font-medium text-sky-200 backdrop-blur-sm">
-              📍 Caalamka
+              📍 Caalamka #1 / 1000
             </span>
-            <div id="slideDots" class="flex items-center gap-1.5"></div>
           </div>
         </div>
       </div>
@@ -275,6 +298,7 @@
             allowfullscreen
           ></iframe>
 
+          <!-- Flat dark top bar inside Frame -->
           <div id="ytMasks" class="hidden">
             <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
               <div class="flex items-center gap-2 min-w-0">
@@ -294,6 +318,8 @@
                 <button id="frameJiifBtn" type="button" title="Ka dhig jiif / ku celi sidii hore" class="px-2.5 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">
                   📱 Jiif
                 </button>
+
+                <!-- Quality Button: cleans/refreshes the stream only without changing layout or orientation -->
                 <button id="frameQualityBtn" type="button" title="Nadiifi muuqaalka kanaalka" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">
                   ⚙ <span id="qualityStatusText">Quality</span>
                 </button>
@@ -303,6 +329,7 @@
             <div class="yt-mask-fs"></div>
           </div>
 
+          <!-- Unavailable Overlay -->
           <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
             <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xl font-bold mb-3">!</div>
             <h3 class="text-lg font-extrabold text-white">Unavailable</h3>
@@ -311,6 +338,7 @@
         </div>
       </div>
 
+      <!-- Footer -->
       <div class="px-4 sm:px-5 py-3.5 bg-slate-900 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
@@ -330,23 +358,6 @@
   </div>
 
   <script>
-    // Sawirrada Caalamka: Maalin & Habeen
-    const WORLD_SLIDES_DAY = [
-      { url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80", label: "Dhulka oo Hawada Sare Laga Arkayo" },
-      { url: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1400&q=80", label: "New York, USA (Maalin)" },
-      { url: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1400&q=80", label: "London, UK (Maalin)" },
-      { url: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80", label: "Dubai, UAE (Maalin)" },
-      { url: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80", label: "Tokyo, Japan (Maalin)" }
-    ];
-
-    const WORLD_SLIDES_NIGHT = [
-      { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg", label: "Dhulka Habeenkii (NASA)" },
-      { url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=80", label: "Magaalooyinka Caalamka (Habeen)" },
-      { url: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=80", label: "New York Skyline (Habeen)" },
-      { url: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1400&q=80", label: "Tokyo Lights (Habeen)" },
-      { url: "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1400&q=80", label: "Dubai Night (Habeen)" }
-    ];
-
     const CHANNELS = [
       { num: 1, name: "Al Jazeera English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "", videoId: "", isLive: true, verified: true, headline: "Wararka caalamka iyo falanqaynta tooska ah" },
       { num: 2, name: "France 24 English", category: "international", region: "Caalami • EN", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "", videoId: "", isLive: true, verified: true, headline: "Wararka Yurub iyo dunida si toos ah" },
@@ -362,8 +373,30 @@
       { num: 14, name: "🇺🇸 NBC News NOW", category: "international", region: "USA • Caalami", liveMode: "24/7 Toos", id: "UCeY0bbntWzzVIaj2z3QigXg", handle: "@NBCNews", videoId: "", isLive: true, verified: true, headline: "NBC News NOW wararka tooska ah" },
       { num: 17, name: "🇫🇷 France 24", category: "international", region: "France • Yurub", liveMode: "24/7 Toos", id: "UCQfwfsi5VrQ8yKZ-UWmAEFg", handle: "@FRANCE24English", videoId: "", isLive: true, verified: true, headline: "France 24 live news" },
       { num: 18, name: "🇩🇪 DW (Deutsche Welle)", category: "international", region: "Germany • Yurub", liveMode: "24/7 Toos", id: "UCknLrEdhRCp1aegoMqRaCZg", handle: "@dwnews", videoId: "", isLive: true, verified: true, headline: "DW News wararka Yurub iyo dunida" },
+      { num: 19, name: "🇪🇸 Canal 24 Horas", category: "international", region: "Spain • Yurub", liveMode: "24/7 Toos", id: "UC7R643_placeholder", handle: "@rtve", videoId: "", isLive: false, verified: false, headline: "Canal 24 Horas (RTVE)" },
+      { num: 20, name: "🇵🇹 CNN Portugal", category: "international", region: "Portugal • Yurub", liveMode: "24/7 Toos", id: "UC_cnnpt_placeholder", handle: "@CNNPortugal", videoId: "", isLive: false, verified: false, headline: "CNN Portugal" },
+      { num: 21, name: "🇧🇪 LN24", category: "international", region: "Belgium • Yurub", liveMode: "24/7 Toos", id: "UC_ln24_placeholder", handle: "@LN24", videoId: "", isLive: false, verified: false, headline: "LN24 Belgique" },
+      { num: 22, name: "🇨🇿 ČT24", category: "international", region: "Czechia • Yurub", liveMode: "24/7 Toos", id: "UC_ct24_placeholder", handle: "@ceskatelevize", videoId: "", isLive: false, verified: false, headline: "ČT24 zpravodajství" },
+      { num: 23, name: "🇷🇴 Digi24", category: "international", region: "Romania • Yurub", liveMode: "24/7 Toos", id: "UC_digi24_placeholder", handle: "@Digi24Official", videoId: "", isLive: false, verified: false, headline: "Digi24 știri live" },
+      { num: 24, name: "🇮🇱 i24NEWS", category: "international", region: "Middle East • Caalami", liveMode: "24/7 Toos", id: "UCvJVgX9r3_placeholder", handle: "@i24NEWS_EN", videoId: "", isLive: false, verified: false, headline: "i24NEWS live" },
       { num: 26, name: "🇶🇦 Al Jazeera English", category: "international", region: "Qatar • Caalami", liveMode: "24/7 Toos", id: "UCNye-wNBqNL5ZzHSJj3l8Bg", handle: "@AlJazeeraEnglish", videoId: "", isLive: true, verified: true, headline: "Al Jazeera English live" },
-      { num: 27, name: "🇸🇦 Al Arabiya", category: "arabic", region: "Saudi Arabia • Carabi", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", handle: "@AlArabiya", videoId: "", isLive: true, verified: true, headline: "قناة العربية البث المباشر" }
+      { num: 27, name: "🇸🇦 Al Arabiya", category: "arabic", region: "Saudi Arabia • Carabi", liveMode: "24/7 Toos", id: "UCahpxixMCwoANAftn6IxkTg", handle: "@AlArabiya", videoId: "", isLive: true, verified: true, headline: "قناة العربية البث المباشر" },
+      { num: 28, name: "🇦🇪 Sky News Arabia", category: "arabic", region: "UAE • Carabi", liveMode: "24/7 Toos", id: "UCIJXtrYJulian_placeholder", handle: "@skynewsarabia", videoId: "", isLive: false, verified: false, headline: "سكاي نيوز عربية مباشر" },
+      { num: 29, name: "🇮🇷 Press TV", category: "international", region: "Iran • Bariga Dhexe", liveMode: "24/7 Toos", id: "UC_presstv_placeholder", handle: "@PressTV", videoId: "", isLive: false, verified: false, headline: "Press TV live" },
+      { num: 30, name: "🇪🇬 Extra News", category: "arabic", region: "Egypt • Carabi", liveMode: "24/7 Toos", id: "UC_extranews_placeholder", handle: "@eXtranewsTV", videoId: "", isLive: false, verified: false, headline: "إكسترا نيوز مباشر" },
+      { num: 32, name: "🇨🇳 CCTV-13", category: "international", region: "China • Aasiya", liveMode: "24/7 Toos", id: "UC_cctv13_placeholder", handle: "@CCTV", videoId: "", isLive: false, verified: false, headline: "CCTV-13 新闻频道" },
+      { num: 33, name: "🇯🇵 NHK World-Japan", category: "international", region: "Japan • Aasiya", liveMode: "24/7 Toos", id: "UCSPE9F8_placeholder", handle: "@NHKWORLDJAPAN", videoId: "", isLive: false, verified: false, headline: "NHK World-Japan live" },
+      { num: 34, name: "🇰🇷 Arirang TV", category: "international", region: "South Korea • Aasiya", liveMode: "24/7 Toos", id: "UC_arirang_placeholder", handle: "@arirangworld", videoId: "", isLive: false, verified: false, headline: "Arirang TV live" },
+      { num: 35, name: "🇹🇼 TaiwanPlus", category: "international", region: "Taiwan • Aasiya", liveMode: "24/7 Toos", id: "UC_taiwanplus_placeholder", handle: "@TaiwanPlusNews", videoId: "", isLive: false, verified: false, headline: "TaiwanPlus News live" },
+      { num: 36, name: "🇸🇬 CNA (Channel NewsAsia)", category: "international", region: "Singapore • Aasiya", liveMode: "24/7 Toos", id: "UC83jt4t_placeholder", handle: "@channelnewsasia", videoId: "", isLive: false, verified: false, headline: "CNA live news" },
+      { num: 37, name: "🇲🇾 Astro Awani", category: "international", region: "Malaysia • Aasiya", liveMode: "24/7 Toos", id: "UC_astroawani_placeholder", handle: "@501Awani", videoId: "", isLive: false, verified: false, headline: "Astro Awani live" },
+      { num: 38, name: "🇮🇩 Metro TV", category: "international", region: "Indonesia • Aasiya", liveMode: "24/7 Toos", id: "UC_metrotv_placeholder", handle: "@MetroTV", videoId: "", isLive: false, verified: false, headline: "Metro TV live" },
+      { num: 39, name: "🇵🇭 ANC", category: "international", region: "Philippines • Aasiya", liveMode: "24/7 Toos", id: "UC_anc_placeholder", handle: "@ANC247", videoId: "", isLive: false, verified: false, headline: "ANC 24/7 live" },
+      { num: 40, name: "🇹🇭 Thai PBS World", category: "international", region: "Thailand • Aasiya", liveMode: "24/7 Toos", id: "UC_thaipbs_placeholder", handle: "@ThaiPBSWorld", videoId: "", isLive: false, verified: false, headline: "Thai PBS World live" },
+      { num: 41, name: "🇦🇺 News24 (Australia)", category: "international", region: "Australia • Caalami", liveMode: "24/7 Toos", id: "UC_abcnewsau_placeholder", handle: "@abcnewsaustralia", videoId: "", isLive: false, verified: false, headline: "ABC News Australia live" },
+      { num: 42, name: "🇿🇦 Newzroom Afrika", category: "international", region: "South Africa • Afrika", liveMode: "24/7 Toos", id: "UC_newzroom_placeholder", handle: "@NewzroomAfrika", videoId: "", isLive: false, verified: false, headline: "Newzroom Afrika live" },
+      { num: 43, name: "🇳🇬 Channels Television", category: "international", region: "Nigeria • Afrika", liveMode: "24/7 Toos", id: "UC_channels_placeholder", handle: "@channelsTv", videoId: "", isLive: false, verified: false, headline: "Channels Television live" },
+      { num: 44, name: "🇩🇿 AL24 News", category: "arabic", region: "Algeria • Carabi", liveMode: "24/7 Toos", id: "UC_al24_placeholder", handle: "@AL24News", videoId: "", isLive: false, verified: false, headline: "AL24 News live" },
     ].filter((ch) => ch.verified && typeof ch.id === "string" && ch.id.startsWith("UC") && !ch.id.includes("PENDING"));
 
     const CHANNEL_BRAND_STYLES = {
@@ -372,17 +405,45 @@
       3:  { bg1: "#1e3a8a", bg2: "#6d28d9", mark: "NBC" },
       4:  { bg1: "#09090b", bg2: "#27272a", mark: "CBS" },
       5:  { bg1: "#0f172a", bg2: "#334155", mark: "ARB" },
+      6:  { bg1: "#ea580c", bg2: "#c2410c", mark: "RTR" },
       7:  { bg1: "#7f1d1d", bg2: "#dc2626", mark: "JZR" },
       8:  { bg1: "#1e1b4b", bg2: "#e11d48", mark: "SKY" },
       9:  { bg1: "#065f46", bg2: "#059669", mark: "ARS" },
       10: { bg1: "#0369a1", bg2: "#0ea5e9", mark: "AFR" },
-      12: { bg1: "#0f172a", bg2: "#334155", mark: "CBS" },
-      13: { bg1: "#1d4ed8", bg2: "#3b82f6", mark: "ABC" },
-      14: { bg1: "#0369a1", bg2: "#0ea5e9", mark: "NBC" },
-      17: { bg1: "#1e3a8a", bg2: "#2563eb", mark: "FRA" },
-      18: { bg1: "#0f766e", bg2: "#0d9488", mark: "DWD" },
-      26: { bg1: "#7f1d1d", bg2: "#b91c1c", mark: "ALJ" },
-      27: { bg1: "#1e3a8a", bg2: "#2563eb", mark: "ALA" }
+      11:  { bg1: "#b91c1c", bg2: "#ef4444", mark: "CNN" },
+      12:  { bg1: "#0f172a", bg2: "#334155", mark: "CBS" },
+      13:  { bg1: "#1d4ed8", bg2: "#3b82f6", mark: "ABC" },
+      14:  { bg1: "#0369a1", bg2: "#0ea5e9", mark: "NBC" },
+      15:  { bg1: "#991b1b", bg2: "#dc2626", mark: "CBC" },
+      16:  { bg1: "#7f1d1d", bg2: "#b91c1c", mark: "BBC" },
+      17:  { bg1: "#1e3a8a", bg2: "#2563eb", mark: "FRA" },
+      18:  { bg1: "#0f766e", bg2: "#0d9488", mark: "DWD" },
+      19:  { bg1: "#ea580c", bg2: "#f97316", mark: "CAN" },
+      20:  { bg1: "#111827", bg2: "#374151", mark: "CNN" },
+      21:  { bg1: "#b91c1c", bg2: "#ef4444", mark: "LN2" },
+      22:  { bg1: "#0f172a", bg2: "#334155", mark: "T24" },
+      23:  { bg1: "#1d4ed8", bg2: "#3b82f6", mark: "DIG" },
+      24:  { bg1: "#0369a1", bg2: "#0ea5e9", mark: "I24" },
+      25:  { bg1: "#991b1b", bg2: "#dc2626", mark: "TRT" },
+      26:  { bg1: "#7f1d1d", bg2: "#b91c1c", mark: "ALJ" },
+      27:  { bg1: "#1e3a8a", bg2: "#2563eb", mark: "ALA" },
+      28:  { bg1: "#0f766e", bg2: "#0d9488", mark: "SKY" },
+      29:  { bg1: "#ea580c", bg2: "#f97316", mark: "PRE" },
+      30:  { bg1: "#111827", bg2: "#374151", mark: "EXT" },
+      31:  { bg1: "#b91c1c", bg2: "#ef4444", mark: "CGT" },
+      32:  { bg1: "#0f172a", bg2: "#334155", mark: "CCT" },
+      33:  { bg1: "#1d4ed8", bg2: "#3b82f6", mark: "NHK" },
+      34:  { bg1: "#0369a1", bg2: "#0ea5e9", mark: "ARI" },
+      35:  { bg1: "#991b1b", bg2: "#dc2626", mark: "TAI" },
+      36:  { bg1: "#7f1d1d", bg2: "#b91c1c", mark: "CNA" },
+      37:  { bg1: "#1e3a8a", bg2: "#2563eb", mark: "AST" },
+      38:  { bg1: "#0f766e", bg2: "#0d9488", mark: "MET" },
+      39:  { bg1: "#ea580c", bg2: "#f97316", mark: "ANC" },
+      40:  { bg1: "#111827", bg2: "#374151", mark: "THA" },
+      41:  { bg1: "#b91c1c", bg2: "#ef4444", mark: "NEW" },
+      42:  { bg1: "#0f172a", bg2: "#334155", mark: "NEW" },
+      43:  { bg1: "#1d4ed8", bg2: "#3b82f6", mark: "CHA" },
+      44:  { bg1: "#0369a1", bg2: "#0ea5e9", mark: "AL2" },
     };
 
     const state = {
@@ -396,16 +457,60 @@
       volume: 80,
       muted: false,
       lastVolumeBeforeMute: 80,
-      slideIndex: 0,
-      currentModeIsDay: null,
     };
 
-    // Slideshow Elements
-    const slideshowContainer = document.getElementById("slideshowContainer");
-    const slideDots = document.getElementById("slideDots");
+    const SLIDE_INTERVAL_MS = 60000;
+    const TOTAL_WORLD_SLIDES = 1000;
+
+    const WORLD_SEEDS_DAY = [
+      { city: "Dhulka (Orbit)", region: "Hawada Sare", query: "earth,space,planet" },
+      { city: "New York", region: "USA", query: "new-york,manhattan,day" },
+      { city: "London", region: "UK", query: "london,thames,daylight" },
+      { city: "Dubai", region: "UAE", query: "dubai,skyline,sunny" },
+      { city: "Tokyo", region: "Japan", query: "tokyo,shibuya,day" },
+      { city: "Paris", region: "France", query: "paris,eiffel-tower,day" },
+      { city: "Nairobi", region: "Kenya", query: "nairobi,savanna,africa" },
+      { city: "Cairo", region: "Egypt", query: "cairo,nile,pyramids" },
+      { city: "Istanbul", region: "Turkey", query: "istanbul,bosphorus,day" },
+      { city: "Sydney", region: "Australia", query: "sydney,harbour,day" }
+    ];
+
+    const WORLD_SEEDS_NIGHT = [
+      { city: "Earth at Night", region: "NASA", query: "earth-at-night,city-lights" },
+      { city: "New York Night", region: "USA", query: "new-york,night,lights" },
+      { city: "Tokyo Night", region: "Japan", query: "tokyo,night,neon" },
+      { city: "Dubai Night", region: "UAE", query: "dubai,night,skyline" },
+      { city: "London Night", region: "UK", query: "london,night,bridge" },
+      { city: "Hong Kong Night", region: "Asia", query: "hong-kong,night,harbour" },
+      { city: "Singapore Night", region: "Asia", query: "singapore,night,marina" },
+      { city: "Seoul Night", region: "South Korea", query: "seoul,night,city" },
+      { city: "Riyadh Night", region: "Saudi Arabia", query: "riyadh,night,tower" },
+      { city: "Doha Night", region: "Qatar", query: "doha,night,corniche" }
+    ];
+
+    function buildWorldSlides1000(isDay) {
+      const seeds = isDay ? WORLD_SEEDS_DAY : WORLD_SEEDS_NIGHT;
+      const half = TOTAL_WORLD_SLIDES / 2;
+      const list = [];
+      for (let i = 0; i < half; i++) {
+        const seed = seeds[i % seeds.length];
+        const lockId = (isDay ? 10000 : 20000) + i + 1;
+        list.push({
+          index: i + 1,
+          total: half,
+          label: `${seed.city}, ${seed.region} • ${isDay ? "Maalin" : "Habeen"} (${i + 1}/${half})`,
+          url: `https://loremflickr.com/1400/700/${encodeURIComponent(seed.query)}?lock=${lockId}`,
+          fallback: isDay
+            ? "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80"
+            : "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg"
+        });
+      }
+      return list;
+    }
+
+    const slideLayerA = document.getElementById("slideLayerA");
+    const slideLayerB = document.getElementById("slideLayerB");
     const slideLocationLabel = document.getElementById("slideLocationLabel");
-    const slidePrevBtn = document.getElementById("slidePrevBtn");
-    const slideNextBtn = document.getElementById("slideNextBtn");
     const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
     const dayNightBadge = document.getElementById("dayNightBadge");
     const dayNightClockBadge = document.getElementById("dayNightClockBadge");
@@ -414,78 +519,54 @@
     const glowStop2 = document.getElementById("glowStop2");
     const glowStop3 = document.getElementById("glowStop3");
 
-    let activeSlides = [];
+    let activeLayerIsA = true;
+    let slideIndex = 0;
+    let currentModeIsDay = null;
+    let slidesPool = [];
 
-    function buildSlideshow(slides) {
-      activeSlides = slides;
-      slideshowContainer.innerHTML = "";
-      slideDots.innerHTML = "";
+    function preloadSlide(slide) {
+      if (!slide) return;
+      const pre = new Image();
+      pre.src = slide.url;
+    }
 
-      slides.forEach((slide, idx) => {
-        const img = document.createElement("img");
-        img.src = slide.url;
-        img.alt = slide.label;
-        img.loading = idx === 0 ? "eager" : "lazy";
-        img.className = `slide-img ${idx === state.slideIndex ? "active" : ""}`;
-        slideshowContainer.appendChild(img);
+    function showSlide(index) {
+      if (!slidesPool.length) return;
+      slideIndex = index % slidesPool.length;
+      const slide = slidesPool[slideIndex];
+      const incoming = activeLayerIsA ? slideLayerB : slideLayerA;
+      const outgoing = activeLayerIsA ? slideLayerA : slideLayerB;
 
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("aria-label", slide.label);
-        dot.className = `h-1.5 rounded-full transition-all cursor-pointer ${idx === state.slideIndex ? "w-5 bg-cyan-400" : "w-1.5 bg-white/50 hover:bg-white"}`;
-        dot.addEventListener("click", () => goToSlide(idx));
-        slideDots.appendChild(dot);
+      incoming.onerror = () => {
+        incoming.onerror = null;
+        incoming.src = slide.fallback;
+      };
+      incoming.alt = slide.label;
+      incoming.src = slide.url;
+
+      requestAnimationFrame(() => {
+        incoming.classList.add("active");
+        outgoing.classList.remove("active");
       });
 
-      updateSlideUI();
+      activeLayerIsA = !activeLayerIsA;
+      slideLocationLabel.textContent = `📍 ${slide.label} • Auto 1,000`;
+      preloadSlide(slidesPool[(slideIndex + 1) % slidesPool.length]);
     }
 
-    function updateSlideUI() {
-      const imgs = slideshowContainer.querySelectorAll(".slide-img");
-      const dots = slideDots.querySelectorAll("button");
-
-      imgs.forEach((img, idx) => {
-        img.classList.toggle("active", idx === state.slideIndex);
-      });
-
-      dots.forEach((dot, idx) => {
-        dot.className = `h-1.5 rounded-full transition-all cursor-pointer ${idx === state.slideIndex ? "w-5 bg-cyan-400" : "w-1.5 bg-white/50 hover:bg-white"}`;
-      });
-
-      if (activeSlides[state.slideIndex]) {
-        slideLocationLabel.textContent = `📍 ${activeSlides[state.slideIndex].label}`;
-      }
-    }
-
-    function goToSlide(index) {
-      if (!activeSlides.length) return;
-      state.slideIndex = (index + activeSlides.length) % activeSlides.length;
-      updateSlideUI();
-    }
-
-    function nextSlide() {
-      goToSlide(state.slideIndex + 1);
-    }
-
-    function prevSlide() {
-      goToSlide(state.slideIndex - 1);
-    }
-
-    slideNextBtn.addEventListener("click", nextSlide);
-    slidePrevBtn.addEventListener("click", prevSlide);
-
-    function syncWelcomeDayNight(advanceSlide = false) {
+    function tickAutoWorldSlideshow(advance = false) {
       const now = new Date();
       const hour = now.getHours();
       const isDay = hour >= 6 && hour < 18;
       const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-      if (state.currentModeIsDay !== isDay) {
-        state.currentModeIsDay = isDay;
-        state.slideIndex = 0;
-        buildSlideshow(isDay ? WORLD_SLIDES_DAY : WORLD_SLIDES_NIGHT);
-      } else if (advanceSlide) {
-        nextSlide();
+      if (currentModeIsDay !== isDay) {
+        currentModeIsDay = isDay;
+        slidesPool = buildWorldSlides1000(isDay);
+        slideIndex = 0;
+        showSlide(0);
+      } else if (advance) {
+        showSlide(slideIndex + 1);
       }
 
       if (isDay) {
@@ -494,9 +575,7 @@
         glowStop1.setAttribute("stop-color", "#fef08a");
         glowStop2.setAttribute("stop-color", "#38bdf8");
         glowStop3.setAttribute("stop-color", "#0369a1");
-        dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-amber-200/70 text-amber-100 text-xs font-bold backdrop-blur-sm";
-        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • CAALAMKA IFTIIMAYA</span>";
-        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-sky-950/80 border border-white/25 text-[11px] font-semibold text-white backdrop-blur-sm";
+        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • AUTO 1,000 WORLD</span>";
         dayNightClockBadge.textContent = `${timeStr} • Daylight`;
       } else {
         welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/35 transition-colors duration-700";
@@ -504,319 +583,13 @@
         glowStop1.setAttribute("stop-color", "#0ea5e9");
         glowStop2.setAttribute("stop-color", "#0f172a");
         glowStop3.setAttribute("stop-color", "#020617");
-        dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold backdrop-blur-sm";
-        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • WORLD AT NIGHT</span>";
-        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200 backdrop-blur-sm";
+        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • AUTO 1,000 WORLD</span>";
         dayNightClockBadge.textContent = `${timeStr} • Night`;
       }
     }
 
-    // Channel Logic
-    const channelsGrid = document.getElementById("channelsGrid");
-    const emptyState = document.getElementById("emptyState");
-    const resultsSummary = document.getElementById("resultsSummary");
-    const searchInput = document.getElementById("searchInput");
-    const verifiedOnlyBtn = document.getElementById("verifiedOnlyBtn");
-    const verifiedDot = document.getElementById("verifiedDot");
-    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
-    const emptyResetBtn = document.getElementById("emptyResetBtn");
-    const streamModal = document.getElementById("streamModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const modalPlayerFrame = document.getElementById("modalPlayerFrame");
-    const modalIframe = document.getElementById("modalIframe");
-    const ytMasks = document.getElementById("ytMasks");
-    const maskChannelLabel = document.getElementById("maskChannelLabel");
-    const modalUnavailableOverlay = document.getElementById("modalUnavailableOverlay");
-    const modalUnavailableReason = document.getElementById("modalUnavailableReason");
-    const modalChannelTitle = document.getElementById("modalChannelTitle");
-    const modalChannelMeta = document.getElementById("modalChannelMeta");
-    const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
-    const modalFullscreenBtn = document.getElementById("modalFullscreenBtn");
-    const modalMuteBtn = document.getElementById("modalMuteBtn");
-    const modalVolumeSlider = document.getElementById("modalVolumeSlider");
-    const modalVolumeValue = document.getElementById("modalVolumeValue");
-    const modalVolumeIcon = document.getElementById("modalVolumeIcon");
-    const frameRewindBtn = document.getElementById("frameRewindBtn");
-    const frameForwardBtn = document.getElementById("frameForwardBtn");
-    const frameJiifBtn = document.getElementById("frameJiifBtn");
-    const frameQualityBtn = document.getElementById("frameQualityBtn");
-    const qualityStatusText = document.getElementById("qualityStatusText");
-
-    let qualityNoticeTimer = null;
-
-    function isChannelCurrentlyLive(channel) {
-      return Boolean(channel && (channel.liveMode === "24/7 Toos" || channel.isLive));
-    }
-
-    function sendYtCommand(func, args = []) {
-      try {
-        if (modalIframe && modalIframe.contentWindow) {
-          modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-        }
-      } catch (e) {}
-    }
-
-    function seekRelative(deltaSeconds) {
-      state.currentTimeSec = Math.max(0, state.currentTimeSec + deltaSeconds);
-      sendYtCommand("seekTo", [state.currentTimeSec, true]);
-    }
-
-    function cleanStreamOnly() {
-      const ch = state.activeModalChannel;
-      if (!ch || !isChannelCurrentlyLive(ch)) return;
-      sendYtCommand("setPlaybackQuality", ["default"]);
-      const nextUrl = getChannelEmbedUrl(ch);
-      modalIframe.src = "about:blank";
-      requestAnimationFrame(() => { modalIframe.src = nextUrl; });
-      qualityStatusText.textContent = "Nadiif";
-      clearTimeout(qualityNoticeTimer);
-      qualityNoticeTimer = setTimeout(() => { qualityStatusText.textContent = "Quality"; }, 1800);
-    }
-
-    function updateJiifToggleButton() {
-      const inFs = Boolean(document.fullscreenElement);
-      state.isJiifActive = inFs || state.orientation === "jiif";
-      frameJiifBtn.textContent = state.isJiifActive ? "📱 Taag" : "📱 Jiif";
-      frameJiifBtn.title = state.isJiifActive ? "Ku celi muuqaalka sidii hore" : "Ka dhig jiif / ku celi sidii hore";
-    }
-
-    async function enterJiifLandscape() {
-      state.orientation = "jiif";
-      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
-      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
-      try {
-        if (!document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
-          await modalPlayerFrame.requestFullscreen();
-        }
-      } catch (e) {}
-      try {
-        if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock("landscape");
-        }
-      } catch (e) {}
-      updateJiifToggleButton();
-    }
-
-    async function restoreFromJiif() {
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          await document.exitFullscreen();
-        }
-      } catch (e) {}
-      try {
-        if (screen.orientation && screen.orientation.unlock) {
-          screen.orientation.unlock();
-        }
-      } catch (e) {}
-      state.orientation = "default";
-      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
-      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
-      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
-      updateJiifToggleButton();
-    }
-
-    function toggleJiifMode() {
-      if (state.isJiifActive || document.fullscreenElement) restoreFromJiif();
-      else enterJiifLandscape();
-    }
-
-    function getChannelEmbedUrl(channel) {
-      if (!isChannelCurrentlyLive(channel)) return "";
-      const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
-      const cleanParams = `&autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
-      if (channel.videoId && channel.videoId.trim().length > 0) {
-        return `https://www.youtube.com/embed/${encodeURIComponent(channel.videoId.trim())}?${cleanParams.slice(1)}`;
-      }
-      return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channel.id)}${cleanParams}`;
-    }
-
-    function applyHorizontalMode() {
-      state.orientation = "horizontal";
-      modalPlayerFrame.classList.remove("aspect-video", "max-w-4xl");
-      modalPlayerFrame.classList.add("aspect-[21/9]", "max-w-full");
-      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-cyan-400 text-slate-950";
-      updateJiifToggleButton();
-    }
-
-    function updateModalVolumeUI() {
-      const effectiveVol = state.muted ? 0 : Math.max(0, Math.min(100, Number(state.volume) || 0));
-      modalVolumeSlider.value = String(effectiveVol);
-      modalVolumeValue.textContent = `${effectiveVol}%`;
-      modalVolumeIcon.textContent = effectiveVol === 0 ? "🔇" : effectiveVol < 45 ? "🔉" : "🔊";
-      sendYtCommand(effectiveVol === 0 ? "mute" : "unMute", []);
-      sendYtCommand("setVolume", [effectiveVol]);
-    }
-
-    function syncChannelCounts() {
-      const total = CHANNELS.length;
-      const intl = CHANNELS.filter((c) => c.category === "international").length;
-      const arabic = CHANNELS.filter((c) => c.category === "arabic").length;
-      const live = CHANNELS.filter((c) => isChannelCurrentlyLive(c)).length;
-      document.getElementById("headerChannelCount").textContent = String(total);
-      document.getElementById("heroChannelCount").textContent = String(total);
-      document.getElementById("tabCountAll").textContent = String(total);
-      document.getElementById("tabCountInternational").textContent = String(intl);
-      document.getElementById("tabCountArabic").textContent = String(arabic);
-      document.getElementById("totalCountBadge").textContent = String(total);
-      document.getElementById("verifiedIdCountBadge").textContent = `${live} Kanaal Live`;
-    }
-
-    function getFilteredChannels() {
-      const query = state.search.trim().toLowerCase();
-      return CHANNELS.filter((ch) => {
-        const liveNow = isChannelCurrentlyLive(ch);
-        const matchesCat = state.category === "all" || ch.category === state.category;
-        const matchesVerified = !state.verifiedOnly || liveNow;
-        const matchesQuery = !query || ch.name.toLowerCase().includes(query) || ch.region.toLowerCase().includes(query) || String(ch.num) === query;
-        return matchesCat && matchesVerified && matchesQuery;
-      });
-    }
-
-    function getCustomChannelLogoSvg(channel) {
-      const cfg = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#0f172a", bg2: "#1e293b", mark: String(channel.num) };
-      return `<div class="w-11 h-11 rounded-xl shrink-0 border border-white/20 flex items-center justify-center text-xs font-black text-white" style="background:linear-gradient(135deg,${cfg.bg1},${cfg.bg2})">${cfg.mark}</div>`;
-    }
-
-    function renderChannels() {
-      syncChannelCounts();
-      const filtered = getFilteredChannels();
-      channelsGrid.innerHTML = "";
-      const hasActiveFilters = state.category !== "all" || state.search.trim() !== "" || state.verifiedOnly;
-      resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
-      resultsSummary.textContent = filtered.length === CHANNELS.length ? `Waxaa muuqda dhammaan ${CHANNELS.length} kanaal` : `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal`;
-
-      if (filtered.length === 0) {
-        channelsGrid.classList.add("hidden");
-        emptyState.classList.remove("hidden");
-        return;
-      }
-      emptyState.classList.add("hidden");
-      channelsGrid.classList.remove("hidden");
-
-      filtered.forEach((channel, idx) => {
-        const liveNow = isChannelCurrentlyLive(channel);
-        const card = document.createElement("article");
-        card.className = "channel-card group rounded-3xl glass-card border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
-        card.style.animationDelay = `${Math.min(idx * 35, 380)}ms`;
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              ${getCustomChannelLogoSvg(channel)}
-              <div class="min-w-0 flex-1">
-                <h3 class="text-base font-extrabold text-white group-hover:text-cyan-300 truncate">${channel.name}</h3>
-                <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}</p>
-              </div>
-            </div>
-            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-white/15 text-[10px] font-bold font-mono text-slate-200 shrink-0">#${String(channel.num).padStart(2, "0")}</span>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-white/10">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${liveNow ? "text-emerald-300" : "text-amber-300"}">
-              <span class="w-2 h-2 rounded-full ${liveNow ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}"></span>
-              ${liveNow ? channel.liveMode : "Unavailable"}
-            </span>
-            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer">▶ Daawo Live</button>
-          </div>
-        `;
-        card.querySelector(".watch-btn").addEventListener("click", () => openStreamModal(channel));
-        channelsGrid.appendChild(card);
-      });
-    }
-
-    function openStreamModal(channel) {
-      state.activeModalChannel = channel;
-      state.orientation = "default";
-      state.isJiifActive = false;
-      state.currentTimeSec = 0;
-      const liveNow = isChannelCurrentlyLive(channel);
-      modalChannelTitle.textContent = `#${channel.num} • ${channel.name}`;
-      modalChannelMeta.textContent = `${channel.region} • Baahin Toos ah • Live`;
-      maskChannelLabel.textContent = `SAHAN TV • ${channel.name.toUpperCase()}`;
-      modalPlayerFrame.classList.remove("aspect-[21/9]", "max-w-full");
-      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
-      orientHorizontalBtn.className = "px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700";
-      qualityStatusText.textContent = "Quality";
-      updateJiifToggleButton();
-      streamModal.classList.remove("hidden");
-      streamModal.classList.add("flex");
-      document.body.style.overflow = "hidden";
-      updateModalVolumeUI();
-
-      if (!liveNow) {
-        modalIframe.src = "";
-        ytMasks.classList.add("hidden");
-        modalUnavailableOverlay.classList.remove("hidden");
-        modalUnavailableReason.textContent = `${channel.name} hadda Live kuma jiro.`;
-      } else {
-        modalUnavailableOverlay.classList.add("hidden");
-        ytMasks.classList.remove("hidden");
-        modalIframe.src = getChannelEmbedUrl(channel);
-      }
-    }
-
-    function closeStreamModal() {
-      restoreFromJiif();
-      clearTimeout(qualityNoticeTimer);
-      qualityStatusText.textContent = "Quality";
-      streamModal.classList.add("hidden");
-      streamModal.classList.remove("flex");
-      modalIframe.src = "";
-      state.activeModalChannel = null;
-      document.body.style.overflow = "";
-    }
-
-    frameQualityBtn.addEventListener("click", cleanStreamOnly);
-    frameJiifBtn.addEventListener("click", toggleJiifMode);
-    frameRewindBtn.addEventListener("click", () => seekRelative(-10));
-    frameForwardBtn.addEventListener("click", () => seekRelative(10));
-
-    modalFullscreenBtn.addEventListener("click", () => {
-      if (!document.fullscreenElement) modalPlayerFrame.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
-    });
-
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement && state.orientation === "jiif") state.orientation = "default";
-      updateJiifToggleButton();
-    });
-
-    document.querySelectorAll(".cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-btn").forEach((b) => {
-          b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15";
-        });
-        btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-red-600 text-white";
-        state.category = btn.dataset.category;
-        renderChannels();
-      });
-    });
-
-    searchInput.addEventListener("input", (e) => { state.search = e.target.value; renderChannels(); });
-    verifiedOnlyBtn.addEventListener("click", () => {
-      state.verifiedOnly = !state.verifiedOnly;
-      verifiedDot.className = `w-2.5 h-2.5 rounded-full ${state.verifiedOnly ? "bg-emerald-400" : "bg-slate-500"}`;
-      renderChannels();
-    });
-    resetFiltersBtn.addEventListener("click", () => { state.category = "all"; state.search = ""; state.verifiedOnly = false; searchInput.value = ""; renderChannels(); });
-    emptyResetBtn.addEventListener("click", () => resetFiltersBtn.click());
-    closeModalBtn.addEventListener("click", closeStreamModal);
-    streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !streamModal.classList.contains("hidden")) closeStreamModal(); });
-    orientHorizontalBtn.addEventListener("click", applyHorizontalMode);
-    modalVolumeSlider.addEventListener("input", (e) => {
-      const nextVal = Number(e.target.value);
-      state.volume = nextVal;
-      state.muted = nextVal === 0;
-      if (nextVal > 0) state.lastVolumeBeforeMute = nextVal;
-      updateModalVolumeUI();
-    });
-    modalMuteBtn.addEventListener("click", () => {
-      state.muted = !state.muted;
-      updateModalVolumeUI();
-    });
-
-    // Bilow & Beddel sawirka daqiiqad kasta (60000ms)
-    syncWelcomeDayNight(false);
-    setInterval(() => syncWelcomeDayNight(true), 60000);
+    tickAutoWorldSlideshow(false);
+    setInterval(() => tickAutoWorldSlideshow(true), SLIDE_INTERVAL_MS);
     renderChannels();
   </script>
 </body>
