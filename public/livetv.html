@@ -57,8 +57,20 @@
       animation: blueGridDrift 16s ease-in-out infinite;
     }
 
+    @keyframes dayLightPulse {
+      0%, 100% { filter: brightness(1.38) saturate(1.45) contrast(1.08) hue-rotate(-8deg); }
+      50% { filter: brightness(1.52) saturate(1.6) contrast(1.12) hue-rotate(6deg); }
+    }
     .welcome-earth-img {
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transition: filter 0.8s ease, transform 0.8s ease, opacity 0.8s ease;
+    }
+    .welcome-day-mode .welcome-earth-img {
+      animation: dayLightPulse 7s ease-in-out infinite;
+      transform: scale(1.03);
+    }
+    .welcome-night-mode .welcome-earth-img {
+      filter: brightness(0.92) saturate(1.12) contrast(1.06);
+      transform: scale(1);
     }
 
     .glass-bar { background: #032544; }
@@ -157,9 +169,9 @@
     </div>
   </header>
 
-  <!-- Welcome Card Above Channels (Day image vs Night image + live 00:00:00 - Country clock) -->
+  <!-- Welcome Card Above Channels (Synced with Day & Night) -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div id="welcomeCard" class="relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl transition-colors duration-700">
+    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-950 shadow-2xl transition-colors duration-700">
       <svg class="absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-700" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <radialGradient id="spaceGlow" cx="68%" cy="45%" r="60%">
@@ -195,9 +207,9 @@
       <div class="relative z-[3] -mt-56 sm:-mt-64 md:-mt-72 h-56 sm:h-64 md:h-72 p-5 sm:p-8 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold">
-            <span>🌙</span><span>HABEEN • EARTH AT NIGHT</span>
+            <span>🌍</span><span>HABEN &amp; MAALIN • LIVE COVERAGE</span>
           </span>
-          <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-mono font-semibold text-amber-200">00:00:00 - Local</span>
+          <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200">24/7 Wararka Caalamka</span>
         </div>
         <div class="max-w-2xl">
           <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Ku soo dhawoow Sahan TV Live Hub</h1>
@@ -295,6 +307,7 @@
                   📱 Jiif
                 </button>
 
+                <!-- Quality Button: cleans/refreshes the stream only without changing layout or orientation -->
                 <button id="frameQualityBtn" type="button" title="Nadiifi muuqaalka kanaalka" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">
                   ⚙ <span id="qualityStatusText">Quality</span>
                 </button>
@@ -359,9 +372,6 @@
       10: { bg1: "#0369a1", bg2: "#0ea5e9", mark: "AFR" },
     };
 
-    const DAY_EARTH_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Earth_map_1000x500.jpg/1280px-Earth_map_1000x500.jpg";
-    const NIGHT_EARTH_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/1280px-The_earth_at_night.jpg";
-
     const state = {
       category: "all",
       search: "",
@@ -376,7 +386,6 @@
     };
 
     const welcomeCard = document.getElementById("welcomeCard");
-    const welcomeEarthImg = document.getElementById("welcomeEarthImg");
     const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
     const dayNightBadge = document.getElementById("dayNightBadge");
     const dayNightClockBadge = document.getElementById("dayNightClockBadge");
@@ -389,76 +398,38 @@
     const earthStop2 = document.getElementById("earthStop2");
     const earthStop3 = document.getElementById("earthStop3");
 
-    function getUserCountryLabel(timeZone) {
-      try {
-        if (typeof Intl !== "undefined" && Intl.DisplayNames) {
-          const regionCode = (navigator.language || "").split("-")[1];
-          if (regionCode) {
-            const regionNames = new Intl.DisplayNames([navigator.language || "en"], { type: "region" });
-            const countryName = regionNames.of(regionCode.toUpperCase());
-            if (countryName) return countryName;
-          }
-        }
-      } catch (e) {}
-      if (!timeZone) return "Local";
-      const parts = timeZone.split("/");
-      return (parts[parts.length - 1] || timeZone).replaceAll("_", " ");
-    }
-
     function syncWelcomeDayNight() {
       const now = new Date();
-      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-      const countryLabel = getUserCountryLabel(timeZone);
-
-      const hms = new Intl.DateTimeFormat("en-GB", {
-        timeZone,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(now);
-
-      const hour24 = Number(
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone,
-          hour: "2-digit",
-          hour12: false,
-        }).format(now)
-      );
-
-      const isDay = hour24 >= 6 && hour24 < 18;
-      dayNightClockBadge.textContent = `${hms} - ${countryLabel}`;
+      const hour = now.getHours();
+      const isDay = hour >= 6 && hour < 18;
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
       if (isDay) {
-        if (welcomeEarthImg.dataset.mode !== "day") {
-          welcomeEarthImg.dataset.mode = "day";
-          welcomeEarthImg.style.display = "";
-          welcomeEarthImg.src = DAY_EARTH_IMAGE;
-        }
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-sky-950/35 transition-colors duration-700";
-        skyBackdrop.setAttribute("fill", "#0369a1");
-        glowStop1.setAttribute("stop-color", "#bae6fd");
-        glowStop1.setAttribute("stop-opacity", "0.45");
-        glowStop2.setAttribute("stop-color", "#0284c7");
+        welcomeCard.classList.remove("welcome-night-mode");
+        welcomeCard.classList.add("welcome-day-mode");
+        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-sky-300/20 transition-colors duration-700";
+        skyBackdrop.setAttribute("fill", "#0284c7");
+        glowStop1.setAttribute("stop-color", "#fef08a");
+        glowStop1.setAttribute("stop-opacity", "0.55");
+        glowStop2.setAttribute("stop-color", "#38bdf8");
         glowStop2.setAttribute("stop-opacity", "0.65");
-        glowStop3.setAttribute("stop-color", "#0c4a6e");
+        glowStop3.setAttribute("stop-color", "#0369a1");
         glowStop3.setAttribute("stop-opacity", "0.9");
-        earthStop1.setAttribute("stop-color", "#7dd3fc");
-        earthStop1.setAttribute("stop-opacity", "0.45");
-        earthStop2.setAttribute("stop-color", "#0ea5e9");
-        earthStop2.setAttribute("stop-opacity", "0.28");
-        earthStop3.setAttribute("stop-color", "#0369a1");
+        earthStop1.setAttribute("stop-color", "#fef9c3");
+        earthStop1.setAttribute("stop-opacity", "0.65");
+        earthStop2.setAttribute("stop-color", "#7dd3fc");
+        earthStop2.setAttribute("stop-opacity", "0.45");
+        earthStop3.setAttribute("stop-color", "#0284c7");
         earthStop3.setAttribute("stop-opacity", "0");
-        cityLightsGroup.setAttribute("opacity", "0");
-        dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/85 border border-sky-200/60 text-sky-100 text-xs font-bold";
+        cityLightsGroup.setAttribute("fill", "#fef9c3");
+        cityLightsGroup.setAttribute("opacity", "0.35");
+        dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-amber-200/70 text-amber-100 text-xs font-bold";
         dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • ADUUNKA IFTIIMAYA</span>";
-        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-sky-950/85 border border-white/25 text-[11px] font-mono font-semibold text-white";
+        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-sky-950/80 border border-white/25 text-[11px] font-semibold text-white";
+        dayNightClockBadge.textContent = `${timeStr} • Daylight`;
       } else {
-        if (welcomeEarthImg.dataset.mode !== "night") {
-          welcomeEarthImg.dataset.mode = "night";
-          welcomeEarthImg.style.display = "";
-          welcomeEarthImg.src = NIGHT_EARTH_IMAGE;
-        }
+        welcomeCard.classList.remove("welcome-day-mode");
+        welcomeCard.classList.add("welcome-night-mode");
         welcomeOverlayTint.className = "pointer-events-none absolute inset-0 z-[2] bg-slate-950/55 transition-colors duration-700";
         skyBackdrop.setAttribute("fill", "#020617");
         glowStop1.setAttribute("stop-color", "#0ea5e9");
@@ -477,7 +448,8 @@
         cityLightsGroup.setAttribute("opacity", "0.85");
         dayNightBadge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-cyan-300/40 text-cyan-200 text-xs font-bold";
         dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • EARTH AT NIGHT</span>";
-        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-mono font-semibold text-amber-200";
+        dayNightClockBadge.className = "px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-amber-200";
+        dayNightClockBadge.textContent = `${timeStr} • Night`;
       }
     }
 
@@ -799,7 +771,7 @@
     });
 
     syncWelcomeDayNight();
-    setInterval(syncWelcomeDayNight, 1000);
+    setInterval(syncWelcomeDayNight, 60000);
     renderChannels();
   </script>
 </body>
