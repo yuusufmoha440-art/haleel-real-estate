@@ -109,18 +109,18 @@
               SPORTS LIVE
             </span>
           </div>
-          <p class="text-xs text-emerald-100/90"><span id="headerChannelCount">5</span> Kanaal oo Isboorti ah • Muuqaalka Tooska ah</p>
+          <p class="text-xs text-emerald-100/90"><span id="headerChannelCount">4</span> Kanaal oo Isboorti ah • Muuqaalka Tooska ah</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
         <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 items-center gap-2">
           <span class="text-emerald-100">Kanaallada:</span>
-          <span id="totalCountBadge" class="font-bold text-white">5</span>
+          <span id="totalCountBadge" class="font-bold text-white">4</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">5 Kanaal Live</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">4 Kanaal Live</span>
         </div>
         <a href="tv.html" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition">
           <span>📺</span><span>Back to TV</span>
@@ -153,7 +153,7 @@
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Sahan Sports TV — Baahinta Tooska ah</h1>
             <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
               <span id="heroSlideCaption" class="font-semibold text-amber-300">Garoonka Kubadda Cagta ee Caalamiga ah</span>
-              • <span id="heroChannelCount" class="font-bold text-amber-300">5</span> kanaal oo isboorti ah.
+              • <span id="heroChannelCount" class="font-bold text-amber-300">4</span> kanaal oo isboorti ah.
             </p>
           </div>
           <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end"></div>
@@ -166,9 +166,9 @@
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
-        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white">Dhammaan (<span id="tabCountAll">5</span>)</button>
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white">Dhammaan (<span id="tabCountAll">4</span>)</button>
         <button data-category="garoomo" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🏟️ Garoomada (<span id="tabCountGaroomo">2</span>)</button>
-        <button data-category="koobab" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🏆 Koobabka Caalamiga (<span id="tabCountKoobab">3</span>)</button>
+        <button data-category="koobab" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🏆 Koobabka Caalamiga (<span id="tabCountKoobab">2</span>)</button>
       </div>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
@@ -181,7 +181,7 @@
       </div>
     </div>
     <div class="mt-3 px-1 flex items-center justify-between text-xs text-emerald-100 font-medium">
-      <p id="resultsSummary">Waxaa muuqda 5 ka mid ah 5 kanaal</p>
+      <p id="resultsSummary">Waxaa muuqda 4 ka mid ah 4 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-emerald-200 font-semibold underline">Dib u daji shaandhaynta</button>
     </div>
   </section>
@@ -280,18 +280,16 @@
 
     const CHANNELS = [
       { num: 1, name: "talkSPORT 24/7", category: "garoomo", region: "Isboorti • talkSPORT", liveMode: "24/7 Toos", videoId: "uLWEssCrXYc", mark: "TS", isLive: true },
-      { num: 2, name: "beIN SPORTS الإخبارية", category: "koobab", region: "Wararka Koobabka • beIN SPORTS", liveMode: "24/7 Toos", videoId: "2lJZPT6OljI", mark: "BI", isLive: true },
-      { num: 3, name: "beINSPORTS", category: "koobab", region: "Tartamada Caalamiga • beIN SPORTS", liveMode: "24/7 Toos", videoId: "k0wnHlvyaX8", mark: "BS", isLive: true },
-      { num: 4, name: "beIN SPORTS HABER Canlı Yayını", category: "garoomo", region: "Garoomada & Horyaallada • Türkiye", liveMode: "24/7 Toos", videoId: "i7UpPgxfZZ8", mark: "BH", isLive: true },
-      { num: 5, name: "PSG vs Mamelodi Sundowns LIVE", category: "koobab", region: "FIFA Club World Cup • The Daily Guardian", liveMode: "Live Match", videoId: "scQufr2L8NA", mark: "WC", isLive: true }
+      { num: 2, name: "beINSPORTS", category: "koobab", region: "Tartamada Caalamiga • beIN SPORTS", liveMode: "24/7 Toos", videoId: "k0wnHlvyaX8", mark: "BS", isLive: true },
+      { num: 3, name: "beIN SPORTS HABER Canlı Yayını", category: "garoomo", region: "Garoomada & Horyaallada • Türkiye", liveMode: "24/7 Toos", videoId: "i7UpPgxfZZ8", mark: "BH", isLive: true },
+      { num: 4, name: "PSG vs Mamelodi Sundowns LIVE", category: "koobab", region: "FIFA Club World Cup • The Daily Guardian", liveMode: "Live Match", videoId: "scQufr2L8NA", mark: "WC", isLive: true }
     ];
 
     const CHANNEL_BRAND_STYLES = {
       1: { bg1: "#0f766e", bg2: "#2dd4bf" },
-      2: { bg1: "#581c87", bg2: "#c084fc" },
-      3: { bg1: "#0369a1", bg2: "#38bdf8" },
-      4: { bg1: "#991b1b", bg2: "#f87171" },
-      5: { bg1: "#065f46", bg2: "#fbbf24" }
+      2: { bg1: "#0369a1", bg2: "#38bdf8" },
+      3: { bg1: "#991b1b", bg2: "#f87171" },
+      4: { bg1: "#065f46", bg2: "#fbbf24" }
     };
 
     const state = {
