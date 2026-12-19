@@ -356,8 +356,8 @@
       { num: 6,  name: "Sudais & Shuraim Live",    category: "quraan", region: "Makka • 24/7 Salaad & Qur'aan", liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@SudaisShuraimLive", mark: "Q06", isLive: true },
       { num: 7,  name: "Quran 4K Calm Live",       category: "quraan", region: "HD/4K • 24/7 Qur'aan",         liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@Quran4KCalmLive",   mark: "Q07", isLive: true },
       { num: 8,  name: "Tafsir & Quran Live",      category: "dacwad", region: "Duruus • 24/7 Tafsiir",        liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@TafsirQuranLive",   mark: "Q08", isLive: true },
-      { num: 9,  name: "Nightly Qiyam Quran TV",   category: "dacwad", region: "Habeen • 24/7 Tilawaat",       liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@NightlyQiyamTV",    mark: "Q09", isLive: true },
-      { num: 10, name: "Somali Quran Live 24/7",   category: "dacwad", region: "Af-Soomaali • 24/7 Qur'aan",   liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@SomaliQuranLive",   mark: "Q10", isLive: true }
+      { num: 9,  name: "Nightly Qiyam Quran TV",   category: "dacwad", region: "Habeen • 24/7 Tilawaat",       liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@NightlyQiyamTV",    mark: "Q09", isLive: true, query: "Quran recitation live 24/7" },
+      { num: 10, name: "Somali Quran Live 24/7",   category: "dacwad", region: "Af-Soomaali • 24/7 Qur'aan",   liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@SomaliQuranLive",   mark: "Q10", isLive: true, query: "Somali Quran live stream" }
     ];
 
     const CHANNEL_BRAND_STYLES = {
@@ -598,8 +598,10 @@
     function getChannelEmbedUrl(ch) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       const params = `autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
-      const channelId = ch && ch.id ? ch.id : "UCWainKMJPyXikjekccFf3NA";
-      return `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(channelId)}&${params}`;
+      const searchQuery = encodeURIComponent(
+        (ch && ch.query) || (ch && ch.name) || "Quran TV Makkah live"
+      );
+      return `https://www.youtube-nocookie.com/embed?listType=search&list=${searchQuery}&${params}`;
     }
 
     function openStreamModal(channel) {
