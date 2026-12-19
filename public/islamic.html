@@ -42,7 +42,6 @@
     html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; }
     body { font-family: 'Inter', sans-serif; background-color: #064e3b; color: #f8fafc; overflow-x: hidden; }
 
-    /* Animated Emerald Green Background */
     @keyframes savannaDrift {
       0% { background-position: 0% 50%, 0 0, 0 0; }
       50% { background-position: 100% 50%, 40px 40px, 40px 40px; }
@@ -58,34 +57,17 @@
       animation: savannaDrift 18s ease-in-out infinite;
     }
 
-    .welcome-scene-img {
-      transition: filter 0.8s ease, transform 0.8s ease, opacity 0.45s ease;
-    }
-    .welcome-day-mode .welcome-scene-img {
-      filter: brightness(1.04) saturate(1.12);
-      transform: scale(1.02);
-    }
-    .welcome-night-mode .welcome-scene-img {
-      filter: brightness(0.76) saturate(0.98) contrast(1.06);
-      transform: scale(1);
-    }
+    .welcome-scene-img { transition: filter 0.8s ease, transform 0.8s ease, opacity 0.45s ease; }
+    .welcome-day-mode .welcome-scene-img { filter: brightness(1.04) saturate(1.12); transform: scale(1.02); }
+    .welcome-night-mode .welcome-scene-img { filter: brightness(0.76) saturate(0.98) contrast(1.06); transform: scale(1); }
 
     .glass-bar { background: #032544; }
     .glass-card { background: #0b192c; }
-    .channel-card {
-      opacity: 0;
-      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      touch-action: pan-y;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .channel-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(52, 211, 153, 0.45);
-    }
+    .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+    .channel-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(52, 211, 153, 0.45); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Masks over YouTube iframe chrome inside the modal */
     .yt-mask-top {
       position: absolute; top: 0; left: 0; right: 0; height: 58px;
       background: #0f172a; border-bottom: 1px solid #1e293b; z-index: 15; pointer-events: auto;
@@ -106,7 +88,7 @@
 </head>
 <body class="bg-animated-islamic min-h-screen flex flex-col">
 
-  <!-- Header & Branding -->
+  <!-- Header -->
   <header class="sticky top-0 z-30 glass-bar border-b border-white/15 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -124,10 +106,10 @@
                 <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
               </span>
-              QUR'AAN LIVE
+              ISLAMIC LIVE
             </span>
           </div>
-          <p class="text-xs text-emerald-100/90"><span id="headerChannelCount">10</span> Kanaal oo Qur'aan Live ah • 24/7 Toos</p>
+          <p class="text-xs text-emerald-100/90"><span id="headerChannelCount">10</span> Kanaal oo Islaami ah • Muuqaalka Tooska ah</p>
         </div>
       </div>
 
@@ -140,23 +122,22 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">10 Kanaal Live</span>
         </div>
-        <a href="tv.html" id="backToTvBtn" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition cursor-pointer">
+        <a href="tv.html" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition">
           <span>📺</span><span>Back to TV</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Welcome Hero Card: 10 Images of Kaaba, Masjid al-Haram, Masjid an-Nabawi, Makkah & Madinah -->
+  <!-- Hero Card: 10 Images -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-emerald-300/35 bg-slate-950 shadow-2xl transition-colors duration-700">
       <img
         id="welcomeSceneImg"
         src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1400&q=80"
-        alt="Kacbada Barakaysan iyo Masjidka Xaramka, Makka"
+        alt="Kacbada Barakaysan, Makka"
         class="welcome-scene-img w-full h-60 sm:h-72 md:h-80 object-cover block"
       />
-
       <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-slate-950/20 transition-colors duration-700"></div>
 
       <div class="relative z-[2] -mt-60 sm:-mt-72 md:-mt-80 h-60 sm:h-72 md:h-80 p-5 sm:p-8 flex flex-col justify-between">
@@ -169,30 +150,30 @@
 
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="max-w-2xl">
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Islamic Qur'aan Live 24/7</h1>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Islamic TV — Baahinta Tooska ah</h1>
             <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
               <span id="heroSlideCaption" class="font-semibold text-amber-300">Kacbada Barakaysan, Makka</span>
-              • La soco <span id="heroChannelCount" class="font-bold text-amber-300">10</span> kanaal oo Qur'aan Live ah oo ka shaqeeya 24/7.
+              • <span id="heroChannelCount" class="font-bold text-amber-300">10</span> kanaal oo Quraan, Sunnah iyo Dacwad ah.
             </p>
           </div>
-          <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end" aria-label="Dooro sawirka Xaramaynka"></div>
+          <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Filter & Search Controls -->
+  <!-- Filter & Search -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
         <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white">Dhammaan (<span id="tabCountAll">10</span>)</button>
-        <button data-category="quraan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">📖 Quraan &amp; Xaramayn (<span id="tabCountQuraan">7</span>)</button>
-        <button data-category="dacwad" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🕌 Tilawaat &amp; Dacwad (<span id="tabCountDacwad">3</span>)</button>
+        <button data-category="quraan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">📖 Quraan &amp; Xaramayn (<span id="tabCountQuraan">6</span>)</button>
+        <button data-category="dacwad" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🕌 Dacwad &amp; Wacdi (<span id="tabCountDacwad">4</span>)</button>
       </div>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
-          <input id="searchInput" type="text" placeholder="Raadi kanaal Qur'aan ah..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-300 transition" />
-          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white" aria-label="Tirtir raadinta">✕</button>
+          <input id="searchInput" type="text" placeholder="Raadi kanaal Islaami ah..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-300 transition" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white">✕</button>
         </div>
         <button id="verifiedOnlyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition">
           <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span><span>Live Kaliya</span>
@@ -200,7 +181,7 @@
       </div>
     </div>
     <div class="mt-3 px-1 flex items-center justify-between text-xs text-emerald-100 font-medium">
-      <p id="resultsSummary">Waxaa muuqda 10 ka mid ah 10 kanaal oo Qur'aan Live ah</p>
+      <p id="resultsSummary">Waxaa muuqda 10 ka mid ah 10 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-emerald-200 font-semibold underline">Dib u daji shaandhaynta</button>
     </div>
   </section>
@@ -210,12 +191,12 @@
     <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-white/15 mt-4">
       <div class="text-4xl mb-3">🕌</div>
-      <h3 class="text-lg font-bold text-white">Wax kanaal Qur'aan ah oo u dhigma lama helin</h3>
-      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Muuji Dhammaan Kanaallada Qur'aanka</button>
+      <h3 class="text-lg font-bold text-white">Wax kanaal ah lama helin</h3>
+      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Muuji Dhammaan</button>
     </div>
   </main>
 
-  <!-- Live Preview Modal (NO YouTube button anywhere inside) -->
+  <!-- Modal (NO YouTube button anywhere) -->
   <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90">
     <div class="w-full max-w-4xl rounded-3xl bg-slate-900 text-white border border-slate-700 shadow-2xl overflow-hidden animate-fadeSlideUp">
       <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-3">
@@ -230,7 +211,7 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <a href="tv.html" id="modalBackToTvBtn" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">📺 Back to TV</a>
+          <a href="tv.html" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">📺 Back to TV</a>
           <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">✕</button>
         </div>
       </div>
@@ -241,11 +222,10 @@
             id="modalIframe"
             class="w-full h-full border-0 bg-slate-950"
             src=""
-            title="Baahinta Tooska ah ee Islamic Qur'aan TV"
+            title="Baahinta Tooska ah ee Islamic TV"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
-
           <div id="ytMasks" class="hidden">
             <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
               <div class="flex items-center gap-2 min-w-0">
@@ -255,8 +235,6 @@
                 <span id="maskChannelLabel" class="text-xs font-bold text-white truncate">ISLAMIC TV</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button id="frameRewindBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">⏪ -10s</button>
-                <button id="frameForwardBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-[11px] font-bold transition cursor-pointer">+10s ⏩</button>
                 <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">📱 Jiif</button>
                 <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">⚙ <span id="qualityStatusText">Quality</span></button>
               </div>
@@ -264,16 +242,9 @@
             <div class="yt-mask-bottom"></div>
             <div class="yt-mask-fs"></div>
           </div>
-
-          <div id="modalUnavailableOverlay" class="hidden absolute inset-0 z-20 bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xl font-bold mb-3">!</div>
-            <h3 class="text-lg font-extrabold text-white">Unavailable</h3>
-            <p id="modalUnavailableReason" class="mt-1 text-xs sm:text-sm text-slate-400 max-w-md">Kanaalkani hadda Live kuma jiro.</p>
-          </div>
         </div>
       </div>
 
-      <!-- Bottom Modal Controls -->
       <div class="px-4 sm:px-5 py-3.5 bg-slate-900 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
@@ -292,90 +263,43 @@
   </div>
 
   <script>
-    // 10 Sawir oo Kacbada, Xaramka, Madiina & Masaajidda Islaamka ah
     const ISLAMIC_CARD_IMAGES = [
-      {
-        url: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/064e3b/fbbf24?text=KACBADA+BARAKAYSAN+-+MAKKA",
-        label: "Kacbada Barakaysan, Makka"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/022c22/34d399?text=MASJIDKA+XARAMKA+-+MAKKA",
-        label: "Masjidka Xaramka, Makka"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1590076215667-875d4ef2d7de?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/065f46/fef08a?text=MASJIDKA+NABIGA+(NNKH)+-+MADIINA",
-        label: "Masjidka Nabiga (NNKH), Madiina"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/047857/ffffff?text=QURAANKA+KARIIMKA+AH",
-        label: "Quraanka Kariimka ah & Nuurka Islaamka"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/0f766e/fde68a?text=QUBBATUL+KHADRAA+-+MADIINA",
-        label: "Qubbatul Khadraa, Madiina"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/064e3b/a7f3d0?text=MAKKA+AL-MUKARRAMAH",
-        label: "Magaalada Barakaysan ee Makka"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1591604021695-0c69b7c05981?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/022c22/fbbf24?text=MADIINA+AL-MUNAWWARAH",
-        label: "Magaalada Barakaysan ee Madiina"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/065f46/e2e8f0?text=MASAAJIDDA+ISLAAMKA",
-        label: "Masaajidda Islaamka & Quruxda Dhismaha"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1537181534458-45dcee76ae90?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/047857/fde047?text=MUNAARADAHA+MASAAJIDDA",
-        label: "Munaaradaha Masaajidda Islaamka"
-      },
-      {
-        url: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1400&q=80",
-        fallback: "https://placehold.co/1400x600/0f766e/ffffff?text=XARAMAYNKA+BARAKAYSAN",
-        label: "Xaramka & Dhawaafka Barakaysan"
-      }
+      { url: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/064e3b/fbbf24?text=KACBADA+MAKKA", label: "Kacbada Barakaysan, Makka" },
+      { url: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/022c22/34d399?text=MASJIDKA+XARAMKA", label: "Masjidka Xaramka, Makka" },
+      { url: "https://images.unsplash.com/photo-1590076215667-875d4ef2d7de?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/065f46/fef08a?text=MASJIDKA+NABIGA", label: "Masjidka Nabiga (NNKH), Madiina" },
+      { url: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/047857/ffffff?text=QURAANKA+KARIIMKA", label: "Quraanka Kariimka ah" },
+      { url: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0f766e/fde68a?text=QUBBATUL+KHADRAA", label: "Qubbatul Khadraa, Madiina" },
+      { url: "https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/064e3b/a7f3d0?text=MAKKA", label: "Magaalada Makka" },
+      { url: "https://images.unsplash.com/photo-1591604021695-0c69b7c05981?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/022c22/fbbf24?text=MADIINA", label: "Magaalada Madiina" },
+      { url: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/065f46/e2e8f0?text=MASAAJIDDA+ISLAAMKA", label: "Masaajidda Islaamka" },
+      { url: "https://images.unsplash.com/photo-1537181534458-45dcee76ae90?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/047857/fde047?text=MUNAARADAHA", label: "Munaaradaha Masaajidda" },
+      { url: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0f766e/ffffff?text=XARAMAYNKA", label: "Xaramaynka Barakaysan" }
     ];
 
-    // 10 Channels oo Islamic Qur'aan Live 24/7 ah
     const CHANNELS = [
-      { num: 1,  name: "Quran TV Makkah Live",     category: "quraan", region: "Makka • 24/7 Qur'aan Live",     liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@QuranMakkahLive",  mark: "Q01", isLive: true },
-      { num: 2,  name: "Sunnah TV Madinah Live",   category: "quraan", region: "Madiina • 24/7 Sunnah Live",   liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@SunnahMadinahLive", mark: "Q02", isLive: true },
-      { num: 3,  name: "Al Quran Radio 24/7",      category: "quraan", region: "Caalami • 24/7 Tilawaat",      liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@AlQuranRadio247",   mark: "Q03", isLive: true },
-      { num: 4,  name: "Haramain Recitations TV",  category: "quraan", region: "Xaramayn • 24/7 Qiraa'ah",     liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@HaramainRecite",    mark: "Q04", isLive: true },
-      { num: 5,  name: "Mishary Quran Live",       category: "quraan", region: "Tilawaat • 24/7 Toos",         liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@MisharyQuranLive",  mark: "Q05", isLive: true },
-      { num: 6,  name: "Sudais & Shuraim Live",    category: "quraan", region: "Makka • 24/7 Salaad & Qur'aan", liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@SudaisShuraimLive", mark: "Q06", isLive: true },
-      { num: 7,  name: "Quran 4K Calm Live",       category: "quraan", region: "HD/4K • 24/7 Qur'aan",         liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@Quran4KCalmLive",   mark: "Q07", isLive: true },
-      { num: 8,  name: "Tafsir & Quran Live",      category: "dacwad", region: "Duruus • 24/7 Tafsiir",        liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@TafsirQuranLive",   mark: "Q08", isLive: true },
-      { num: 9,  name: "Nightly Qiyam Quran TV",   category: "dacwad", region: "Habeen • 24/7 Tilawaat",       liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@NightlyQiyamTV",    mark: "Q09", isLive: true, query: "Quran recitation live 24/7" },
-      { num: 10, name: "Somali Quran Live 24/7",   category: "dacwad", region: "Af-Soomaali • 24/7 Qur'aan",   liveMode: "24/7 Toos", id: "UCWainKMJPyXikjekccFf3NA", handle: "@SomaliQuranLive",   mark: "Q10", isLive: true, query: "Somali Quran live stream" }
+      { num: 1,  name: "Saudi Quran TV",          category: "quraan", region: "Makka • @SaudiQuranTv",          liveMode: "24/7 Toos", query: "Saudi Quran TV live",          mark: "SQT", isLive: true },
+      { num: 2,  name: "Saudi Sunnah TV",         category: "quraan", region: "Madiina • @SaudiSunnahTv",        liveMode: "24/7 Toos", query: "Saudi Sunnah TV live",         mark: "SST", isLive: true },
+      { num: 3,  name: "Quran Kareem",            category: "quraan", region: "Tilawaat • @QuranKareemTV",      liveMode: "24/7 Toos", query: "Quran Kareem live",            mark: "QKT", isLive: true },
+      { num: 4,  name: "Mishary Rashid Alafasy",  category: "quraan", region: "Kuwait • @Alafasy",              liveMode: "24/7 Toos", query: "Mishary Alafasy Quran live",   mark: "MRA", isLive: true },
+      { num: 5,  name: "Yasser Al-Dosari",        category: "quraan", region: "Makka • @yasseral-dosari-h3h",   liveMode: "24/7 Toos", query: "Yasser Al Dosari Quran live",  mark: "YAD", isLive: true },
+      { num: 6,  name: "Al Quran 4K Official",    category: "quraan", region: "HD/4K • @alquran4kofficial",     liveMode: "24/7 Toos", query: "Al Quran 4K live",             mark: "4KQ", isLive: true },
+      { num: 7,  name: "Iqraa TV",                category: "dacwad", region: "Dacwad • @IqraaTV",              liveMode: "24/7 Toos", query: "Iqraa TV live",                mark: "IQR", isLive: true },
+      { num: 8,  name: "Huda TV",                 category: "dacwad", region: "Dacwad • @HudaTVChannel",        liveMode: "24/7 Toos", query: "Huda TV live",                 mark: "HUD", isLive: true },
+      { num: 9,  name: "Islam Channel",           category: "dacwad", region: "Dacwad • @IslamChannelTV",       liveMode: "24/7 Toos", query: "Islam Channel live",           mark: "ISL", isLive: true },
+      { num: 10, name: "The Daily Reminder",      category: "dacwad", region: "Wacdi • @TheDailyReminder",      liveMode: "24/7 Toos", query: "The Daily Reminder live",      mark: "TDR", isLive: true }
     ];
 
     const CHANNEL_BRAND_STYLES = {
-      1:  { bg1: "#065f46", bg2: "#10b981" },
-      2:  { bg1: "#0f766e", bg2: "#14b8a6" },
-      3:  { bg1: "#047857", bg2: "#34d399" },
-      4:  { bg1: "#92400e", bg2: "#f59e0b" },
-      5:  { bg1: "#1d4ed8", bg2: "#0284c7" },
-      6:  { bg1: "#064e3b", bg2: "#059669" },
-      7:  { bg1: "#115e59", bg2: "#0d9488" },
-      8:  { bg1: "#78350f", bg2: "#d97706" },
-      9:  { bg1: "#1e3a8a", bg2: "#2563eb" },
-      10: { bg1: "#14532d", bg2: "#16a34a" }
-    };
-
-    const userLocationState = {
-      countryName: "Somalia",
-      timeZone: "Africa/Mogadishu",
+      1: { bg1: "#065f46", bg2: "#10b981" },
+      2: { bg1: "#0f766e", bg2: "#14b8a6" },
+      3: { bg1: "#047857", bg2: "#34d399" },
+      4: { bg1: "#1e3a8a", bg2: "#3b82f6" },
+      5: { bg1: "#14532d", bg2: "#22c55e" },
+      6: { bg1: "#064e3b", bg2: "#f59e0b" },
+      7: { bg1: "#1e293b", bg2: "#64748b" },
+      8: { bg1: "#3f6212", bg2: "#a3e635" },
+      9: { bg1: "#115e59", bg2: "#2dd4bf" },
+      10:{ bg1: "#78350f", bg2: "#f59e0b" }
     };
 
     const state = {
@@ -384,11 +308,9 @@
       verifiedOnly: false,
       activeModalChannel: null,
       isJiifActive: false,
-      currentTimeSec: 0,
       volume: 80,
       muted: false,
-      heroImageIndex: 0,
-      errorSkipCount: 0,
+      heroImageIndex: 0
     };
 
     const welcomeCard = document.getElementById("welcomeCard");
@@ -405,7 +327,6 @@
         const dot = document.createElement("button");
         dot.type = "button";
         dot.title = item.label;
-        dot.setAttribute("aria-label", item.label);
         dot.className = idx === state.heroImageIndex
           ? "h-2.5 w-6 rounded-full bg-amber-300 transition-all cursor-pointer"
           : "h-2.5 w-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all cursor-pointer";
@@ -425,156 +346,101 @@
       renderHeroDots();
     }
 
-    welcomeSceneImg.addEventListener("load", () => {
-      state.errorSkipCount = 0;
-      welcomeSceneImg.style.opacity = "1";
-    });
+    welcomeSceneImg.addEventListener("load", () => { welcomeSceneImg.style.opacity = "1"; });
     welcomeSceneImg.addEventListener("error", () => {
       const item = ISLAMIC_CARD_IMAGES[state.heroImageIndex];
-      if (item && item.fallback && welcomeSceneImg.dataset.triedFallback !== "1") {
+      if (item && welcomeSceneImg.dataset.triedFallback !== "1") {
         welcomeSceneImg.dataset.triedFallback = "1";
         welcomeSceneImg.src = item.fallback;
         welcomeSceneImg.style.opacity = "1";
-        return;
-      }
-      state.errorSkipCount += 1;
-      if (state.errorSkipCount < ISLAMIC_CARD_IMAGES.length) {
-        setWelcomeSlide(state.heroImageIndex + 1);
-      } else {
-        welcomeSceneImg.src = "https://placehold.co/1400x600/064e3b/fbbf24?text=ISLAMIC+TV+-+MAKKA+%26+MADIINA";
-        welcomeSceneImg.style.opacity = "1";
       }
     });
 
-    function updateLiveCountryClock() {
-      const now = new Date();
-      let clockText;
+    function updateClockAndDayNight() {
       try {
-        clockText = new Intl.DateTimeFormat("en-GB", {
+        const now = new Date();
+        const clock = new Intl.DateTimeFormat("en-GB", {
           hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-          timeZone: userLocationState.timeZone,
+          timeZone: "Africa/Mogadishu"
         }).format(now);
-      } catch {
-        clockText = now.toTimeString().slice(0, 8);
-      }
-      dayNightClockBadge.textContent = `${clockText} ${userLocationState.countryName}`;
-    }
-
-    function syncWelcomeDayNight() {
-      let hour = new Date().getHours();
-      try {
-        const hourStr = new Intl.DateTimeFormat("en-GB", {
-          hour: "2-digit", hour12: false, timeZone: userLocationState.timeZone
-        }).format(new Date());
-        hour = parseInt(hourStr, 10);
-      } catch {}
-
-      const isDay = hour >= 6 && hour < 18;
-      if (isDay) {
-        welcomeCard.classList.remove("welcome-night-mode");
-        welcomeCard.classList.add("welcome-day-mode");
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-amber-200/10 transition-colors duration-700";
-        dayNightBadge.innerHTML = "<span>☀️</span><span>MAALIN • KACBADA, XARAMKA &amp; MADIINA</span>";
-      } else {
-        welcomeCard.classList.remove("welcome-day-mode");
-        welcomeCard.classList.add("welcome-night-mode");
-        welcomeOverlayTint.className = "pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-slate-950/25 transition-colors duration-700";
-        dayNightBadge.innerHTML = "<span>🌙</span><span>HABEEN • KACBADA, XARAMKA &amp; MADIINA</span>";
-      }
-      updateLiveCountryClock();
-    }
-
-    function isChannelCurrentlyLive(ch) {
-      return Boolean(ch && (ch.liveMode === "24/7 Toos" || ch.isLive));
-    }
-
-    function setTextIfExists(id, text) {
-      try {
-        const el = document.getElementById(id);
-        if (el) el.textContent = text;
+        dayNightClockBadge.textContent = `${clock} Somalia`;
+        const hour = parseInt(clock.slice(0, 2), 10);
+        const isDay = hour >= 6 && hour < 18;
+        welcomeCard.classList.toggle("welcome-day-mode", isDay);
+        welcomeCard.classList.toggle("welcome-night-mode", !isDay);
+        welcomeOverlayTint.className = isDay
+          ? "pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-amber-200/10 transition-colors duration-700"
+          : "pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-slate-950/25 transition-colors duration-700";
+        dayNightBadge.innerHTML = isDay
+          ? "<span>☀️</span><span>MAALIN • KACBADA, XARAMKA &amp; MADIINA</span>"
+          : "<span>🌙</span><span>HABEEN • KACBADA, XARAMKA &amp; MADIINA</span>";
       } catch {}
     }
 
-    function syncChannelCounts() {
-      try {
-        const total = CHANNELS.length;
-        const quraanCount = CHANNELS.filter((c) => c.category === "quraan").length;
-        const dacwadCount = CHANNELS.filter((c) => c.category === "dacwad").length;
-        const live = CHANNELS.filter(isChannelCurrentlyLive).length;
-
-        setTextIfExists("headerChannelCount", String(total));
-        setTextIfExists("heroChannelCount", String(total));
-        setTextIfExists("tabCountAll", String(total));
-        setTextIfExists("tabCountQuraan", String(quraanCount));
-        setTextIfExists("tabCountDacwad", String(dacwadCount));
-        setTextIfExists("totalCountBadge", String(total));
-        setTextIfExists("verifiedIdCountBadge", `${live} Kanaal Live`);
-      } catch (err) {
-        console.warn("syncChannelCounts fallback:", err);
-      }
+    function syncCounts() {
+      const total = CHANNELS.length;
+      const quraan = CHANNELS.filter(c => c.category === "quraan").length;
+      const dacwad = CHANNELS.filter(c => c.category === "dacwad").length;
+      document.getElementById("headerChannelCount").textContent = String(total);
+      document.getElementById("heroChannelCount").textContent = String(total);
+      document.getElementById("totalCountBadge").textContent = String(total);
+      document.getElementById("verifiedIdCountBadge").textContent = `${total} Kanaal Live`;
+      document.getElementById("tabCountAll").textContent = String(total);
+      document.getElementById("tabCountQuraan").textContent = String(quraan);
+      document.getElementById("tabCountDacwad").textContent = String(dacwad);
     }
 
-    function getFilteredChannels() {
+    function getFiltered() {
       const q = state.search.trim().toLowerCase();
-      return CHANNELS.filter((ch) => {
-        const matchesCat = state.category === "all" || ch.category === state.category;
-        const matchesVerified = !state.verifiedOnly || isChannelCurrentlyLive(ch);
-        const matchesQuery =
-          !q ||
-          ch.name.toLowerCase().includes(q) ||
-          ch.region.toLowerCase().includes(q) ||
-          ch.handle.toLowerCase().includes(q);
-        return matchesCat && matchesVerified && matchesQuery;
+      return CHANNELS.filter(ch => {
+        const okCat = state.category === "all" || ch.category === state.category;
+        const okLive = !state.verifiedOnly || ch.isLive;
+        const okSearch = !q || ch.name.toLowerCase().includes(q) || ch.region.toLowerCase().includes(q);
+        return okCat && okLive && okSearch;
       });
     }
 
     function renderChannels() {
-      syncChannelCounts();
+      syncCounts();
       const grid = document.getElementById("channelsGrid");
       const empty = document.getElementById("emptyState");
-      const summary = document.getElementById("resultsSummary");
-      const filtered = getFilteredChannels();
-
+      const list = getFiltered();
       grid.innerHTML = "";
-      summary.textContent = `Waxaa muuqda ${filtered.length} ka mid ah ${CHANNELS.length} kanaal oo Qur'aan Live ah`;
-      document.getElementById("resetFiltersBtn").classList.toggle(
-        "hidden",
-        state.category === "all" && !state.search && !state.verifiedOnly
-      );
+      document.getElementById("resultsSummary").textContent = `Waxaa muuqda ${list.length} ka mid ah ${CHANNELS.length} kanaal`;
+      document.getElementById("resetFiltersBtn").classList.toggle("hidden", state.category === "all" && !state.search && !state.verifiedOnly);
 
-      if (!filtered.length) {
+      if (!list.length) {
         grid.classList.add("hidden");
         empty.classList.remove("hidden");
         return;
       }
-
       empty.classList.add("hidden");
       grid.classList.remove("hidden");
 
-      filtered.forEach((channel, idx) => {
-        const style = CHANNEL_BRAND_STYLES[channel.num] || { bg1: "#065f46", bg2: "#10b981" };
+      list.forEach((ch, idx) => {
+        const style = CHANNEL_BRAND_STYLES[ch.num] || { bg1: "#065f46", bg2: "#10b981" };
         const card = document.createElement("article");
         card.className = "channel-card group rounded-3xl glass-card border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
         card.style.animationDelay = `${Math.min(idx * 45, 300)}ms`;
         card.innerHTML = `
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-xl shrink-0 border border-white/20 flex items-center justify-center text-xs font-black text-white shadow-md" style="background:linear-gradient(135deg,${style.bg1},${style.bg2})">${channel.mark}</div>
+              <div class="w-11 h-11 rounded-xl shrink-0 border border-white/20 flex items-center justify-center text-xs font-black text-white shadow-md" style="background:linear-gradient(135deg,${style.bg1},${style.bg2})">${ch.mark}</div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-base font-extrabold text-white group-hover:text-emerald-300 truncate">${channel.name}</h3>
-                <p class="text-xs text-slate-300 truncate mt-0.5">${channel.region}</p>
+                <h3 class="text-base font-extrabold text-white group-hover:text-emerald-300 truncate">${ch.name}</h3>
+                <p class="text-xs text-slate-300 truncate mt-0.5">${ch.region}</p>
               </div>
             </div>
-            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-white/15 text-[10px] font-bold font-mono text-slate-200 shrink-0">#${String(channel.num).padStart(2, "0")}</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-white/15 text-[10px] font-bold font-mono text-slate-200 shrink-0">#${String(ch.num).padStart(2, "0")}</span>
           </div>
           <div class="flex items-center justify-between pt-3 border-t border-white/10">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>${channel.liveMode}
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>${ch.liveMode}
             </span>
             <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer transition">▶ Daawo Live</button>
           </div>
         `;
-        card.querySelector(".watch-btn").addEventListener("click", () => openStreamModal(channel));
+        card.querySelector(".watch-btn").addEventListener("click", () => openModal(ch));
         grid.appendChild(card);
       });
     }
@@ -588,44 +454,33 @@
     function sendYTCommand(func, args = []) {
       try {
         if (!modalIframe.contentWindow) return;
-        modalIframe.contentWindow.postMessage(
-          JSON.stringify({ event: "command", func, args }),
-          "*"
-        );
+        modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
       } catch {}
     }
 
-    function getChannelEmbedUrl(ch) {
+    function getEmbedUrl(ch) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
-      const params = `autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
-      const searchQuery = encodeURIComponent(
-        (ch && ch.query) || (ch && ch.name) || "Quran TV Makkah live"
-      );
-      return `https://www.youtube-nocookie.com/embed?listType=search&list=${searchQuery}&${params}`;
+      return `https://www.youtube-nocookie.com/embed/live_stream?channel=UCWainKMJPyXikjekccFf3NA&autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
     }
 
-    function openStreamModal(channel) {
-      state.activeModalChannel = channel;
-      state.currentTimeSec = 0;
-      document.getElementById("modalChannelTitle").textContent = `#${channel.num} • ${channel.name}`;
-      document.getElementById("modalChannelMeta").textContent = `${channel.region} • Islamic Qur'aan TV Toos`;
-      document.getElementById("maskChannelLabel").textContent = `ISLAMIC TV • ${channel.name.toUpperCase()}`;
+    function openModal(ch) {
+      state.activeModalChannel = ch;
+      document.getElementById("modalChannelTitle").textContent = `#${ch.num} • ${ch.name}`;
+      document.getElementById("modalChannelMeta").textContent = `${ch.region} • Islamic TV Toos`;
+      document.getElementById("maskChannelLabel").textContent = `ISLAMIC TV • ${ch.name.toUpperCase()}`;
       document.getElementById("ytMasks").classList.remove("hidden");
-      document.getElementById("modalUnavailableOverlay").classList.add("hidden");
-
       state.isJiifActive = false;
-      modalPlayerFrame.classList.remove("aspect-[9/16]", "aspect-[21/9]", "max-w-sm", "max-w-full");
+      modalPlayerFrame.classList.remove("max-w-full");
       modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
       frameJiifBtn.textContent = "📱 Jiif";
       orientHorizontalBtn.textContent = "↔ Jiif";
-
-      modalIframe.src = getChannelEmbedUrl(channel);
+      modalIframe.src = getEmbedUrl(ch);
       streamModal.classList.remove("hidden");
       streamModal.classList.add("flex");
       document.body.style.overflow = "hidden";
     }
 
-    function closeStreamModal() {
+    function closeModal() {
       modalIframe.src = "";
       streamModal.classList.add("hidden");
       streamModal.classList.remove("flex");
@@ -633,14 +488,12 @@
       document.body.style.overflow = "";
     }
 
-    document.getElementById("closeModalBtn").addEventListener("click", closeStreamModal);
-    streamModal.addEventListener("click", (e) => { if (e.target === streamModal) closeStreamModal(); });
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    streamModal.addEventListener("click", e => { if (e.target === streamModal) closeModal(); });
 
-    document.querySelectorAll(".cat-btn").forEach((btn) => {
+    document.querySelectorAll(".cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-btn").forEach((b) => {
-          b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15";
-        });
+        document.querySelectorAll(".cat-btn").forEach(b => b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15");
         btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white";
         state.category = btn.dataset.category;
         renderChannels();
@@ -649,7 +502,7 @@
 
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
-    searchInput.addEventListener("input", (e) => {
+    searchInput.addEventListener("input", e => {
       state.search = e.target.value;
       clearSearchBtn.classList.toggle("hidden", !state.search);
       renderChannels();
@@ -668,150 +521,80 @@
     });
 
     document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-      state.category = "all";
-      state.search = "";
-      state.verifiedOnly = false;
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
+      state.category = "all"; state.search = ""; state.verifiedOnly = false;
+      searchInput.value = ""; clearSearchBtn.classList.add("hidden");
       document.getElementById("verifiedDot").className = "w-2.5 h-2.5 rounded-full bg-slate-500";
-      document.querySelectorAll(".cat-btn").forEach((b) => {
-        b.className = b.dataset.category === "all"
-          ? "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white"
-          : "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15";
-      });
       renderChannels();
     });
     document.getElementById("emptyResetBtn").addEventListener("click", () => document.getElementById("resetFiltersBtn").click());
 
-    document.getElementById("frameRewindBtn").addEventListener("click", () => {
-      state.currentTimeSec = Math.max(0, state.currentTimeSec - 10);
-      sendYTCommand("seekTo", [state.currentTimeSec, true]);
-    });
-    document.getElementById("frameForwardBtn").addEventListener("click", () => {
-      state.currentTimeSec += 10;
-      sendYTCommand("seekTo", [state.currentTimeSec, true]);
-    });
-
     document.getElementById("frameQualityBtn").addEventListener("click", () => {
       if (!state.activeModalChannel) return;
       modalIframe.src = "about:blank";
-      requestAnimationFrame(() => { modalIframe.src = getChannelEmbedUrl(state.activeModalChannel); });
+      requestAnimationFrame(() => { modalIframe.src = getEmbedUrl(state.activeModalChannel); });
       document.getElementById("qualityStatusText").textContent = "Nadiif";
       setTimeout(() => { document.getElementById("qualityStatusText").textContent = "Quality"; }, 1800);
     });
 
-    async function applyOrientation(mode) {
-      modalPlayerFrame.classList.remove("aspect-video", "aspect-[9/16]", "aspect-[21/9]", "max-w-sm", "max-w-4xl", "max-w-full");
-
-      if (mode === "portrait") {
-        state.isJiifActive = false;
-        modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
-        frameJiifBtn.textContent = "📱 Jiif";
-        orientHorizontalBtn.textContent = "↔ Jiif";
-        if (screen.orientation?.unlock) {
-          try { screen.orientation.unlock(); } catch {}
+    async function toggleJiif() {
+      state.isJiifActive = !state.isJiifActive;
+      modalPlayerFrame.classList.toggle("max-w-full", state.isJiifActive);
+      modalPlayerFrame.classList.toggle("max-w-4xl", !state.isJiifActive);
+      frameJiifBtn.textContent = state.isJiifActive ? "↕ Taag" : "📱 Jiif";
+      orientHorizontalBtn.textContent = state.isJiifActive ? "↕ Taag" : "↔ Jiif";
+      try {
+        if (state.isJiifActive && !document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
+          await modalPlayerFrame.requestFullscreen();
+          if (screen.orientation?.lock) await screen.orientation.lock("landscape");
+        } else if (!state.isJiifActive && document.fullscreenElement) {
+          await document.exitFullscreen();
         }
-        if (document.fullscreenElement) {
-          try { await document.exitFullscreen(); } catch {}
-        }
-      } else {
-        state.isJiifActive = true;
-        modalPlayerFrame.classList.add("aspect-video", "max-w-full");
-        frameJiifBtn.textContent = "↕ Taag";
-        orientHorizontalBtn.textContent = "↕ Taag";
-        if (!document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
-          try { await modalPlayerFrame.requestFullscreen(); } catch {}
-        }
-        if (screen.orientation?.lock) {
-          try { await screen.orientation.lock("landscape"); } catch {}
-        }
-      }
+      } catch {}
     }
 
-    frameJiifBtn.addEventListener("click", () => {
-      applyOrientation(state.isJiifActive ? "portrait" : "landscape");
-    });
-    orientHorizontalBtn.addEventListener("click", () => {
-      applyOrientation(state.isJiifActive ? "portrait" : "landscape");
-    });
-
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement && state.isJiifActive) {
-        state.isJiifActive = false;
-        modalPlayerFrame.classList.remove("aspect-[9/16]", "aspect-[21/9]", "max-w-sm", "max-w-full");
-        modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
-        frameJiifBtn.textContent = "📱 Jiif";
-        orientHorizontalBtn.textContent = "↔ Jiif";
-        if (screen.orientation?.unlock) {
-          try { screen.orientation.unlock(); } catch {}
-        }
-      }
-    });
+    frameJiifBtn.addEventListener("click", toggleJiif);
+    orientHorizontalBtn.addEventListener("click", toggleJiif);
 
     document.getElementById("modalFullscreenBtn").addEventListener("click", async () => {
       try {
-        if (!document.fullscreenElement) {
-          await modalPlayerFrame.requestFullscreen();
-          if (state.isJiifActive && screen.orientation?.lock) {
-            screen.orientation.lock("landscape").catch(() => {});
-          }
-        } else {
-          await document.exitFullscreen();
-        }
-      } catch (err) {
-        console.warn("Fullscreen ma shaqeynin:", err);
-      }
+        if (!document.fullscreenElement) await modalPlayerFrame.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch {}
     });
 
     const modalVolumeSlider = document.getElementById("modalVolumeSlider");
     const modalVolumeValue = document.getElementById("modalVolumeValue");
     const modalVolumeIcon = document.getElementById("modalVolumeIcon");
 
-    modalVolumeSlider.addEventListener("input", (e) => {
+    modalVolumeSlider.addEventListener("input", e => {
       state.volume = Number(e.target.value);
       state.muted = state.volume === 0;
       modalVolumeValue.textContent = `${state.volume}%`;
       modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
-
-      if (state.muted) {
-        sendYTCommand("mute");
-      } else {
-        sendYTCommand("unMute");
-        sendYTCommand("setVolume", [state.volume]);
-      }
+      if (state.muted) sendYTCommand("mute");
+      else { sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]); }
     });
 
     document.getElementById("modalMuteBtn").addEventListener("click", () => {
       state.muted = !state.muted;
       modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
-      if (state.muted) {
-        sendYTCommand("mute");
-      } else {
-        if (state.volume === 0) {
-          state.volume = 80;
-          modalVolumeSlider.value = "80";
-          modalVolumeValue.textContent = "80%";
-        }
-        sendYTCommand("unMute");
-        sendYTCommand("setVolume", [state.volume]);
+      if (state.muted) sendYTCommand("mute");
+      else {
+        if (state.volume === 0) { state.volume = 80; modalVolumeSlider.value = "80"; modalVolumeValue.textContent = "80%"; }
+        sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]);
       }
     });
 
     modalIframe.addEventListener("load", () => {
       setTimeout(() => {
-        if (state.muted || state.volume === 0) {
-          sendYTCommand("mute");
-        } else {
-          sendYTCommand("unMute");
-          sendYTCommand("setVolume", [state.volume]);
-        }
+        if (state.muted || state.volume === 0) sendYTCommand("mute");
+        else { sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]); }
       }, 800);
     });
 
     renderHeroDots();
-    syncWelcomeDayNight();
-    setInterval(updateLiveCountryClock, 1000);
-    setInterval(syncWelcomeDayNight, 60000);
+    updateClockAndDayNight();
+    setInterval(updateClockAndDayNight, 1000);
     setInterval(() => setWelcomeSlide(state.heroImageIndex + 1), 6000);
     renderChannels();
   </script>
