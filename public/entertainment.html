@@ -63,18 +63,27 @@
 
     .glass-bar { background: rgba(24, 10, 46, 0.92); backdrop-filter: blur(12px); }
     .glass-card { background: rgba(27, 13, 52, 0.92); }
-    .media-card {
-      opacity: 0;
-      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      touch-action: pan-y;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .media-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 22px 42px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(244, 114, 182, 0.5);
-    }
+    .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+    .channel-card:hover { transform: translateY(-4px); box-shadow: 0 22px 42px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(244, 114, 182, 0.5); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .yt-mask-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 58px;
+      background: #140726; border-bottom: 1px solid #3b0764; z-index: 15; pointer-events: auto;
+    }
+    .yt-mask-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 56px;
+      background: #140726; border-top: 1px solid #3b0764; z-index: 15; pointer-events: auto;
+    }
+    .yt-mask-fs {
+      position: absolute; bottom: 0; right: 0; width: 112px; height: 64px;
+      background: #140726; border-top-left-radius: 12px; z-index: 16; pointer-events: auto;
+    }
+    #modalPlayerFrame:fullscreen,
+    #modalPlayerFrame:-webkit-full-screen {
+      width: 100vw; height: 100vh; max-width: 100vw; border-radius: 0; border: none;
+    }
   </style>
 </head>
 <body class="bg-animated-entertainment min-h-screen flex flex-col">
@@ -100,18 +109,18 @@
               SHOWTIME
             </span>
           </div>
-          <p class="text-xs text-fuchsia-100/85">0 Kanaal • <span id="headerCardCount">10</span> Kaar oo Madadaalo ah</p>
+          <p class="text-xs text-fuchsia-100/85"><span id="headerChannelCount">0</span> Kanaal oo Madadaalo ah • Muuqaalka Tooska ah</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
         <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-fuchsia-300/25 items-center gap-2">
-          <span class="text-fuchsia-100">Channels:</span>
-          <span class="font-bold text-amber-300">0 (La saaray)</span>
+          <span class="text-fuchsia-100">Kanaallada:</span>
+          <span id="totalCountBadge" class="font-bold text-amber-300">0</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/40 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-          <span class="font-semibold text-fuchsia-100">Madadaalo HD</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-fuchsia-100">0 Kanaal Live</span>
         </div>
         <a href="tv.html" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition">
           <span>🎬</span><span>Back to TV</span>
@@ -120,7 +129,7 @@
     </div>
   </header>
 
-  <!-- Hero Slider: 10 Rotating Cards -->
+  <!-- Hero Card: 10 Rotating Entertainment Images ONLY here -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-3xl border border-fuchsia-300/35 bg-slate-950 shadow-2xl transition-colors duration-700">
       <img
@@ -143,8 +152,8 @@
           <div class="max-w-2xl">
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Sahan Entertainment TV</h1>
             <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
-              <span id="heroSlideCaption" class="font-semibold text-amber-300">Geela &amp; Dabeecadda Soomaaliya</span>
-              • <span class="font-bold text-fuchsia-200">10 kaar</span> oo madadaalo ah (channels-ka waa la saaray).
+              <span id="heroSlideCaption" class="font-semibold text-amber-300">Geela &amp; Saxaraha Soomaaliya</span>
+              • <span id="heroChannelCount" class="font-bold text-amber-300">0</span> kanaal oo madadaalo ah.
             </p>
           </div>
           <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end"></div>
@@ -153,63 +162,108 @@
     </div>
   </section>
 
-  <!-- Filter & Search -->
+  <!-- Filter & Search (for Channels) -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-fuchsia-400/20 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
-        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white">Dhammaan (<span id="tabCountAll">10</span>)</button>
-        <button data-category="xayawaan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🐪 Xayawaannada (<span id="tabCountXayawaan">3</span>)</button>
-        <button data-category="dalxiis" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🏖️ Dalxiisayaasha (<span id="tabCountDalxiis">3</span>)</button>
-        <button data-category="fanaaniin" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🎤 Fanaaniinta Soomaaliyeed (<span id="tabCountFanaaniin">4</span>)</button>
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white">Dhammaan (<span id="tabCountAll">0</span>)</button>
+        <button data-category="xayawaan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🐪 Xayawaannada (<span id="tabCountXayawaan">0</span>)</button>
+        <button data-category="dalxiis" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🏖️ Dalxiisayaasha (<span id="tabCountDalxiis">0</span>)</button>
+        <button data-category="fanaaniin" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🎤 Fanaaniinta (<span id="tabCountFanaaniin">0</span>)</button>
       </div>
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
-          <input id="searchInput" type="text" placeholder="Raadi kaar madadaalo..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950 border border-fuchsia-400/25 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 transition" />
+          <input id="searchInput" type="text" placeholder="Raadi kanaal madadaalo..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950 border border-fuchsia-400/25 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 transition" />
           <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white">✕</button>
         </div>
+        <button id="verifiedOnlyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition">
+          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span><span>Live Kaliya</span>
+        </button>
       </div>
     </div>
     <div class="mt-3 px-1 flex items-center justify-between text-xs text-fuchsia-100 font-medium">
-      <p id="resultsSummary">Waxaa muuqda 10 ka mid ah 10 kaar</p>
+      <p id="resultsSummary">Waxaa muuqda 0 ka mid ah 0 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-amber-300 hover:text-amber-200 font-semibold underline">Dib u daji shaandhaynta</button>
     </div>
   </section>
 
-  <!-- 10 Entertainment Cards Grid -->
+  <!-- Channels Grid (Empty until channels are added) -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
-    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-fuchsia-400/20 mt-4">
-      <div class="text-4xl mb-3">🎭</div>
-      <h3 class="text-lg font-bold text-white">Wax kaar ah lama helin</h3>
-      <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Isku day inaad beddesho shaandhaynta ama raadinta.</p>
-      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Muuji Dhammaan (10)</button>
+    <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
+    <div id="emptyState" class="text-center py-16 px-4 rounded-3xl glass-card border border-fuchsia-400/20 mt-4">
+      <div class="text-4xl mb-3">📺</div>
+      <h3 class="text-lg font-bold text-white">Hadda wax kanaal ah kuma jiraan</h3>
+      <p class="text-xs sm:text-sm text-fuchsia-100/75 mt-1.5">Dhammaan channels-ka waa la saaray. Ku dar kanaallo cusub gudaha <code class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300">CHANNELS</code> marka aad diyaar u noqoto.</p>
     </div>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div id="cardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90 backdrop-blur-sm">
-    <div class="w-full max-w-3xl rounded-3xl bg-slate-950 text-white border border-fuchsia-400/30 shadow-2xl overflow-hidden animate-fadeSlideUp">
-      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h2 id="modalCardTitle" class="text-base sm:text-lg font-bold text-white truncate">Cinwaanka Kaarka</h2>
-          <p id="modalCardMeta" class="text-xs text-fuchsia-200/80 truncate">Qaybta Madadaalada</p>
+  <!-- Stream Modal (Ready for future channels) -->
+  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90">
+    <div class="w-full max-w-4xl rounded-3xl bg-slate-950 text-white border border-fuchsia-400/30 shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-950 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="relative flex h-3 w-3 shrink-0">
+            <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-fuchsia-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-fuchsia-500"></span>
+          </span>
+          <div class="truncate">
+            <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-white truncate">Magaca Kanaalka</h2>
+            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate">Xogta Kanaalka</p>
+          </div>
         </div>
-        <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 transition">✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="tv.html" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">🎬 Back to TV</a>
+          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">✕</button>
+        </div>
       </div>
-      <div class="bg-black">
-        <img id="modalCardImg" src="" alt="" class="w-full max-h-[68vh] object-cover block" />
+
+      <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4">
+        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 transition-all duration-300">
+          <iframe
+            id="modalIframe"
+            class="w-full h-full border-0 bg-slate-950"
+            src=""
+            title="Baahinta Tooska ah ee Sahan Entertainment TV"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          <div id="ytMasks" class="hidden">
+            <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-fuchsia-600 text-white text-[10px] font-black tracking-wider shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
+                </span>
+                <span id="maskChannelLabel" class="text-xs font-bold text-white truncate">SAHAN ENTERTAINMENT TV</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">📱 Jiif</button>
+                <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-fuchsia-500/40 text-[11px] font-bold text-fuchsia-300 transition cursor-pointer">⚙ <span id="qualityStatusText">Quality</span></button>
+              </div>
+            </div>
+            <div class="yt-mask-bottom"></div>
+            <div class="yt-mask-fs"></div>
+          </div>
+        </div>
       </div>
-      <div class="px-5 py-4 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-        <p id="modalCardDesc" class="text-slate-300 leading-relaxed"></p>
-        <span id="modalCardBadge" class="px-3 py-1 rounded-full bg-fuchsia-600/30 border border-fuchsia-400/40 text-fuchsia-200 font-bold shrink-0 w-fit">Sahan Entertainment TV</span>
+
+      <div class="px-4 sm:px-5 py-3.5 bg-slate-950 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
+          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">↔ Jiif</button>
+          <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-fuchsia-300 hover:bg-slate-700 border border-slate-700">⛶ Fullscreen</button>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-900 border border-slate-800 rounded-2xl px-3.5 py-2">
+          <button id="modalMuteBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold transition cursor-pointer flex items-center gap-1.5">
+            <span id="modalVolumeIcon">🔊</span><span class="text-slate-200">Voleum</span>
+          </button>
+          <input id="modalVolumeSlider" type="range" min="0" max="100" value="80" class="w-28 sm:w-36 accent-fuchsia-400 cursor-pointer" />
+          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-fuchsia-300">80%</span>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    // Channels-ka waa laga saaray sida aad codsatay
-    const CHANNELS = [];
-
     function makeArtDataUri(title, subtitle, accentA, accentB, emoji) {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
@@ -230,123 +284,31 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
     }
 
-    // 10 Cards: Xayawaannada (3), Dalxiisayaasha (3), Fanaaniinta Soomaaliyeed (4)
-    const ENTERTAINMENT_CARDS = [
-      {
-        id: 1,
-        category: "xayawaan",
-        tag: "🐪 Xayawaannada",
-        title: "Geela & Saxaraha Soomaaliya",
-        subtitle: "Hiddaha iyo xoolaha dhaqanka ee deegaanka Soomaalida",
-        desc: "Muuqaal madadaalo iyo dhaqan ah oo ka tarjumaya geela iyo nolosha miyiga Soomaaliyeed.",
-        url: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Geela Soomaaliya", "Xayawaannada & Dabeecadda", "#3b0764", "#9d174d", "🐪"),
-        emoji: "🐪"
-      },
-      {
-        id: 2,
-        category: "xayawaan",
-        tag: "🐆 Xayawaannada",
-        title: "Haramcadka & Duurjoogta Geeska",
-        subtitle: "Dabeecadda duurjoogta ah ee dhulka Soomaaliyeed",
-        desc: "Barnaamij sawireed oo lagu soo bandhigayo xayawaannada duurjoogta ah ee ku nool kaymaha.",
-        url: "https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Duurjoogta Geeska", "Haramcadka & Kaymaha", "#1e1b4b", "#7e22ce", "🐆"),
-        emoji: "🐆"
-      },
-      {
-        id: 3,
-        category: "xayawaan",
-        tag: "🦒 Xayawaannada",
-        title: "Geriyaasha & Kaymaha Jubba",
-        subtitle: "Safar muuqaaleed oo ku saabsan xayawaannada bariga Afrika",
-        desc: "Kaadh madadaalo oo muujinaya quruxda xayawaannada iyo jawiga deegaanka.",
-        url: "https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Geriyaasha Jubba", "Safarka Xayawaannada", "#311042", "#c026d3", "🦒"),
-        emoji: "🦒"
-      },
-      {
-        id: 4,
-        category: "dalxiis",
-        tag: "🏖️ Dalxiisayaasha",
-        title: "Xeebta Liido & Badweynta Hindiya",
-        subtitle: "Dalxiisayaasha iyo bilicda xeebaha Soomaaliya",
-        desc: "Muuqaal dalxiis oo soo jiidasho leh oo ka tarjumaya xeebaha bacaadka cad iyo jawiga xagaaga.",
-        url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Xeebta Liido", "Dalxiisayaasha Xeebaha", "#0f172a", "#701a75", "🏖️"),
-        emoji: "🏖️"
-      },
-      {
-        id: 5,
-        category: "dalxiis",
-        tag: "🧭 Dalxiisayaasha",
-        title: "Socdaalka Buuraha & Dooxooyinka",
-        subtitle: "Dalxiisayaal sahamaya dhulka taariikhiga ah",
-        desc: "Kaadh ku saabsan safarrada dalxiiska, kaambaynnada iyo la-qabsiga dabeecadda.",
-        url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Buuraha Dalxiiska", "Sahaminta Dhulka", "#1e1b4b", "#be185d", "🧭"),
-        emoji: "🧭"
-      },
-      {
-        id: 6,
-        category: "dalxiis",
-        tag: "🌅 Dalxiisayaasha",
-        title: "Qorrax-dhaca Xeebta Berbera & Eyl",
-        subtitle: "Muuqaalka fiidkii ee dalxiisayaasha",
-        desc: "Midabbo diiran iyo muuqaal madadaalo ah oo loogu talagalay barnaamijyada safarka.",
-        url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Qorrax-dhaca Xeebta", "Dalxiisayaasha Soomaaliya", "#2e1065", "#db2777", "🌅"),
-        emoji: "🌅"
-      },
-      {
-        id: 7,
-        category: "fanaaniin",
-        tag: "🎤 Fanaaniinta Soomaaliyeed",
-        title: "Habeenka Fanka & Muusiga Soomaalida",
-        subtitle: "Bandhigga fanaaniinta Soomaaliyeed ee masraxa",
-        desc: "Kaadh madadaalo oo u gaar ah heesaha, kabeebadda iyo bandhigyada fanaaniinta Soomaaliyeed.",
-        url: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Fanaaniinta Soomaaliyeed", "Masraxa & Muusiga", "#3b0764", "#ea580c", "🎤"),
-        emoji: "🎤"
-      },
-      {
-        id: 8,
-        category: "fanaaniin",
-        tag: "🎸 Fanaaniinta Soomaaliyeed",
-        title: "Codadka Qarniga & Kabeebadda",
-        subtitle: "Suugaanta, laxanka iyo fanka casriga ah",
-        desc: "Barnaamij xusuus leh oo lagu xusayo fanaaniinta Soomaaliyeed iyo laxannada hirgalay.",
-        url: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Codadka Fanka", "Kabeebadda & Laxanka", "#1f093a", "#d97706", "🎸"),
-        emoji: "🎸"
-      },
-      {
-        id: 9,
-        category: "fanaaniin",
-        tag: "🎶 Fanaaniinta Soomaaliyeed",
-        title: "Riwaayadaha & Bandhigga Muqdisho",
-        subtitle: "Madadaalada qoyska iyo fannaaniinta maxalliga ah",
-        desc: "Kaadh muujinaya iftiinka masraxa, jawiga damaashaadka iyo fanka Soomaaliyeed.",
-        url: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Bandhigga Muqdisho", "Fanka & Damaashaadka", "#2d0a4e", "#e11d48", "🎶"),
-        emoji: "🎶"
-      },
-      {
-        id: 10,
-        category: "fanaaniin",
-        tag: "✨ Fanaaniinta Soomaaliyeed",
-        title: "Xiddigaha Fanka & Dhaqanka",
-        subtitle: "Kulanka fanaaniinta, dhaantada iyo madadaalada",
-        desc: "Kaarka 10-aad ee Sahan Entertainment TV oo isku xiraya fanka, dalxiiska iyo dabeecadda.",
-        url: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80",
-        fallback: makeArtDataUri("Xiddigaha Fanka", "Sahan Entertainment TV", "#18062e", "#f59e0b", "✨"),
-        emoji: "✨"
-      }
+    // 10 Sawir oo is beddelaya: KALIYA Hero Card-ka sare
+    const HERO_IMAGES = [
+      { url: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Geela Soomaaliya", "Xayawaannada & Dabeecadda", "#3b0764", "#9d174d", "🐪"), label: "Geela & Saxaraha Soomaaliya" },
+      { url: "https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Duurjoogta Geeska", "Haramcadka & Kaymaha", "#1e1b4b", "#7e22ce", "🐆"), label: "Haramcadka & Duurjoogta Geeska" },
+      { url: "https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Geriyaasha Jubba", "Safarka Xayawaannada", "#311042", "#c026d3", "🦒"), label: "Geriyaasha & Kaymaha Jubba" },
+      { url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Xeebta Liido", "Dalxiisayaasha Xeebaha", "#0f172a", "#701a75", "🏖️"), label: "Xeebta Liido & Badweynta Hindiya" },
+      { url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Buuraha Dalxiiska", "Sahaminta Dhulka", "#1e1b4b", "#be185d", "🧭"), label: "Socdaalka Buuraha & Dooxooyinka" },
+      { url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Qorrax-dhaca Xeebta", "Dalxiisayaasha Soomaaliya", "#2e1065", "#db2777", "🌅"), label: "Qorrax-dhaca Xeebta Berbera & Eyl" },
+      { url: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Fanaaniinta Soomaaliyeed", "Masraxa & Muusiga", "#3b0764", "#ea580c", "🎤"), label: "Habeenka Fanka & Muusiga Soomaalida" },
+      { url: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Codadka Fanka", "Kabeebadda & Laxanka", "#1f093a", "#d97706", "🎸"), label: "Codadka Qarniga & Kabeebadda" },
+      { url: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Bandhigga Muqdisho", "Fanka & Damaashaadka", "#2d0a4e", "#e11d48", "🎶"), label: "Riwaayadaha & Bandhigga Muqdisho" },
+      { url: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Xiddigaha Fanka", "Sahan Entertainment TV", "#18062e", "#f59e0b", "✨"), label: "Xiddigaha Fanka & Dhaqanka" }
     ];
+
+    // Channels-ka waa madhan yihiin (wax sawir ah kuma jiraan)
+    const CHANNELS = [];
 
     const state = {
       category: "all",
       search: "",
+      verifiedOnly: false,
+      activeModalChannel: null,
+      isJiifActive: false,
+      volume: 80,
+      muted: false,
       heroImageIndex: 0
     };
 
@@ -360,10 +322,10 @@
 
     function renderHeroDots() {
       heroSlideDots.innerHTML = "";
-      ENTERTAINMENT_CARDS.forEach((item, idx) => {
+      HERO_IMAGES.forEach((item, idx) => {
         const dot = document.createElement("button");
         dot.type = "button";
-        dot.title = item.title;
+        dot.title = item.label;
         dot.className = idx === state.heroImageIndex
           ? "h-2.5 w-6 rounded-full bg-amber-300 transition-all cursor-pointer"
           : "h-2.5 w-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all cursor-pointer";
@@ -373,19 +335,19 @@
     }
 
     function setWelcomeSlide(index) {
-      state.heroImageIndex = (index + ENTERTAINMENT_CARDS.length) % ENTERTAINMENT_CARDS.length;
-      const item = ENTERTAINMENT_CARDS[state.heroImageIndex];
+      state.heroImageIndex = (index + HERO_IMAGES.length) % HERO_IMAGES.length;
+      const item = HERO_IMAGES[state.heroImageIndex];
       welcomeSceneImg.dataset.triedFallback = "0";
       welcomeSceneImg.style.opacity = "0.35";
       welcomeSceneImg.src = item.url;
-      welcomeSceneImg.alt = item.title;
-      heroSlideCaption.textContent = `${item.title} (${item.tag})`;
+      welcomeSceneImg.alt = item.label;
+      heroSlideCaption.textContent = item.label;
       renderHeroDots();
     }
 
     welcomeSceneImg.addEventListener("load", () => { welcomeSceneImg.style.opacity = "1"; });
     welcomeSceneImg.addEventListener("error", () => {
-      const item = ENTERTAINMENT_CARDS[state.heroImageIndex];
+      const item = HERO_IMAGES[state.heroImageIndex];
       if (item && welcomeSceneImg.dataset.triedFallback !== "1") {
         welcomeSceneImg.dataset.triedFallback = "1";
         welcomeSceneImg.src = item.fallback;
@@ -415,11 +377,14 @@
     }
 
     function syncCounts() {
-      const total = ENTERTAINMENT_CARDS.length;
-      const xayawaan = ENTERTAINMENT_CARDS.filter(c => c.category === "xayawaan").length;
-      const dalxiis = ENTERTAINMENT_CARDS.filter(c => c.category === "dalxiis").length;
-      const fanaaniin = ENTERTAINMENT_CARDS.filter(c => c.category === "fanaaniin").length;
-      document.getElementById("headerCardCount").textContent = String(total);
+      const total = CHANNELS.length;
+      const xayawaan = CHANNELS.filter(c => c.category === "xayawaan").length;
+      const dalxiis = CHANNELS.filter(c => c.category === "dalxiis").length;
+      const fanaaniin = CHANNELS.filter(c => c.category === "fanaaniin").length;
+      document.getElementById("headerChannelCount").textContent = String(total);
+      document.getElementById("heroChannelCount").textContent = String(total);
+      document.getElementById("totalCountBadge").textContent = String(total);
+      document.getElementById("verifiedIdCountBadge").textContent = `${total} Kanaal Live`;
       document.getElementById("tabCountAll").textContent = String(total);
       document.getElementById("tabCountXayawaan").textContent = String(xayawaan);
       document.getElementById("tabCountDalxiis").textContent = String(dalxiis);
@@ -428,24 +393,22 @@
 
     function getFiltered() {
       const q = state.search.trim().toLowerCase();
-      return ENTERTAINMENT_CARDS.filter(item => {
-        const okCat = state.category === "all" || item.category === state.category;
-        const okSearch = !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.subtitle.toLowerCase().includes(q) ||
-          item.tag.toLowerCase().includes(q);
-        return okCat && okSearch;
+      return CHANNELS.filter(ch => {
+        const okCat = state.category === "all" || ch.category === state.category;
+        const okLive = !state.verifiedOnly || ch.isLive;
+        const okSearch = !q || ch.name.toLowerCase().includes(q) || ch.region.toLowerCase().includes(q);
+        return okCat && okLive && okSearch;
       });
     }
 
-    function renderCards() {
+    function renderChannels() {
       syncCounts();
-      const grid = document.getElementById("cardsGrid");
+      const grid = document.getElementById("channelsGrid");
       const empty = document.getElementById("emptyState");
       const list = getFiltered();
       grid.innerHTML = "";
-      document.getElementById("resultsSummary").textContent = `Waxaa muuqda ${list.length} ka mid ah ${ENTERTAINMENT_CARDS.length} kaar`;
-      document.getElementById("resetFiltersBtn").classList.toggle("hidden", state.category === "all" && !state.search);
+      document.getElementById("resultsSummary").textContent = `Waxaa muuqda ${list.length} ka mid ah ${CHANNELS.length} kanaal`;
+      document.getElementById("resetFiltersBtn").classList.toggle("hidden", state.category === "all" && !state.search && !state.verifiedOnly);
 
       if (!list.length) {
         grid.classList.add("hidden");
@@ -455,80 +418,87 @@
       empty.classList.add("hidden");
       grid.classList.remove("hidden");
 
-      list.forEach((item, idx) => {
+      list.forEach((ch, idx) => {
         const card = document.createElement("article");
-        card.className = "media-card group rounded-3xl glass-card border border-fuchsia-400/20 overflow-hidden flex flex-col justify-between transition-all duration-300";
-        card.style.animationDelay = `${Math.min(idx * 45, 350)}ms`;
+        card.className = "channel-card group rounded-3xl glass-card border border-fuchsia-400/20 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
+        card.style.animationDelay = `${Math.min(idx * 45, 300)}ms`;
         card.innerHTML = `
-          <div>
-            <div class="relative h-48 overflow-hidden bg-slate-950">
-              <img src="${item.url}" alt="${item.title}" class="card-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 border border-fuchsia-300/35 text-[11px] font-bold text-amber-300">${item.tag}</span>
-              <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-fuchsia-600/85 text-[10px] font-bold font-mono text-white">#${String(item.id).padStart(2, "0")}</span>
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl shrink-0 border border-white/20 flex items-center justify-center text-xs font-black text-white shadow-md bg-gradient-to-br from-fuchsia-600 to-amber-500">${ch.mark}</div>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-extrabold text-white group-hover:text-amber-300 truncate">${ch.name}</h3>
+                <p class="text-xs text-slate-300 truncate mt-0.5">${ch.region}</p>
+              </div>
             </div>
-            <div class="p-4 sm:p-5">
-              <h3 class="text-base font-extrabold text-white group-hover:text-amber-300 transition">${item.title}</h3>
-              <p class="text-xs text-fuchsia-100/80 mt-1">${item.subtitle}</p>
-            </div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-white/15 text-[10px] font-bold font-mono text-slate-200 shrink-0">#${String(ch.num).padStart(2, "0")}</span>
           </div>
-          <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between border-t border-white/10">
-            <span class="text-[11px] font-semibold text-fuchsia-200">${item.emoji} Sahan Entertainment</span>
-            <button type="button" class="open-card-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 to-amber-400 text-slate-950 hover:opacity-95 cursor-pointer transition">Furo Sawirka</button>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-fuchsia-300">
+              <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>${ch.liveMode}
+            </span>
+            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-fuchsia-600 hover:bg-fuchsia-500 text-white cursor-pointer transition">▶ Daawo Live</button>
           </div>
         `;
-
-        const imgEl = card.querySelector(".card-img");
-        imgEl.addEventListener("error", () => {
-          if (imgEl.dataset.fb !== "1") {
-            imgEl.dataset.fb = "1";
-            imgEl.src = item.fallback;
-          }
-        });
-
-        card.querySelector(".open-card-btn").addEventListener("click", () => openModal(item));
-        imgEl.addEventListener("click", () => openModal(item));
+        card.querySelector(".watch-btn").addEventListener("click", () => openModal(ch));
         grid.appendChild(card);
       });
     }
 
-    const cardModal = document.getElementById("cardModal");
-    const modalCardImg = document.getElementById("modalCardImg");
+    const streamModal = document.getElementById("streamModal");
+    const modalIframe = document.getElementById("modalIframe");
+    const modalPlayerFrame = document.getElementById("modalPlayerFrame");
+    const frameJiifBtn = document.getElementById("frameJiifBtn");
+    const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
 
-    function openModal(item) {
-      document.getElementById("modalCardTitle").textContent = `#${String(item.id).padStart(2, "0")} • ${item.title}`;
-      document.getElementById("modalCardMeta").textContent = `${item.tag} • Sahan Entertainment TV`;
-      document.getElementById("modalCardDesc").textContent = item.desc;
-      document.getElementById("modalCardBadge").textContent = item.tag;
-      modalCardImg.dataset.fb = "0";
-      modalCardImg.src = item.url;
-      modalCardImg.alt = item.title;
-      modalCardImg.onerror = () => {
-        if (modalCardImg.dataset.fb !== "1") {
-          modalCardImg.dataset.fb = "1";
-          modalCardImg.src = item.fallback;
-        }
-      };
-      cardModal.classList.remove("hidden");
-      cardModal.classList.add("flex");
+    function sendYTCommand(func, args = []) {
+      try {
+        if (!modalIframe.contentWindow) return;
+        modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+      } catch {}
+    }
+
+    function getEmbedUrl(ch) {
+      const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
+      const vid = (ch && ch.videoId) ? ch.videoId : "";
+      if (!vid) return "about:blank";
+      return `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
+    }
+
+    function openModal(ch) {
+      state.activeModalChannel = ch;
+      document.getElementById("modalChannelTitle").textContent = `#${ch.num} • ${ch.name}`;
+      document.getElementById("modalChannelMeta").textContent = `${ch.region} • Sahan Entertainment TV`;
+      document.getElementById("maskChannelLabel").textContent = `SAHAN ENTERTAINMENT TV • ${ch.name.toUpperCase()}`;
+      document.getElementById("ytMasks").classList.remove("hidden");
+      state.isJiifActive = false;
+      modalPlayerFrame.classList.remove("max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      frameJiifBtn.textContent = "📱 Jiif";
+      orientHorizontalBtn.textContent = "↔ Jiif";
+      modalIframe.src = getEmbedUrl(ch);
+      streamModal.classList.remove("hidden");
+      streamModal.classList.add("flex");
       document.body.style.overflow = "hidden";
     }
 
     function closeModal() {
-      cardModal.classList.add("hidden");
-      cardModal.classList.remove("flex");
+      modalIframe.src = "";
+      streamModal.classList.add("hidden");
+      streamModal.classList.remove("flex");
+      state.activeModalChannel = null;
       document.body.style.overflow = "";
     }
 
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-    cardModal.addEventListener("click", e => { if (e.target === cardModal) closeModal(); });
+    streamModal.addEventListener("click", e => { if (e.target === streamModal) closeModal(); });
 
     document.querySelectorAll(".cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".cat-btn").forEach(b => b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15");
         btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white";
         state.category = btn.dataset.category;
-        renderCards();
+        renderChannels();
       });
     });
 
@@ -537,34 +507,97 @@
     searchInput.addEventListener("input", e => {
       state.search = e.target.value;
       clearSearchBtn.classList.toggle("hidden", !state.search);
-      renderCards();
+      renderChannels();
     });
     clearSearchBtn.addEventListener("click", () => {
       searchInput.value = "";
       state.search = "";
       clearSearchBtn.classList.add("hidden");
-      renderCards();
+      renderChannels();
+    });
+
+    document.getElementById("verifiedOnlyBtn").addEventListener("click", () => {
+      state.verifiedOnly = !state.verifiedOnly;
+      document.getElementById("verifiedDot").className = `w-2.5 h-2.5 rounded-full ${state.verifiedOnly ? "bg-amber-300" : "bg-slate-500"}`;
+      renderChannels();
     });
 
     document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-      state.category = "all";
-      state.search = "";
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
-      document.querySelectorAll(".cat-btn").forEach((b, i) => {
-        b.className = i === 0
-          ? "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white"
-          : "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15";
-      });
-      renderCards();
+      state.category = "all"; state.search = ""; state.verifiedOnly = false;
+      searchInput.value = ""; clearSearchBtn.classList.add("hidden");
+      document.getElementById("verifiedDot").className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+      renderChannels();
     });
-    document.getElementById("emptyResetBtn").addEventListener("click", () => document.getElementById("resetFiltersBtn").click());
+
+    document.getElementById("frameQualityBtn").addEventListener("click", () => {
+      if (!state.activeModalChannel) return;
+      modalIframe.src = "about:blank";
+      requestAnimationFrame(() => { modalIframe.src = getEmbedUrl(state.activeModalChannel); });
+      document.getElementById("qualityStatusText").textContent = "Nadiif";
+      setTimeout(() => { document.getElementById("qualityStatusText").textContent = "Quality"; }, 1800);
+    });
+
+    async function toggleJiif() {
+      state.isJiifActive = !state.isJiifActive;
+      modalPlayerFrame.classList.toggle("max-w-full", state.isJiifActive);
+      modalPlayerFrame.classList.toggle("max-w-4xl", !state.isJiifActive);
+      frameJiifBtn.textContent = state.isJiifActive ? "↕ Taag" : "📱 Jiif";
+      orientHorizontalBtn.textContent = state.isJiifActive ? "↕ Taag" : "↔ Jiif";
+      try {
+        if (state.isJiifActive && !document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
+          await modalPlayerFrame.requestFullscreen();
+          if (screen.orientation?.lock) await screen.orientation.lock("landscape");
+        } else if (!state.isJiifActive && document.fullscreenElement) {
+          await document.exitFullscreen();
+        }
+      } catch {}
+    }
+
+    frameJiifBtn.addEventListener("click", toggleJiif);
+    orientHorizontalBtn.addEventListener("click", toggleJiif);
+
+    document.getElementById("modalFullscreenBtn").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) await modalPlayerFrame.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch {}
+    });
+
+    const modalVolumeSlider = document.getElementById("modalVolumeSlider");
+    const modalVolumeValue = document.getElementById("modalVolumeValue");
+    const modalVolumeIcon = document.getElementById("modalVolumeIcon");
+
+    modalVolumeSlider.addEventListener("input", e => {
+      state.volume = Number(e.target.value);
+      state.muted = state.volume === 0;
+      modalVolumeValue.textContent = `${state.volume}%`;
+      modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
+      if (state.muted) sendYTCommand("mute");
+      else { sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]); }
+    });
+
+    document.getElementById("modalMuteBtn").addEventListener("click", () => {
+      state.muted = !state.muted;
+      modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
+      if (state.muted) sendYTCommand("mute");
+      else {
+        if (state.volume === 0) { state.volume = 80; modalVolumeSlider.value = "80"; modalVolumeValue.textContent = "80%"; }
+        sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]);
+      }
+    });
+
+    modalIframe.addEventListener("load", () => {
+      setTimeout(() => {
+        if (state.muted || state.volume === 0) sendYTCommand("mute");
+        else { sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]); }
+      }, 800);
+    });
 
     setWelcomeSlide(0);
     updateClockAndDayNight();
     setInterval(updateClockAndDayNight, 1000);
     setInterval(() => setWelcomeSlide(state.heroImageIndex + 1), 6000);
-    renderCards();
+    renderChannels();
   </script>
 </body>
 </html>
