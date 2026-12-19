@@ -109,18 +109,18 @@
               SHOWTIME
             </span>
           </div>
-          <p class="text-xs text-fuchsia-100/85"><span id="headerChannelCount">0</span> Kanaal oo Madadaalo ah • Muuqaalka Tooska ah</p>
+          <p class="text-xs text-fuchsia-100/85"><span id="headerChannelCount">7</span> Kanaal oo Madadaalo ah • Muuqaalka Tooska ah</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
         <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-fuchsia-300/25 items-center gap-2">
           <span class="text-fuchsia-100">Kanaallada:</span>
-          <span id="totalCountBadge" class="font-bold text-amber-300">0</span>
+          <span id="totalCountBadge" class="font-bold text-amber-300">7</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/40 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-fuchsia-100">0 Kanaal Live</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-fuchsia-100">7 Kanaal Live</span>
         </div>
         <a href="tv.html" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition">
           <span>🎬</span><span>Back to TV</span>
@@ -153,7 +153,7 @@
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Sahan Entertainment TV</h1>
             <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
               <span id="heroSlideCaption" class="font-semibold text-amber-300">Geela &amp; Saxaraha Soomaaliya</span>
-              • <span id="heroChannelCount" class="font-bold text-amber-300">0</span> kanaal oo madadaalo ah.
+              • <span id="heroChannelCount" class="font-bold text-amber-300">7</span> kanaal oo madadaalo ah.
             </p>
           </div>
           <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end"></div>
@@ -162,12 +162,12 @@
     </div>
   </section>
 
-  <!-- Filter & Search (for Channels) -->
+  <!-- Filter & Search -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-fuchsia-400/20 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
-        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white">Dhammaan (<span id="tabCountAll">0</span>)</button>
-        <button data-category="xayawaan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🐪 Xayawaannada (<span id="tabCountXayawaan">0</span>)</button>
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white">Dhammaan (<span id="tabCountAll">7</span>)</button>
+        <button data-category="xayawaan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🐪 Xayawaannada (<span id="tabCountXayawaan">7</span>)</button>
         <button data-category="dalxiis" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🏖️ Dalxiisayaasha (<span id="tabCountDalxiis">0</span>)</button>
         <button data-category="fanka" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🎵 Fanka &amp; Musiga (<span id="tabCountFanka">0</span>)</button>
         <button data-category="riwaayado" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🎭 Riwaayadaha (<span id="tabCountRiwaayado">0</span>)</button>
@@ -183,22 +183,23 @@
       </div>
     </div>
     <div class="mt-3 px-1 flex items-center justify-between text-xs text-fuchsia-100 font-medium">
-      <p id="resultsSummary">Waxaa muuqda 0 ka mid ah 0 kanaal</p>
+      <p id="resultsSummary">Waxaa muuqda 7 ka mid ah 7 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-amber-300 hover:text-amber-200 font-semibold underline">Dib u daji shaandhaynta</button>
     </div>
   </section>
 
-  <!-- Channels Grid (Empty until channels are added) -->
+  <!-- Channels Grid -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
-    <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
-    <div id="emptyState" class="text-center py-16 px-4 rounded-3xl glass-card border border-fuchsia-400/20 mt-4">
+    <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-fuchsia-400/20 mt-4">
       <div class="text-4xl mb-3">📺</div>
-      <h3 class="text-lg font-bold text-white">Hadda wax kanaal ah kuma jiraan</h3>
-      <p class="text-xs sm:text-sm text-fuchsia-100/75 mt-1.5">Dhammaan channels-ka waa la saaray. Ku dar kanaallo cusub gudaha <code class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300">CHANNELS</code> marka aad diyaar u noqoto.</p>
+      <h3 class="text-lg font-bold text-white">Wax kanaal ah lama helin</h3>
+      <p class="text-xs sm:text-sm text-fuchsia-100/75 mt-1.5">Isku day inaad beddesho shaandhaynta ama raadinta.</p>
+      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Muuji Dhammaan</button>
     </div>
   </main>
 
-  <!-- Stream Modal (Ready for future channels) -->
+  <!-- Stream Modal -->
   <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90">
     <div class="w-full max-w-4xl rounded-3xl bg-slate-950 text-white border border-fuchsia-400/30 shadow-2xl overflow-hidden animate-fadeSlideUp">
       <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-950 flex items-center justify-between gap-3">
@@ -299,9 +300,16 @@
       { url: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Xiddigaha Fanka", "Sahan Entertainment TV", "#18062e", "#f59e0b", "✨"), label: "Xiddigaha Fanka & Dhaqanka" }
     ];
 
-    // Channels-ka waa madhan yihiin (wax sawir ah kuma jiraan)
-    // Category-yada la heli karo: "xayawaan", "dalxiis", "fanka", "riwaayado"
-    const CHANNELS = [];
+    // Channels-ka Category-ga Xayawaannada (7 kanaal/muuqaal)
+    const CHANNELS = [
+      { num: 1, name: "Savage Kingdom Livestream", category: "xayawaan", region: "Nat Geo Animals • Lions vs Leopards vs Hyenas", liveMode: "24/7 Toos", videoId: "MiQe9ob9aDc", mark: "SK", isLive: true },
+      { num: 2, name: "Animal Fight Night Livestream", category: "xayawaan", region: "Nat Geo Animals • Surviving Animal Rivalries", liveMode: "24/7 Toos", videoId: "Qp2BQr6BaPk", mark: "AF", isLive: true },
+      { num: 3, name: "24 Hours of Relaxing Animal Journeys", category: "xayawaan", region: "Nat Geo Kids • Nature & Wildlife", liveMode: "24/7 Toos", videoId: "q5xC6wv9Ut0", mark: "AJ", isLive: true },
+      { num: 4, name: "Beautiful Animal World in 4K", category: "xayawaan", region: "Rhythm Emotion • 4K Wildlife", liveMode: "4K VOD", videoId: "q9iTGiUtYik", mark: "4K", isLive: false },
+      { num: 5, name: "4K African Wildlife", category: "xayawaan", region: "Relaxing Nature In 4K • Africa", liveMode: "4K VOD", videoId: "vdeJ3QY6w6g", mark: "AW", isLive: false },
+      { num: 6, name: "24/7 Nature Documentaries", category: "xayawaan", region: "Ultimate Nature • Russia & Mongolia", liveMode: "24/7 Toos", videoId: "JVXC4DrH6PA", mark: "ND", isLive: true },
+      { num: 7, name: "WILD SAVANNAH Documentary", category: "xayawaan", region: "NAV • Fastest Warriors", liveMode: "VOD", videoId: "BohYc6qT3oU", mark: "WS", isLive: false }
+    ];
 
     const state = {
       category: "all",
@@ -380,6 +388,7 @@
 
     function syncCounts() {
       const total = CHANNELS.length;
+      const liveCount = CHANNELS.filter(c => c.isLive).length;
       const xayawaan = CHANNELS.filter(c => c.category === "xayawaan").length;
       const dalxiis = CHANNELS.filter(c => c.category === "dalxiis").length;
       const fanka = CHANNELS.filter(c => c.category === "fanka").length;
@@ -387,7 +396,7 @@
       document.getElementById("headerChannelCount").textContent = String(total);
       document.getElementById("heroChannelCount").textContent = String(total);
       document.getElementById("totalCountBadge").textContent = String(total);
-      document.getElementById("verifiedIdCountBadge").textContent = `${total} Kanaal Live`;
+      document.getElementById("verifiedIdCountBadge").textContent = `${liveCount} Kanaal Live`;
       document.getElementById("tabCountAll").textContent = String(total);
       document.getElementById("tabCountXayawaan").textContent = String(xayawaan);
       document.getElementById("tabCountDalxiis").textContent = String(dalxiis);
@@ -439,9 +448,9 @@
           </div>
           <div class="flex items-center justify-between pt-3 border-t border-white/10">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-fuchsia-300">
-              <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>${ch.liveMode}
+              <span class="w-2 h-2 rounded-full ${ch.isLive ? "bg-amber-300 animate-pulse" : "bg-fuchsia-400"}"></span>${ch.liveMode}
             </span>
-            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-fuchsia-600 hover:bg-fuchsia-500 text-white cursor-pointer transition">▶ Daawo Live</button>
+            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-fuchsia-600 hover:bg-fuchsia-500 text-white cursor-pointer transition">▶ Daawo</button>
           </div>
         `;
         card.querySelector(".watch-btn").addEventListener("click", () => openModal(ch));
@@ -530,8 +539,14 @@
       state.category = "all"; state.search = ""; state.verifiedOnly = false;
       searchInput.value = ""; clearSearchBtn.classList.add("hidden");
       document.getElementById("verifiedDot").className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+      document.querySelectorAll(".cat-btn").forEach((b, i) => {
+        b.className = i === 0
+          ? "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white"
+          : "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15";
+      });
       renderChannels();
     });
+    document.getElementById("emptyResetBtn").addEventListener("click", () => document.getElementById("resetFiltersBtn").click());
 
     document.getElementById("frameQualityBtn").addEventListener("click", () => {
       if (!state.activeModalChannel) return;
