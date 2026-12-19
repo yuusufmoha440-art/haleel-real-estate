@@ -170,6 +170,7 @@
         <button data-category="all" class="cat-btn active px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-amber-400 text-indigo-950">Dhammaan (<span id="tabCountAll">0</span>)</button>
         <button data-category="waxbarasho" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">📚 Waxbarasho (<span id="tabCountWaxbarasho">0</span>)</button>
         <button data-category="sheeko" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">🧚 Sheekooyin (<span id="tabCountSheeko">0</span>)</button>
+        <button data-category="nashiido" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">🎵 Nashiidooyin (<span id="tabCountNashiido">0</span>)</button>
       </div>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
@@ -193,7 +194,7 @@
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-[2rem] glass-card border-2 border-dashed border-amber-300/35 mt-4">
       <div class="text-5xl mb-3">🎨</div>
       <h3 class="font-display text-xl font-bold text-white">Kanaalladii hore waa la saaray</h3>
-      <p class="text-xs sm:text-sm text-sky-100/90 mt-1.5 max-w-md mx-auto">Sahan Kids TV hadda wax kanaal ah kuma jiraan. Ku dar kanaallada caruurta gudaha <code class="px-1.5 py-0.5 rounded bg-indigo-950 text-amber-300">CHANNELS</code>.</p>
+      <p class="text-xs sm:text-sm text-sky-100/90 mt-1.5 max-w-md mx-auto">Sahan Kids TV hadda wax kanaal ah kuma jiraan. Ku dar kanaallada caruurta (Waxbarasho, Sheekooyin, Nashiidooyin) gudaha <code class="px-1.5 py-0.5 rounded bg-indigo-950 text-amber-300">CHANNELS</code>.</p>
       <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-extrabold text-sm transition">Cusboonaysii Liiska</button>
     </div>
   </main>
@@ -279,8 +280,8 @@
       { url: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0f766e/fde047?text=SAHAN+KIDS+TV+10", label: "Safarka Dabeecadda & Sahanka Caruurta" }
     ];
 
+    // Qaybaha: 'waxbarasho' | 'sheeko' | 'nashiido'
     // Kanaalladii hore waa la saaray. Ku dar kanaallada Sahan Kids TV halkan:
-    // { num: 1, name: "Magaca Kanaalka", category: "waxbarasho", region: "Caruur • Af-Soomaali", liveMode: "24/7 Kids", videoId: "YOUTUBE_ID", mark: "KD", isLive: true }
     const CHANNELS = [];
 
     const CHANNEL_BRAND_STYLES = {
@@ -359,8 +360,8 @@
           ? "pointer-events-none absolute inset-0 bg-gradient-to-t from-indigo-950/80 via-sky-500/15 to-amber-300/15 transition-colors duration-700"
           : "pointer-events-none absolute inset-0 bg-gradient-to-t from-indigo-950/90 via-indigo-950/45 to-pink-500/20 transition-colors duration-700";
         dayNightBadge.innerHTML = isDay
-          ? "<span>☀️</span><span>MAALIN • WAXBARASHO &amp; CIYAARO CARUUR</span>"
-          : "<span>🌙</span><span>HABEEN • SHEEKOOYIN &amp; HURDO WANAAGSAN</span>";
+          ? "<span>☀️</span><span>MAALIN • WAXBARASHO, SHEEKO &amp; NASHIIDOOYIN</span>"
+          : "<span>🌙</span><span>HABEEN • SHEEKOOYIN, NASHIIDOOYIN &amp; HURDO</span>";
       } catch {}
     }
 
@@ -368,6 +369,7 @@
       const total = CHANNELS.length;
       const waxbarasho = CHANNELS.filter(c => c.category === "waxbarasho").length;
       const sheeko = CHANNELS.filter(c => c.category === "sheeko").length;
+      const nashiido = CHANNELS.filter(c => c.category === "nashiido").length;
       document.getElementById("headerChannelCount").textContent = String(total);
       document.getElementById("heroChannelCount").textContent = String(total);
       document.getElementById("totalCountBadge").textContent = String(total);
@@ -375,6 +377,7 @@
       document.getElementById("tabCountAll").textContent = String(total);
       document.getElementById("tabCountWaxbarasho").textContent = String(waxbarasho);
       document.getElementById("tabCountSheeko").textContent = String(sheeko);
+      document.getElementById("tabCountNashiido").textContent = String(nashiido);
     }
 
     function getFiltered() {
