@@ -171,6 +171,9 @@
         <button data-category="waxbarasho" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">📚 Waxbarasho (<span id="tabCountWaxbarasho">0</span>)</button>
         <button data-category="sheeko" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">🧚 Sheekooyin (<span id="tabCountSheeko">0</span>)</button>
         <button data-category="nashiido" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">🎵 Nashiidooyin (<span id="tabCountNashiido">0</span>)</button>
+        <button data-category="tom-jerry" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">🐱 Tom &amp; Jerry (<span id="tabCountTomJerry">0</span>)</button>
+        <button data-category="cartoon" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">🎬 Cartoon (<span id="tabCountCartoon">0</span>)</button>
+        <button data-category="baybe-lives" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">👶 Baybe Lives (<span id="tabCountBaybeLives">0</span>)</button>
       </div>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
@@ -280,14 +283,17 @@
       { url: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0f766e/fde047?text=SAHAN+KIDS+TV+10", label: "Safarka Dabeecadda & Sahanka Caruurta" }
     ];
 
-    // Qaybaha: 'waxbarasho' | 'sheeko' | 'nashiido'
+    // Qaybaha: 'waxbarasho' | 'sheeko' | 'nashiido' | 'tom-jerry' | 'cartoon' | 'baybe-lives'
     // Kanaalladii hore waa la saaray. Ku dar kanaallada Sahan Kids TV halkan:
     const CHANNELS = [];
 
     const CHANNEL_BRAND_STYLES = {
       1: { bg1: "#0284c7", bg2: "#fde047" },
       2: { bg1: "#db2777", bg2: "#f472b6" },
-      3: { bg1: "#7c3aed", bg2: "#38bdf8" }
+      3: { bg1: "#7c3aed", bg2: "#38bdf8" },
+      4: { bg1: "#ea580c", bg2: "#facc15" },
+      5: { bg1: "#059669", bg2: "#34d399" },
+      6: { bg1: "#e11d48", bg2: "#fda4af" }
     };
 
     const state = {
@@ -370,6 +376,9 @@
       const waxbarasho = CHANNELS.filter(c => c.category === "waxbarasho").length;
       const sheeko = CHANNELS.filter(c => c.category === "sheeko").length;
       const nashiido = CHANNELS.filter(c => c.category === "nashiido").length;
+      const tomJerry = CHANNELS.filter(c => c.category === "tom-jerry").length;
+      const cartoon = CHANNELS.filter(c => c.category === "cartoon").length;
+      const baybeLives = CHANNELS.filter(c => c.category === "baybe-lives").length;
       document.getElementById("headerChannelCount").textContent = String(total);
       document.getElementById("heroChannelCount").textContent = String(total);
       document.getElementById("totalCountBadge").textContent = String(total);
@@ -378,6 +387,9 @@
       document.getElementById("tabCountWaxbarasho").textContent = String(waxbarasho);
       document.getElementById("tabCountSheeko").textContent = String(sheeko);
       document.getElementById("tabCountNashiido").textContent = String(nashiido);
+      document.getElementById("tabCountTomJerry").textContent = String(tomJerry);
+      document.getElementById("tabCountCartoon").textContent = String(cartoon);
+      document.getElementById("tabCountBaybeLives").textContent = String(baybeLives);
     }
 
     function getFiltered() {
