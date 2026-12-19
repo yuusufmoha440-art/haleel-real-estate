@@ -1,1 +1,591 @@
+<!DOCTYPE html>
+<html lang="so" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sahan Kids TV — Barnaamijyada &amp; Muuqaallada Caruurta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+          },
+          keyframes: {
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px) scale(0.97)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            liveRing: {
+              '0%': { transform: 'scale(0.9)', opacity: '0.9' },
+              '70%': { transform: 'scale(2.2)', opacity: '0' },
+              '100%': { transform: 'scale(2.2)', opacity: '0' },
+            },
+            bounceSoft: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(-1deg)' },
+              '50%': { transform: 'translateY(-7px) rotate(1.5deg)' },
+            }
+          },
+          animation: {
+            fadeSlideUp: 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            liveRing: 'liveRing 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+            bounceSoft: 'bounceSoft 4.2s ease-in-out infinite',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Nunito', sans-serif; background-color: #1e1b4b; color: #f8fafc; overflow-x: hidden; }
 
+    @keyframes kidsSkyDrift {
+      0% { background-position: 0% 50%, 0 0, 0 0; }
+      50% { background-position: 100% 50%, 36px 36px, 36px 36px; }
+      100% { background-position: 0% 50%, 72px 72px, 72px 72px; }
+    }
+    .bg-animated-kids {
+      background-color: #1e1b4b;
+      background-image:
+        linear-gradient(-45deg, #312e81, #0369a1, #7e22ce, #0f766e, #be185d),
+        radial-gradient(rgba(255, 255, 255, 0.14) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(253, 224, 71, 0.14) 1.25px, transparent 1.25px);
+      background-size: 400% 400%, 44px 44px, 44px 44px;
+      background-position: 0% 50%, 0 0, 22px 22px;
+      animation: kidsSkyDrift 20s ease-in-out infinite;
+    }
+
+    .welcome-scene-img { transition: filter 0.8s ease, transform 0.8s ease, opacity 0.45s ease; }
+    .welcome-day-mode .welcome-scene-img { filter: brightness(1.06) saturate(1.18); transform: scale(1.02); }
+    .welcome-night-mode .welcome-scene-img { filter: brightness(0.84) saturate(1.12) contrast(1.05); transform: scale(1); }
+
+    .glass-bar { background: rgba(24, 24, 72, 0.92); backdrop-filter: blur(12px); }
+    .glass-card { background: rgba(30, 27, 75, 0.92); }
+    .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+    .channel-card:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 22px 40px -12px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(250, 204, 21, 0.65); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .yt-mask-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 58px;
+      background: #1e1b4b; border-bottom: 1px solid rgba(250, 204, 21, 0.25); z-index: 15; pointer-events: auto;
+    }
+    .yt-mask-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 56px;
+      background: #1e1b4b; border-top: 1px solid rgba(250, 204, 21, 0.25); z-index: 15; pointer-events: auto;
+    }
+    .yt-mask-fs {
+      position: absolute; bottom: 0; right: 0; width: 112px; height: 64px;
+      background: #1e1b4b; border-top-left-radius: 14px; z-index: 16; pointer-events: auto;
+    }
+    #modalPlayerFrame:fullscreen,
+    #modalPlayerFrame:-webkit-full-screen {
+      width: 100vw; height: 100vh; max-width: 100vw; border-radius: 0; border: none;
+    }
+  </style>
+</head>
+<body class="bg-animated-kids min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 glass-bar border-b border-amber-300/25 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-pink-500 to-sky-400 shadow-lg animate-bounceSoft">
+          <span class="text-2xl" aria-hidden="true">🧸</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-lg sm:text-2xl font-bold tracking-wide text-white">SAHAN KIDS TV</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pink-500 text-white shadow">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+              </span>
+              KIDS LIVE
+            </span>
+          </div>
+          <p class="text-xs text-sky-100/90"><span id="headerChannelCount">0</span> Kanaal oo Caruur ah • Muuqaallo Farxad &amp; Waxbarasho</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
+        <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-amber-300/30 items-center gap-2">
+          <span class="text-amber-200">Kanaallada:</span>
+          <span id="totalCountBadge" class="font-bold text-white">0</span>
+        </div>
+        <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-sky-400/20 border border-sky-300/40 items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-sky-100">0 Kanaal Live</span>
+        </div>
+        <a href="tv.html" class="px-3.5 py-2 rounded-xl font-extrabold bg-amber-400 hover:bg-amber-300 text-indigo-950 flex items-center gap-1.5 transition shadow">
+          <span>🌈</span><span>Back to TV</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Card: 10 Rotating Kids Images -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div id="welcomeCard" class="welcome-night-mode relative overflow-hidden rounded-[2rem] border-2 border-amber-300/50 bg-indigo-950 shadow-2xl transition-colors duration-700">
+      <img
+        id="welcomeSceneImg"
+        src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1400&q=80"
+        alt="Caruur Farxad Leh oo Ciyaaraysa"
+        class="welcome-scene-img w-full h-64 sm:h-72 md:h-80 object-cover block"
+      />
+      <div id="welcomeOverlayTint" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-indigo-950/90 via-indigo-950/35 to-pink-500/15 transition-colors duration-700"></div>
+
+      <div class="relative z-[2] -mt-64 sm:-mt-72 md:-mt-80 h-64 sm:h-72 md:h-80 p-5 sm:p-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="dayNightBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-950/85 border border-amber-300/50 text-amber-200 text-xs font-bold">
+            <span>🎈</span><span>DUNYADA CARUURTA • CIYAARO, SHEEKO &amp; BARASHO</span>
+          </span>
+          <span id="dayNightClockBadge" class="px-3 py-1 rounded-full bg-indigo-950/85 border border-white/20 text-[11px] font-semibold font-mono tabular-nums text-sky-200">00:00:00 Somalia</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide text-white drop-shadow">Sahan Kids TV — Madadaalo &amp; Waxbarasho</h1>
+            <p class="mt-2 text-xs sm:text-sm md:text-base text-sky-50 leading-relaxed">
+              <span id="heroSlideCaption" class="font-bold text-amber-300">Caruur Farxad Leh oo Ciyaaraysa</span>
+              • <span id="heroChannelCount" class="font-bold text-amber-300">0</span> kanaal oo caruur ah.
+            </p>
+          </div>
+          <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
+    <div class="rounded-3xl glass-bar border border-amber-300/25 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-amber-400 text-indigo-950">Dhammaan (<span id="tabCountAll">0</span>)</button>
+        <button data-category="waxbarasho" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">📚 Waxbarasho (<span id="tabCountWaxbarasho">0</span>)</button>
+        <button data-category="sheeko" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15">🧚 Sheekooyin (<span id="tabCountSheeko">0</span>)</button>
+      </div>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1 sm:w-72">
+          <input id="searchInput" type="text" placeholder="Raadi barnaamij caruur..." class="w-full pl-4 pr-9 py-2 rounded-2xl bg-indigo-950 border border-white/20 text-sm text-white placeholder-sky-200/60 focus:outline-none focus:border-amber-300 transition" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-sky-200 hover:text-white">✕</button>
+        </div>
+        <button id="verifiedOnlyBtn" type="button" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-950 hover:bg-indigo-900 text-sky-100 border border-white/15 flex items-center justify-center gap-2 transition">
+          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span><span>Live Kaliya</span>
+        </button>
+      </div>
+    </div>
+    <div class="mt-3 px-1 flex items-center justify-between text-xs text-amber-100 font-semibold">
+      <p id="resultsSummary">Waxaa muuqda 0 ka mid ah 0 kanaal</p>
+      <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-amber-200 font-bold underline">Dib u daji shaandhaynta</button>
+    </div>
+  </section>
+
+  <!-- Channels Grid -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
+    <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-[2rem] glass-card border-2 border-dashed border-amber-300/35 mt-4">
+      <div class="text-5xl mb-3">🎨</div>
+      <h3 class="font-display text-xl font-bold text-white">Kanaalladii hore waa la saaray</h3>
+      <p class="text-xs sm:text-sm text-sky-100/90 mt-1.5 max-w-md mx-auto">Sahan Kids TV hadda wax kanaal ah kuma jiraan. Ku dar kanaallada caruurta gudaha <code class="px-1.5 py-0.5 rounded bg-indigo-950 text-amber-300">CHANNELS</code>.</p>
+      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-extrabold text-sm transition">Cusboonaysii Liiska</button>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-indigo-950/90">
+    <div class="w-full max-w-4xl rounded-[2rem] bg-indigo-950 text-white border-2 border-amber-300/40 shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="px-5 py-3.5 border-b border-white/15 bg-indigo-950 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="relative flex h-3 w-3 shrink-0">
+            <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-pink-500"></span>
+          </span>
+          <div class="truncate">
+            <h2 id="modalChannelTitle" class="font-display text-base sm:text-lg font-bold text-white truncate">Magaca Kanaalka</h2>
+            <p id="modalChannelMeta" class="text-xs text-sky-200 truncate">Xogta Kanaalka</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="tv.html" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 text-xs font-extrabold transition">🌈 Back to TV</a>
+          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white transition">✕</button>
+        </div>
+      </div>
+
+      <div class="relative w-full bg-black flex items-center justify-center p-2 sm:p-4">
+        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-amber-300/30 bg-indigo-950 transition-all duration-300">
+          <iframe
+            id="modalIframe"
+            class="w-full h-full border-0 bg-indigo-950"
+            src=""
+            title="Baahinta Tooska ah ee Sahan Kids TV"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          <div id="ytMasks" class="hidden">
+            <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-pink-500 text-white text-[10px] font-black tracking-wider shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>KIDS LIVE
+                </span>
+                <span id="maskChannelLabel" class="text-xs font-bold text-white truncate">SAHAN KIDS TV</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-indigo-950 text-[11px] font-extrabold transition cursor-pointer">📱 Jiif</button>
+                <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-900 hover:bg-indigo-800 border border-amber-300/40 text-[11px] font-bold text-amber-200 transition cursor-pointer">⚙ <span id="qualityStatusText">Quality</span></button>
+              </div>
+            </div>
+            <div class="yt-mask-bottom"></div>
+            <div class="yt-mask-fs"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3.5 bg-indigo-950 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-sky-200 font-semibold mr-1">Muuqaalka:</span>
+          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-bold transition cursor-pointer bg-indigo-900 text-white hover:bg-indigo-800 border border-white/15">↔ Jiif</button>
+          <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-bold transition cursor-pointer bg-indigo-900 text-amber-300 hover:bg-indigo-800 border border-white/15">⛶ Fullscreen</button>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-indigo-900/70 border border-white/15 rounded-2xl px-3.5 py-2">
+          <button id="modalMuteBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-950 hover:bg-indigo-800 text-white border border-white/15 font-bold transition cursor-pointer flex items-center gap-1.5">
+            <span id="modalVolumeIcon">🔊</span><span class="text-sky-100">Voleum</span>
+          </button>
+          <input id="modalVolumeSlider" type="range" min="0" max="100" value="80" class="w-28 sm:w-36 accent-amber-400 cursor-pointer" />
+          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-amber-300">80%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 10 Sawir oo is beddelaya: Caruurta, Ciyaaraha, Waxbarashada & Farxadda
+    const KIDS_CARD_IMAGES = [
+      { url: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/312e81/fde047?text=SAHAN+KIDS+TV+1", label: "Caruur Farxad Leh oo Ciyaaraysa" },
+      { url: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0369a1/ffffff?text=SAHAN+KIDS+TV+2", label: "Saaxiibtinimo & Ciyaarta Caruurta" },
+      { url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/7e22ce/fde047?text=SAHAN+KIDS+TV+3", label: "Fasalka Waxbarashada Caruurta" },
+      { url: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0f766e/ffffff?text=SAHAN+KIDS+TV+4", label: "Dhismaha Midabada & Hal-abuurka" },
+      { url: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/be185d/fde047?text=SAHAN+KIDS+TV+5", label: "Rinjiyaynta & Farshaxanka Caruurta" },
+      { url: "https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/1d4ed8/fde047?text=SAHAN+KIDS+TV+6", label: "Dabaaldegga & Qosolka Caruurta" },
+      { url: "https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/047857/fef08a?text=SAHAN+KIDS+TV+7", label: "Akhriska Buugaagta & Sheekooyinka" },
+      { url: "https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/6d28d9/ffffff?text=SAHAN+KIDS+TV+8", label: "Fagaaraha Ciyaaraha Caruurta" },
+      { url: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/b45309/ffffff?text=SAHAN+KIDS+TV+9", label: "Alaabta Ciyaarta & Hal-abuurka" },
+      { url: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0f766e/fde047?text=SAHAN+KIDS+TV+10", label: "Safarka Dabeecadda & Sahanka Caruurta" }
+    ];
+
+    // Kanaalladii hore waa la saaray. Ku dar kanaallada Sahan Kids TV halkan:
+    // { num: 1, name: "Magaca Kanaalka", category: "waxbarasho", region: "Caruur • Af-Soomaali", liveMode: "24/7 Kids", videoId: "YOUTUBE_ID", mark: "KD", isLive: true }
+    const CHANNELS = [];
+
+    const CHANNEL_BRAND_STYLES = {
+      1: { bg1: "#0284c7", bg2: "#fde047" },
+      2: { bg1: "#db2777", bg2: "#f472b6" },
+      3: { bg1: "#7c3aed", bg2: "#38bdf8" }
+    };
+
+    const state = {
+      category: "all",
+      search: "",
+      verifiedOnly: false,
+      activeModalChannel: null,
+      isJiifActive: false,
+      volume: 80,
+      muted: false,
+      heroImageIndex: 0
+    };
+
+    const welcomeCard = document.getElementById("welcomeCard");
+    const welcomeSceneImg = document.getElementById("welcomeSceneImg");
+    const welcomeOverlayTint = document.getElementById("welcomeOverlayTint");
+    const dayNightBadge = document.getElementById("dayNightBadge");
+    const dayNightClockBadge = document.getElementById("dayNightClockBadge");
+    const heroSlideCaption = document.getElementById("heroSlideCaption");
+    const heroSlideDots = document.getElementById("heroSlideDots");
+
+    function renderHeroDots() {
+      heroSlideDots.innerHTML = "";
+      KIDS_CARD_IMAGES.forEach((item, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.title = item.label;
+        dot.className = idx === state.heroImageIndex
+          ? "h-2.5 w-6 rounded-full bg-amber-300 transition-all cursor-pointer"
+          : "h-2.5 w-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all cursor-pointer";
+        dot.addEventListener("click", () => setWelcomeSlide(idx));
+        heroSlideDots.appendChild(dot);
+      });
+    }
+
+    function setWelcomeSlide(index) {
+      state.heroImageIndex = (index + KIDS_CARD_IMAGES.length) % KIDS_CARD_IMAGES.length;
+      const item = KIDS_CARD_IMAGES[state.heroImageIndex];
+      welcomeSceneImg.dataset.triedFallback = "0";
+      welcomeSceneImg.style.opacity = "0.35";
+      welcomeSceneImg.src = item.url;
+      welcomeSceneImg.alt = item.label;
+      heroSlideCaption.textContent = item.label;
+      renderHeroDots();
+    }
+
+    welcomeSceneImg.addEventListener("load", () => { welcomeSceneImg.style.opacity = "1"; });
+    welcomeSceneImg.addEventListener("error", () => {
+      const item = KIDS_CARD_IMAGES[state.heroImageIndex];
+      if (item && welcomeSceneImg.dataset.triedFallback !== "1") {
+        welcomeSceneImg.dataset.triedFallback = "1";
+        welcomeSceneImg.src = item.fallback;
+        welcomeSceneImg.style.opacity = "1";
+      }
+    });
+
+    function updateClockAndDayNight() {
+      try {
+        const now = new Date();
+        const clock = new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+          timeZone: "Africa/Mogadishu"
+        }).format(now);
+        dayNightClockBadge.textContent = `${clock} Somalia`;
+        const hour = parseInt(clock.slice(0, 2), 10);
+        const isDay = hour >= 6 && hour < 18;
+        welcomeCard.classList.toggle("welcome-day-mode", isDay);
+        welcomeCard.classList.toggle("welcome-night-mode", !isDay);
+        welcomeOverlayTint.className = isDay
+          ? "pointer-events-none absolute inset-0 bg-gradient-to-t from-indigo-950/80 via-sky-500/15 to-amber-300/15 transition-colors duration-700"
+          : "pointer-events-none absolute inset-0 bg-gradient-to-t from-indigo-950/90 via-indigo-950/45 to-pink-500/20 transition-colors duration-700";
+        dayNightBadge.innerHTML = isDay
+          ? "<span>☀️</span><span>MAALIN • WAXBARASHO &amp; CIYAARO CARUUR</span>"
+          : "<span>🌙</span><span>HABEEN • SHEEKOOYIN &amp; HURDO WANAAGSAN</span>";
+      } catch {}
+    }
+
+    function syncCounts() {
+      const total = CHANNELS.length;
+      const waxbarasho = CHANNELS.filter(c => c.category === "waxbarasho").length;
+      const sheeko = CHANNELS.filter(c => c.category === "sheeko").length;
+      document.getElementById("headerChannelCount").textContent = String(total);
+      document.getElementById("heroChannelCount").textContent = String(total);
+      document.getElementById("totalCountBadge").textContent = String(total);
+      document.getElementById("verifiedIdCountBadge").textContent = `${total} Kanaal Live`;
+      document.getElementById("tabCountAll").textContent = String(total);
+      document.getElementById("tabCountWaxbarasho").textContent = String(waxbarasho);
+      document.getElementById("tabCountSheeko").textContent = String(sheeko);
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return CHANNELS.filter(ch => {
+        const okCat = state.category === "all" || ch.category === state.category;
+        const okLive = !state.verifiedOnly || ch.isLive;
+        const okSearch = !q || ch.name.toLowerCase().includes(q) || ch.region.toLowerCase().includes(q);
+        return okCat && okLive && okSearch;
+      });
+    }
+
+    function renderChannels() {
+      syncCounts();
+      const grid = document.getElementById("channelsGrid");
+      const empty = document.getElementById("emptyState");
+      const list = getFiltered();
+      grid.innerHTML = "";
+      document.getElementById("resultsSummary").textContent = `Waxaa muuqda ${list.length} ka mid ah ${CHANNELS.length} kanaal`;
+      document.getElementById("resetFiltersBtn").classList.toggle("hidden", state.category === "all" && !state.search && !state.verifiedOnly);
+
+      if (!list.length) {
+        grid.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+      grid.classList.remove("hidden");
+
+      list.forEach((ch, idx) => {
+        const style = CHANNEL_BRAND_STYLES[ch.num] || { bg1: "#0284c7", bg2: "#f472b6" };
+        const card = document.createElement("article");
+        card.className = "channel-card group rounded-3xl glass-card border border-amber-300/25 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
+        card.style.animationDelay = `${Math.min(idx * 45, 300)}ms`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-2xl shrink-0 border border-white/25 flex items-center justify-center text-xs font-black text-white shadow-md" style="background:linear-gradient(135deg,${style.bg1},${style.bg2})">${ch.mark}</div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-display text-base font-bold text-white group-hover:text-amber-300 truncate">${ch.name}</h3>
+                <p class="text-xs text-sky-200 truncate mt-0.5">${ch.region}</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-950 border border-white/15 text-[10px] font-bold font-mono text-amber-200 shrink-0">#${String(ch.num).padStart(2, "0")}</span>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300">
+              <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span>${ch.liveMode}
+            </span>
+            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-400 to-pink-500 hover:opacity-95 text-indigo-950 cursor-pointer transition">▶ Daawo Kids</button>
+          </div>
+        `;
+        card.querySelector(".watch-btn").addEventListener("click", () => openModal(ch));
+        grid.appendChild(card);
+      });
+    }
+
+    const streamModal = document.getElementById("streamModal");
+    const modalIframe = document.getElementById("modalIframe");
+    const modalPlayerFrame = document.getElementById("modalPlayerFrame");
+    const frameJiifBtn = document.getElementById("frameJiifBtn");
+    const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
+
+    function sendYTCommand(func, args = []) {
+      try {
+        if (!modalIframe.contentWindow) return;
+        modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+      } catch {}
+    }
+
+    function getEmbedUrl(ch) {
+      const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
+      const vid = (ch && ch.videoId) ? ch.videoId : "";
+      if (!vid) return "about:blank";
+      return `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
+    }
+
+    function openModal(ch) {
+      state.activeModalChannel = ch;
+      document.getElementById("modalChannelTitle").textContent = `#${ch.num} • ${ch.name}`;
+      document.getElementById("modalChannelMeta").textContent = `${ch.region} • Sahan Kids TV`;
+      document.getElementById("maskChannelLabel").textContent = `SAHAN KIDS TV • ${ch.name.toUpperCase()}`;
+      document.getElementById("ytMasks").classList.remove("hidden");
+      state.isJiifActive = false;
+      modalPlayerFrame.classList.remove("max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      frameJiifBtn.textContent = "📱 Jiif";
+      orientHorizontalBtn.textContent = "↔ Jiif";
+      modalIframe.src = getEmbedUrl(ch);
+      streamModal.classList.remove("hidden");
+      streamModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalIframe.src = "";
+      streamModal.classList.add("hidden");
+      streamModal.classList.remove("flex");
+      state.activeModalChannel = null;
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    streamModal.addEventListener("click", e => { if (e.target === streamModal) closeModal(); });
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.className = "cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-950 text-sky-100 hover:bg-indigo-900 border border-white/15");
+        btn.className = "cat-btn active px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-amber-400 text-indigo-950";
+        state.category = btn.dataset.category;
+        renderChannels();
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !state.search);
+      renderChannels();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      clearSearchBtn.classList.add("hidden");
+      renderChannels();
+    });
+
+    document.getElementById("verifiedOnlyBtn").addEventListener("click", () => {
+      state.verifiedOnly = !state.verifiedOnly;
+      document.getElementById("verifiedDot").className = `w-2.5 h-2.5 rounded-full ${state.verifiedOnly ? "bg-amber-300" : "bg-slate-500"}`;
+      renderChannels();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.category = "all"; state.search = ""; state.verifiedOnly = false;
+      searchInput.value = ""; clearSearchBtn.classList.add("hidden");
+      document.getElementById("verifiedDot").className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+      renderChannels();
+    });
+    document.getElementById("emptyResetBtn").addEventListener("click", () => document.getElementById("resetFiltersBtn").click());
+
+    document.getElementById("frameQualityBtn").addEventListener("click", () => {
+      if (!state.activeModalChannel) return;
+      modalIframe.src = "about:blank";
+      requestAnimationFrame(() => { modalIframe.src = getEmbedUrl(state.activeModalChannel); });
+      document.getElementById("qualityStatusText").textContent = "Nadiif";
+      setTimeout(() => { document.getElementById("qualityStatusText").textContent = "Quality"; }, 1800);
+    });
+
+    async function toggleJiif() {
+      state.isJiifActive = !state.isJiifActive;
+      modalPlayerFrame.classList.toggle("max-w-full", state.isJiifActive);
+      modalPlayerFrame.classList.toggle("max-w-4xl", !state.isJiifActive);
+      frameJiifBtn.textContent = state.isJiifActive ? "↕ Taag" : "📱 Jiif";
+      orientHorizontalBtn.textContent = state.isJiifActive ? "↕ Taag" : "↔ Jiif";
+      try {
+        if (state.isJiifActive && !document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
+          await modalPlayerFrame.requestFullscreen();
+          if (screen.orientation?.lock) await screen.orientation.lock("landscape");
+        } else if (!state.isJiifActive && document.fullscreenElement) {
+          await document.exitFullscreen();
+        }
+      } catch {}
+    }
+
+    frameJiifBtn.addEventListener("click", toggleJiif);
+    orientHorizontalBtn.addEventListener("click", toggleJiif);
+
+    document.getElementById("modalFullscreenBtn").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) await modalPlayerFrame.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch {}
+    });
+
+    const modalVolumeSlider = document.getElementById("modalVolumeSlider");
+    const modalVolumeValue = document.getElementById("modalVolumeValue");
+    const modalVolumeIcon = document.getElementById("modalVolumeIcon");
+
+    modalVolumeSlider.addEventListener("input", e => {
+      state.volume = Number(e.target.value);
+      state.muted = state.volume === 0;
+      modalVolumeValue.textContent = `${state.volume}%`;
+      modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
+      if (state.muted) sendYTCommand("mute");
+      else { sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]); }
+    });
+
+    document.getElementById("modalMuteBtn").addEventListener("click", () => {
+      state.muted = !state.muted;
+      modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
+      if (state.muted) sendYTCommand("mute");
+      else {
+        if (state.volume === 0) { state.volume = 80; modalVolumeSlider.value = "80"; modalVolumeValue.textContent = "80%"; }
+        sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]);
+      }
+    });
+
+    modalIframe.addEventListener("load", () => {
+      setTimeout(() => {
+        if (state.muted || state.volume === 0) sendYTCommand("mute");
+        else { sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]); }
+      }, 800);
+    });
+
+    renderHeroDots();
+    updateClockAndDayNight();
+    setInterval(updateClockAndDayNight, 1000);
+    setInterval(() => setWelcomeSlide(state.heroImageIndex + 1), 6000);
+    renderChannels();
+  </script>
+</body>
+</html>
