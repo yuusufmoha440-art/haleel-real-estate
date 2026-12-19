@@ -109,18 +109,18 @@
               SHOWTIME
             </span>
           </div>
-          <p class="text-xs text-fuchsia-100/85"><span id="headerChannelCount">10</span> Kanaal oo Madadaalo ah • Muuqaalka Tooska ah</p>
+          <p class="text-xs text-fuchsia-100/85"><span id="headerChannelCount">25</span> Kanaal oo Madadaalo ah • Muuqaalka Tooska ah</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
         <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-fuchsia-300/25 items-center gap-2">
           <span class="text-fuchsia-100">Kanaallada:</span>
-          <span id="totalCountBadge" class="font-bold text-amber-300">10</span>
+          <span id="totalCountBadge" class="font-bold text-amber-300">25</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/40 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-fuchsia-100">4 Kanaal Live</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-fuchsia-100">5 Kanaal Live</span>
         </div>
         <a href="tv.html" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition">
           <span>🎬</span><span>Back to TV</span>
@@ -153,7 +153,7 @@
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Sahan Entertainment TV</h1>
             <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
               <span id="heroSlideCaption" class="font-semibold text-amber-300">Geela &amp; Saxaraha Soomaaliya</span>
-              • <span id="heroChannelCount" class="font-bold text-amber-300">10</span> kanaal oo madadaalo ah.
+              • <span id="heroChannelCount" class="font-bold text-amber-300">25</span> kanaal oo madadaalo ah.
             </p>
           </div>
           <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end"></div>
@@ -166,9 +166,9 @@
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-fuchsia-400/20 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
-        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white">Dhammaan (<span id="tabCountAll">10</span>)</button>
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-fuchsia-600 text-white">Dhammaan (<span id="tabCountAll">25</span>)</button>
         <button data-category="xayawaan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🐪 Xayawaannada (<span id="tabCountXayawaan">10</span>)</button>
-        <button data-category="dalxiis" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🏖️ Dalxiisayaasha (<span id="tabCountDalxiis">0</span>)</button>
+        <button data-category="dalxiis" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🏖️ Dalxiisayaasha (<span id="tabCountDalxiis">15</span>)</button>
         <button data-category="fanka" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🎵 Fanka &amp; Musiga (<span id="tabCountFanka">0</span>)</button>
         <button data-category="riwaayado" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🎭 Riwaayadaha (<span id="tabCountRiwaayado">0</span>)</button>
       </div>
@@ -183,7 +183,7 @@
       </div>
     </div>
     <div class="mt-3 px-1 flex items-center justify-between text-xs text-fuchsia-100 font-medium">
-      <p id="resultsSummary">Waxaa muuqda 10 ka mid ah 10 kanaal</p>
+      <p id="resultsSummary">Waxaa muuqda 25 ka mid ah 25 kanaal</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-amber-300 hover:text-amber-200 font-semibold underline">Dib u daji shaandhaynta</button>
     </div>
   </section>
@@ -300,7 +300,7 @@
       { url: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80", fallback: makeArtDataUri("Xiddigaha Fanka", "Sahan Entertainment TV", "#18062e", "#f59e0b", "✨"), label: "Xiddigaha Fanka & Dhaqanka" }
     ];
 
-    // Channels-ka Category-ga Xayawaannada (10 kanaal/muuqaal)
+    // Channels-ka: 10 Xayawaannada + 15 Dalxiisayaasha (Wadar: 25)
     const CHANNELS = [
       { num: 1, name: "Savage Kingdom Livestream", category: "xayawaan", region: "Nat Geo Animals • Lions vs Leopards vs Hyenas", liveMode: "24/7 Toos", videoId: "MiQe9ob9aDc", mark: "SK", isLive: true },
       { num: 2, name: "Animal Fight Night Livestream", category: "xayawaan", region: "Nat Geo Animals • Surviving Animal Rivalries", liveMode: "24/7 Toos", videoId: "Qp2BQr6BaPk", mark: "AF", isLive: true },
@@ -311,7 +311,23 @@
       { num: 7, name: "WILD SAVANNAH Documentary", category: "xayawaan", region: "NAV • Fastest Warriors", liveMode: "VOD", videoId: "BohYc6qT3oU", mark: "WS", isLive: false },
       { num: 8, name: "African Savannah | Deadliest Battles", category: "xayawaan", region: "Nature's Moments • Wildlife Documentary", liveMode: "VOD", videoId: "n9fUtYf7ZxU", mark: "AS", isLive: false },
       { num: 9, name: "Lion Uprising | Savage Kingdom", category: "xayawaan", region: "Nat Geo Animals • Full Episode", liveMode: "VOD", videoId: "iDjoNwLWlYY", mark: "LU", isLive: false },
-      { num: 10, name: "80 Times Sea Animals Messed Up", category: "xayawaan", region: "Novella • Marine Life", liveMode: "VOD", videoId: "LiIXvBWcOxw", mark: "SA", isLive: false }
+      { num: 10, name: "80 Times Sea Animals Messed Up", category: "xayawaan", region: "Novella • Marine Life", liveMode: "VOD", videoId: "LiIXvBWcOxw", mark: "SA", isLive: false },
+
+      { num: 11, name: "Somalia 4K - Scenic Relaxation Film", category: "dalxiis", region: "Scenic Relaxation • Muqdisho, Puntland & Xeebaha", liveMode: "4K VOD", videoId: "FYvE92sQM-I", mark: "SO", isLive: false },
+      { num: 12, name: "Wonders of Canada | 4K Travel Guide", category: "dalxiis", region: "Epic Explorations TV • Banff, Vancouver & Niagara", liveMode: "4K VOD", videoId: "uLEXFZJZUuQ", mark: "CA", isLive: false },
+      { num: 13, name: "WONDERS OF EGYPT | 4K Travel Guide", category: "dalxiis", region: "Epic Explorations TV • Giza, Luxor & Nile", liveMode: "4K VOD", videoId: "o1I0AEnl1E8", mark: "EG", isLive: false },
+      { num: 14, name: "Alaska’s Untamed Beauty 4K", category: "dalxiis", region: "4k Scenic Nature Film • Glaciers & Wildlife", liveMode: "4K VOD", videoId: "KW8vZY9pW7k", mark: "AK", isLive: false },
+      { num: 15, name: "China in 4K - Incredible Scenes", category: "dalxiis", region: "4k Films by Adnan • Great Wall & Zhangjiajie", liveMode: "4K VOD", videoId: "6yQH9jUqttE", mark: "CN", isLive: false },
+      { num: 16, name: "Switzerland Countryside - Relaxing Walk", category: "dalxiis", region: "The Traveler • Swiss Villages & Alps", liveMode: "4K VOD", videoId: "-ESiRvjgFgc", mark: "CH", isLive: false },
+      { num: 17, name: "DUBAI 8K – Billionaire Dreams", category: "dalxiis", region: "8K Purity • HDR Cityscape & Skyline", liveMode: "8K VOD", videoId: "nwoq_ktllJ4", mark: "DX", isLive: false },
+      { num: 18, name: "Russia in 4K - Incredible Scenes", category: "dalxiis", region: "4k Films by Adnan • Baikal, Moscow & Altai", liveMode: "4K VOD", videoId: "HWuDdsmZmv8", mark: "RU", isLive: false },
+      { num: 19, name: "Amazon 4k - Tropical Rainforest Part 2", category: "dalxiis", region: "Scenic Scenes • Jungle Sounds & Relaxation", liveMode: "4K VOD", videoId: "es4x5R-rV9s", mark: "AM", isLive: false },
+      { num: 20, name: "Nazaré Storm & Extreme Surfing in 4K", category: "dalxiis", region: "Canzoni di Seta 66 • Portugal Ocean Live", liveMode: "24/7 Toos", videoId: "u-DGcj_pL_w", mark: "NZ", isLive: true },
+      { num: 21, name: "Rainy Day in Downtown Chicago", category: "dalxiis", region: "Nomadic Ambience • City & Rain Walk", liveMode: "VOD", videoId: "KXkkKm4AwBg", mark: "CG", isLive: false },
+      { num: 22, name: "American Neighborhood Walk Through Rain", category: "dalxiis", region: "Relaxing Walks • North Carolina", liveMode: "VOD", videoId: "OjNzYZRHSrU", mark: "US", isLive: false },
+      { num: 23, name: "Life in Switzerland Heavenly Villages", category: "dalxiis", region: "SWISS Walking Tours • Lauterbrunnen & Grindelwald", liveMode: "4K VOD", videoId: "rtzMPxwDKaU", mark: "SW", isLive: false },
+      { num: 24, name: "Walk through Misty Rain under Umbrella [4K]", category: "dalxiis", region: "The Indian Ambience • Kerala ASMR Walk", liveMode: "4K VOD", videoId: "AnycoMD3KH4", mark: "IN", isLive: false },
+      { num: 25, name: "5 HOURS of NYC Rain | 4K Walking Tour", category: "dalxiis", region: "Strolling The City • Manhattan Walk", liveMode: "4K VOD", videoId: "WOT2r-tJB2A", mark: "NY", isLive: false }
     ];
 
     const state = {
