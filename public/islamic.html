@@ -278,11 +278,11 @@
 
     const CHANNELS = [
       { num: 1,  name: "The Daily Reminder", category: "dacwad", region: "Wacdi • @TheDailyReminder",     liveMode: "24/7 Toos", videoId: "ltkoPfLm3zQ", mark: "TDR", isLive: true },
-      { num: 2,  name: "Live Stream 11",     category: "quraan", region: "YouTube Live • tMFZUiIn4so",    liveMode: "24/7 Toos", videoId: "tMFZUiIn4so", mark: "L11", isLive: true },
-      { num: 3,  name: "Live Stream 12",     category: "quraan", region: "YouTube Live • IsJTAdC3-Jw",    liveMode: "24/7 Toos", videoId: "IsJTAdC3-Jw", mark: "L12", isLive: true },
-      { num: 4,  name: "Live Stream 13",     category: "quraan", region: "YouTube Live • Ew_7rMwwhfg",    liveMode: "24/7 Toos", videoId: "Ew_7rMwwhfg", mark: "L13", isLive: true },
-      { num: 5,  name: "Live Stream 14",     category: "dacwad", region: "YouTube Live • -FCvyx274rs",    liveMode: "24/7 Toos", videoId: "-FCvyx274rs", mark: "L14", isLive: true },
-      { num: 6,  name: "Live Stream 15",     category: "dacwad", region: "YouTube Live • EV5OvwgnWuI",    liveMode: "24/7 Toos", videoId: "EV5OvwgnWuI", mark: "L15", isLive: true }
+      { num: 2,  name: "Live Stream 11",     category: "quraan", region: "Baahin Toos ah • Kanaal #02",  liveMode: "24/7 Toos", videoId: "tMFZUiIn4so", mark: "L11", isLive: true },
+      { num: 3,  name: "Live Stream 12",     category: "quraan", region: "Baahin Toos ah • Kanaal #03",  liveMode: "24/7 Toos", videoId: "IsJTAdC3-Jw", mark: "L12", isLive: true },
+      { num: 4,  name: "Live Stream 13",     category: "quraan", region: "Baahin Toos ah • Kanaal #04",  liveMode: "24/7 Toos", videoId: "Ew_7rMwwhfg", mark: "L13", isLive: true },
+      { num: 5,  name: "Live Stream 14",     category: "dacwad", region: "Baahin Toos ah • Kanaal #05",  liveMode: "24/7 Toos", videoId: "-FCvyx274rs", mark: "L14", isLive: true },
+      { num: 6,  name: "Live Stream 15",     category: "dacwad", region: "Baahin Toos ah • Kanaal #06",  liveMode: "24/7 Toos", videoId: "EV5OvwgnWuI", mark: "L15", isLive: true }
     ];
 
     const CHANNEL_BRAND_STYLES = {
@@ -459,7 +459,7 @@
     function openModal(ch) {
       state.activeModalChannel = ch;
       document.getElementById("modalChannelTitle").textContent = `#${ch.num} • ${ch.name}`;
-      document.getElementById("modalChannelMeta").textContent = `${ch.region} • Islamic TV Toos`;
+      document.getElementById("modalChannelMeta").textContent = `${ch.region} • Islamic TV`;
       document.getElementById("maskChannelLabel").textContent = `ISLAMIC TV • ${ch.name.toUpperCase()}`;
       document.getElementById("ytMasks").classList.remove("hidden");
       state.isJiifActive = false;
