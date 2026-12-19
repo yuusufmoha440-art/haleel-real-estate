@@ -128,18 +128,18 @@
               ISLAMIC LIVE
             </span>
           </div>
-          <p class="text-xs text-emerald-100/90"><span id="headerChannelCount">5</span> Kanaal oo Islaami ah • Muuqaalka Tooska ah</p>
+          <p class="text-xs text-emerald-100/90"><span id="headerChannelCount">1</span> Kanaal oo Islaami ah • Muuqaalka Tooska ah</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
         <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 items-center gap-2">
           <span class="text-emerald-100">Kanaallada:</span>
-          <span id="totalCountBadge" class="font-bold text-white">5</span>
+          <span id="totalCountBadge" class="font-bold text-white">1</span>
         </div>
         <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">5 Kanaal Live</span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-emerald-100">1 Kanaal Live</span>
         </div>
         <a href="tv.html" id="backToTvBtn" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition cursor-pointer">
           <span>📺</span><span>Back to TV</span>
@@ -173,7 +173,7 @@
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Kanaallada Islaamka oo Toos ah</h1>
             <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
               <span id="heroSlideCaption" class="font-semibold text-amber-300">Kacbada Barakaysan, Makka</span>
-              • La soco <span id="heroChannelCount" class="font-bold text-amber-300">5</span> kanaal oo Islaami ah: Quraanka Kariimka ah, tilawaat, dacwad iyo wacdi toos ah.
+              • La soco <span id="heroChannelCount" class="font-bold text-amber-300">1</span> kanaal oo Islaami ah: Quraanka Kariimka ah, tilawaat, dacwad iyo wacdi toos ah.
             </p>
           </div>
           <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end" aria-label="Dooro sawirka Xaramaynka"></div>
@@ -186,9 +186,9 @@
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
     <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
-        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white">Dhammaan (<span id="tabCountAll">5</span>)</button>
-        <button data-category="quraan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">📖 Quraan &amp; Xaramayn (<span id="tabCountQuraan">3</span>)</button>
-        <button data-category="dacwad" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🕌 Dacwad &amp; Wacdi (<span id="tabCountDacwad">2</span>)</button>
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-emerald-600 text-white">Dhammaan (<span id="tabCountAll">1</span>)</button>
+        <button data-category="quraan" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">📖 Quraan &amp; Xaramayn (<span id="tabCountQuraan">1</span>)</button>
+        <button data-category="dacwad" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">🕌 Dacwad &amp; Wacdi (<span id="tabCountDacwad">0</span>)</button>
       </div>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1 sm:w-72">
@@ -201,7 +201,7 @@
       </div>
     </div>
     <div class="mt-3 px-1 flex items-center justify-between text-xs text-emerald-100 font-medium">
-      <p id="resultsSummary">Waxaa muuqda 5 ka mid ah 5 kanaal oo Islaami ah</p>
+      <p id="resultsSummary">Waxaa muuqda 1 ka mid ah 1 kanaal oo Islaami ah</p>
       <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-emerald-200 font-semibold underline">Dib u daji shaandhaynta</button>
     </div>
   </section>
@@ -294,116 +294,78 @@
   </div>
 
   <script>
-    // 10 Images of the Kaaba, Masjid al-Haram, Masjid an-Nabawi, Islamic mosques & Makkah/Madinah
+    // 10 Images of the Kaaba, Masjid al-Haram, Masjid an-Nabawi, Islamic mosques & Makkah/Madinah (with local/fallback support)
     const ISLAMIC_CARD_IMAGES = [
       {
         url: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/064e3b/fbbf24?text=KACBADA+BARAKAYSAN+-+MAKKA",
         label: "Kacbada Barakaysan, Makka"
       },
       {
         url: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/022c22/34d399?text=MASJIDKA+XARAMKA+-+MAKKA",
         label: "Masjidka Xaramka, Makka"
       },
       {
         url: "https://images.unsplash.com/photo-1590076215667-875d4ef2d7de?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/065f46/fef08a?text=MASJIDKA+NABIGA+(NNKH)+-+MADIINA",
         label: "Masjidka Nabiga (NNKH), Madiina"
       },
       {
         url: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/047857/ffffff?text=QURAANKA+KARIIMKA+AH",
         label: "Quraanka Kariimka ah & Nuurka Islaamka"
       },
       {
         url: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/0f766e/fde68a?text=QUBBATUL+KHADRAA+-+MADIINA",
         label: "Qubbatul Khadraa, Madiina"
       },
       {
         url: "https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/064e3b/a7f3d0?text=MAKKA+AL-MUKARRAMAH",
         label: "Magaalada Barakaysan ee Makka"
       },
       {
         url: "https://images.unsplash.com/photo-1591604021695-0c69b7c05981?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/022c22/fbbf24?text=MADIINA+AL-MUNAWWARAH",
         label: "Magaalada Barakaysan ee Madiina"
       },
       {
         url: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/065f46/e2e8f0?text=MASAAJIDDA+ISLAAMKA",
         label: "Masaajidda Islaamka & Quruxda Dhismaha"
       },
       {
         url: "https://images.unsplash.com/photo-1537181534458-45dcee76ae90?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/047857/fde047?text=MUNAARADAHA+MASAAJIDDA",
         label: "Munaaradaha Masaajidda Islaamka"
       },
       {
         url: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1400&q=80",
+        fallback: "https://placehold.co/1400x600/0f766e/ffffff?text=XARAMAYNKA+BARAKAYSAN",
         label: "Xaramka & Dhawaafka Barakaysan"
       }
     ];
 
-    // All 5 Islamic Channels — rendered unconditionally (NO startsWith("UC") filter)
+    // ONLY 1 Islamic Channel: Islamic TV Live (UCWainKMJPyXikjekccFf3NA)
     const CHANNELS = [
       {
         num: 1,
-        name: "Saudi Quran TV",
+        name: "Islamic TV Live",
         category: "quraan",
-        region: "Makka Al-Mukarramah • AR",
+        region: "Makka & Madiina • 24/7 Toos",
         liveMode: "24/7 Toos",
-        handle: "@saudiqurantv",
-        url: "https://youtube.com/@saudiqurantv?si=z9taFaYo_b7L2mSQ",
-        mark: "SQT",
-        isLive: true
-      },
-      {
-        num: 2,
-        name: "Yasser Al-Dosari",
-        category: "quraan",
-        region: "Xaramka Makka • Tilawaat",
-        liveMode: "24/7 Toos",
-        handle: "@yasseral-dosari-h3h",
-        url: "https://youtube.com/@yasseral-dosari-h3h?si=saWzCTvYWrVUDjxZ",
-        mark: "YAD",
-        isLive: true
-      },
-      {
-        num: 3,
-        name: "Al Quran 4K Official",
-        category: "quraan",
-        region: "Quraanka Kariimka • 4K",
-        liveMode: "24/7 Toos",
-        handle: "@alquran4kofficial",
-        url: "https://youtube.com/@alquran4kofficial?si=WauiK6NLupbrxx08",
-        mark: "Q4K",
-        isLive: true
-      },
-      {
-        num: 4,
-        name: "Advice Quran",
-        category: "dacwad",
-        region: "Dacwad & Wacdi • AR/EN",
-        liveMode: "24/7 Toos",
-        handle: "@advice_quran",
-        url: "https://youtube.com/@advice_quran?si=4MNaU_SB7QtkRCVs",
-        mark: "ADV",
-        isLive: true
-      },
-      {
-        num: 5,
-        name: "Ar-Rahman Islamic",
-        category: "dacwad",
-        region: "Duruus & Wacdi Islaami ah",
-        liveMode: "24/7 Toos",
-        handle: "@arrahmanislamic",
-        url: "https://youtube.com/@arrahmanislamic?si=AYCLsIOCsIzG4Siy",
-        mark: "ARH",
+        id: "UCWainKMJPyXikjekccFf3NA",
+        handle: "@IslamicTV",
+        mark: "ITV",
         isLive: true
       }
     ];
 
     // Brand gradients per channel card
     const CHANNEL_BRAND_STYLES = {
-      1: { bg1: "#065f46", bg2: "#10b981" },
-      2: { bg1: "#0f766e", bg2: "#2dd4bf" },
-      3: { bg1: "#92400e", bg2: "#f59e0b" },
-      4: { bg1: "#14532d", bg2: "#22c55e" },
-      5: { bg1: "#1e3a8a", bg2: "#3b82f6" }
+      1: { bg1: "#065f46", bg2: "#10b981" }
     };
 
     const userLocationState = {
@@ -456,6 +418,7 @@
     function setWelcomeSlide(index) {
       state.heroImageIndex = (index + ISLAMIC_CARD_IMAGES.length) % ISLAMIC_CARD_IMAGES.length;
       const item = ISLAMIC_CARD_IMAGES[state.heroImageIndex];
+      welcomeSceneImg.dataset.triedFallback = "0";
       welcomeSceneImg.style.opacity = "0.35";
       welcomeSceneImg.src = item.url;
       welcomeSceneImg.alt = item.label;
@@ -468,6 +431,13 @@
       welcomeSceneImg.style.opacity = "1";
     });
     welcomeSceneImg.addEventListener("error", () => {
+      const item = ISLAMIC_CARD_IMAGES[state.heroImageIndex];
+      if (item && item.fallback && welcomeSceneImg.dataset.triedFallback !== "1") {
+        welcomeSceneImg.dataset.triedFallback = "1";
+        welcomeSceneImg.src = item.fallback;
+        welcomeSceneImg.style.opacity = "1";
+        return;
+      }
       state.errorSkipCount += 1;
       if (state.errorSkipCount < ISLAMIC_CARD_IMAGES.length) {
         setWelcomeSlide(state.heroImageIndex + 1);
@@ -638,8 +608,8 @@
     function getChannelEmbedUrl(ch) {
       const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
       const params = `autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
-      const cleanHandle = (ch.handle || "").replace(/^@/, "");
-      return `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(cleanHandle || ch.name)}&${params}`;
+      const channelId = ch && ch.id ? ch.id : "UCWainKMJPyXikjekccFf3NA";
+      return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channelId)}&${params}`;
     }
 
     function openStreamModal(channel) {
