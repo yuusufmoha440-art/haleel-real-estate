@@ -135,12 +135,12 @@
                 <div class="flex items-center gap-3">
                     <span id="live-date-time" class="font-medium flex items-center gap-1.5">
                         <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-600"></i>
-                        Jimce, 18 Diseembar 2026 - Garowe, Soomaaliya
+                        Sabti, 19 Diseembar 2026 - Garowe, Soomaaliya
                     </span>
                     <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
                     <span class="hidden sm:flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Cusboonaysiinta xigta: <span id="countdown-timer" class="tabular-nums">30</span>s
+                        Cusboonaysiinta xigta: <span id="countdown-timer" class="tabular-nums">60</span>s
                     </span>
                 </div>
 
@@ -238,9 +238,14 @@
                 <h2 id="section-title" class="font-serif text-2xl sm:text-3xl font-bold flex items-center gap-2">
                     Wararkii Ugu Dambeeyay
                 </h2>
-                <span id="article-count" class="text-xs font-semibold px-2.5 py-1 bg-slate-200 dark:bg-slate-800 rounded-full text-slate-700 dark:text-slate-300">
-                    0 War
-                </span>
+                <div class="flex items-center gap-2">
+                    <span id="sync-status" class="hidden sm:inline-block text-[11px] font-medium px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-full">
+                        RSS: Diyaar
+                    </span>
+                    <span id="article-count" class="text-xs font-semibold px-2.5 py-1 bg-slate-200 dark:bg-slate-800 rounded-full text-slate-700 dark:text-slate-300">
+                        0 War
+                    </span>
+                </div>
             </div>
 
             <!-- Responsive Cards Grid -->
@@ -320,7 +325,7 @@
         </div>
     </footer>
 
-    <!-- 8. ARTICLE READER MODAL (Internal Full Article Only - No External Link) -->
+    <!-- 8. ARTICLE READER MODAL -->
     <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" onclick="closeModalOnBackdrop(event)">
         <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden modal-pop my-auto max-h-[92vh] flex flex-col">
             <!-- Modal Header -->
@@ -355,7 +360,7 @@
                     <!-- Paragraphs injected via JS -->
                 </div>
 
-                <!-- Modal Footer Actions (No external link button) -->
+                <!-- Modal Footer Actions -->
                 <div class="border-t border-slate-200 dark:border-slate-800 pt-5 flex flex-wrap items-center justify-end gap-2">
                     <button onclick="shareCurrentArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">
                         <i data-lucide="share-2" class="w-3.5 h-3.5"></i> La wadaag
@@ -368,7 +373,7 @@
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATION (Replaces alert) -->
+    <!-- TOAST NOTIFICATION -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl border border-slate-700 dark:border-slate-200 text-sm font-medium flex items-center gap-2 transition-all">
         <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
         <span id="toast-message"></span>
@@ -377,7 +382,7 @@
     <!-- APPLICATION JAVASCRIPT -->
     <script>
         /* =========================================================================
-           1. MODULAR RSS-TO-JSON CONFIGURATION
+           1. LIVE RSS-TO-JSON CONFIGURATION
            ========================================================================= */
         const RSS_ENDPOINTS = {
             "BBC News": "https://feeds.bbci.co.uk/news/world/rss.xml",
@@ -386,9 +391,11 @@
             "Hiiraan Online": "https://www.hiiraan.com/rss/news.xml"
         };
 
-        // 24-hour expiration constant (24 hours in milliseconds)
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
-        const STORAGE_KEY = 'wararka_maanta_articles_v1';
+        const AUTO_SYNC_INTERVAL_SEC = 60;
+        const STORAGE_KEY = 'wararka_maanta_articles_v2';
+
+        let isSyncing = false;
 
         async function fetchLiveRSSFeeds(rssUrl) {
             const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
@@ -401,6 +408,133 @@
                 console.warn("RSS Fetcher: Waxaa la isticmaalayaa kaydka wararka ee gudaha.", error);
                 return null;
             }
+        }
+
+        function mapSourceToCategory(sourceName) {
+            if (sourceName.includes('Garowe') || sourceName.includes('Hiiraan') || sourceName.includes('SONNA') || sourceName.includes('Shabelle') || sourceName.includes('SBC')) {
+                return 'Soomaaliya';
+            }
+            if (sourceName.includes('Sport') || sourceName.includes('ESPN') || sourceName.includes('Goal')) {
+                return 'Ciyaaraha';
+            }
+            if (sourceName.includes('Bloomberg') || sourceName.includes('CNBC') || sourceName.includes('Market')) {
+                return 'Ganacsiga';
+            }
+            return 'Caalamka';
+        }
+
+        function stripHtml(html) {
+            return (html || '')
+                .replace(/<[^>]*>/g, ' ')
+                .replace(/&nbsp;/g, ' ')
+                .replace(/&amp;/g, '&')
+                .replace(/&quot;/g, '"')
+                .replace(/&#39;/g, "'")
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function setSyncStatus(text, isError = false) {
+            const el = document.getElementById('sync-status');
+            if (!el) return;
+            el.textContent = text;
+            if (isError) {
+                el.className = "hidden sm:inline-block text-[11px] font-medium px-2.5 py-1 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 rounded-full";
+            } else {
+                el.className = "hidden sm:inline-block text-[11px] font-medium px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-full";
+            }
+        }
+
+        async function syncLiveRSSArticles(notify = false) {
+            if (isSyncing) return false;
+            isSyncing = true;
+            setSyncStatus("RSS: Wuu soo akhrinayaa...");
+
+            try {
+                const entries = Object.entries(RSS_ENDPOINTS);
+                const results = await Promise.allSettled(
+                    entries.map(async ([sourceName, rssUrl]) => {
+                        const items = await fetchLiveRSSFeeds(rssUrl);
+                        return { sourceName, items: Array.isArray(items) ? items : [] };
+                    })
+                );
+
+                const existingKeys = new Set(
+                    articles.map(a => (a.sourceLink || a.title || '').trim().toLowerCase())
+                );
+
+                let addedCount = 0;
+                const now = Date.now();
+
+                for (const res of results) {
+                    if (res.status !== 'fulfilled') continue;
+                    const { sourceName, items } = res.value;
+
+                    for (const item of items.slice(0, 5)) {
+                        const title = stripHtml(item.title);
+                        const link = (item.link || '').trim();
+                        const key = (link || title).toLowerCase();
+                        if (!title || existingKeys.has(key)) continue;
+
+                        const plainSummary = stripHtml(item.description || item.content || '');
+                        const image =
+                            (item.enclosure && item.enclosure.link) ||
+                            item.thumbnail ||
+                            'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80';
+
+                        const parsedDate = item.pubDate ? Date.parse(item.pubDate) : now;
+                        const publishedAt = Number.isFinite(parsedDate) ? parsedDate : now;
+                        if ((now - publishedAt) >= TWENTY_FOUR_HOURS_MS) continue;
+
+                        articles.unshift({
+                            id: now + Math.floor(Math.random() * 1000000),
+                            category: mapSourceToCategory(sourceName),
+                            title,
+                            summary: plainSummary.slice(0, 220) || 'War cusub oo si toos ah looga soo xigtay il-wareedka.',
+                            content: [plainSummary || title],
+                            source: sourceName,
+                            sourceLink: link,
+                            image,
+                            time: formatRelativeTime(publishedAt),
+                            publishedAt,
+                            isNew: true
+                        });
+
+                        existingKeys.add(key);
+                        addedCount++;
+                    }
+                }
+
+                if (addedCount > 0) {
+                    // Kala saar taariikhda si kuwa ugu cusub ay kor u yimaadaan
+                    articles.sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+                    saveArticlesToStorage();
+                    renderBreakingTicker();
+                    renderNews();
+                    setSyncStatus(`RSS: ${addedCount} war cusub`);
+                    if (notify) {
+                        showToast(`${addedCount} war oo cusub ayaa si toos ah loo soo xigtay!`);
+                    }
+                    return true;
+                } else {
+                    setSyncStatus("RSS: Wuu cusboonaysan yahay");
+                    return false;
+                }
+            } catch (e) {
+                console.warn("syncLiveRSSArticles error:", e);
+                setSyncStatus("RSS: Kaydka gudaha", true);
+                return false;
+            } finally {
+                isSyncing = false;
+            }
+        }
+
+        function formatRelativeTime(ts) {
+            const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+            if (diffMin < 1) return "Hadda uun";
+            if (diffMin < 60) return `${diffMin} daqiiqo ka hor`;
+            const diffHrs = Math.floor(diffMin / 60);
+            return `${diffHrs} saac ka hor`;
         }
 
         /* =========================================================================
@@ -498,7 +632,7 @@
         ];
 
         /* =========================================================================
-           4. INITIAL SOMALI NEWS DATABASE
+           4. INITIAL SOMALI NEWS DATABASE (Fallback)
            ========================================================================= */
         let articles = [
             {
@@ -508,9 +642,7 @@
                 summary: "Shirkadda diyaaradaha qaranka Soomaaliya ayaa maanta shaacisay inay dib u bilaabayso duulimaadyada tooska ah ee isku xira Muqdisho, Garowe, Nairobi iyo Dubai ka dib 35 sano.",
                 content: [
                     "Munaasabad ballaaran oo ka dhacday garoonka diyaaradaha caalamiga ah ee Aadan Cadde ayaa lagu daah-furay duulimaadkii ugu horreeyay ee casri ah oo ay samayso shirkadda Soomaali Airlines muddo 35 sano ah ka dib.",
-                    "Mas'uuliyiinta wasaaradda gaadiidka iyo duulista hawada ayaa sheegay in dib u soo noolaynta shirkadda qaranku ay tahay guul taariikhi ah oo kor u qaadaysa dhaqaalaha dalka, isu-socodka ganacsatada iyo xiriirka qurba-joogta.",
-                    "Wajiga koowaad, diyaaraduhu waxay si joogto ah u tegi doonaan magaalooyinka Nairobi, Addis Ababa, Dubai iyo Jiddah, iyadoo la qorsheynayo in sannadka 2027 lagu daro magaalooyinka Yurub.",
-                    "Shacabka Soomaaliyeed ee gudaha iyo dibadda ku nool ayaa si weyn u soo dhoweeyay soo laabashada astaanta qaranka, iyagoo tilmaamay in qiimaha tikidhada iyo adeegga duulimaadyadu ay noqon doonaan kuwo la tartami kara shirkadaha caalamiga ah."
+                    "Mas'uuliyiinta wasaaradda gaadiidka iyo duulista hawada ayaa sheegay in dib u soo noolaynta shirkadda qaranku ay tahay guul taariikhi ah oo kor u qaadaysa dhaqaalaha dalka, isu-socodka ganacsatada iyo xiriirka qurba-joogta."
                 ],
                 source: "Garowe Online",
                 image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
@@ -524,9 +656,7 @@
                 title: "Sanduuqa Cimilada Adduunka oo Soomaaliya U Ansixiyay Mashaariic Biyo-qabatineed iyo Tamarta Cadceedda",
                 summary: "In ka badan 85 milyan oo dollar ayaa loo qorsheeyay gobollada Puntland, Galmudug iyo Koonfur Galbeed si looga hortago saamaynta isbeddelka cimilada.",
                 content: [
-                    "Shirweynihii caalamiga ahaa ee maalgelinta cimilada ayaa lagu ansixiyay mashruuc ballaaran oo Soomaaliya looga hirgelinayo ceelal ku shaqeeya tamarta qorraxda iyo biyo-xireenno waara.",
-                    "Mas'uuliyiinta deegaanka ee Soomaaliya ayaa ku tilmaamay tallaabadan mid muhiim u ah bulshooyinka reer guuraaga ah iyo beeraleyda kuwaas oo sanadihii u dambeeyay la kulmayay abaaro soo noqnoqda.",
-                    "Mashruucan oo socon doona muddo shan sano ah ayaa abuuri doona kumanaan fursado shaqo oo dhalinyarada gobollada dalka ah, isla markaana kor u qaadi doona wax-soo-saarka beeraha."
+                    "Shirweynihii caalamiga ahaa ee maalgelinta cimilada ayaa lagu ansixiyay mashruuc ballaaran oo Soomaaliya looga hirgelinayo ceelal ku shaqeeya tamarta qorraxda iyo biyo-xireenno waara."
                 ],
                 source: "SONNA (Somali National News Agency)",
                 image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80",
@@ -537,110 +667,23 @@
                 id: 3,
                 category: "Ciyaaraha",
                 title: "Garsooraha Soomaaliyeed Cumar Cartan oo Taariikh Ka Dhigay Tartanka UEFA Conference League",
-                summary: "Cumar Cartan ayaa si cajiib ah u maamulay ciyaar xiiso badan oo ka tirsan wareegga is-aragga kooxaha Yurub, isagoo ammaan ballaaran ka helay saxaafadda caalamka.",
+                summary: "Cumar Cartan ayaa si cajiib ah u maamulay ciyaar xiiso badan oo ka tirsan wareegga is-aragga kooxaha Yurub.",
                 content: [
-                    "Garsooraha caalamiga ah ee Soomaaliya u dhashay, Cumar Cartan, ayaa markii ugu horreysay qabtay ciyaar muhiim ah oo ka tirsan tartanka kooxaha Yurub ee UEFA Conference League.",
-                    "Falanqeeyayaasha kubadda cagta ee BBC Sport iyo Sky Sports ayaa ku ammaanay Cumar degenaanshaha, xukunnada degdegga ah iyo maamulka wanaagsan ee uu muujiyay intii ay ciyaartu socotay.",
-                    "Guushan ayaa dhiirrigelin weyn u ah garsoorayaasha dhalinyarada ah ee ka soo jeeda Soomaaliya iyo guud ahaan Bariga Afrika."
+                    "Garsooraha caalamiga ah ee Soomaaliya u dhashay, Cumar Cartan, ayaa markii ugu horreysay qabtay ciyaar muhiim ah oo ka tirsan tartanka kooxaha Yurub."
                 ],
                 source: "BBC Sport",
                 image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=80",
                 time: "1 saac ka hor",
                 featured: false
-            },
-            {
-                id: 4,
-                category: "Caalamka",
-                title: "Golaha Ammaanka ee Qaramada Midoobay oo Kulan Degdeg Ah Ka Yeeshay Nabadda & Amniga Geeska Afrika",
-                summary: "Wakiillada dalalka caalamka ayaa isla gartay in la xoojiyo iskaashiga diblomaasiyadeed iyo taageerada ciidamada qalabka sida ee gobolka.",
-                content: [
-                    "Xarunta Qaramada Midoobay ee New York ayaa lagu qabtay kulan muhiim ah oo diiradda lagu saaray sidii loo xasillin lahaa gobolka Geeska Afrika loona dardar-gelin lahaa wadahadallada nabadda.",
-                    "Warbixinta ka soo baxday kulanka ayaa lagu xusay in horumar la taaban karo laga gaaray dhinaca amniga badda iyo la-dagaallanka argagixisada, inkastoo weli loo baahan yahay taageero dhaqaale oo dheeri ah."
-                ],
-                source: "Reuters",
-                image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1000&q=80",
-                time: "2 saac ka hor",
-                featured: false
-            },
-            {
-                id: 5,
-                category: "Tiknoolajiyadda",
-                title: "Heshiis Caalami Ah oo Lagu Xakameynayo Sirdoonka Macmalka Ah (AI) oo Lagu Saxiixay Geneva",
-                summary: "In ka badan 60 waddan iyo shirkadaha waaweyn ee tiknoolajiyadda ayaa saxiixay xeerar cusub oo lagu ilaalinayo xogta dadweynaha iyo badqabka AI.",
-                content: [
-                    "Magaalada Geneva ee dalka Switzerland ayaa lagu soo gabagabeeyay shirweynihii caalamiga ahaa ee maamulka Sirdoonka Macmalka Ah (AI Governance).",
-                    "Xeerrarkan cusub ayaa shirkadaha ka dalbanaya in ay si cad u shaaciyaan qaabka ay u shaqeeyaan barnaamijyadooda AI, isla markaana laga hortago in lagu faafiyo warar been abuur ah."
-                ],
-                source: "The Guardian",
-                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
-                time: "3 saac ka hor",
-                featured: false
-            },
-            {
-                id: 6,
-                category: "Afrika",
-                title: "Kobaca Tiknoolajiyadda Maaliyadda (Fintech) ee Bariga Afrika oo Gaaray Heerkii Ugu Sareeyay",
-                summary: "Shirkadaha lacagaha la isugu diro moobilka ee Kenya, Soomaaliya, iyo Uganda ayaa diiwaangeliyay koror dhan 34% sanadkii 2026.",
-                content: [
-                    "Warbixin ay si wadajir ah u soo saareen Business Daily Africa iyo The East African ayaa muujinaysa in Bariga Afrika uu weli hoggaanka u hayo dunida dhinaca isticmaalka lacagaha dhijitaalka ah.",
-                    "Khubarada dhaqaalaha ayaa sheegay in isku-xirka nidaamyada lacag bixinta ee dalalka gobolku uu fududeeyay ganacsiga xuduudaha ka gudba."
-                ],
-                source: "Business Daily Africa",
-                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80",
-                time: "4 saac ka hor",
-                featured: false
-            },
-            {
-                id: 7,
-                category: "Ganacsiga",
-                title: "Suuqyada Saamiyada Caalamka oo Kor U Kacay Ka Dib Go'aankii Bangiga Dhexe ee Maraykanka",
-                summary: "Tusmooyinka S&P 500 iyo NASDAQ ayaa gaaray heerar cusub iyadoo maalgashadayaashu si weyn u soo dhoweeyeen hoos u dhaca sicir-bararka.",
-                content: [
-                    "Suuqyada maaliyadda ee Wall Street iyo Yurub ayaa maanta ku xirmay koror muuqda ka dib markii lagu dhawaaqay in qiimaha maciishadda uu sii degayo.",
-                    "Qiimaha dahabka ayaa sidoo kale kor u kacay, halka saliidda cayriin ee Brent ay hoos u dhac yar samaysay suuqyada tamarta."
-                ],
-                source: "Bloomberg",
-                image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80",
-                time: "5 saac ka hor",
-                featured: false
-            },
-            {
-                id: 8,
-                category: "Soomaaliya",
-                title: "Dekedda Boosaaso oo La Ballaariyay Si Ay U Qaabisho Maraakiibta Waaweyn ee Xamuulka",
-                summary: "Wajiga cusub ee ballaarinta dekedda ayaa suurtogeliyay in ay ku soo xirtaan maraakiibta waaweyn ee caalamiga ah, taas oo hoos u dhigaysa qiimaha badeecadaha.",
-                content: [
-                    "Maamulka dekadda Boosaaso ayaa shaaca ka qaaday in la dhammaystiray qaybtii ugu muhiimsanayd ee qalabka casriga ah ee lagu dejiyo konteenarada.",
-                    "Ganacsatada Puntland iyo guud ahaan Soomaaliya ayaa soo dhoweeyay horumarkan oo ay sheegeen inuu dardar-gelinayo dhoofinta xoolaha nool iyo soo dejinta alaabaha."
-                ],
-                source: "SBC Somali TV & Radio",
-                image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1000&q=80",
-                time: "6 saac ka hor",
-                featured: false
-            },
-            {
-                id: 9,
-                category: "Ciyaaraha",
-                title: "Horyaalka Ingiriiska: Tartanka Kaalinta Koowaad oo Cirka Isku Shareeray Xilli Ciyaareedkan",
-                summary: "Kooxaha ugu waaweyn ee Premier League ayaa kulamo adag ku leh dhammaadka toddobaadkan iyadoo farqiga dhibcuhu aad u yar yahay.",
-                content: [
-                    "Kulamada 17-aad ee horyaalka Ingiriiska ayaa laga filayaa xamaasad iyo goolal badan, iyadoo kooxaha Arsenal, Liverpool iyo Manchester City ay isku hayaan hoggaanka.",
-                    "Tababarayaasha ayaa sheegay in daalka ciyaartooyda iyo dhaawacyada xilliga qaboobuhu ay go'aamin karaan cidda ku guulaysata koobka sanadkan."
-                ],
-                source: "Sky Sports",
-                image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80",
-                time: "7 saac ka hor",
-                featured: false
             }
         ];
 
-        // Incoming news pool for Automatic Update Simulation
         const incomingPool = [
             {
                 category: "Caalamka",
                 title: "Shirweynaha Tamarta Nadiifta Ah oo Ka Furmay Nairobi oo Lagu Casuumay Madaxda Afrika",
                 summary: "Dalalka Afrika ayaa raadinaya maalgelin ka badan $100 bilyan si loogu beddelo tamarta dabiiciga ah ee qorraxda iyo dabaysha.",
-                content: ["Shirweynaha tamarta nadiifta ah ee Afrika ayaa maanta ka furmay magaalada Nairobi ee dalka Kenya.", "Madaxda ka soo qayb gashay ayaa sheegay in qaaraddu leedahay awoodda ugu badan ee tamarta la cusboonaysiin karo adduunka."],
+                content: ["Shirweynaha tamarta nadiifta ah ee Afrika ayaa maanta ka furmay magaalada Nairobi ee dalka Kenya."],
                 source: "Al Jazeera English",
                 image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=80",
                 time: "Hadda uun"
@@ -649,18 +692,9 @@
                 category: "Soomaaliya",
                 title: "Wasaaradda Waxbarashada oo Shaacisay Natiijada Barnaamijka Waxbarashada Farsamada ee Dhalinyarada",
                 summary: "Kumannaan arday ah ayaa ka qalin-jabiyay xarumaha farsamada gacanta ee lagu hirgeliyay magaalooyinka waaweyn ee dalka.",
-                content: ["Wasaaradda Waxbarashada ayaa shaacisay in ardayda qalin-jabisay ay si toos ah ugu biiri karaan suuqa shaqada ee dalka.", "Barnaamijkan ayaa xoogga saaraya barashada tiknoolajiyadda, korontada, iyo dhismaha casriga ah."],
+                content: ["Wasaaradda Waxbarashada ayaa shaacisay in ardayda qalin-jabisay ay si toos ah ugu biiri karaan suuqa shaqada ee dalka."],
                 source: "Hiiraan Online",
                 image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
-                time: "Hadda uun"
-            },
-            {
-                category: "Ganacsiga",
-                title: "Bitcoin oo Markii Ugu Horreysay Ka Tallaabtay $104,000 Suuqyada Lacagaha Dhijitaalka Ah",
-                summary: "Maalgashadayaasha caalamiga ah ayaa si weyn u iibsanaya lacagaha dhijitaalka ah iyadoo kororkani yahay kii ugu xoogganaa sanadkan.",
-                content: ["Qiimaha lacagta dhijitaalka ah ee Bitcoin ayaa maanta gaaray rikoor cusub.", "Khubarada CNBC Markets ayaa sheegay in kalsoonida bangiyada waaweyn ay sabab u tahay kororkan."],
-                source: "CNBC Markets",
-                image: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1000&q=80",
                 time: "Hadda uun"
             }
         ];
@@ -671,11 +705,11 @@
         let activeCategory = "Dhammaan";
         let activeSource = null;
         let searchQuery = "";
-        let countdown = 30;
+        let countdown = AUTO_SYNC_INTERVAL_SEC;
         let currentModalArticle = null;
         let incomingIndex = 0;
 
-        function initApp() {
+        async function initApp() {
             if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
             }
@@ -688,8 +722,11 @@
             renderMarketTicker();
             renderSourcesDirectory();
             renderNews();
-            startAutoUpdater();
             lucide.createIcons();
+
+            // Si toos ah u soo akhri RSS markii boggu furmo
+            await syncLiveRSSArticles(false);
+            startAutoUpdater();
         }
 
         function initArticlesWithTimestamps() {
@@ -1019,7 +1056,7 @@
         }
 
         /* =========================================================================
-           7. ARTICLE READER MODAL (Internal Only)
+           7. ARTICLE READER MODAL
            ========================================================================= */
         function openArticleModal(id) {
             const article = articles.find(a => a.id === id);
@@ -1070,32 +1107,37 @@
         }
 
         /* =========================================================================
-           8. AUTOMATIC NEWS UPDATER & MARKET FLUCTUATION
+           8. AUTOMATIC NEWS UPDATER (LIVE RSS + FALLBACK)
            ========================================================================= */
         function startAutoUpdater() {
-            setInterval(() => {
+            setInterval(async () => {
                 countdown--;
                 if (countdown <= 0) {
-                    countdown = 30;
+                    countdown = AUTO_SYNC_INTERVAL_SEC;
                     purgeExpiredArticles(true);
-                    simulateIncomingUpdate();
+                    const gotLive = await syncLiveRSSArticles(true);
+                    if (!gotLive) {
+                        simulateIncomingUpdate();
+                    }
                     simulateMarketMove();
                 }
-                document.getElementById('countdown-timer').textContent = countdown;
+                const timerEl = document.getElementById('countdown-timer');
+                if (timerEl) timerEl.textContent = countdown;
             }, 1000);
         }
 
-        function manualRefreshNews() {
+        async function manualRefreshNews() {
             const icon = document.getElementById('refresh-icon');
             icon.classList.add('animate-spin');
-            setTimeout(() => {
-                countdown = 30;
-                purgeExpiredArticles(true);
+            countdown = AUTO_SYNC_INTERVAL_SEC;
+            purgeExpiredArticles(true);
+            const gotLive = await syncLiveRSSArticles(true);
+            if (!gotLive) {
                 simulateIncomingUpdate();
-                simulateMarketMove();
-                icon.classList.remove('animate-spin');
                 showToast("Wararka iyo suuqyada waa la cusboonaysiiyay!");
-            }, 600);
+            }
+            simulateMarketMove();
+            icon.classList.remove('animate-spin');
         }
 
         function simulateIncomingUpdate() {
