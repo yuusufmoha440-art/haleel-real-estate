@@ -1,1 +1,578 @@
+<!DOCTYPE html>
+<html lang="so" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sahan Films & Movies — Shineemada Tooska ah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          keyframes: {
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px) scale(0.97)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            liveRing: {
+              '0%': { transform: 'scale(0.9)', opacity: '0.9' },
+              '70%': { transform: 'scale(2.2)', opacity: '0' },
+              '100%': { transform: 'scale(2.2)', opacity: '0' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          },
+          animation: {
+            fadeSlideUp: 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            liveRing: 'liveRing 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+            floatSlow: 'floatSlow 5s ease-in-out infinite',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
 
+    @keyframes cinemaDrift {
+      0% { background-position: 0% 50%, 0 0, 0 0; }
+      50% { background-position: 100% 50%, 40px 40px, 40px 40px; }
+      100% { background-position: 0% 50%, 80px 80px, 80px 80px; }
+    }
+    .bg-animated-cinema {
+      background-color: #090d16;
+      background-image:
+        linear-gradient(-45deg, #090d16, #1e1b4b, #3f0e1c, #0f172a, #171717),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 400% 400%, 40px 40px, 40px 40px;
+      animation: cinemaDrift 18s ease-in-out infinite;
+    }
+
+    .welcome-scene-img { transition: opacity 0.45s ease, transform 0.8s ease; filter: brightness(0.85) contrast(1.06); }
+
+    .glass-bar { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px); }
+    .glass-card { background: #111827; }
+    .channel-card { opacity: 0; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+    .channel-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 63, 94, 0.45); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .yt-mask-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 58px;
+      background: #0f172a; border-bottom: 1px solid #1e293b; z-index: 15; pointer-events: auto;
+    }
+    .yt-mask-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 56px;
+      background: #0f172a; border-top: 1px solid #1e293b; z-index: 15; pointer-events: auto;
+    }
+    .yt-mask-fs {
+      position: absolute; bottom: 0; right: 0; width: 112px; height: 64px;
+      background: #0f172a; border-top-left-radius: 12px; z-index: 16; pointer-events: auto;
+    }
+    #modalPlayerFrame:fullscreen,
+    #modalPlayerFrame:-webkit-full-screen {
+      width: 100vw; height: 100vh; max-width: 100vw; border-radius: 0; border: none;
+    }
+  </style>
+</head>
+<body class="bg-animated-cinema min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 glass-bar border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-rose-600 shadow-lg animate-floatSlow">
+          <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M7 4v16M17 4v16M2 12h20M2 8h5M2 16h5M17 8h5M17 16h5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">SAHAN FILMS &amp; MOVIES</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+              </span>
+              MOVIES
+            </span>
+          </div>
+          <p class="text-xs text-slate-300"><span id="headerChannelCount">0</span> Filim oo diyaar ah • Horhor, Dagaal &amp; Jacayl</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
+        <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 items-center gap-2">
+          <span class="text-slate-200">Filimaanta:</span>
+          <span id="totalCountBadge" class="font-bold text-white">0</span>
+        </div>
+        <div class="hidden sm:flex px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+          <span id="verifiedIdCountBadge" class="font-semibold text-rose-100">0 Filim Live</span>
+        </div>
+        <a href="tv.html" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center gap-1.5 transition">
+          <span>📺</span><span>Back to TV</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Card: 10 Rotating Movie Images (Horror, Action, Romance) -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div id="welcomeCard" class="relative overflow-hidden rounded-3xl border border-rose-400/30 bg-slate-950 shadow-2xl">
+      <img
+        id="welcomeSceneImg"
+        src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1400&q=80"
+        alt="Filim Horhor ah — Mugdi & Cabsi"
+        class="welcome-scene-img w-full h-60 sm:h-72 md:h-80 object-cover block"
+      />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-slate-950/20"></div>
+
+      <div class="relative z-[2] -mt-60 sm:-mt-72 md:-mt-80 h-60 sm:h-72 md:h-80 p-5 sm:p-8 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/85 border border-rose-400/40 text-rose-200 text-xs font-bold">
+            <span>🎬</span><span>FILIMAANTA • HORHOR, DAGAAL &amp; JACAYL</span>
+          </span>
+          <span id="clockBadge" class="px-3 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-semibold font-mono tabular-nums text-amber-200">00:00:00 Somalia</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">Sahan Films &amp; Movies</h1>
+            <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
+              <span id="heroSlideCaption" class="font-semibold text-amber-300">Filim Horhor ah — Mugdi &amp; Cabsi</span>
+              • <span id="heroChannelCount" class="font-bold text-amber-300">0</span> filim oo halkan ku jira.
+            </p>
+          </div>
+          <div id="heroSlideDots" class="flex items-center gap-1.5 shrink-0 flex-wrap max-w-[240px] justify-end"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-3">
+    <div class="rounded-2xl glass-bar border border-white/15 p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist">
+        <button data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-rose-600 text-white">Dhammaan (<span id="tabCountAll">0</span>)</button>
+        <button data-category="horhor" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">👻 Horhor (<span id="tabCountHorhor">0</span>)</button>
+        <button data-category="dagaal" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">⚔️ Dagaal (<span id="tabCountDagaal">0</span>)</button>
+        <button data-category="jacayl" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15">❤️ Jacayl (<span id="tabCountJacayl">0</span>)</button>
+      </div>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1 sm:w-72">
+          <input id="searchInput" type="text" placeholder="Raadi filim..." class="w-full pl-4 pr-9 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-rose-400 transition" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white">✕</button>
+        </div>
+        <button id="verifiedOnlyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-white/15 flex items-center justify-center gap-2 transition">
+          <span id="verifiedDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span><span>Live Kaliya</span>
+        </button>
+      </div>
+    </div>
+    <div class="mt-3 px-1 flex items-center justify-between text-xs text-slate-300 font-medium">
+      <p id="resultsSummary">Waxaa muuqda 0 ka mid ah 0 filim</p>
+      <button id="resetFiltersBtn" type="button" class="hidden text-white hover:text-rose-300 font-semibold underline">Dib u daji shaandhaynta</button>
+    </div>
+  </section>
+
+  <!-- Movies Grid -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 flex-1">
+    <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl glass-card border border-white/15 mt-4">
+      <div class="text-4xl mb-3">🎬</div>
+      <h3 class="text-lg font-bold text-white">Weli wax filim ah laguma darin</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Markaad filimaanta ku darto liiska, halkan ayay ka soo muuqan doonaan.</p>
+      <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">Muuji Dhammaan</button>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="streamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90">
+    <div class="w-full max-w-4xl rounded-3xl bg-slate-900 text-white border border-slate-700 shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="relative flex h-3 w-3 shrink-0">
+            <span class="animate-liveRing absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+          </span>
+          <div class="truncate">
+            <h2 id="modalChannelTitle" class="text-base sm:text-lg font-bold text-white truncate">Magaca Filimka</h2>
+            <p id="modalChannelMeta" class="text-xs text-slate-400 truncate">Xogta Filimka</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="tv.html" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">📺 Back to TV</a>
+          <button id="closeModalBtn" type="button" aria-label="Xir daaqadda" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">✕</button>
+        </div>
+      </div>
+
+      <div class="relative w-full bg-slate-950 flex items-center justify-center p-2 sm:p-4">
+        <div id="modalPlayerFrame" class="relative w-full aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 transition-all duration-300">
+          <iframe
+            id="modalIframe"
+            class="w-full h-full border-0 bg-slate-950"
+            src=""
+            title="Sahan Films & Movies Player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          <div id="ytMasks" class="hidden">
+            <div class="yt-mask-top flex items-center justify-between gap-2 px-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-black tracking-wider shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>HD
+                </span>
+                <span id="maskChannelLabel" class="text-xs font-bold text-white truncate">SAHAN FILMS &amp; MOVIES</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="frameJiifBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer">📱 Jiif</button>
+                <button id="frameQualityBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-rose-500/40 text-[11px] font-bold text-rose-300 transition cursor-pointer">⚙ <span id="qualityStatusText">Quality</span></button>
+              </div>
+            </div>
+            <div class="yt-mask-bottom"></div>
+            <div class="yt-mask-fs"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3.5 bg-slate-900 border-t border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-slate-400 font-semibold mr-1">Muuqaalka:</span>
+          <button id="orientHorizontalBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">↔ Jiif</button>
+          <button id="modalFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl font-semibold transition cursor-pointer bg-slate-800 text-rose-300 hover:bg-slate-700 border border-slate-700">⛶ Fullscreen</button>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-950 border border-slate-800 rounded-2xl px-3.5 py-2">
+          <button id="modalMuteBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold transition cursor-pointer flex items-center gap-1.5">
+            <span id="modalVolumeIcon">🔊</span><span class="text-slate-200">Voleum</span>
+          </button>
+          <input id="modalVolumeSlider" type="range" min="0" max="100" value="80" class="w-28 sm:w-36 accent-rose-400 cursor-pointer" />
+          <span id="modalVolumeValue" class="w-10 text-right font-mono font-bold text-rose-300">80%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 10 Sawir oo is beddelaya: Filimaanta Horhorka (Horror), Dagaalka (Action/War), iyo Jacaylka (Romance)
+    const MOVIE_CARD_IMAGES = [
+      { url: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/111827/f43f5e?text=FILIM+HORHOR+AH", label: "Filim Horhor ah — Mugdi & Cabsi" },
+      { url: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0f172a/fbbf24?text=SHINEEMADA+FILIMAANTA", label: "Shineemada & Daawashada Filimaanta" },
+      { url: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/1e1b4b/f43f5e?text=DAGAAL+IYO+TAARIIKH", label: "Filim Dagaal & Qalcad Qadiimi ah" },
+      { url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/4c0519/fda4af?text=FILIM+JACAYL+AH", label: "Filim Jacayl ah — Xusuus & Qalbi" },
+      { url: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/090d16/fbbf24?text=FILIM+HORHOR+IYO+SUSPENSE", label: "Muuqaal Horhor ah & Laydhka Shineemada" },
+      { url: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/1f2937/f87171?text=FILIM+ACTION+AH", label: "Filimaanta Dagaalka & Action-ka" },
+      { url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/881337/fecdd3?text=JACAYL+IYO+DAADDA", label: "Filim Jacayl ah — Lamaanaha & Qorraxdhac" },
+      { url: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/0f172a/f43f5e?text=SOO+SAARKA+FILIMAANTA", label: "Filim Dagaal & Soosaarka Shineemada" },
+      { url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/4c0519/fb7185?text=JACAYL+DHAB+AH", label: "Filim Jacayl ah — Sheeko Dhab ah" },
+      { url: "https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?auto=format&fit=crop&w=1400&q=80", fallback: "https://placehold.co/1400x600/111827/fbbf24?text=HORHOR+IYO+DAGAAL", label: "Hoolka Shineemada — Horhor & Dagaal" }
+    ];
+
+    // Dhammaan kanaalladii waa laga saaray
+    const CHANNELS = [];
+
+    const CHANNEL_BRAND_STYLES = {
+      1: { bg1: "#9f1239", bg2: "#fb7185" },
+      2: { bg1: "#1e3a8a", bg2: "#60a5fa" },
+      3: { bg1: "#7f1d1d", bg2: "#f59e0b" }
+    };
+
+    const state = {
+      category: "all",
+      search: "",
+      verifiedOnly: false,
+      activeModalChannel: null,
+      isJiifActive: false,
+      volume: 80,
+      muted: false,
+      heroImageIndex: 0
+    };
+
+    const welcomeSceneImg = document.getElementById("welcomeSceneImg");
+    const clockBadge = document.getElementById("clockBadge");
+    const heroSlideCaption = document.getElementById("heroSlideCaption");
+    const heroSlideDots = document.getElementById("heroSlideDots");
+
+    function renderHeroDots() {
+      heroSlideDots.innerHTML = "";
+      MOVIE_CARD_IMAGES.forEach((item, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.title = item.label;
+        dot.className = idx === state.heroImageIndex
+          ? "h-2.5 w-6 rounded-full bg-amber-300 transition-all cursor-pointer"
+          : "h-2.5 w-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all cursor-pointer";
+        dot.addEventListener("click", () => setWelcomeSlide(idx));
+        heroSlideDots.appendChild(dot);
+      });
+    }
+
+    function setWelcomeSlide(index) {
+      state.heroImageIndex = (index + MOVIE_CARD_IMAGES.length) % MOVIE_CARD_IMAGES.length;
+      const item = MOVIE_CARD_IMAGES[state.heroImageIndex];
+      welcomeSceneImg.dataset.triedFallback = "0";
+      welcomeSceneImg.style.opacity = "0.35";
+      welcomeSceneImg.src = item.url;
+      welcomeSceneImg.alt = item.label;
+      heroSlideCaption.textContent = item.label;
+      renderHeroDots();
+    }
+
+    welcomeSceneImg.addEventListener("load", () => { welcomeSceneImg.style.opacity = "1"; });
+    welcomeSceneImg.addEventListener("error", () => {
+      const item = MOVIE_CARD_IMAGES[state.heroImageIndex];
+      if (item && welcomeSceneImg.dataset.triedFallback !== "1") {
+        welcomeSceneImg.dataset.triedFallback = "1";
+        welcomeSceneImg.src = item.fallback;
+        welcomeSceneImg.style.opacity = "1";
+      }
+    });
+
+    function updateClock() {
+      try {
+        const now = new Date();
+        const clock = new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+          timeZone: "Africa/Mogadishu"
+        }).format(now);
+        clockBadge.textContent = `${clock} Somalia`;
+      } catch {}
+    }
+
+    function syncCounts() {
+      const total = CHANNELS.length;
+      const horhor = CHANNELS.filter(c => c.category === "horhor").length;
+      const dagaal = CHANNELS.filter(c => c.category === "dagaal").length;
+      const jacayl = CHANNELS.filter(c => c.category === "jacayl").length;
+      document.getElementById("headerChannelCount").textContent = String(total);
+      document.getElementById("heroChannelCount").textContent = String(total);
+      document.getElementById("totalCountBadge").textContent = String(total);
+      document.getElementById("verifiedIdCountBadge").textContent = `${total} Filim Live`;
+      document.getElementById("tabCountAll").textContent = String(total);
+      document.getElementById("tabCountHorhor").textContent = String(horhor);
+      document.getElementById("tabCountDagaal").textContent = String(dagaal);
+      document.getElementById("tabCountJacayl").textContent = String(jacayl);
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return CHANNELS.filter(ch => {
+        const okCat = state.category === "all" || ch.category === state.category;
+        const okLive = !state.verifiedOnly || ch.isLive;
+        const okSearch = !q || ch.name.toLowerCase().includes(q) || (ch.region || "").toLowerCase().includes(q);
+        return okCat && okLive && okSearch;
+      });
+    }
+
+    function renderChannels() {
+      syncCounts();
+      const grid = document.getElementById("channelsGrid");
+      const empty = document.getElementById("emptyState");
+      const list = getFiltered();
+      grid.innerHTML = "";
+      document.getElementById("resultsSummary").textContent = `Waxaa muuqda ${list.length} ka mid ah ${CHANNELS.length} filim`;
+      document.getElementById("resetFiltersBtn").classList.toggle("hidden", state.category === "all" && !state.search && !state.verifiedOnly);
+
+      if (!list.length) {
+        grid.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+      grid.classList.remove("hidden");
+
+      list.forEach((ch, idx) => {
+        const style = CHANNEL_BRAND_STYLES[ch.num] || { bg1: "#9f1239", bg2: "#fb7185" };
+        const card = document.createElement("article");
+        card.className = "channel-card group rounded-3xl glass-card border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-300";
+        card.style.animationDelay = `${Math.min(idx * 45, 300)}ms`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl shrink-0 border border-white/20 flex items-center justify-center text-xs font-black text-white shadow-md" style="background:linear-gradient(135deg,${style.bg1},${style.bg2})">${ch.mark}</div>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-extrabold text-white group-hover:text-rose-300 truncate">${ch.name}</h3>
+                <p class="text-xs text-slate-300 truncate mt-0.5">${ch.region}</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-white/15 text-[10px] font-bold font-mono text-slate-200 shrink-0">#${String(ch.num).padStart(2, "0")}</span>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-300">
+              <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>${ch.liveMode}
+            </span>
+            <button type="button" class="watch-btn px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer transition">▶ Daawo</button>
+          </div>
+        `;
+        card.querySelector(".watch-btn").addEventListener("click", () => openModal(ch));
+        grid.appendChild(card);
+      });
+    }
+
+    const streamModal = document.getElementById("streamModal");
+    const modalIframe = document.getElementById("modalIframe");
+    const modalPlayerFrame = document.getElementById("modalPlayerFrame");
+    const frameJiifBtn = document.getElementById("frameJiifBtn");
+    const orientHorizontalBtn = document.getElementById("orientHorizontalBtn");
+
+    function sendYTCommand(func, args = []) {
+      try {
+        if (!modalIframe.contentWindow) return;
+        modalIframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+      } catch {}
+    }
+
+    function getEmbedUrl(ch) {
+      const muteParam = state.muted || state.volume === 0 ? "&mute=1" : "&mute=0";
+      const vid = (ch && ch.videoId) ? ch.videoId : "";
+      if (!vid) return "about:blank";
+      return `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0${muteParam}`;
+    }
+
+    function openModal(ch) {
+      state.activeModalChannel = ch;
+      document.getElementById("modalChannelTitle").textContent = `#${ch.num} • ${ch.name}`;
+      document.getElementById("modalChannelMeta").textContent = `${ch.region} • Sahan Films & Movies`;
+      document.getElementById("maskChannelLabel").textContent = `SAHAN FILMS & MOVIES • ${ch.name.toUpperCase()}`;
+      document.getElementById("ytMasks").classList.remove("hidden");
+      state.isJiifActive = false;
+      modalPlayerFrame.classList.remove("max-w-full");
+      modalPlayerFrame.classList.add("aspect-video", "max-w-4xl");
+      frameJiifBtn.textContent = "📱 Jiif";
+      orientHorizontalBtn.textContent = "↔ Jiif";
+      modalIframe.src = getEmbedUrl(ch);
+      streamModal.classList.remove("hidden");
+      streamModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalIframe.src = "";
+      streamModal.classList.add("hidden");
+      streamModal.classList.remove("flex");
+      state.activeModalChannel = null;
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    streamModal.addEventListener("click", e => { if (e.target === streamModal) closeModal(); });
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-slate-200 hover:bg-slate-800 border border-white/15");
+        btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-rose-600 text-white";
+        state.category = btn.dataset.category;
+        renderChannels();
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !state.search);
+      renderChannels();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      clearSearchBtn.classList.add("hidden");
+      renderChannels();
+    });
+
+    document.getElementById("verifiedOnlyBtn").addEventListener("click", () => {
+      state.verifiedOnly = !state.verifiedOnly;
+      document.getElementById("verifiedDot").className = `w-2.5 h-2.5 rounded-full ${state.verifiedOnly ? "bg-rose-400" : "bg-slate-500"}`;
+      renderChannels();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.category = "all"; state.search = ""; state.verifiedOnly = false;
+      searchInput.value = ""; clearSearchBtn.classList.add("hidden");
+      document.getElementById("verifiedDot").className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+      renderChannels();
+    });
+    document.getElementById("emptyResetBtn").addEventListener("click", () => document.getElementById("resetFiltersBtn").click());
+
+    document.getElementById("frameQualityBtn").addEventListener("click", () => {
+      if (!state.activeModalChannel) return;
+      modalIframe.src = "about:blank";
+      requestAnimationFrame(() => { modalIframe.src = getEmbedUrl(state.activeModalChannel); });
+      document.getElementById("qualityStatusText").textContent = "Nadiif";
+      setTimeout(() => { document.getElementById("qualityStatusText").textContent = "Quality"; }, 1800);
+    });
+
+    async function toggleJiif() {
+      state.isJiifActive = !state.isJiifActive;
+      modalPlayerFrame.classList.toggle("max-w-full", state.isJiifActive);
+      modalPlayerFrame.classList.toggle("max-w-4xl", !state.isJiifActive);
+      frameJiifBtn.textContent = state.isJiifActive ? "↕ Taag" : "📱 Jiif";
+      orientHorizontalBtn.textContent = state.isJiifActive ? "↕ Taag" : "↔ Jiif";
+      try {
+        if (state.isJiifActive && !document.fullscreenElement && modalPlayerFrame.requestFullscreen) {
+          await modalPlayerFrame.requestFullscreen();
+          if (screen.orientation?.lock) await screen.orientation.lock("landscape");
+        } else if (!state.isJiifActive && document.fullscreenElement) {
+          await document.exitFullscreen();
+        }
+      } catch {}
+    }
+
+    frameJiifBtn.addEventListener("click", toggleJiif);
+    orientHorizontalBtn.addEventListener("click", toggleJiif);
+
+    document.getElementById("modalFullscreenBtn").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) await modalPlayerFrame.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch {}
+    });
+
+    const modalVolumeSlider = document.getElementById("modalVolumeSlider");
+    const modalVolumeValue = document.getElementById("modalVolumeValue");
+    const modalVolumeIcon = document.getElementById("modalVolumeIcon");
+
+    modalVolumeSlider.addEventListener("input", e => {
+      state.volume = Number(e.target.value);
+      state.muted = state.volume === 0;
+      modalVolumeValue.textContent = `${state.volume}%`;
+      modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
+      if (state.muted) sendYTCommand("mute");
+      else { sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]); }
+    });
+
+    document.getElementById("modalMuteBtn").addEventListener("click", () => {
+      state.muted = !state.muted;
+      modalVolumeIcon.textContent = state.muted ? "🔇" : "🔊";
+      if (state.muted) sendYTCommand("mute");
+      else {
+        if (state.volume === 0) { state.volume = 80; modalVolumeSlider.value = "80"; modalVolumeValue.textContent = "80%"; }
+        sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]);
+      }
+    });
+
+    modalIframe.addEventListener("load", () => {
+      setTimeout(() => {
+        if (state.muted || state.volume === 0) sendYTCommand("mute");
+        else { sendYTCommand("unMute"); sendYTCommand("setVolume", [state.volume]); }
+      }, 800);
+    });
+
+    renderHeroDots();
+    updateClock();
+    setInterval(updateClock, 1000);
+    setInterval(() => setWelcomeSlide(state.heroImageIndex + 1), 6000);
+    renderChannels();
+  </script>
+</body>
+</html>
+```[cite: 1]
