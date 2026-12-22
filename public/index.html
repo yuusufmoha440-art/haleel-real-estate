@@ -4416,7 +4416,7 @@ Website Settings.
       <strong id="settingsAccountName">First Middle Last</strong>
     </div>
     <div class="account-info-row">
-      <span>ID Account:</span>
+      <span><button class="edit-profile-btn" onclick="openEditProfile()">✏️ Edit Profile</button><br><br>ID Account:</span>
       <strong id="settingsAccountId">0000000</strong>
     </div>
     <div class="account-info-row">
@@ -6711,5 +6711,46 @@ window.addEventListener("pageshow", function () {
 });
 </script>
 
+
+<style>
+.edit-profile-btn{background:#006CC2;color:#fff;border:0;padding:12px 18px;border-radius:14px;font-weight:700;cursor:pointer}
+.edit-profile-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;align-items:center;justify-content:center}
+.edit-profile-box{background:#fff;width:90%;max-width:420px;padding:22px;border-radius:24px}
+.edit-profile-box input{width:100%;padding:12px;margin:8px 0;border-radius:12px;border:1px solid #ddd}
+.profile-preview{width:90px;height:90px;border-radius:50%;object-fit:cover}
+</style>
+<div class="edit-profile-modal" id="editProfileModal"><div class="edit-profile-box">
+<h3>Edit Profile</h3>
+<img id="profilePreview" class="profile-preview" src="">
+<input type="file" id="newProfileImage" accept="image/*">
+<input id="editName" placeholder="Magaca">
+<input id="editNumber" placeholder="Lambarka">
+<button onclick="saveEditProfile()">Save Changes</button>
+<button onclick="closeEditProfile()">Cancel</button>
+<p id="editProfileMessage"></p>
+</div></div>
+<script>
+function openEditProfile(){
+ let last=localStorage.getItem('haleel_profile_edit');
+ if(last && (Date.now()-Number(last))/(1000*60*60*24)<7){
+  let left=Math.ceil(7-(Date.now()-Number(last))/(1000*60*60*24));
+  alert('Waxaad mar kale bedeli kartaa '+left+' maalmood kadib.'); return;
+ }
+ editProfileModal.style.display='flex';
+ editName.value=localStorage.getItem('haleel_name')||'';
+ editNumber.value=localStorage.getItem('haleel_number')||'';
+ profilePreview.src=localStorage.getItem('haleel_photo')||'';
+}
+function closeEditProfile(){editProfileModal.style.display='none'}
+newProfileImage.onchange=function(){let r=new FileReader();r.onload=()=>profilePreview.src=r.result;r.readAsDataURL(this.files[0])}
+function saveEditProfile(){
+ localStorage.setItem('haleel_name',editName.value);
+ localStorage.setItem('haleel_number',editNumber.value);
+ if(profilePreview.src) localStorage.setItem('haleel_photo',profilePreview.src);
+ localStorage.setItem('haleel_profile_edit',Date.now());
+ alert('Profile-ka waa la bedelay. 7 days kadib ayaad mar kale bedeli kartaa.');
+ closeEditProfile();
+}
+</script>
 </body>
 </html>
