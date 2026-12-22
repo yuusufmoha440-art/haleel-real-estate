@@ -1135,50 +1135,17 @@
     <div class="section-heading">
       <span class="eyebrow">Qaybta 2</span>
       <h2>Qaybta Daawaynta</h2>
-      <p>Dooro xoolaha u baahan baaritaan, talaal, karantiil ama daawayn si dhakhtar degdeg ah kuugu soo gaaro.</p>
+      <p>Dalbo baaritaan, talaal ama daawayn xoolahaaga adigoo dooranaya nooca xoolaha iyo nooca xanuunka.</p>
     </div>
 
-    <div class="cards treatment-grid">
+    <div class="cards" style="max-width: 520px; margin: 0 auto;">
       <article class="card treatment-card">
-        <div class="treatment-icon" aria-hidden="true">🐪</div>
+        <div class="treatment-icon" aria-hidden="true">🏥</div>
         <div class="card-body">
-          <h3>Geella</h3>
-          <p>Baaritaan, talaal, karantiil iyo daawaynta cudurrada geela.</p>
+          <h3>Daawaynta Xoolaha</h3>
+          <p>Adeeg dhakhtar xoolaad oo degdeg ah: dooro nooca xoolaha iyo nooca xanuunka aad la kulantay si kooxda caafimaadka kuugu soo jawaabto.</p>
           <div class="card-actions single">
-            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', 'Geella')">Daaweyn</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card treatment-card">
-        <div class="treatment-icon" aria-hidden="true">🐐</div>
-        <div class="card-body">
-          <h3>Ariga</h3>
-          <p>La-tacaalidda cudurrada neefsashada, shubanka, iyo talaalka ariga.</p>
-          <div class="card-actions single">
-            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', 'Ariga')">Daaweyn</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card treatment-card">
-        <div class="treatment-icon" aria-hidden="true">🐑</div>
-        <div class="card-body">
-          <h3>Idaha</h3>
-          <p>Daawooyinka gudaha, gooryaanka, talaalka iyo daryeelka caafimaad ee idaha.</p>
-          <div class="card-actions single">
-            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', 'Idaha')">Daaweyn</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card treatment-card">
-        <div class="treatment-icon" aria-hidden="true">🐄</div>
-        <div class="card-body">
-          <h3>Lo'da</h3>
-          <p>Daawaynta lo'da caanaha, shilinka, vitamins iyo baaritaanka joogtada ah.</p>
-          <div class="card-actions single">
-            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', &quot;Lo'da&quot;)">Daaweyn</button>
+            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', 'Daawaynta Xoolaha')">Daaweyn</button>
           </div>
         </div>
       </article>
@@ -1315,14 +1282,28 @@
           <input type="text" id="selectedDisplay" readonly />
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="fullName">Magacaaga</label>
-            <input type="text" id="fullName" placeholder="Tusaale: Axmed Cali" required />
-          </div>
-          <div class="form-group">
-            <label for="phone">Telefoonka</label>
-            <input type="tel" id="phone" placeholder="+252 90..." required />
+        <div id="treatFields" style="display: none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="animalType">Nooca Xoolaha</label>
+              <select id="animalType" name="animalType" style="width:100%;padding:13px 14px;min-height:48px;border-radius:14px;border:1.5px solid rgba(11,107,58,0.2);font-size:1rem;color:var(--text);background:#f7fcf8;outline:none;">
+                <option value="Geella">Geella</option>
+                <option value="Ariga">Ariga</option>
+                <option value="Idaha">Idaha</option>
+                <option value="Lo'da">Lo'da</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="diseaseType">Nooca Xanuunka</label>
+              <select id="diseaseType" name="diseaseType" style="width:100%;padding:13px 14px;min-height:48px;border-radius:14px;border:1.5px solid rgba(11,107,58,0.2);font-size:1rem;color:var(--text);background:#f7fcf8;outline:none;">
+                <option value="Cudurrada Neefsashada">Cudurrada Neefsashada</option>
+                <option value="Shuban &amp; Dheef-shiid">Shuban &amp; Dheef-shiid</option>
+                <option value="Qandho &amp; Caabuq">Qandho &amp; Caabuq</option>
+                <option value="Gooryaan &amp; Dulin">Gooryaan &amp; Dulin</option>
+                <option value="Talaal &amp; Ka Hortag">Talaal &amp; Ka Hortag</option>
+                <option value="Xanuun Kale">Xanuun Kale</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -1415,6 +1396,11 @@
       actionForm.reset();
       selectedDisplay.value = item;
 
+      const treatFields = document.getElementById("treatFields");
+      const animalTypeEl = document.getElementById("animalType");
+      const diseaseTypeEl = document.getElementById("diseaseType");
+      if (treatFields) treatFields.style.display = "none";
+
       if (mode === "buy") {
         modalTitle.textContent = "Iibso " + item;
         modalSubtitle.textContent = "Buuxi foomka si aan kuugu diyaarinno xoolaha aad dalbatay.";
@@ -1430,12 +1416,13 @@
         notesLabel.textContent = "Xaaladda & Da'da Xoolaha";
         modalSubmitBtn.textContent = "Gudbi Iibinta";
       } else if (mode === "treat") {
-        modalTitle.textContent = "Daaweyn — " + item;
-        modalSubtitle.textContent = "Buuxi foomka daawaynta si dhakhtar kuugu soo xiriiro.";
+        modalTitle.textContent = "Daawaynta Xoolaha";
+        modalSubtitle.textContent = "Dooro nooca xoolaha iyo nooca xanuunka, kadibna gudbi xogta.";
+        if (treatFields) treatFields.style.display = "block";
         quantityLabel.textContent = "Tirada Xoolaha Jiran";
         priceGroup.style.display = "none";
-        notesLabel.textContent = "Calaamadaha / Xanuunka la dareemayo";
-        modalSubmitBtn.textContent = "Dir";
+        notesLabel.textContent = "Calaamadaha Dheeraadka ah";
+        modalSubmitBtn.textContent = "Gudbi Xogta";
       } else if (mode === "feed") {
         modalTitle.textContent = "Iibso Calaf — " + item;
         modalSubtitle.textContent = "Buuxi foomka dalabka calafka xoolaha.";
@@ -1475,7 +1462,9 @@
       const mode = formMode.value;
       let msg = "Mahadsanid " + name + "! Codsigaaga (" + item + ") waa la helay.";
       if (mode === "treat") {
-        msg = "Mahadsanid " + name + "! Codsigaaga daawaynta (" + item + ") waa la diray. Dhakhtar ayaa kula soo xiriiri doona.";
+        const animal = document.getElementById("animalType")?.value || "";
+        const disease = document.getElementById("diseaseType")?.value || "";
+        msg = "Mahadsanid " + name + "! Xogta daawaynta (" + animal + " - " + disease + ") waa la gudbiyey. Dhakhtar ayaa kula soo xiriiri doona.";
       } else if (mode === "feed") {
         msg = "Mahadsanid " + name + "! Dalabkaaga calafka (" + item + ") waa la diiwaangeliyey.";
       } else if (mode === "sell") {
