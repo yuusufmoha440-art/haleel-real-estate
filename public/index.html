@@ -3033,6 +3033,205 @@ body.dark .premium-service-card{
 
 </style>
 
+
+<style id="haleel-ultra-modern-ui">
+
+/* ===== HALEEL ULTRA MODERN MOBILE UI ===== */
+
+:root{
+ --haleel-blue:#006CC2;
+ --haleel-green:#159957;
+ --glass:rgba(255,255,255,.72);
+}
+
+/* Modern cards */
+.card,
+.premium-service-card,
+.service-card,
+.property-card{
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(0,108,194,.12)!important;
+    background:linear-gradient(145deg,#ffffff,#f7fbff)!important;
+    border-radius:28px!important;
+    box-shadow:
+    0 20px 45px rgba(0,108,194,.14),
+    inset 0 1px 0 rgba(255,255,255,.8);
+    transition:
+    transform .35s cubic-bezier(.2,.8,.2,1),
+    box-shadow .35s ease;
+}
+
+.card:before,
+.premium-service-card:before,
+.service-card:before{
+    content:"";
+    position:absolute;
+    width:130px;
+    height:130px;
+    right:-50px;
+    top:-50px;
+    border-radius:50%;
+    background:rgba(0,108,194,.08);
+    animation:haleelPulse 5s infinite;
+}
+
+@keyframes haleelPulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.25)}
+}
+
+.card:hover,
+.premium-service-card:hover,
+.service-card:hover,
+.property-card:hover{
+    transform:translateY(-10px) scale(1.01);
+    box-shadow:
+    0 30px 60px rgba(0,108,194,.22);
+}
+
+
+/* Modern buttons */
+
+button,
+.service-open-btn,
+.service-register-btn{
+    position:relative;
+    overflow:hidden;
+    border:none!important;
+    border-radius:20px!important;
+    background:linear-gradient(135deg,#006CC2,#00a8ff)!important;
+    color:white!important;
+    font-weight:800;
+    letter-spacing:.2px;
+    box-shadow:
+    0 12px 25px rgba(0,108,194,.25);
+    transition:.35s ease;
+}
+
+button:before,
+.service-open-btn:before,
+.service-register-btn:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:80%;
+    height:100%;
+    background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.45),
+    transparent);
+    transition:.5s;
+}
+
+button:hover:before,
+.service-open-btn:hover:before,
+.service-register-btn:hover:before{
+    left:140%;
+}
+
+button:hover,
+.service-open-btn:hover,
+.service-register-btn:hover{
+    transform:translateY(-4px);
+}
+
+
+/* Mobile menu modern */
+
+.mobile-bottom-nav{
+    height:76px!important;
+    padding:10px 14px;
+    border-radius:28px 28px 0 0!important;
+    background:rgba(255,255,255,.82)!important;
+    backdrop-filter:blur(20px);
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+}
+
+.mobile-bottom-nav a,
+.mobile-bottom-nav button{
+    background:transparent!important;
+    color:#64748b!important;
+    box-shadow:none!important;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    font-size:12px;
+}
+
+.mobile-bottom-nav .active{
+    color:#006CC2!important;
+    transform:translateY(-8px);
+}
+
+.mobile-bottom-nav .active:after{
+    content:"";
+    width:35px;
+    height:35px;
+    position:absolute;
+    border-radius:50%;
+    background:#006CC2;
+    opacity:.12;
+}
+
+
+/* Page transitions */
+
+.page{
+    animation:slideUp .45s ease both;
+}
+
+@keyframes slideUp{
+ from{
+ opacity:0;
+ transform:translateY(25px);
+ }
+ to{
+ opacity:1;
+ transform:none;
+ }
+}
+
+
+/* Loading style */
+
+.haleel-loading{
+ animation:loadingBounce 1.4s infinite;
+}
+
+@keyframes loadingBounce{
+ 50%{transform:scale(1.12)}
+}
+
+
+/* Mobile improvements */
+
+@media(max-width:768px){
+
+.card,
+.premium-service-card,
+.service-card,
+.property-card{
+    margin:12px 0;
+}
+
+h1{
+    font-size:28px!important;
+}
+
+h2{
+    font-size:22px!important;
+}
+
+}
+
+</style>
+
 </head>
 <body>
 <section class="auth-gate" id="authGate">
