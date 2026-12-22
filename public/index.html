@@ -3181,13 +3181,13 @@ View All
     <article class="premium-service-card">
       <img class="premium-service-bg"
            src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1600&q=85"
-           alt="Chicking House - Chicken">
+           alt="Chicking Poultry - Chicken">
       <div class="premium-service-content">
         <div class="premium-service-icon">🐔</div>
-        <h3>Chicking House</h3>
-        <p>Adeega Chicking House, haddii aad doonaysid inaad iibsatid Xirmooyin Ukumo ah ama Digaag nool
+        <h3>Chicking Poultry</h3>
+        <p>Adeega Chicking Poultry, haddii aad doonaysid inaad iibsatid Xirmooyin Ukumo ah ama Digaag nool
          oo kii dalka ah waa kuu diyaar.</p>
-        <button class="service-register-btn service-open-btn" onclick="openPage('chickingHouse')">Open</button>
+        <button class="service-register-btn service-open-btn" onclick="openPage('chickingPoultry')">Open</button>
       </div>
     </article>
    
@@ -3270,8 +3270,8 @@ View All
   <button class="btn btn-outline chicking-back" onclick="openPage('services')">← Back to Services</button>
   <div class="chicking-hero">
     <div class="chicking-hero-content">
-      <div class="chicking-badge">🐔 CHICKING HOUSE</div>
-      <h1>Dalbo Chicking House</h1>
+      <div class="chicking-badge">🐔 CHICKING POULTRY</div>
+      <h1>Dalbo Chicking Poultry</h1>
       <p>Adeeg Chiking House, Macmiil dalbo haddii aad rabtid Xirmooyin Ukumo ah ama Digaag nool.</p>
     </div>
   </div>
@@ -3391,7 +3391,7 @@ function renderChickingProducts(){
   root.innerHTML=CHICKING_ITEMS.map((item,i)=>`<article class="chicking-card" style="animation-delay:${i*70}ms">
     <img src="${item.image}" alt="${item.name}">
     <div class="chicking-card-body">
-      <div class="chicking-card-label">Chicking House</div><h3>${item.name}</h3>
+      <div class="chicking-card-label">Chicking Poultry</div><h3>${item.name}</h3>
       <div class="chicking-unit-price">1 ${item.name} = ${item.price}</div>
       <div class="chicking-qty-row">
         <button type="button" class="chicking-minus" aria-label="Ka jar ${item.name}" onclick="changeChickingQty(${i},-10)">−</button>
@@ -3431,7 +3431,7 @@ function submitChickingOrder(event){
     .filter(Boolean)
     .join('\n');
   const body=[
-    'CHICKING HOUSE DALAB',
+    'CHICKING POULTRY DALAB',
     '--------------------',
     products,
     '',
@@ -3442,7 +3442,7 @@ function submitChickingOrder(event){
     'Xaafadda: '+d.get('neighborhood'),
     'Lambarka: '+d.get('phone')
   ].join('\n');
-  const subject=encodeURIComponent('Chicking House Dalab - '+totalQty+' xabbo');
+  const subject=encodeURIComponent('Chicking Poultry Dalab - '+totalQty+' xabbo');
   window.location.href='mailto:haleelrealestate@gmail.com?subject='+subject+'&body='+encodeURIComponent(body);
 }
 renderChickingProducts();
