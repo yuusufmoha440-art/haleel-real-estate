@@ -248,6 +248,55 @@
                         </div>
                     </div>
 
+                    <!-- Private Owner & Broker Contact Info (Sent to haleelrealestate@gmail.com ONLY) -->
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-amber-950 flex items-center space-x-2">
+                                    <i class="fa-solid fa-shield-halved text-amber-600"></i>
+                                    <span>Xogta Mulkiilaha & Xiriirka (Sir / Gmail)</span>
+                                </h3>
+                                <p class="text-xs text-amber-800 mt-0.5">
+                                    Xogtan waxaa si gaar ah loogu dirayaa <strong>haleelrealestate@gmail.com</strong> — lagama soo bandhigo bulshada.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="input-owner-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Magaca Mulkiilaha <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="input-owner-name" required placeholder="Magaca mulkiilaha (lama muujiyo public)"
+                                    class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="input-phone-1" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Lambarkaaga 1aad <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                    <input type="tel" id="input-phone-1" required placeholder="Tusaale: +252 90 7000000"
+                                        class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="input-phone-2" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Lambarkaaga 2aad
+                                </label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-phone-flip absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                    <input type="tel" id="input-phone-2" placeholder="Ikhtiyaari (tusaale: +252 63 4000000)"
+                                        class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Nooca Dilaalka (Guri / Dhul) -->
                     <div>
                         <label class="block text-sm font-semibold text-slate-700 mb-2">
@@ -483,14 +532,55 @@
                             <i class="fa-solid fa-user-tie"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase">Magaca Iibiyaha / Dilaalka</p>
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Dilaalka Soo Gudbiyay</p>
                             <p id="modal-seller" class="text-sm font-semibold text-slate-900"></p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Xogta mulkiilaha waa mid sir ah (waxaa loo diraa haleelrealestate@gmail.com).</p>
                         </div>
                     </div>
                 </div>
 
                 <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
                     Xir (Close)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Gmail Routing Confirmation Modal -->
+    <div id="gmail-modal" class="fixed inset-0 z-[55] hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm fade-in" onclick="closeGmailModalOnBackdrop(event)">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-700 p-6 text-white relative">
+                <button onclick="closeGmailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="inline-flex items-center space-x-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-white/20 mb-2">
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+                    <span>Sirta Mulkiilaha & Gmail</span>
+                </span>
+                <h3 class="text-xl font-extrabold">Xogta waa la daabacay & Gmail waa diyaar</h3>
+                <p class="text-emerald-100 text-xs mt-1">
+                    Bulshadu waxay aragtaa guriga/dhulka oo keliya. Xogta mulkiilaha waxaa loo dirayaa <strong>haleelrealestate@gmail.com</strong>.
+                </p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                    <p class="text-[11px] font-bold uppercase text-slate-500 mb-2">Nuqulka Farriinta Gmail-ka</p>
+                    <pre id="gmail-bundle-preview" class="text-xs font-mono text-slate-800 whitespace-pre-wrap break-words leading-relaxed"></pre>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a id="gmail-mailto-link" href="#"
+                        class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center justify-center space-x-2 transition-colors">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Fur Gmail / Email</span>
+                    </a>
+                    <button type="button" onclick="copyGmailBundle()"
+                        class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center space-x-2 transition-colors">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Koobiyee Farriinta</span>
+                    </button>
+                </div>
+                <button type="button" onclick="closeGmailModal()" class="w-full py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:text-slate-900 font-semibold text-sm">
+                    Sii wad Suuqa (Raadi)
                 </button>
             </div>
         </div>
@@ -529,10 +619,12 @@
         // Global State
         let allListings = [];
         let uploadedImageBase64 = '';
+        let latestGmailBundleText = '';
         let db = null;
         let auth = null;
         let currentUser = null;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'adeega-dilaal-app';
+        const PRIVATE_GMAIL_RECIPIENT = 'haleelrealestate@gmail.com';
         let useFirestore = false;
 
         // Sample Somali Listings (fallback when database is empty or offline)
@@ -912,123 +1004,33 @@
             if (e.target.id === 'detail-modal') closeModal();
         };
 
-        window.switchTab = function(tab) {
-            const raadiSection = document.getElementById('section-raadi');
-            const iibiSection = document.getElementById('section-iibi');
-            const navRaadi = document.getElementById('nav-raadi');
-            const navIibi = document.getElementById('nav-iibi');
-
-            if (tab === 'raadi') {
-                raadiSection.classList.remove('hidden');
-                iibiSection.classList.add('hidden');
-                navRaadi.className = "flex items-center space-x-2 px-3 sm:px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-emerald-700 shadow-sm";
-                navIibi.className = "flex items-center space-x-2 px-3 sm:px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900";
-            } else {
-                raadiSection.classList.add('hidden');
-                iibiSection.classList.remove('hidden');
-                navIibi.className = "flex items-center space-x-2 px-3 sm:px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-emerald-700 shadow-sm";
-                navRaadi.className = "flex items-center space-x-2 px-3 sm:px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900";
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.openGmailModal = function(bundleText, mailtoHref) {
+            latestGmailBundleText = bundleText;
+            document.getElementById('gmail-bundle-preview').textContent = bundleText;
+            document.getElementById('gmail-mailto-link').href = mailtoHref;
+            document.getElementById('gmail-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
         };
 
-        window.toggleFormFields = function() {
-            const selected = document.querySelector('input[name="propertyType"]:checked').value;
-            const guriFields = document.getElementById('fields-guri');
-            const dhulFields = document.getElementById('fields-dhul');
-            if (selected === 'Guri') {
-                guriFields.classList.remove('hidden');
-                dhulFields.classList.add('hidden');
-            } else {
-                guriFields.classList.add('hidden');
-                dhulFields.classList.remove('hidden');
-            }
+        window.closeGmailModal = function() {
+            document.getElementById('gmail-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            switchTab('raadi');
         };
 
-        // Compress Image to Max 600px JPEG (0.7 quality) Base64
-        window.handleImageUpload = function(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                showToast("Fadlan dooro fayl sawir ah oo keliya.", true);
-                e.target.value = '';
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxWidth = 600;
-                    let width = img.width;
-                    let height = img.height;
-                    if (width > maxWidth) {
-                        height = Math.round((height * maxWidth) / width);
-                        width = maxWidth;
-                    }
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
-                    document.getElementById('image-preview').src = uploadedImageBase64;
-                    document.getElementById('image-placeholder').classList.add('hidden');
-                    document.getElementById('image-preview-container').classList.remove('hidden');
-                    showToast("Sawirka waa la diyaariyay.");
-                };
-                img.src = event.target.result;
-            };
-            reader.readAsDataURL(file);
+        window.closeGmailModalOnBackdrop = function(e) {
+            if (e.target.id === 'gmail-modal') closeGmailModal();
         };
 
-        window.clearImage = function(event) {
-            if (event) event.stopPropagation();
-            uploadedImageBase64 = '';
-            document.getElementById('input-image').value = '';
-            document.getElementById('image-preview').src = '';
-            document.getElementById('image-preview-container').classList.add('hidden');
-            document.getElementById('image-placeholder').classList.remove('hidden');
-        };
-
-        // Auto-fill GPS using Geolocation API
-        window.getMyGPS = function() {
-            if (!navigator.geolocation) {
-                showToast("Browser-kaagu ma taageero GPS.", true);
-                return;
-            }
-            const btn = document.getElementById('btn-get-gps');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Waa la raadinayaa...</span>`;
-
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    const lat = pos.coords.latitude.toFixed(6);
-                    const lng = pos.coords.longitude.toFixed(6);
-                    document.getElementById('input-lat').value = lat;
-                    document.getElementById('input-lng').value = lng;
-                    showToast(`GPS waa la helay: ${lat}, ${lng}`);
-                    btn.disabled = false;
-                    btn.innerHTML = orig;
-                },
-                () => {
-                    showToast("Lama heli karin GPS-kaaga. Fadlan gacanta ku geli.", true);
-                    btn.disabled = false;
-                    btn.innerHTML = orig;
-                },
-                { enableHighAccuracy: true, timeout: 10000 }
-            );
-        };
-
-        // iFrame-safe Copy GPS helper
-        window.copyGPS = function(text) {
+        window.copyGmailBundle = function() {
+            if (!latestGmailBundleText) return;
             const temp = document.createElement('textarea');
-            temp.value = text;
+            temp.value = latestGmailBundleText;
             document.body.appendChild(temp);
             temp.select();
             try {
                 document.execCommand('copy');
-                showToast(`GPS waa la koobiyeeyay: ${text}`);
+                showToast(`Farriinta Gmail waa la koobiyeeyay (${PRIVATE_GMAIL_RECIPIENT}).`);
             } catch {
                 showToast("Waa la koobiyayn waayay.", true);
             }
@@ -1043,6 +1045,9 @@
             const city = document.getElementById('input-city').value.trim();
             const neighborhood = document.getElementById('input-neighborhood').value.trim();
             const sellerName = document.getElementById('input-seller-name').value.trim();
+            const ownerName = document.getElementById('input-owner-name').value.trim();
+            const phone1 = document.getElementById('input-phone-1').value.trim();
+            const phone2 = document.getElementById('input-phone-2').value.trim();
             const price = Number(document.getElementById('input-price').value);
             const latVal = parseFloat(document.getElementById('input-lat').value);
             const lngVal = parseFloat(document.getElementById('input-lng').value);
@@ -1052,7 +1057,8 @@
                 return;
             }
 
-            const payload = {
+            // Public payload: STRICTLY excludes ownerName, phone1, phone2
+            const publicPayload = {
                 city,
                 neighborhood,
                 sellerName,
@@ -1075,21 +1081,51 @@
                     showToast("Fadlan buuxi qolalka, suuliyada, iyo cabirka guriga.", true);
                     return;
                 }
-                payload.houseType = houseType;
-                payload.rooms = rooms;
-                payload.bathrooms = bathrooms;
-                payload.size = size;
+                publicPayload.houseType = houseType;
+                publicPayload.rooms = rooms;
+                publicPayload.bathrooms = bathrooms;
+                publicPayload.size = size;
             } else {
                 const size = document.getElementById('input-land-size').value.trim();
                 if (!size) {
                     showToast("Fadlan buuxi cabirka dhulka.", true);
                     return;
                 }
-                payload.houseType = '';
-                payload.rooms = null;
-                payload.bathrooms = null;
-                payload.size = size;
+                publicPayload.houseType = '';
+                publicPayload.rooms = null;
+                publicPayload.bathrooms = null;
+                publicPayload.size = size;
             }
+
+            // Private Gmail bundle: combines owner/broker contact info + full property details
+            const gmailBundleLines = [
+                `Ku: ${PRIVATE_GMAIL_RECIPIENT}`,
+                `Mawduuca: Soo Gudbin Cusub (${propertyType}) - ${city}, ${neighborhood}`,
+                `--- XOGTA SIRTA AH EE MULKIILAHA & DILAALKA ---`,
+                `Magaca Mulkiilaha: ${ownerName}`,
+                `Magacaaga (Dilaalka): ${sellerName}`,
+                `Lambarkaaga 1aad: ${phone1}`,
+                `Lambarkaaga 2aad: ${phone2 || 'Lama gelin'}`,
+                `--- FAAHFAAHINTA ${propertyType.toUpperCase()} ---`,
+                `Magaalada: ${city}`,
+                `Xaafadda: ${neighborhood}`,
+                `Nooca Dilaalka: ${propertyType}`,
+                ...(propertyType === 'Guri' ? [
+                    `Nooca Guriga: ${publicPayload.houseType}`,
+                    `Immisa Qol: ${publicPayload.rooms}`,
+                    `Immisa Suuli: ${publicPayload.bathrooms}`,
+                    `Cabirka Guriga: ${publicPayload.size}`
+                ] : [
+                    `Cabirka Dhulka: ${publicPayload.size}`
+                ]),
+                `GPS Coordinates: ${publicPayload.location}`,
+                `Qiimaha: ${formatPrice(price)}`,
+                `Sawir la socda: ${publicPayload.imageUrl ? 'Haa (Compressed JPEG)' : 'Maya'}`
+            ];
+            const gmailBundleText = gmailBundleLines.join('\n');
+            const mailtoSubject = encodeURIComponent(`Adeega Dilaal - ${propertyType}: ${city}, ${neighborhood}`);
+            const mailtoBody = encodeURIComponent(gmailBundleText);
+            const mailtoHref = `mailto:${PRIVATE_GMAIL_RECIPIENT}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
@@ -1099,12 +1135,28 @@
                 if (useFirestore && db && currentUser) {
                     const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'listings');
                     await addDoc(colRef, {
-                        ...payload,
+                        ...publicPayload,
                         createdAt: serverTimestamp(),
                         authorId: currentUser.uid
                     });
+
+                    // Store private submission bundle under user-private Firestore path (never public)
+                    const privateColRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'private_submissions');
+                    await addDoc(privateColRef, {
+                        recipientEmail: PRIVATE_GMAIL_RECIPIENT,
+                        ownerName,
+                        sellerName,
+                        phone1,
+                        phone2: phone2 || '',
+                        propertyType,
+                        city,
+                        neighborhood,
+                        price,
+                        location: publicPayload.location,
+                        createdAt: serverTimestamp()
+                    });
                 } else {
-                    allListings.unshift({ id: 'local-' + Date.now(), ...payload });
+                    allListings.unshift({ id: 'local-' + Date.now(), ...publicPayload });
                     populateCityFilter();
                     applyFilters();
                 }
@@ -1113,8 +1165,8 @@
                 clearImage();
                 toggleFormFields();
 
-                showToast("Guul! Xogtaada waa la daabacay.");
-                switchTab('raadi');
+                showToast("Guul! Xogta guud waa la daabacay, xogta mulkiiluhuna waa sir.");
+                openGmailModal(gmailBundleText, mailtoHref);
             } catch (err) {
                 console.error("Publish error:", err);
                 showToast("Khalad ayaa dhacay. Fadlan mar kale isku day.", true);
