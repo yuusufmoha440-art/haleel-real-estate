@@ -2,7 +2,7 @@
 <html lang="so">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Barako Livestock — Xoolo Caafimaad Qaba</title>
   <style>
     :root {
@@ -27,6 +27,7 @@
 
     html {
       scroll-behavior: smooth;
+      touch-action: pan-x pan-y;
     }
 
     body {
@@ -34,6 +35,7 @@
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      touch-action: pan-x pan-y;
     }
 
     /* Header */
@@ -580,5 +582,23 @@
   <footer class="site-footer">
     <p>© 2026 Barako Livestock. All Rights Reserved.</p>
   </footer>
+
+  <!-- Disable Pinch-to-Zoom -->
+  <script>
+    document.addEventListener("gesturestart", function (e) {
+      e.preventDefault();
+    });
+    document.addEventListener("gesturechange", function (e) {
+      e.preventDefault();
+    });
+    document.addEventListener("gestureend", function (e) {
+      e.preventDefault();
+    });
+    document.addEventListener("touchmove", function (e) {
+      if (e.scale && e.scale !== 1) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  </script>
 </body>
 </html>
