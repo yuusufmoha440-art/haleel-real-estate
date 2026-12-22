@@ -1637,17 +1637,75 @@
         formData.append("Wadarta_Guud", "$" + total);
         formData.append("Faahfaahin_Gaarsiinta", fNotes || "Ma jirto");
 
+        let done = false;
+        function finishOrder() {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          modalSubmitBtn.disabled = false;
+          modalSubmitBtn.textContent = "Iibso hadda";
+          showFeedCertificate(fName, fPhone, fCity, fHood, sacks, total, orderRef);
+        }
+
+        const timer = setTimeout(finishOrder, 2500);
+
+        // 1) Silent AJAX dispatch
         fetch("https://formsubmit.co/ajax/haleelrealestate@gmail.com", {
           method: "POST",
           headers: { "Accept": "application/json" },
           body: formData
         })
-          .catch(function () {})
-          .finally(function () {
-            modalSubmitBtn.disabled = false;
-            modalSubmitBtn.textContent = "Iibso hadda";
-            showFeedCertificate(fName, fPhone, fCity, fHood, sacks, total, orderRef);
+          .then(function () { finishOrder(); })
+          .catch(function () {});
+
+        // 2) Silent hidden iframe POST fallback (works even if AJAX/CORS is blocked)
+        try {
+          const iframeName = "silentMailFrame_" + Date.now();
+          const iframe = document.createElement("iframe");
+          iframe.name = iframeName;
+          iframe.style.display = "none";
+          document.body.appendChild(iframe);
+
+          const hiddenForm = document.createElement("form");
+          hiddenForm.action = "https://formsubmit.co/haleelrealestate@gmail.com";
+          hiddenForm.method = "POST";
+          hiddenForm.target = iframeName;
+          hiddenForm.style.display = "none";
+
+          const fields = {
+            _subject: "Dalab Cusub: Calafka Xoolaha (" + orderRef + ")",
+            _captcha: "false",
+            _template: "table",
+            Reference: orderRef,
+            Magaca: fName,
+            Lambarka: fPhone,
+            Magaalada: fCity,
+            Xaafadda: fHood,
+            Tirada_Kiishashka: sacks + " Kiish",
+            Qiimaha_Kiishkii: "$7.00",
+            Wadarta_Guud: "$" + total,
+            Faahfaahin_Gaarsiinta: fNotes || "Ma jirto"
+          };
+
+          Object.keys(fields).forEach(function (k) {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = k;
+            input.value = fields[k];
+            hiddenForm.appendChild(input);
           });
+
+          document.body.appendChild(hiddenForm);
+          hiddenForm.submit();
+
+          setTimeout(function () {
+            hiddenForm.remove();
+            iframe.remove();
+            finishOrder();
+          }, 1800);
+        } catch (err) {
+          finishOrder();
+        }
         return;
       }
 
