@@ -1274,6 +1274,29 @@
           <textarea id="notes" rows="3" placeholder="Qor faahfaahin haddii ay jirto..."></textarea>
         </div>
 
+        <div id="feedContactFields" style="display: none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="feedName">Magacaaga</label>
+              <input type="text" id="feedName" placeholder="Tusaale: Axmed Cali" />
+            </div>
+            <div class="form-group">
+              <label for="feedPhone">Lambarkaaga</label>
+              <input type="tel" id="feedPhone" placeholder="+252 90..." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="feedCity">Magaalada</label>
+              <input type="text" id="feedCity" placeholder="Tusaale: Garowe" />
+            </div>
+            <div class="form-group">
+              <label for="feedNeighborhood">Xaafadda</label>
+              <input type="text" id="feedNeighborhood" placeholder="Tusaale: Waaberi" />
+            </div>
+          </div>
+        </div>
+
         <div id="feedFields" style="display: none; background: #f1fbf4; border: 1.5px solid rgba(11,107,58,0.16); border-radius: 16px; padding: 14px; margin-bottom: 14px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
             <div>
@@ -1358,6 +1381,24 @@
     const actionForm = document.getElementById("actionForm");
     const formStatus = document.getElementById("formStatus");
 
+    function setFeedRequired(isFeed) {
+      const genericLoc = document.getElementById("location");
+      const genericName = document.getElementById("fullName");
+      const genericPhone = document.getElementById("phone");
+      const genericRow = document.getElementById("genericContactRow");
+      const selectedGroup = document.getElementById("selectedDisplayGroup");
+      const feedIds = ["feedName", "feedPhone", "feedCity", "feedNeighborhood"];
+      if (genericLoc) genericLoc.required = !isFeed;
+      if (genericName) genericName.required = !isFeed;
+      if (genericPhone) genericPhone.required = !isFeed;
+      if (genericRow) genericRow.style.display = isFeed ? "none" : "block";
+      if (selectedGroup) selectedGroup.style.display = isFeed ? "none" : "block";
+      feedIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.required = isFeed;
+      });
+    }
+
     function openFormModal(mode, item) {
       formMode.value = mode;
       formItem.value = item;
@@ -1369,10 +1410,15 @@
 
       const treatFields = document.getElementById("treatFields");
       const feedFields = document.getElementById("feedFields");
+      const feedContactFields = document.getElementById("feedContactFields");
       const qtyGroup = document.getElementById("quantity")?.closest(".form-group");
+      const locationGroup = document.getElementById("location")?.closest(".form-group");
       if (treatFields) treatFields.style.display = "none";
       if (feedFields) feedFields.style.display = "none";
+      if (feedContactFields) feedContactFields.style.display = "none";
       if (qtyGroup) qtyGroup.style.display = "block";
+      if (locationGroup) locationGroup.style.display = "block";
+      setFeedRequired(false);
 
       if (mode === "buy") {
         modalTitle.textContent = "Iibso " + item;
@@ -1398,12 +1444,15 @@
         modalSubmitBtn.textContent = "Gudbi Xogta";
       } else if (mode === "feed") {
         modalTitle.textContent = "Iibso Calaf";
-        modalSubtitle.textContent = "Dooro tirada kiishashka (1-kii kiish = $7).";
+        modalSubtitle.textContent = "Buuxi xogta gaarsiinta iyo tirada kiishashka (1-kii kiish = $7).";
+        if (feedContactFields) feedContactFields.style.display = "block";
         if (feedFields) feedFields.style.display = "block";
         if (qtyGroup) qtyGroup.style.display = "none";
+        if (locationGroup) locationGroup.style.display = "none";
         priceGroup.style.display = "none";
-        notesLabel.textContent = "Faahfaahinta Gaarsiinta";
+        notesLabel.textContent = "Faahfaahin Gaarsiinta";
         modalSubmitBtn.textContent = "Iibso hadda";
+        setFeedRequired(true);
         updateFeedCalculator(1);
       }
 
@@ -1459,7 +1508,7 @@
 
     actionForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("fullName").value.trim();
+      const name = (document.getElementById("fullName")?.value || document.getElementById("feedName")?.value || "").trim();
       const item = formItem.value;
       const mode = formMode.value;
       let msg = "Mahadsanid " + name + "! Codsigaaga (" + item + ") waa la helay.";
