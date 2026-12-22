@@ -2878,6 +2878,161 @@ button,input,select,textarea{font-size:16px}
 .mobile-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.12);z-index:9999;justify-content:space-around;align-items:center}
 @media(prefers-color-scheme:dark){.mobile-bottom-nav{background:#111}}
 </style>
+
+<style id="haleel-modern-mobile-design">
+
+/* HALEEL MODERN MOBILE EXPERIENCE */
+
+*{
+    -webkit-tap-highlight-color: transparent;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+/* Smooth page entrance */
+.page{
+    animation: haleelFade .45s ease;
+}
+
+@keyframes haleelFade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Modern mobile cards */
+@media(max-width:768px){
+
+body{
+    padding-bottom:85px;
+}
+
+.card,
+.premium-service-card,
+.service-card,
+.property-card{
+    border-radius:24px !important;
+    padding:20px !important;
+    background:linear-gradient(145deg,#ffffff,#f3f8ff);
+    box-shadow:
+    0 12px 35px rgba(0,108,194,.12);
+    transition:.35s ease;
+    animation:cardFloat .6s ease;
+}
+
+.card:hover,
+.premium-service-card:hover{
+    transform:translateY(-6px);
+}
+
+@keyframes cardFloat{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Mobile buttons */
+button,
+.service-open-btn,
+.service-register-btn{
+    border-radius:18px !important;
+    min-height:48px;
+    font-weight:700;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(0,108,194,.18);
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+/* Glass header */
+header,
+.top-header{
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,.75);
+}
+
+/* Service grid */
+.services-grid,
+.premium-services,
+.property-grid{
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:18px;
+}
+
+/* Images */
+img{
+    border-radius:20px;
+}
+
+/* Floating bottom navigation */
+.mobile-bottom-nav{
+    backdrop-filter:blur(18px);
+    background:rgba(255,255,255,.85);
+    border-radius:25px 25px 0 0;
+    box-shadow:0 -10px 35px rgba(0,0,0,.12);
+}
+
+/* Hero animation */
+.hero,
+.home-hero{
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:before,
+.home-hero:before{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:#006CC2;
+    opacity:.12;
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    animation:circleMove 6s infinite alternate;
+}
+
+@keyframes circleMove{
+    from{transform:translate(0,0);}
+    to{transform:translate(-30px,40px);}
+}
+
+/* Inputs */
+input,
+select,
+textarea{
+    border-radius:16px !important;
+    min-height:48px;
+    border:1px solid #dbeafe;
+}
+
+/* Dark mode support */
+body.dark .card,
+body.dark .premium-service-card{
+    background:#111827;
+    color:white;
+}
+
+}
+
+</style>
+
 </head>
 <body>
 <section class="auth-gate" id="authGate">
