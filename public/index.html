@@ -2853,12 +2853,6 @@ body.dark .ejaar-listing-body h3{color:#f1f5f9}
  .farsamo-order-head h2{font-size:22px}
 }
 </style>
-
-<style id="account-header-edit-fix">
-.account-card-header{display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.account-card-header .edit-profile-btn{white-space:nowrap;}
-@media(max-width:600px){.account-card-header{align-items:flex-start;}.account-card-header .edit-profile-btn{padding:9px 12px;font-size:13px;}}
-</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -4410,13 +4404,8 @@ Website Settings.
 <div class="settings-grid">
 <div class="setting-card account-setting-card">
   <div class="setting-icon">👤</div>
-  <div class="account-card-header">
-    <div>
-      <h3>Account</h3>
-      <p>Information</p>
-    </div>
-    <button class="edit-profile-btn" onclick="openHaleelProfile()">✏️ Edit Profile</button>
-  </div>
+  <h3>Account</h3>
+  <p>Information</p>
   <div class="account-profile-photo" id="settingsAccountProfilePhoto" aria-label="Profile picture">
     <span class="account-profile-photo-icon" id="settingsAccountProfileIcon">👤</span>
     <img id="settingsAccountProfileImage" alt="Profile picture" style="display:none">
@@ -6722,50 +6711,5 @@ window.addEventListener("pageshow", function () {
 });
 </script>
 
-
-<style id="haleel-edit-profile-v2">
-.account-edit-header{display:flex;justify-content:space-between;align-items:center;gap:10px;}
-.edit-profile-btn{background:#006CC2;color:#fff;border:0;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer;}
-.edit-profile-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;align-items:center;justify-content:center;padding:20px;}
-.edit-profile-card{background:#fff;width:100%;max-width:430px;border-radius:28px;padding:24px;box-shadow:0 25px 70px rgba(0,0,0,.25);animation:epShow .3s ease;}
-@keyframes epShow{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-.edit-profile-card input{width:100%;padding:13px;border-radius:15px;border:1px solid #dbeafe;margin:8px 0;}
-.edit-avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;}
-.ep-save{background:#006CC2;color:#fff;border:0;padding:13px;border-radius:15px;width:100%;font-weight:700;}
-.ep-cancel{background:#eee;border:0;padding:13px;border-radius:15px;width:100%;margin-top:10px;}
-</style>
-
-<div class="edit-profile-modal" id="editProfileModal">
- <div class="edit-profile-card">
-  <h2>Edit Profile</h2>
-  <img id="editAvatar" class="edit-avatar" src="">
-  <input type="file" id="editPhoto" accept="image/*">
-  <input id="editFullName" placeholder="Magaca">
-  <input id="editPhone" placeholder="Lambarka">
-  <button class="ep-save" onclick="saveHaleelProfile()">Save Changes</button>
-  <button class="ep-cancel" onclick="closeHaleelProfile()">Cancel</button>
-  <p id="epMsg"></p>
- </div>
-</div>
-<script>
-function openHaleelProfile(){
- let d=localStorage.getItem('haleel_edit_date');
- if(d && (Date.now()-d)<604800000){alert('Waxaad mar kale bedeli kartaa profile-ka 7 days kadib.');return;}
- editProfileModal.style.display='flex';
- editFullName.value=localStorage.getItem('haleel_name')||'';
- editPhone.value=localStorage.getItem('haleel_phone')||'';
- editAvatar.src=localStorage.getItem('haleel_photo')||'';
-}
-function closeHaleelProfile(){editProfileModal.style.display='none';}
-editPhoto.onchange=function(){let r=new FileReader();r.onload=()=>editAvatar.src=r.result;r.readAsDataURL(this.files[0]);}
-function saveHaleelProfile(){
- localStorage.setItem('haleel_name',editFullName.value);
- localStorage.setItem('haleel_phone',editPhone.value);
- localStorage.setItem('haleel_photo',editAvatar.src);
- localStorage.setItem('haleel_edit_date',Date.now());
- alert('Profile-ka waa la bedelay. Isbedel kale kadib 7 days.');
- closeHaleelProfile();
-}
-</script>
 </body>
 </html>
