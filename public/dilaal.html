@@ -2,7 +2,7 @@
 <html lang="so">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Adeega Dilaal - Suuqa Guryaha & Dhulka</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -35,318 +35,14 @@
         }
     </script>
     <style>
-        body {
+        html, body {
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
+            touch-action: manipulation;
+            overscroll-behavior-y: contain;
         }
         /* Smooth fade-in animation */
-        .fade-in {
-            animation: fadeIn 0.25s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-    </style>
-</head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
-
-    <!-- Top Navigation Bar -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand Logo -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('raadi')">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-md shadow-emerald-700/20">
-                        <i class="fa-solid fa-house-chimney text-lg sm:text-xl"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-none">
-                            Adeega <span class="text-emerald-700">Dilaal</span>
-                        </h1>
-                        <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Suuqa Guryaha & Dhulka</p>
-                    </div>
-                </div>
-
-                <!-- Navigation Tabs -->
-                <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60">
-                    <button id="nav-raadi" onclick="switchTab('raadi')"
-                        class="flex items-center space-x-2 px-3 sm:px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-emerald-700 shadow-sm">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <span>Raadi</span>
-                    </button>
-                    <button id="nav-iibi" onclick="switchTab('iibi')"
-                        class="flex items-center space-x-2 px-3 sm:px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900">
-                        <i class="fa-solid fa-circle-plus"></i>
-                        <span>Soo Gudbi / Iibi</span>
-                    </button>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-        <!-- Toast Notification -->
-        <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm w-full bg-slate-900 text-white rounded-2xl shadow-2xl p-4 flex items-center space-x-3 border border-slate-700 fade-in">
-            <div id="toast-icon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-check"></i>
-            </div>
-            <p id="toast-message" class="text-sm font-medium flex-grow"></p>
-            <button onclick="hideToast()" class="text-slate-400 hover:text-white transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <!-- ============================================ -->
-        <!-- SECTION 1: RAADI (SEARCH / MARKETPLACE)      -->
-        <!-- ============================================ -->
-        <section id="section-raadi" class="fade-in">
-            <!-- Hero Banner -->
-            <div class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 rounded-3xl p-6 sm:p-10 text-white shadow-lg mb-8 relative overflow-hidden">
-                <div class="absolute -right-12 -top-12 w-56 h-56 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
-                <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-emerald-400/20 rounded-full blur-2xl pointer-events-none"></div>
-
-                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                    <div class="max-w-2xl">
-                        <span class="inline-flex items-center space-x-1.5 bg-white/15 backdrop-blur-sm text-emerald-50 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-                            <i class="fa-solid fa-bolt text-amber-300"></i>
-                            <span>Xogta Tooska ah (Real-time)</span>
-                        </span>
-                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                            Raadi Guri ama Dhul ku habboon rabitaankaaga
-                        </h2>
-                        <p class="mt-2.5 text-emerald-50/90 text-sm sm:text-base max-w-xl">
-                            Halkan ka hel dhammaan guryaha Fiilada, Taxtaxa ah iyo dhulka iibka ah ee si toos ah loogu soo daabacay Adeega Dilaal.
-                        </p>
-                    </div>
-                    <div class="flex-shrink-0">
-                        <button onclick="switchTab('iibi')"
-                            class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white text-emerald-800 hover:bg-emerald-50 font-bold px-6 py-3.5 rounded-2xl shadow-md transition-all active:scale-95">
-                            <i class="fa-solid fa-plus-circle"></i>
-                            <span>Iibi Guri ama Dhul</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Search & Filters Bar -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-8">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-                    <!-- Keyword Search -->
-                    <div class="md:col-span-5 relative">
-                        <label for="search-input" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
-                            Raadi (Magaalo, Xaafad, Magaca)
-                        </label>
-                        <div class="relative">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                            <input type="text" id="search-input" oninput="applyFilters()"
-                                placeholder="Tusaale: Garowe, Hodan, Cabdi..."
-                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 transition-all">
-                        </div>
-                    </div>
-
-                    <!-- Property Type Filter -->
-                    <div class="md:col-span-3">
-                        <label for="filter-type" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
-                            Nooca Dilaalka
-                        </label>
-                        <select id="filter-type" onchange="handleFilterTypeChange()"
-                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
-                            <option value="all">Dhammaan (Guri & Dhul)</option>
-                            <option value="Guri">Guri</option>
-                            <option value="Dhul">Dhul</option>
-                        </select>
-                    </div>
-
-                    <!-- City Filter -->
-                    <div class="md:col-span-2">
-                        <label for="filter-city" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
-                            Magaalada
-                        </label>
-                        <select id="filter-city" onchange="applyFilters()"
-                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
-                            <option value="all">Dhammaan</option>
-                        </select>
-                    </div>
-
-                    <!-- House Type Filter (Only visible when Guri or All is selected) -->
-                    <div id="filter-house-type-container" class="md:col-span-2">
-                        <label for="filter-house-type" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
-                            Nooca Guriga
-                        </label>
-                        <select id="filter-house-type" onchange="applyFilters()"
-                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
-                            <option value="all">Dhammaan</option>
-                            <option value="Fiilo">Fiilo</option>
-                            <option value="Taxtax">Taxtax</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Results Summary Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600">
-                    <div class="flex items-center space-x-2">
-                        <span class="font-bold text-slate-900" id="results-count">0</span>
-                        <span>waxyaabood oo la helay</span>
-                        <span id="live-status" class="inline-flex items-center space-x-1 ml-2 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>Toos ah</span>
-                        </span>
-                    </div>
-                    <button onclick="resetFilters()" class="text-emerald-700 hover:text-emerald-800 font-semibold flex items-center space-x-1">
-                        <i class="fa-solid fa-rotate-left text-xs"></i>
-                        <span>Nadiifi raadinta</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Loading State -->
-            <div id="loading-state" class="py-16 text-center">
-                <div class="w-12 h-12 border-4 border-emerald-200 border-t-emerald-700 rounded-full animate-spin mx-auto mb-4"></div>
-                <p class="text-slate-600 font-medium">Waxaa la soo kicinayaa xogta suuqa...</p>
-            </div>
-
-            <!-- Empty State -->
-            <div id="empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-sm">
-                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
-                    <i class="fa-solid fa-house-circle-xmark"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-900">Waxba lama helin</h3>
-                <p class="text-slate-500 text-sm mt-1 max-w-md mx-auto">
-                    Ma jiro guri ama dhul waafaqsan raadintaada. Isku day inaad beddesho shuruudaha raadinta ama soo gudbi guri/dhul cusub.
-                </p>
-                <div class="mt-6 flex flex-wrap justify-center gap-3">
-                    <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors">
-                        Muuji Dhammaan
-                    </button>
-                    <button onclick="switchTab('iibi')" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors">
-                        Soo Gudbi Hadda
-                    </button>
-                </div>
-            </div>
-
-            <!-- Property Cards Grid -->
-            <div id="listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Cards will be dynamically injected here -->
-            </div>
-        </section>
-
-        <!-- ============================================ -->
-        <!-- SECTION 2: SOO GUDBI / IIBI (PUBLISH FORM)   -->
-        <!-- ============================================ -->
-        <section id="section-iibi" class="hidden fade-in max-w-3xl mx-auto">
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-                <!-- Form Header -->
-                <div class="bg-slate-900 text-white p-6 sm:p-8 relative overflow-hidden">
-                    <div class="absolute -right-8 -top-8 w-40 h-40 bg-emerald-500/20 rounded-full blur-2xl"></div>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight relative z-10">
-                        Soo Gudbi Guri ama Dhul
-                    </h2>
-                    <p class="text-slate-300 text-sm mt-1.5 relative z-10">
-                        Buuxi foomka hoose si gurigaaga ama dhulkaaga looga arko si toos ah (Public) qaybta Raadi.
-                    </p>
-                </div>
-
-                <!-- Publish Form -->
-                <form id="publish-form" onsubmit="handlePublishSubmit(event)" class="p-6 sm:p-8 space-y-6">
-
-                    <!-- Always Visible: Basic Info -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <!-- Magaalada -->
-                        <div>
-                            <label for="input-city" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                                Magaalada <span class="text-red-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <i class="fa-solid fa-city absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="input-city" list="somali-cities" required
-                                    placeholder="Dooro ama qor magaalada"
-                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
-                                <datalist id="somali-cities">
-                                    <option value="Garowe">
-                                    <option value="Muqdisho">
-                                    <option value="Hargeysa">
-                                    <option value="Boosaaso">
-                                    <option value="Gaalkacyo">
-                                    <option value="Kismaayo">
-                                    <option value="Baydhabo">
-                                    <option value="Berbera">
-                                    <option value="Burco">
-                                    <option value="Qardho">
-                                    <option value="Beledweyne">
-                                </datalist>
-                            </div>
-                        </div>
-
-                        <!-- Xaafadda -->
-                        <div>
-                            <label for="input-neighborhood" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                                Xaafadda <span class="text-red-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <i class="fa-solid fa-map-pin absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="input-neighborhood" required
-                                    placeholder="Tusaale: Hodan, Hantiwadaag..."
-                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Magacaaga -->
-                    <div>
-                        <label for="input-seller-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                            Magacaaga <span class="text-red-500">*</span>
-                        </label>
-                        <div class="relative">
-                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                            <input type="text" id="input-seller-name" required
-                                placeholder="Gali magacaaga oo buuxa"
-                                class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
-                        </div>
-                    </div>
-
-                    <!-- Nooca Dilaalka Selector -->
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-2">
-                            Nooca Dilaalka <span class="text-red-500">*</span>
-                        </label>
-                        <div class="grid grid-cols-2 gap-4">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="propertyType" value="Guri" checked onchange="toggleFormFields()" class="peer sr-only">
-                                <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 transition-all hover:border-slate-300">
-                                    <i class="fa-solid fa-house text-2xl mb-1.5"></i>
-                                    <span class="font-bold text-base">Guri</span>
-                                    <span class="text-xs opacity-75">Fiilo ama Taxtax</span>
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="propertyType" value="Dhul" onchange="toggleFormFields()" class="peer sr-only">
-                                <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 transition-all hover:border-slate-300">
-                                    <i class="fa-solid fa-mountain-sun text-2xl mb-1.5"></i>
-                                    <span class="font-bold text-base">Dhul</span>
-                                    <span class="text-xs opacity-75">Banaan / Goob ganacsi</span>
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-
+        /* ... existing code ... -->
                     <!-- DYNAMIC FIELDS: GURI -->
                     <div id="fields-guri" class="space-y-5 pt-4 border-t border-slate-100 fade-in">
                         <div class="flex items-center space-x-2 text-emerald-800 font-bold text-sm">
@@ -376,41 +72,29 @@
                                     <i class="fa-solid fa-bed absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
                                     <input type="number" id="input-rooms" min="1" placeholder="Tusaale: 4"
                                         class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
-                                </div>
-                            </div>
-                            <div>
-                                <label for="input-bathrooms" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                                    Immisa Suuli <span class="text-red-500">*</span>
+                        <!-- Location-ka Guriga (GPS Coordinates Only) -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="block text-sm font-semibold text-slate-700">
+                                    Location-ka Guriga (GPS Coordinates oo keliya) <span class="text-red-500">*</span>
                                 </label>
-                                <div class="relative">
-                                    <i class="fa-solid fa-bath absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                    <input type="number" id="input-bathrooms" min="1" placeholder="Tusaale: 3"
-                                        class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                                <button type="button" onclick="getMyGPS('house')"
+                                    class="inline-flex items-center space-x-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors">
+                                    <i class="fa-solid fa-location-crosshairs"></i>
+                                    <span>Soo qaado GPS-kayga</span>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="input-house-lat" class="block text-xs font-medium text-slate-500 mb-1">Latitude (-90 ilaa 90)</label>
+                                    <input type="number" id="input-house-lat" step="any" min="-90" max="90" placeholder="Tusaale: 8.4021"
+                                        class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Cabirka Guriga -->
-                        <div>
-                            <label for="input-house-size" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                                Cabirka Guriga <span class="text-red-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <i class="fa-solid fa-ruler-combined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="input-house-size" placeholder="Tusaale: 20x20m"
-                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
-                            </div>
-                        </div>
-
-                        <!-- Location-ka Guriga -->
-                        <div>
-                            <label for="input-house-location" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                                Location-ka Guriga <span class="text-red-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="input-house-location" placeholder="Tusaale: Agagaarka Jaamacadda / Laamiga"
-                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                                <div>
+                                    <label for="input-house-lng" class="block text-xs font-medium text-slate-500 mb-1">Longitude (-180 ilaa 180)</label>
+                                    <input type="number" id="input-house-lng" step="any" min="-180" max="180" placeholder="Tusaale: 48.4828"
+                                        class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -433,16 +117,78 @@
                                     class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Location-ka Dhulka -->
-                        <div>
-                            <label for="input-land-location" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                                Location-ka Dhulka <span class="text-red-500">*</span>
+                    <!-- Sawirka Guriga ama Dhulka (Shared) -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            Soo geli Sawirka Guriga ama Dhulka
+                        </label>
+                        <div id="image-upload-area"
+                            onclick="document.getElementById('input-image').click()"
+                            class="relative border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl p-6 text-center cursor-pointer transition-all">
+                            <input type="file" id="input-image" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                            
+                            <!-- Placeholder State -->
+                            <div id="image-placeholder" class="flex flex-col items-center justify-center space-y-2">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-700">Riix halkan si aad u soo geliso sawir</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Sawirka si toos ah ayaa loo yareynayaa (Max 600px JPEG)</p>
+                                </div>
+                            </div>
+
+                            <!-- Preview State -->
+                        <!-- Location-ka Dhulka (GPS Coordinates Only) -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="block text-sm font-semibold text-slate-700">
+                                    Location-ka Dhulka (GPS Coordinates oo keliya) <span class="text-red-500">*</span>
+                                </label>
+                                <button type="button" onclick="getMyGPS('land')"
+                                    class="inline-flex items-center space-x-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200 transition-colors">
+                                    <i class="fa-solid fa-location-crosshairs"></i>
+                                    <span>Soo qaado GPS-kayga</span>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="input-land-lat" class="block text-xs font-medium text-slate-500 mb-1">Latitude (-90 ilaa 90)</label>
+                                    <input type="number" id="input-land-lat" step="any" min="-90" max="90" placeholder="Tusaale: 8.4021"
+                                        class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                                </div>
+                                <div>
+                                    <label for="input-land-lng" class="block text-xs font-medium text-slate-500 mb-1">Longitude (-180 ilaa 180)</label>
+                                    <input type="number" id="input-land-lng" step="any" min="-180" max="180" placeholder="Tusaale: 48.4828"
+                                        class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Upload Field -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <label for="input-image" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Soo geli Sawirka Guriga ama Dhulka
+                        </label>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <label for="input-image"
+                                class="w-full sm:w-auto flex-grow flex items-center justify-center px-4 py-4 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 hover:bg-emerald-50 hover:border-emerald-400 cursor-pointer transition-all text-slate-600">
+                                <div class="text-center">
+                                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-emerald-600 mb-1"></i>
+                                    <p class="text-sm font-semibold">Riix halkan si aad sawir u doorato</p>
+                                    <p class="text-xs text-slate-400">JPG, PNG (Si toos ah ayaa loo yareynayaa)</p>
+                                </div>
+                                <input type="file" id="input-image" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
                             </label>
-                            <div class="relative">
-                                <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="input-land-location" placeholder="Tusaale: Laamiga cusub agtiisa, Koonfurta magaalada"
-                                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                            <div id="image-preview-container" class="hidden relative w-full sm:w-32 h-28 rounded-2xl overflow-hidden border border-slate-200 flex-shrink-0 bg-slate-100">
+                                <img id="image-preview" src="" alt="Preview" class="w-full h-full object-cover">
+                                <button type="button" onclick="clearImage()"
+                                    class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/70 text-white text-xs flex items-center justify-center hover:bg-red-600">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -500,9 +246,16 @@
                         <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
                             <i class="fa-solid fa-location-dot"></i>
                         </div>
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase">Location-ka</p>
-                            <p id="modal-location" class="text-sm font-semibold text-slate-900"></p>
+                        <div class="flex-grow">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">GPS Coordinates (Lat, Lng)</p>
+                            <div class="flex items-center justify-between gap-2 mt-0.5">
+                                <p id="modal-location" class="text-sm font-bold text-slate-900 font-mono"></p>
+                                <button id="modal-copy-gps" type="button"
+                                    class="inline-flex items-center space-x-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Koobiyee GPS</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -540,11 +293,33 @@
 
         // Global State
         let allListings = [];
+        let uploadedImageBase64 = '';
         let db = null;
         let auth = null;
         let currentUser = null;
         let appId = typeof __app_id !== 'undefined' ? __app_id : 'adeega-dilaal-app';
         let useFirestore = false;
+        let selectedImageBase64 = '';
+
+        // Disable Pinch-to-Zoom and Double-Tap Zoom
+        document.addEventListener('gesturestart', function (e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('touchmove', function (e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, { passive: false });
 
         // Realistic Somali sample listings (shown when DB is empty initially)
         const sampleListings = [
@@ -558,7 +333,10 @@
                 rooms: 5,
                 bathrooms: 4,
                 size: '20x20m',
-                location: 'Agagaarka Isbitaalka Guud ee Garowe',
+                latitude: 8.4021,
+                longitude: 48.4828,
+                location: '8.4021, 48.4828',
+                imageUrl: '',
                 price: 68000,
                 isSample: true
             },
@@ -572,7 +350,10 @@
                 rooms: 4,
                 bathrooms: 2,
                 size: '15x20m',
-                location: 'Jidka Maka Al-Mukarama agtiisa',
+                latitude: 2.0469,
+                longitude: 45.3182,
+                location: '2.0469, 45.3182',
+                imageUrl: '',
                 price: 45000,
                 isSample: true
             },
@@ -586,7 +367,10 @@
                 rooms: null,
                 bathrooms: null,
                 size: '20x30m',
-                location: 'Laamiga cusub ee galbeedka magaalada',
+                latitude: 9.5624,
+                longitude: 44.0770,
+                location: '9.5624, 44.0770',
+                imageUrl: '',
                 price: 32000,
                 isSample: true
             }
@@ -594,6 +378,18 @@
 
         // Set footer year
         document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+        // Disable pinch-to-zoom and double-tap zoom
+        document.addEventListener('gesturestart', (e) => e.preventDefault());
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) e.preventDefault();
+            lastTouchEnd = now;
+        }, false);
 
         // Initialize Firebase
         async function initFirebase() {
@@ -668,6 +464,113 @@
         function formatPrice(num) {
             const val = Number(num) || 0;
             return '$' + val.toLocaleString('en-US');
+        }
+
+        // Copy GPS Coordinates helper (iframe-safe)
+        window.copyGPS = function(event, coordsText) {
+            if (event) event.stopPropagation();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = coordsText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`GPS waa la koobiyeeyay: ${coordsText}`);
+            } catch (err) {
+                showToast("Waa la koobiyayn waayay GPS-ka.", true);
+            }
+            document.body.removeChild(tempInput);
+        };
+
+        // Handle Image Upload & Compression (Max width 600px, JPEG 0.7)
+        window.handleImageUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast("Fadlan dooro fayl sawir ah (JPEG, PNG, iwm).", true);
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 600;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    selectedImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                    document.getElementById('image-preview').src = selectedImageBase64;
+                    document.getElementById('image-placeholder').classList.add('hidden');
+                    document.getElementById('image-preview-container').classList.remove('hidden');
+                    showToast("Sawirka waa la diyaariyay.");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.removeSelectedImage = function(event) {
+            if (event) event.stopPropagation();
+            selectedImageBase64 = '';
+            document.getElementById('input-image').value = '';
+            document.getElementById('image-preview').src = '';
+            document.getElementById('image-preview-container').classList.add('hidden');
+            document.getElementById('image-placeholder').classList.remove('hidden');
+        };
+
+        // Auto-fill current GPS coordinates
+        window.getCurrentGPS = function() {
+            if (!navigator.geolocation) {
+                showToast("Aaladdaadu ma taageerto GPS.", true);
+                return;
+            }
+
+            const btn = document.getElementById('btn-get-gps');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Waa la raadinayaa...</span>`;
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = Number(position.coords.latitude.toFixed(6));
+                    const lng = Number(position.coords.longitude.toFixed(6));
+                    document.getElementById('input-lat').value = lat;
+                    document.getElementById('input-lng').value = lng;
+                    showToast(`GPS waa la helay: ${lat}, ${lng}`);
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                },
+                (error) => {
+                    console.error("Geolocation error:", error);
+                    showToast("GPS lama heli karin. Fadlan u ogolow Location ama gacanta ku qor.", true);
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        };
+
+        // Format GPS display string for any listing
+        function getFormattedCoords(item) {
+            if (typeof item.lat === 'number' && typeof item.lng === 'number') {
+                return `${item.lat.toFixed(4)}, ${item.lng.toFixed(4)}`;
+            }
+            if (item.location) return item.location;
+            return 'GPS lama hayo';
         }
 
         // Populate City dropdown dynamically
@@ -750,22 +653,29 @@
             emptyState.classList.add('hidden');
             grid.innerHTML = items.map(item => {
                 const isHouse = item.propertyType === 'Guri';
-                const badgeBg = isHouse ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
                 const headerAccent = isHouse ? 'from-emerald-600 to-teal-700' : 'from-amber-600 to-orange-600';
                 const iconClass = isHouse ? 'fa-house-chimney' : 'fa-mountain-sun';
+                const gpsText = (item.latitude !== undefined && item.longitude !== undefined)
+                    ? `${item.latitude}, ${item.longitude}`
+                    : (item.location || '');
 
                 return `
                     <article onclick="openDetailModal('${item.id}')"
                         class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col">
-                        <!-- Card Top Accent Banner -->
-                        <div class="h-28 bg-gradient-to-br ${headerAccent} p-4 flex flex-col justify-between relative overflow-hidden">
-                            <i class="fa-solid ${iconClass} absolute -right-3 -bottom-3 text-7xl text-white/15 group-hover:scale-110 transition-transform duration-300"></i>
+                        <!-- Card Top Image / Accent Banner -->
+                        <div class="h-40 bg-gradient-to-br ${headerAccent} p-4 flex flex-col justify-between relative overflow-hidden">
+                            ${item.imageUrl ? `
+                                <img src="${item.imageUrl}" alt="${escapeHtml(item.city)}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-slate-900/30"></div>
+                            ` : `
+                                <i class="fa-solid ${iconClass} absolute -right-3 -bottom-3 text-7xl text-white/15 group-hover:scale-110 transition-transform duration-300"></i>
+                            `}
                             <div class="flex items-center justify-between relative z-10">
                                 <span class="inline-flex items-center space-x-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-white/95 shadow-sm ${isHouse ? 'text-emerald-800' : 'text-amber-800'}">
                                     <i class="fa-solid ${iconClass} text-[10px]"></i>
                                     <span>${item.propertyType}</span>
                                 </span>
-                                ${isHouse && item.houseType ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900/40 backdrop-blur-sm text-white">${item.houseType}</span>` : ''}
+                                ${isHouse && item.houseType ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900/60 backdrop-blur-sm text-white">${item.houseType}</span>` : ''}
                             </div>
                             <div class="relative z-10">
                                 <p class="text-2xl font-black text-white tracking-tight drop-shadow-sm">${formatPrice(item.price)}</p>
@@ -782,9 +692,15 @@
                                 <h3 class="text-base font-bold text-slate-900 line-clamp-1">
                                     ${isHouse ? `${escapeHtml(item.houseType || 'Guri')} iib ah - ${escapeHtml(item.neighborhood)}` : `Dhul iib ah - ${escapeHtml(item.neighborhood)}`}
                                 </h3>
-                                <p class="text-xs text-slate-500 mt-1 line-clamp-1">
-                                    <i class="fa-solid fa-map-pin mr-1 text-slate-400"></i>${escapeHtml(item.location)}
-                                </p>
+                                <div class="flex items-center justify-between gap-2 mt-1.5">
+                                    <p class="text-xs text-slate-500 font-mono truncate">
+                                        <i class="fa-solid fa-location-crosshairs mr-1 text-slate-400"></i>${escapeHtml(gpsText)}
+                                    </p>
+                                    <button type="button" onclick="event.stopPropagation(); copyGPS('${escapeHtml(gpsText)}')"
+                                        class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 transition-colors flex-shrink-0">
+                                        <i class="fa-regular fa-copy mr-0.5"></i>Koobiyee GPS
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Specific Details -->
@@ -848,7 +764,11 @@
 
             document.getElementById('modal-title').textContent = `${item.city}, ${item.neighborhood}`;
             document.getElementById('modal-price').textContent = formatPrice(item.price);
-            document.getElementById('modal-location').textContent = item.location || 'Lama sheegin';
+            const gpsText = (item.latitude !== undefined && item.longitude !== undefined)
+                ? `${item.latitude}, ${item.longitude}`
+                : (item.location || 'Lama sheegin');
+            document.getElementById('modal-location').textContent = gpsText;
+            document.getElementById('modal-copy-gps').onclick = () => copyGPS(gpsText);
             document.getElementById('modal-seller').textContent = item.sellerName || 'Lama sheegin';
 
             const specsEl = document.getElementById('modal-specs');
@@ -948,6 +868,7 @@
                 sellerName,
                 propertyType,
                 price,
+                imageUrl: uploadedImageBase64 || '',
                 createdAtMs: Date.now()
             };
 
@@ -956,10 +877,15 @@
                 const rooms = Number(document.getElementById('input-rooms').value);
                 const bathrooms = Number(document.getElementById('input-bathrooms').value);
                 const size = document.getElementById('input-house-size').value.trim();
-                const location = document.getElementById('input-house-location').value.trim();
+                const latVal = parseFloat(document.getElementById('input-house-lat').value);
+                const lngVal = parseFloat(document.getElementById('input-house-lng').value);
 
-                if (!rooms || !bathrooms || !size || !location) {
-                    showToast("Fadlan buuxi dhammaan xogta guriga.", true);
+                if (!rooms || !bathrooms || !size || isNaN(latVal) || isNaN(lngVal)) {
+                    showToast("Fadlan buuxi dhammaan xogta guriga iyo GPS Coordinates (Lat/Lng).", true);
+                    return;
+                }
+                if (latVal < -90 || latVal > 90 || lngVal < -180 || lngVal > 180) {
+                    showToast("Fadlan geli GPS Coordinates sax ah (Lat: -90..90, Lng: -180..180).", true);
                     return;
                 }
 
@@ -967,13 +893,20 @@
                 payload.rooms = rooms;
                 payload.bathrooms = bathrooms;
                 payload.size = size;
-                payload.location = location;
+                payload.latitude = Number(latVal.toFixed(6));
+                payload.longitude = Number(lngVal.toFixed(6));
+                payload.location = `${payload.latitude}, ${payload.longitude}`;
             } else {
                 const size = document.getElementById('input-land-size').value.trim();
-                const location = document.getElementById('input-land-location').value.trim();
+                const latVal = parseFloat(document.getElementById('input-land-lat').value);
+                const lngVal = parseFloat(document.getElementById('input-land-lng').value);
 
-                if (!size || !location) {
-                    showToast("Fadlan buuxi cabirka iyo location-ka dhulka.", true);
+                if (!size || isNaN(latVal) || isNaN(lngVal)) {
+                    showToast("Fadlan buuxi cabirka iyo GPS Coordinates (Lat/Lng) ee dhulka.", true);
+                    return;
+                }
+                if (latVal < -90 || latVal > 90 || lngVal < -180 || lngVal > 180) {
+                    showToast("Fadlan geli GPS Coordinates sax ah (Lat: -90..90, Lng: -180..180).", true);
                     return;
                 }
 
@@ -981,7 +914,9 @@
                 payload.rooms = null;
                 payload.bathrooms = null;
                 payload.size = size;
-                payload.location = location;
+                payload.latitude = Number(latVal.toFixed(6));
+                payload.longitude = Number(lngVal.toFixed(6));
+                payload.location = `${payload.latitude}, ${payload.longitude}`;
             }
 
             const submitBtn = document.getElementById('submit-btn');
@@ -1003,8 +938,9 @@
                     applyFilters();
                 }
 
-                // Reset form
+                // Reset form & image
                 document.getElementById('publish-form').reset();
+                clearImage();
                 toggleFormFields();
 
                 showToast("Guul! Xogtaada waa la daabacay.");
@@ -1016,6 +952,85 @@
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i><span>Iibi</span>`;
             }
+        };
+
+        // Image Upload & Canvas Compression (Max 600px width, 0.7 JPEG quality)
+        window.handleImageUpload = function(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast("Fadlan soo geli fayl sawir ah oo keliya.", true);
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 600;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                    document.getElementById('image-preview').src = uploadedImageBase64;
+                    document.getElementById('image-preview-container').classList.remove('hidden');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearImage = function() {
+            uploadedImageBase64 = '';
+            const input = document.getElementById('input-image');
+            if (input) input.value = '';
+            document.getElementById('image-preview').src = '';
+            document.getElementById('image-preview-container').classList.add('hidden');
+        };
+
+        // Auto-fill GPS Coordinates using Geolocation API
+        window.getMyGPS = function(target) {
+            if (!navigator.geolocation) {
+                showToast("Browser-kaagu ma taageero GPS.", true);
+                return;
+            }
+            showToast("Waxaa la soo qaadayaa goobtaada (GPS)...");
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(6);
+                    const lng = pos.coords.longitude.toFixed(6);
+                    if (target === 'house') {
+                        document.getElementById('input-house-lat').value = lat;
+                        document.getElementById('input-house-lng').value = lng;
+                    } else {
+                        document.getElementById('input-land-lat').value = lat;
+                        document.getElementById('input-land-lng').value = lng;
+                    }
+                    showToast("GPS Coordinates waa la buuxiyay!");
+                },
+                () => {
+                    showToast("Lama heli karin GPS-kaaga. Fadlan gacanta ku geli.", true);
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        };
+
+        // Copy GPS helper (iFrame-safe)
+        window.copyGPS = function(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast("GPS Coordinates waa la koobiyeeyay: " + text);
         };
 
         // Toast Helper
