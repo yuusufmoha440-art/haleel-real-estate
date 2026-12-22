@@ -16,6 +16,8 @@
       --deep-green: #063d22;
       --gold: #d4a017;
       --gold-light: #f3c94c;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
       --bg: #f4fff7;
       --surface: rgba(255, 255, 255, 0.96);
       --text: #102a1c;
@@ -47,7 +49,8 @@
       touch-action: pan-x pan-y;
     }
 
-    body.drawer-open {
+    body.drawer-open,
+    body.modal-open {
       overflow: hidden;
     }
 
@@ -76,7 +79,6 @@
       gap: 12px;
     }
 
-    /* Menu Toggle Button (Left) */
     .menu-toggle {
       display: none;
       align-items: center;
@@ -90,12 +92,6 @@
       font-size: 1.35rem;
       line-height: 1;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .menu-toggle:active {
-      transform: scale(0.94);
-      background: rgba(255, 255, 255, 0.24);
     }
 
     .logo {
@@ -142,7 +138,7 @@
       background: var(--gold-light);
     }
 
-    /* Left Slide-Out Drawer (Hidden until opened) */
+    /* Left Slide-Out Drawer */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -215,13 +211,6 @@
       font-size: 1.2rem;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .drawer-close:active {
-      background: rgba(11, 107, 58, 0.2);
     }
 
     .drawer-nav {
@@ -269,11 +258,11 @@
     /* Hero */
     .hero {
       position: relative;
-      min-height: 100vh;
-      padding: 130px 8% 80px;
+      min-height: 92vh;
+      padding: 130px 8% 72px;
       background:
-        linear-gradient(135deg, rgba(6, 61, 34, 0.85), rgba(21, 153, 87, 0.6)),
-        url("https://images.unsplash.com/photo-1500595046743-cd271d694d30") center / cover no-repeat;
+        linear-gradient(135deg, rgba(6, 61, 34, 0.86), rgba(21, 153, 87, 0.62)),
+        url("https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1400&q=80") center / cover no-repeat;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -329,13 +318,13 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      font-size: clamp(2.2rem, 6vw, 4.1rem);
       line-height: 1.1;
       text-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
     }
 
     .hero p {
-      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-size: clamp(1rem, 2.2vw, 1.32rem);
       margin: 16px auto 28px;
       max-width: 600px;
       color: #eefcf3;
@@ -375,7 +364,7 @@
 
     /* Sections */
     section {
-      padding: 88px 8%;
+      padding: 84px 8%;
       scroll-margin-top: 76px;
     }
 
@@ -385,7 +374,7 @@
 
     .section-heading {
       text-align: center;
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto 40px;
     }
 
@@ -401,7 +390,7 @@
 
     h2 {
       color: var(--dark-green);
-      font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
       line-height: 1.2;
     }
 
@@ -411,10 +400,10 @@
       font-size: 0.98rem;
     }
 
-    /* Cards */
+    /* Cards Grid */
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 24px;
     }
 
@@ -422,58 +411,106 @@
       background: var(--surface);
       border: 1px solid rgba(21, 153, 87, 0.16);
       border-radius: 22px;
-      padding: 34px 24px;
-      text-align: center;
+      overflow: hidden;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-6px);
       border-color: rgba(212, 160, 23, 0.65);
       box-shadow: 0 20px 40px rgba(11, 107, 58, 0.16);
     }
 
-    .card:active {
-      transform: scale(0.98);
+    .card-img-wrap {
+      width: 100%;
+      height: 195px;
+      background: linear-gradient(135deg, #dff5e7, #c2ebd2);
+      position: relative;
+      overflow: hidden;
     }
 
-    .float-card {
-      animation: gentleFloat 6s ease-in-out infinite;
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
     }
 
-    .float-card.delay-1 {
-      animation-delay: 1.4s;
+    .card:hover .card-img-wrap img {
+      transform: scale(1.06);
     }
 
-    .leaf-card {
-      background: linear-gradient(160deg, #ffffff 65%, #e6f9ed 100%);
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 107, 58, 0.9);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
     }
 
-    .icon {
-      font-size: 3.1rem;
-      margin-bottom: 14px;
-      display: inline-block;
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      text-align: left;
     }
 
-    .pulse-icon {
-      animation: pulseGlow 2.4s ease-in-out infinite;
-    }
-
-    .leaf-float {
-      animation: leafSway 4.5s ease-in-out infinite;
-    }
-
-    .card h3 {
+    .card-body h3 {
       color: var(--dark-green);
-      font-size: 1.38rem;
-      margin-bottom: 10px;
+      font-size: 1.32rem;
+      margin-bottom: 8px;
     }
 
-    .card p {
+    .card-body p {
       color: var(--muted);
-      margin-bottom: 22px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-actions.single {
+      grid-template-columns: 1fr;
+    }
+
+    .treatment-card {
+      padding: 28px 22px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .treatment-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(21, 153, 87, 0.14), rgba(212, 160, 23, 0.16));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      margin-bottom: 14px;
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    .treatment-card .card-body {
+      padding: 0;
+      text-align: center;
+      width: 100%;
     }
 
     /* Buttons */
@@ -483,11 +520,11 @@
       justify-content: center;
       gap: 8px;
       text-decoration: none;
-      padding: 13px 26px;
-      min-height: 48px;
+      padding: 12px 18px;
+      min-height: 46px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.93rem;
       border: none;
       cursor: pointer;
       transition: transform 0.2s ease, background 0.2s ease;
@@ -500,7 +537,7 @@
     .btn-primary {
       background: var(--green);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(21, 153, 87, 0.28);
+      box-shadow: 0 6px 16px rgba(21, 153, 87, 0.26);
     }
 
     .btn-primary:hover {
@@ -521,40 +558,26 @@
     .btn-gold {
       background: var(--gold);
       color: #092616;
-      box-shadow: 0 8px 20px rgba(212, 160, 23, 0.3);
+      box-shadow: 0 6px 16px rgba(212, 160, 23, 0.28);
     }
 
     .btn-gold:hover {
       background: var(--gold-light);
     }
 
-    /* Care Desk Strip */
-    .care-desk {
-      margin-top: 32px;
-      background: #fff;
-      border-left: 6px solid var(--gold);
-      border-radius: 18px;
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #072613;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
     }
 
-    .care-desk h3 {
-      color: var(--dark-green);
-      margin-bottom: 4px;
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      color: #fff;
     }
 
-    .care-desk p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Customer Satisfaction */
-    .customer-box {
+    /* Barako Care Section */
+    .care-box {
       background: linear-gradient(135deg, var(--green), var(--deep-green));
       color: #fff;
       padding: 54px 28px;
@@ -563,15 +586,168 @@
       box-shadow: 0 18px 44px rgba(6, 61, 34, 0.24);
     }
 
-    .customer-box h2 {
+    .care-box h2 {
       color: #fff;
       margin-top: 8px;
     }
 
-    .customer-box p {
-      max-width: 600px;
-      margin: 12px auto 26px;
+    .care-box p {
+      max-width: 580px;
+      margin: 12px auto 28px;
       color: #e9f9ef;
+    }
+
+    .care-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .care-actions .btn {
+      min-width: 210px;
+      font-size: 1rem;
+      padding: 14px 28px;
+    }
+
+    /* Modal Form */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 35, 19, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      z-index: 2000;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(6, 35, 19, 0.35);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(11, 107, 58, 0.14);
+    }
+
+    .modal-header h3 {
+      color: var(--dark-green);
+      font-size: 1.3rem;
+      line-height: 1.25;
+    }
+
+    .modal-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(11, 107, 58, 0.1);
+      color: var(--dark-green);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark-green);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(11, 107, 58, 0.22);
+      font-size: 0.96rem;
+      color: var(--text);
+      background: #f9fffb;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green);
+      background: #fff;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .modal-submit {
+      width: 100%;
+      margin-top: 8px;
+      min-height: 50px;
+      font-size: 1rem;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #e6f9ed;
+      border: 1px solid #8bd4a8;
+      color: var(--dark-green);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-align: center;
+    }
+
+    .form-status.show {
+      display: block;
     }
 
     /* Footer */
@@ -589,19 +765,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
     @keyframes pulseGlow {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-
-    @keyframes leafSway {
-      0%, 100% { transform: rotate(-4deg) translateY(0); }
-      50% { transform: rotate(5deg) translateY(-4px); }
+      50% { transform: scale(1.07); }
     }
 
     @keyframes cloudDrift {
@@ -629,7 +795,7 @@
       }
 
       .hero {
-        min-height: 92vh;
+        min-height: 88vh;
         padding: calc(96px + var(--safe-top)) 18px 42px;
       }
 
@@ -646,14 +812,13 @@
 
       .stats-bar {
         margin-top: 28px;
-        grid-template-columns: repeat(3, 1fr);
         padding: 14px 8px;
         gap: 6px;
         border-radius: 18px;
       }
 
       .stat strong {
-        font-size: 1.18rem;
+        font-size: 1.15rem;
       }
 
       .stat span {
@@ -671,35 +836,25 @@
 
       .cards {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 18px;
       }
 
-      .card {
-        padding: 26px 20px;
-        border-radius: 20px;
-      }
-
-      .card .btn {
-        width: 100%;
-      }
-
-      .care-desk {
-        padding: 20px 18px;
-        text-align: center;
-        justify-content: center;
-      }
-
-      .care-desk .btn {
-        width: 100%;
-      }
-
-      .customer-box {
+      .care-box {
         padding: 40px 20px;
         border-radius: 22px;
       }
 
-      .customer-box .btn {
+      .care-actions {
+        flex-direction: column;
+      }
+
+      .care-actions .btn {
         width: 100%;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
       }
 
       .site-footer {
@@ -730,14 +885,15 @@
 
     <nav class="desktop-nav" aria-label="Primary Navigation">
       <a href="#home">Home</a>
-      <a href="#livestock">Xoolaha</a>
-      <a href="#care">Xannaano</a>
-      <a href="#feed">Calaf</a>
+      <a href="#xoolaha">Xoolaha</a>
+      <a href="#daawaynta">Daawaynta</a>
+      <a href="#calafka">Calafka</a>
+      <a href="#barako-care">Barako Care</a>
       <a href="index.html#services" class="nav-cta">← Back to Services</a>
     </nav>
   </header>
 
-  <!-- Left Slide-Out Drawer & Overlay (Hidden until opened) -->
+  <!-- Left Slide-Out Drawer -->
   <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="drawer-header">
@@ -750,21 +906,21 @@
         <span class="tab-icon" aria-hidden="true">🏠</span>
         <span>Home</span>
       </a>
-      <a href="#livestock">
-        <span class="tab-icon" aria-hidden="true">🐄</span>
-        <span>Xoolaha</span>
+      <a href="#xoolaha">
+        <span class="tab-icon" aria-hidden="true">🐪</span>
+        <span>Qaybta Xoolaha</span>
       </a>
-      <a href="#care">
+      <a href="#daawaynta">
         <span class="tab-icon" aria-hidden="true">🏥</span>
-        <span>Xannaano</span>
+        <span>Qaybta Daawaynta</span>
       </a>
-      <a href="#feed">
+      <a href="#calafka">
         <span class="tab-icon" aria-hidden="true">🌾</span>
-        <span>Calaf</span>
+        <span>Qaybta Calafka</span>
       </a>
-      <a href="#customer">
-        <span class="tab-icon" aria-hidden="true">💬</span>
-        <span>Customer Care</span>
+      <a href="#barako-care">
+        <span class="tab-icon" aria-hidden="true">📞</span>
+        <span>Barako Care</span>
       </a>
     </nav>
 
@@ -781,11 +937,11 @@
     <div class="hero-content">
       <span class="badge">Haleel Ecosystem • Digital Livestock Hub</span>
       <h1>Barako Livestock</h1>
-      <p>Xoolo caafimaad qaba, adeeg la isku halayn karo.</p>
+      <p>Xoolo caafimaad qaba, daawayn la isku halayn karo, iyo calaf tayo sare leh.</p>
 
       <div class="hero-actions">
-        <a href="#livestock" class="btn btn-primary">🐄 Iibso Xoolo</a>
-        <a href="index.html#care" class="btn btn-gold">📞 La Xiriir Barako</a>
+        <a href="#xoolaha" class="btn btn-primary">🐪 Qaybta Xoolaha</a>
+        <a href="#barako-care" class="btn btn-gold">📞 Barako Care</a>
       </div>
 
       <div class="stats-bar" aria-label="Tirakoobka Barako">
@@ -805,97 +961,319 @@
     </div>
   </section>
 
-  <!-- Qaybta 1: Iibinta Xoolaha -->
-  <section id="livestock">
+  <!-- 1: Qaybta Xoolaha -->
+  <section id="xoolaha">
     <div class="section-heading">
       <span class="eyebrow">Qaybta 1</span>
-      <h2>Iibinta Xoolaha</h2>
-      <p>Geel, Lo', Ari, Adhi iyo Digaag tayo sare leh — iibso ama si fudud u iibi.</p>
+      <h2>Qaybta Xoolaha</h2>
+      <p>Dooro nooca xoolaha aad rabto inaad iibsato ama iska iibiso — Geella, Ariga, Idaha &amp; Lo'da.</p>
     </div>
 
     <div class="cards">
-      <article class="card float-card">
-        <div class="icon">🐄</div>
-        <h3>Iibso Xoolo</h3>
-        <p>Ka hel Geel, Lo', Ari, Adhi iyo Digaag leh qiime cad, goob, iyo xogta iibiyaha.</p>
-        <a href="buy-livestock.html" class="btn btn-primary">Eeg Xoolaha</a>
+      <!-- Geella -->
+      <article class="card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80"
+            alt="Geella Soomaaliyeed"
+            loading="lazy"
+          />
+          <span class="card-tag">🐪 Geel</span>
+        </div>
+        <div class="card-body">
+          <h3>Geella</h3>
+          <p>Geel caafimaad qaba oo loogu talagalay caano, hilib iyo tarmin; dhammaan waa la baaray oo waxaa la socda xog cad.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('buy', 'Geella')">Iibso</button>
+            <button type="button" class="btn btn-outline" onclick="openFormModal('sell', 'Geella')">Iska Iibi</button>
+          </div>
+        </div>
       </article>
 
-      <article class="card float-card delay-1">
-        <div class="icon">🐪</div>
-        <h3>Iibi Xoolo</h3>
-        <p>Ku soo bandhig xoolahaaga (magac, tiro, qiime, sawir iyo goob) si admin-ku u xaqiijiyo.</p>
-        <a href="sell-livestock.html" class="btn btn-outline">Gudbi Xoolaha</a>
+      <!-- Ariga -->
+      <article class="card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=800&q=80"
+            alt="Ariga"
+            loading="lazy"
+          />
+          <span class="card-tag">🐐 Ari</span>
+        </div>
+        <div class="card-body">
+          <h3>Ariga</h3>
+          <p>Ari adkaysi badan oo tayo sare leh, kuna habboon ganacsiga hilibka iyo dhaqashada qoysaska.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('buy', 'Ariga')">Iibso</button>
+            <button type="button" class="btn btn-outline" onclick="openFormModal('sell', 'Ariga')">Iska Iibi</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Idaha -->
+      <article class="card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80"
+            alt="Idaha"
+            loading="lazy"
+          />
+          <span class="card-tag">🐑 Ido</span>
+        </div>
+        <div class="card-body">
+          <h3>Idaha</h3>
+          <p>Ido naaxsan oo caafimaad qaba, aadna loogu jecel yahay xafladaha, suuqyada iyo dhoofinta.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('buy', 'Idaha')">Iibso</button>
+            <button type="button" class="btn btn-outline" onclick="openFormModal('sell', 'Idaha')">Iska Iibi</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lo'da -->
+      <article class="card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80"
+            alt="Lo'da"
+            loading="lazy"
+          />
+          <span class="card-tag">🐄 Lo'</span>
+        </div>
+        <div class="card-body">
+          <h3>Lo'da</h3>
+          <p>Lo' caano iyo hilib badan leh, oo laga soo xulay xoolo-dhaqato lagu kalsoon yahay oo caafimaadkooda la hubiyey.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('buy', &quot;Lo'da&quot;)">Iibso</button>
+            <button type="button" class="btn btn-outline" onclick="openFormModal('sell', &quot;Lo'da&quot;)">Iska Iibi</button>
+          </div>
+        </div>
       </article>
     </div>
   </section>
 
-  <!-- Qaybta 2: Xannaanada Xoolaha -->
-  <section id="care" class="section-tinted">
+  <!-- 2: Qaybta Daawaynta -->
+  <section id="daawaynta" class="section-tinted">
     <div class="section-heading">
       <span class="eyebrow">Qaybta 2</span>
-      <h2>Xannaanada Xoolaha</h2>
-      <p>Karantiil, baaritaan, talaal, daawayn iyo dawooyin xoolo oo la hubiyey.</p>
+      <h2>Qaybta Daawaynta</h2>
+      <p>Dooro xoolaha u baahan baaritaan, talaal, karantiil ama daawayn si dhakhtar degdeg ah kuugu soo gaaro.</p>
     </div>
 
     <div class="cards">
-      <article class="card">
-        <div class="icon pulse-icon">🏥</div>
-        <h3>Karantiil &amp; Dawayn</h3>
-        <p>Karantiil xoolo jiran, baaritaan dhakhtar, talaal, daawayn iyo la socod caafimaad.</p>
-        <a href="animal-treatment.html" class="btn btn-primary">Faahfaahin</a>
+      <article class="card treatment-card">
+        <div class="treatment-icon" aria-hidden="true">🐪</div>
+        <div class="card-body">
+          <h3>Geella</h3>
+          <p>Baaritaan, talaal, karantiil iyo daawaynta cudurrada geela.</p>
+          <div class="card-actions single">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', 'Geella')">Daaweyn</button>
+          </div>
+        </div>
       </article>
 
-      <article class="card">
-        <div class="icon">💊</div>
-        <h3>Iibinta Daawada</h3>
-        <p>Daawooyinka lo'da iyo geela, vitamins, talaalada iyo supplements tayo leh.</p>
-        <a href="animal-medicine.html" class="btn btn-outline">Iibso Daawo</a>
+      <article class="card treatment-card">
+        <div class="treatment-icon" aria-hidden="true">🐐</div>
+        <div class="card-body">
+          <h3>Ariga</h3>
+          <p>La-tacaalidda cudurrada neefsashada, shubanka, iyo talaalka ariga.</p>
+          <div class="card-actions single">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', 'Ariga')">Daaweyn</button>
+          </div>
+        </div>
       </article>
-    </div>
 
-    <div class="care-desk" aria-label="Barako Customer Care">
-      <div>
-        <h3>💬 Barako Customer Care Desk</h3>
-        <p>U baahan tahay caawinaad degdeg ah oo ku saabsan dalab, karantiil, ama iibin? Kooxdu way diyaar tahay.</p>
-      </div>
-      <a href="#customer" class="btn btn-gold">Tag Qancinta Macaamiisha</a>
+      <article class="card treatment-card">
+        <div class="treatment-icon" aria-hidden="true">🐑</div>
+        <div class="card-body">
+          <h3>Idaha</h3>
+          <p>Daawooyinka gudaha, gooryaanka, talaalka iyo daryeelka caafimaad ee idaha.</p>
+          <div class="card-actions single">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', 'Idaha')">Daaweyn</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card treatment-card">
+        <div class="treatment-icon" aria-hidden="true">🐄</div>
+        <div class="card-body">
+          <h3>Lo'da</h3>
+          <p>Daawaynta lo'da caanaha, shilinka, vitamins iyo baaritaanka joogtada ah.</p>
+          <div class="card-actions single">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('treat', &quot;Lo'da&quot;)">Daaweyn</button>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- Qaybta 3: Calafka Xoolaha -->
-  <section id="feed">
+  <!-- 3: Qaybta Calafka -->
+  <section id="calafka">
     <div class="section-heading">
       <span class="eyebrow">Qaybta 3</span>
-      <h2>Calafka Xoolaha</h2>
-      <p>Caws, Hay, Galley, quudinta digaaga iyo concentrate feed oo nafaqo leh.</p>
+      <h2>Qaybta Calafka</h2>
+      <p>Noocyada kala duwan ee cawska iyo quudinta nafaqada leh ee xoolahaaga.</p>
     </div>
 
     <div class="cards">
-      <article class="card leaf-card">
-        <div class="icon leaf-float">🌾</div>
-        <h3>Barako Animal Feed</h3>
-        <p>Quudin nafaqo leh oo kor u qaadda caafimaadka iyo miisaanka xoolahaaga.</p>
-        <a href="animal-feed.html" class="btn btn-primary">🛒 Iibso Calaf</a>
+      <article class="card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+            alt="Caws Qalalan (Hay)"
+            loading="lazy"
+          />
+          <span class="card-tag">🌾 Caws</span>
+        </div>
+        <div class="card-body">
+          <h3>Caws Qalalan (Hay)</h3>
+          <p>Caws qalalan oo nadiif ah, ku habboon kaydinta xilliyada jiilaalka iyo quudinta maalinlaha ah.</p>
+          <div class="card-actions single">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Caws Qalalan (Hay)')">Iibso</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80"
+            alt="Caws Cagaaran (Green Grass)"
+            loading="lazy"
+          />
+          <span class="card-tag">🌿 Cagaaran</span>
+        </div>
+        <div class="card-body">
+          <h3>Caws Cagaaran (Green Grass)</h3>
+          <p>Caws cusub oo cagaaran oo kordhiya caanaha iyo caafimaadka geela, lo'da iyo ariga.</p>
+          <div class="card-actions single">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Caws Cagaaran (Green Grass)')">Iibso</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80"
+            alt="Bal iyo Caws Xidhmo (Baled Straw)"
+            loading="lazy"
+          />
+          <span class="card-tag">🧺 Xidhmo</span>
+        </div>
+        <div class="card-body">
+          <h3>Bal &amp; Caws Xidhmo (Straw)</h3>
+          <p>Xidhmooyin caws iyo bal ah oo si fudud loo rari karo, qiimo jaban, loona adeegsado naaxinta.</p>
+          <div class="card-actions single">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Bal & Caws Xidhmo (Straw)')">Iibso</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=800&q=80"
+            alt="Caws Nafaqo Leh (Alfalfa / Lucerne)"
+            loading="lazy"
+          />
+          <span class="card-tag">🥗 Nafaqo Sare</span>
+        </div>
+        <div class="card-body">
+          <h3>Alfalfa / Caws Nafaqo Leh</h3>
+          <p>Calaf borotiin sare leh oo si degdeg ah u kordhiya miisaanka iyo wax-soo-saarka xoolaha.</p>
+          <div class="card-actions single">
+            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Alfalfa / Caws Nafaqo Leh')">Iibso</button>
+          </div>
+        </div>
       </article>
     </div>
   </section>
 
-  <!-- Qaybta 4: Qancinta Macaamiisha -->
-  <section id="customer">
-    <div class="customer-box">
-      <span class="badge badge-gold">Qaybta 4 • Customer Satisfaction</span>
-      <h2>Qancinta Macaamiisha</h2>
+  <!-- Ugu danbayn: Barako Care -->
+  <section id="barako-care">
+    <div class="care-box">
+      <span class="badge badge-gold">Barako Care • 24/7 Support</span>
+      <h2>Barako Care</h2>
       <p>
-        Kooxdayadu waxay diyaar u tahay inay kaa caawiso su'aal kasta, dalab kasta, ama cabasho kasta.
+        Si toos ah ula xiriir kooxda Barako Livestock haddii aad u baahan tahay caawinaad, dalab degdeg ah, ama la-talin caafimaad.
       </p>
-      <a href="index.html#care" class="btn btn-gold">La Hadal Barako Customer Care</a>
+      <div class="care-actions">
+        <a href="tel:+252907000000" class="btn btn-gold">📞 Call Barako Care</a>
+        <a
+          href="https://wa.me/252907000000?text=Asc%20Barako%20Livestock%2C%20waxaan%20rabaa%20caawinaad."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp"
+        >
+          💬 WhatsApp Barako Care
+        </a>
+      </div>
     </div>
   </section>
 
   <footer class="site-footer">
     <p>© 2026 Barako Livestock. All Rights Reserved.</p>
   </footer>
+
+  <!-- Dynamic Modal Form -->
+  <div class="modal-overlay" id="formModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Foomka Dalabka</h3>
+          <p class="modal-subtitle" id="modalSubtitle">Buuxi xogta hoose si aan kuugu adeegno.</p>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Xir foomka">✕</button>
+      </div>
+
+      <form id="actionForm">
+        <input type="hidden" id="formMode" name="mode" />
+        <input type="hidden" id="formItem" name="item" />
+
+        <div class="form-group">
+          <label for="selectedDisplay">Nooca / Shayga</label>
+          <input type="text" id="selectedDisplay" readonly />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Magacaaga</label>
+            <input type="text" id="fullName" placeholder="Tusaale: Axmed Cali" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefoonka</label>
+            <input type="tel" id="phone" placeholder="+252 90..." required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quantity" id="quantityLabel">Tirada</label>
+            <input type="number" id="quantity" min="1" value="1" required />
+          </div>
+          <div class="form-group" id="priceGroup">
+            <label for="price" id="priceLabel">Qiimaha La Doonayo ($)</label>
+            <input type="number" id="price" min="0" step="0.01" placeholder="Tusaale: 250" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Goobta / Degmada</label>
+          <input type="text" id="location" placeholder="Tusaale: Garowe" required />
+        </div>
+
+        <div class="form-group">
+          <label for="notes" id="notesLabel">Faahfaahin Dheeri ah</label>
+          <textarea id="notes" rows="3" placeholder="Qor faahfaahin haddii ay jirto..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary modal-submit" id="modalSubmitBtn">Gudbi</button>
+      </form>
+
+      <div class="form-status" id="formStatus"></div>
+    </div>
+  </div>
 
   <script>
     // Disable Pinch-to-Zoom
@@ -933,8 +1311,101 @@
     drawerClose.addEventListener("click", closeDrawer);
     drawerOverlay.addEventListener("click", closeDrawer);
     drawerLinks.forEach((link) => link.addEventListener("click", closeDrawer));
+
+    // Dynamic Modal Form Logic
+    const formModal = document.getElementById("formModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const formMode = document.getElementById("formMode");
+    const formItem = document.getElementById("formItem");
+    const selectedDisplay = document.getElementById("selectedDisplay");
+    const quantityLabel = document.getElementById("quantityLabel");
+    const priceGroup = document.getElementById("priceGroup");
+    const notesLabel = document.getElementById("notesLabel");
+    const modalSubmitBtn = document.getElementById("modalSubmitBtn");
+    const actionForm = document.getElementById("actionForm");
+    const formStatus = document.getElementById("formStatus");
+
+    function openFormModal(mode, item) {
+      formMode.value = mode;
+      formItem.value = item;
+      selectedDisplay.value = item;
+      formStatus.classList.remove("show");
+      formStatus.textContent = "";
+      actionForm.style.display = "block";
+      actionForm.reset();
+      selectedDisplay.value = item;
+
+      if (mode === "buy") {
+        modalTitle.textContent = "Iibso " + item;
+        modalSubtitle.textContent = "Buuxi foomka si aan kuugu diyaarinno xoolaha aad dalbatay.";
+        quantityLabel.textContent = "Tirada Xoolaha";
+        priceGroup.style.display = "block";
+        notesLabel.textContent = "Faahfaahin / Da'da aad rabto";
+        modalSubmitBtn.textContent = "Iibso " + item;
+      } else if (mode === "sell") {
+        modalTitle.textContent = "Iska Iibi " + item;
+        modalSubtitle.textContent = "Soo dir xogta xoolahaaga si aan kaa iibsanno ama suuqa ugu bandhigno.";
+        quantityLabel.textContent = "Tirada Aad Iibinayso";
+        priceGroup.style.display = "block";
+        notesLabel.textContent = "Xaaladda & Da'da Xoolaha";
+        modalSubmitBtn.textContent = "Gudbi Iibinta";
+      } else if (mode === "treat") {
+        modalTitle.textContent = "Daaweyn — " + item;
+        modalSubtitle.textContent = "Buuxi foomka daawaynta si dhakhtar kuugu soo xiriiro.";
+        quantityLabel.textContent = "Tirada Xoolaha Jiran";
+        priceGroup.style.display = "none";
+        notesLabel.textContent = "Calaamadaha / Xanuunka la dareemayo";
+        modalSubmitBtn.textContent = "Dir";
+      } else if (mode === "feed") {
+        modalTitle.textContent = "Iibso Calaf — " + item;
+        modalSubtitle.textContent = "Buuxi foomka dalabka calafka xoolaha.";
+        quantityLabel.textContent = "Tirada Xidhmo / Kiish";
+        priceGroup.style.display = "none";
+        notesLabel.textContent = "Faahfaahinta Gaarsiinta";
+        modalSubmitBtn.textContent = "Iibso";
+      }
+
+      formModal.classList.add("open");
+      document.body.classList.add("modal-open");
+      formModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeFormModal() {
+      formModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      formModal.setAttribute("aria-hidden", "true");
+    }
+
+    modalClose.addEventListener("click", closeFormModal);
+    formModal.addEventListener("click", function (e) {
+      if (e.target === formModal) closeFormModal();
+    });
+
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeDrawer();
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeFormModal();
+      }
+    });
+
+    actionForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const item = formItem.value;
+      const mode = formMode.value;
+      let msg = "Mahadsanid " + name + "! Codsigaaga (" + item + ") waa la helay.";
+      if (mode === "treat") {
+        msg = "Mahadsanid " + name + "! Codsigaaga daawaynta (" + item + ") waa la diray. Dhakhtar ayaa kula soo xiriiri doona.";
+      } else if (mode === "feed") {
+        msg = "Mahadsanid " + name + "! Dalabkaaga calafka (" + item + ") waa la diiwaangeliyey.";
+      } else if (mode === "sell") {
+        msg = "Mahadsanid " + name + "! Xogta iibinta (" + item + ") waa la gudbiyey.";
+      }
+      formStatus.textContent = msg;
+      formStatus.classList.add("show");
+      actionForm.style.display = "none";
     });
 
     // Active Section Highlight in Drawer
@@ -948,7 +1419,7 @@
           });
         }
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.35 });
     sections.forEach((s) => observer.observe(s));
   </script>
 </body>
