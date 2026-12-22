@@ -1157,78 +1157,24 @@
     <div class="section-heading">
       <span class="eyebrow">Qaybta 3</span>
       <h2>Qaybta Calafka</h2>
-      <p>Noocyada kala duwan ee cawska iyo quudinta nafaqada leh ee xoolahaaga.</p>
+      <p>Calaf tayo sare leh oo xoolahaaga loogu talagalay — 1-kii kiish waa $7.</p>
     </div>
 
-    <div class="cards app-carousel">
+    <div class="cards" style="max-width: 520px; margin: 0 auto;">
       <article class="card">
         <div class="card-img-wrap">
           <img
-            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
-            alt="Caws Qalalan (Hay)"
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85"
+            alt="Calafka Xoolaha — Caws Qurxoon"
             loading="lazy"
           />
-          <span class="card-tag">🌾 Caws</span>
+          <span class="card-tag">🌾 $7 / Kiish</span>
         </div>
         <div class="card-body">
-          <h3>Caws Qalalan (Hay)</h3>
-          <p>Caws qalalan oo nadiif ah, ku habboon kaydinta xilliyada jiilaalka iyo quudinta maalinlaha ah.</p>
+          <h3>Calafka Xoolaha</h3>
+          <p>Caws nadiif ah oo nafaqo leh oo ku habboon Geella, Ariga, Idaha &amp; Lo'da. Qiimaha 1-kii kiish waa $7 Dollars.</p>
           <div class="card-actions single">
-            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Caws Qalalan (Hay)')">Iibso</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80"
-            alt="Caws Cagaaran (Green Grass)"
-            loading="lazy"
-          />
-          <span class="card-tag">🌿 Cagaaran</span>
-        </div>
-        <div class="card-body">
-          <h3>Caws Cagaaran (Green Grass)</h3>
-          <p>Caws cusub oo cagaaran oo kordhiya caanaha iyo caafimaadka geela, lo'da iyo ariga.</p>
-          <div class="card-actions single">
-            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Caws Cagaaran (Green Grass)')">Iibso</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80"
-            alt="Bal iyo Caws Xidhmo (Baled Straw)"
-            loading="lazy"
-          />
-          <span class="card-tag">🧺 Xidhmo</span>
-        </div>
-        <div class="card-body">
-          <h3>Bal &amp; Caws Xidhmo (Straw)</h3>
-          <p>Xidhmooyin caws iyo bal ah oo si fudud loo rari karo, qiimo jaban, loona adeegsado naaxinta.</p>
-          <div class="card-actions single">
-            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Bal & Caws Xidhmo (Straw)')">Iibso</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=800&q=80"
-            alt="Caws Nafaqo Leh (Alfalfa / Lucerne)"
-            loading="lazy"
-          />
-          <span class="card-tag">🥗 Nafaqo Sare</span>
-        </div>
-        <div class="card-body">
-          <h3>Alfalfa / Caws Nafaqo Leh</h3>
-          <p>Calaf borotiin sare leh oo si degdeg ah u kordhiya miisaanka iyo wax-soo-saarka xoolaha.</p>
-          <div class="card-actions single">
-            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Alfalfa / Caws Nafaqo Leh')">Iibso</button>
+            <button type="button" class="btn btn-primary" onclick="openFormModal('feed', 'Calafka Xoolaha')">Iibso Calaf</button>
           </div>
         </div>
       </article>
@@ -1328,6 +1274,31 @@
           <textarea id="notes" rows="3" placeholder="Qor faahfaahin haddii ay jirto..."></textarea>
         </div>
 
+        <div id="feedFields" style="display: none; background: #f1fbf4; border: 1.5px solid rgba(11,107,58,0.16); border-radius: 16px; padding: 14px; margin-bottom: 14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
+            <div>
+              <div style="font-weight:800; color:var(--dark-green); font-size:0.95rem;">Immisa Kiish?</div>
+              <div style="font-size:0.83rem; color:var(--muted);">1-kii kiish = $7 Dollars</div>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:10px;">
+              <button type="button" id="sackMinus" aria-label="Yaree kiishashka" style="width:42px;height:42px;border-radius:12px;border:1.5px solid var(--green);background:#fff;color:var(--dark-green);font-size:1.3rem;font-weight:800;cursor:pointer;">−</button>
+              <span id="sackCountDisplay" style="min-width:34px;text-align:center;font-weight:800;font-size:1.15rem;color:var(--dark-green);">1</span>
+              <button type="button" id="sackPlus" aria-label="Kordhi kiishashka" style="width:42px;height:42px;border-radius:12px;border:1.5px solid var(--green);background:var(--green);color:#fff;font-size:1.3rem;font-weight:800;cursor:pointer;">+</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:10px; border-top:1px dashed rgba(11,107,58,0.2);">
+            <div>
+              <div style="font-size:0.78rem; color:var(--muted); font-weight:600;">Tirada Kiishashka</div>
+              <div id="summarySacks" style="font-size:1.08rem; font-weight:800; color:var(--dark-green);">1 Kiish</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.78rem; color:var(--muted); font-weight:600;">Wadarta Guud</div>
+              <div id="summaryTotal" style="font-size:1.18rem; font-weight:800; color:var(--green);">$7.00</div>
+            </div>
+          </div>
+        </div>
+
         <button type="submit" class="btn btn-primary modal-submit" id="modalSubmitBtn">Gudbi</button>
       </form>
 
@@ -1397,9 +1368,11 @@
       selectedDisplay.value = item;
 
       const treatFields = document.getElementById("treatFields");
-      const animalTypeEl = document.getElementById("animalType");
-      const diseaseTypeEl = document.getElementById("diseaseType");
+      const feedFields = document.getElementById("feedFields");
+      const qtyGroup = document.getElementById("quantity")?.closest(".form-group");
       if (treatFields) treatFields.style.display = "none";
+      if (feedFields) feedFields.style.display = "none";
+      if (qtyGroup) qtyGroup.style.display = "block";
 
       if (mode === "buy") {
         modalTitle.textContent = "Iibso " + item;
@@ -1424,12 +1397,14 @@
         notesLabel.textContent = "Calaamadaha Dheeraadka ah";
         modalSubmitBtn.textContent = "Gudbi Xogta";
       } else if (mode === "feed") {
-        modalTitle.textContent = "Iibso Calaf — " + item;
-        modalSubtitle.textContent = "Buuxi foomka dalabka calafka xoolaha.";
-        quantityLabel.textContent = "Tirada Xidhmo / Kiish";
+        modalTitle.textContent = "Iibso Calaf";
+        modalSubtitle.textContent = "Dooro tirada kiishashka (1-kii kiish = $7).";
+        if (feedFields) feedFields.style.display = "block";
+        if (qtyGroup) qtyGroup.style.display = "none";
         priceGroup.style.display = "none";
         notesLabel.textContent = "Faahfaahinta Gaarsiinta";
-        modalSubmitBtn.textContent = "Iibso";
+        modalSubmitBtn.textContent = "Iibso hadda";
+        updateFeedCalculator(1);
       }
 
       formModal.classList.add("open");
@@ -1455,6 +1430,33 @@
       }
     });
 
+    const SACK_PRICE = 7;
+    const quantityInput = document.getElementById("quantity");
+    const sackMinus = document.getElementById("sackMinus");
+    const sackPlus = document.getElementById("sackPlus");
+    const sackCountDisplay = document.getElementById("sackCountDisplay");
+    const summarySacks = document.getElementById("summarySacks");
+    const summaryTotal = document.getElementById("summaryTotal");
+
+    function updateFeedCalculator(count) {
+      const safeCount = Math.max(1, parseInt(count, 10) || 1);
+      if (quantityInput) quantityInput.value = safeCount;
+      if (sackCountDisplay) sackCountDisplay.textContent = safeCount;
+      if (summarySacks) summarySacks.textContent = safeCount + (safeCount === 1 ? " Kiish" : " Kiish");
+      if (summaryTotal) summaryTotal.textContent = "$" + (safeCount * SACK_PRICE).toFixed(2);
+    }
+
+    if (sackMinus) {
+      sackMinus.addEventListener("click", function () {
+        updateFeedCalculator((parseInt(quantityInput.value, 10) || 1) - 1);
+      });
+    }
+    if (sackPlus) {
+      sackPlus.addEventListener("click", function () {
+        updateFeedCalculator((parseInt(quantityInput.value, 10) || 1) + 1);
+      });
+    }
+
     actionForm.addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("fullName").value.trim();
@@ -1466,7 +1468,9 @@
         const disease = document.getElementById("diseaseType")?.value || "";
         msg = "Mahadsanid " + name + "! Xogta daawaynta (" + animal + " - " + disease + ") waa la gudbiyey. Dhakhtar ayaa kula soo xiriiri doona.";
       } else if (mode === "feed") {
-        msg = "Mahadsanid " + name + "! Dalabkaaga calafka (" + item + ") waa la diiwaangeliyey.";
+        const sacks = Math.max(1, parseInt(document.getElementById("quantity")?.value, 10) || 1);
+        const total = (sacks * SACK_PRICE).toFixed(2);
+        msg = "Mahadsanid " + name + "! Dalabkaaga " + sacks + " kiish oo calaf ah (Wadarta: $" + total + ") waa la diiwaangeliyey.";
       } else if (mode === "sell") {
         msg = "Mahadsanid " + name + "! Xogta iibinta (" + item + ") waa la gudbiyey.";
       }
