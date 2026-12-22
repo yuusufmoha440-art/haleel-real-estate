@@ -23,6 +23,7 @@
       --shadow: 0 12px 32px rgba(6, 61, 34, 0.12);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-top: env(safe-area-inset-top, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
     }
 
     * {
@@ -44,10 +45,13 @@
       line-height: 1.6;
       overflow-x: hidden;
       touch-action: pan-x pan-y;
-      padding-bottom: 0;
     }
 
-    /* Desktop & Mobile Header */
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    /* Header */
     .site-header {
       position: fixed;
       top: 0;
@@ -63,12 +67,41 @@
       align-items: center;
       padding: calc(14px + var(--safe-top)) 8% 14px;
       z-index: 1000;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Menu Toggle Button (Left) */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu-toggle:active {
+      transform: scale(0.94);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       color: #fff;
       text-decoration: none;
       font-size: 1.3rem;
@@ -109,9 +142,128 @@
       background: var(--gold-light);
     }
 
-    /* Mobile App Bottom Navigation (Hidden on Desktop) */
-    .bottom-nav {
-      display: none;
+    /* Left Slide-Out Drawer (Hidden until opened) */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 35, 19, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+      z-index: 1400;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: min(82vw, 310px);
+      background: linear-gradient(180deg, #ffffff 0%, #f1fbf4 100%);
+      box-shadow: 12px 0 40px rgba(6, 61, 34, 0.24);
+      transform: translateX(-105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      padding: calc(18px + var(--safe-top)) 16px calc(20px + var(--safe-bottom)) calc(16px + var(--safe-left));
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(11, 107, 58, 0.14);
+    }
+
+    .drawer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark-green);
+    }
+
+    .drawer-brand strong {
+      color: var(--gold);
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(11, 107, 58, 0.1);
+      color: var(--dark-green);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-close:active {
+      background: rgba(11, 107, 58, 0.2);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .drawer-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 13px 14px;
+      border-radius: 14px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-nav a .tab-icon {
+      font-size: 1.25rem;
+      width: 28px;
+      text-align: center;
+    }
+
+    .drawer-nav a.active,
+    .drawer-nav a:active {
+      background: rgba(21, 153, 87, 0.14);
+      color: var(--dark-green);
+    }
+
+    .drawer-footer {
+      padding-top: 14px;
+      border-top: 1px solid rgba(11, 107, 58, 0.14);
+    }
+
+    .drawer-footer .btn {
+      width: 100%;
     }
 
     /* Hero */
@@ -457,15 +609,15 @@
       100% { transform: translateX(140px); }
     }
 
-    /* 📱 Mobile & PWA App Layout */
+    /* Mobile & PWA App Layout */
     @media (max-width: 768px) {
-      body {
-        padding-bottom: calc(76px + var(--safe-bottom));
+      .site-header {
+        justify-content: flex-start;
+        padding: calc(12px + var(--safe-top)) 16px 12px;
       }
 
-      .site-header {
-        justify-content: space-between;
-        padding: calc(12px + var(--safe-top)) 16px 12px;
+      .menu-toggle {
+        display: inline-flex;
       }
 
       .desktop-nav {
@@ -510,7 +662,7 @@
 
       section {
         padding: 56px 16px;
-        scroll-margin-top: 64px;
+        scroll-margin-top: 68px;
       }
 
       .section-heading {
@@ -550,51 +702,8 @@
         width: 100%;
       }
 
-      /* Bottom Tab Bar (PWA / Mobile App Feel) */
-      .bottom-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-top: 1px solid rgba(11, 107, 58, 0.14);
-        box-shadow: 0 -6px 24px rgba(6, 61, 34, 0.08);
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        padding: 8px 4px calc(8px + var(--safe-bottom));
-        z-index: 1200;
-      }
-
-      .bottom-nav a {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        text-decoration: none;
-        color: var(--muted);
-        font-size: 0.68rem;
-        font-weight: 600;
-        padding: 4px 2px;
-        border-radius: 12px;
-        transition: color 0.2s ease, background 0.2s ease;
-      }
-
-      .bottom-nav a .tab-icon {
-        font-size: 1.3rem;
-        line-height: 1.1;
-      }
-
-      .bottom-nav a.active,
-      .bottom-nav a:active {
-        color: var(--green);
-        background: rgba(21, 153, 87, 0.1);
-      }
-
       .site-footer {
-        padding: 20px 16px;
+        padding: 20px 16px calc(20px + var(--safe-bottom));
       }
     }
   </style>
@@ -602,10 +711,22 @@
 <body>
   <!-- Header -->
   <header class="site-header">
-    <a href="#home" class="logo">
-      <span aria-hidden="true">🐄</span>
-      <span>Barako <strong>Livestock</strong></span>
-    </a>
+    <div class="header-left">
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Fur menu-ga"
+        aria-controls="sideDrawer"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <a href="#home" class="logo">
+        <span aria-hidden="true">🐄</span>
+        <span>Barako <strong>Livestock</strong></span>
+      </a>
+    </div>
 
     <nav class="desktop-nav" aria-label="Primary Navigation">
       <a href="#home">Home</a>
@@ -615,6 +736,42 @@
       <a href="index.html#services" class="nav-cta">← Back to Services</a>
     </nav>
   </header>
+
+  <!-- Left Slide-Out Drawer & Overlay (Hidden until opened) -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-brand">🐄 Barako <strong>Livestock</strong></span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Xir menu-ga">✕</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="#home" class="active">
+        <span class="tab-icon" aria-hidden="true">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="#livestock">
+        <span class="tab-icon" aria-hidden="true">🐄</span>
+        <span>Xoolaha</span>
+      </a>
+      <a href="#care">
+        <span class="tab-icon" aria-hidden="true">🏥</span>
+        <span>Xannaano</span>
+      </a>
+      <a href="#feed">
+        <span class="tab-icon" aria-hidden="true">🌾</span>
+        <span>Calaf</span>
+      </a>
+      <a href="#customer">
+        <span class="tab-icon" aria-hidden="true">💬</span>
+        <span>Customer Care</span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="index.html#services" class="btn btn-gold">← Back to Services</a>
+    </div>
+  </aside>
 
   <!-- Hero -->
   <section class="hero" id="home">
@@ -740,32 +897,8 @@
     <p>© 2026 Barako Livestock. All Rights Reserved.</p>
   </footer>
 
-  <!-- Mobile / PWA Bottom Tab Bar -->
-  <nav class="bottom-nav" aria-label="Mobile Navigation">
-    <a href="#home" class="active">
-      <span class="tab-icon" aria-hidden="true">🏠</span>
-      <span>Home</span>
-    </a>
-    <a href="#livestock">
-      <span class="tab-icon" aria-hidden="true">🐄</span>
-      <span>Xoolaha</span>
-    </a>
-    <a href="#care">
-      <span class="tab-icon" aria-hidden="true">🏥</span>
-      <span>Xannaano</span>
-    </a>
-    <a href="#feed">
-      <span class="tab-icon" aria-hidden="true">🌾</span>
-      <span>Calaf</span>
-    </a>
-    <a href="#customer">
-      <span class="tab-icon" aria-hidden="true">💬</span>
-      <span>Care</span>
-    </a>
-  </nav>
-
-  <!-- Disable Pinch-to-Zoom & Active Tab Highlight -->
   <script>
+    // Disable Pinch-to-Zoom
     document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
     document.addEventListener("gesturechange", function (e) { e.preventDefault(); });
     document.addEventListener("gestureend", function (e) { e.preventDefault(); });
@@ -773,8 +906,40 @@
       if (e.scale && e.scale !== 1) e.preventDefault();
     }, { passive: false });
 
+    // Left Slide-Out Drawer Logic
+    const menuToggle = document.getElementById("menuToggle");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerOverlay = document.getElementById("drawerOverlay");
+    const drawerClose = document.getElementById("drawerClose");
+    const drawerLinks = document.querySelectorAll(".drawer-nav a, .drawer-footer a");
+
+    function openDrawer() {
+      sideDrawer.classList.add("open");
+      drawerOverlay.classList.add("open");
+      document.body.classList.add("drawer-open");
+      menuToggle.setAttribute("aria-expanded", "true");
+      sideDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      sideDrawer.classList.remove("open");
+      drawerOverlay.classList.remove("open");
+      document.body.classList.remove("drawer-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      sideDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    menuToggle.addEventListener("click", openDrawer);
+    drawerClose.addEventListener("click", closeDrawer);
+    drawerOverlay.addEventListener("click", closeDrawer);
+    drawerLinks.forEach((link) => link.addEventListener("click", closeDrawer));
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    // Active Section Highlight in Drawer
     const sections = document.querySelectorAll("section[id]");
-    const tabs = document.querySelectorAll(".bottom-nav a");
+    const tabs = document.querySelectorAll(".drawer-nav a");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
