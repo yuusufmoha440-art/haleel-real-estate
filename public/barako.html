@@ -1586,20 +1586,77 @@
       });
     }
 
+    function showFeedCertificate(fName, fPhone, fCity, fHood, sacks, total, orderRef) {
+      formStatus.innerHTML =
+        "<div class=\"receipt-card\">" +
+          "<div class=\"receipt-seal\" aria-hidden=\"true\">✓</div>" +
+          "<div class=\"receipt-eyebrow\">Barako Livestock • Warqadda Xaqiijinta</div>" +
+          "<div class=\"receipt-title\">Waad ku Guulaysatay Iibsiga Calafkaaga!</div>" +
+          "<p class=\"receipt-thanks\">Mahadsanid <strong>" + fName + "</strong> kalsoonidaada qiimaha leh iyo macaamiilnimadaada joogtada ah ee Barako Livestock. Waxaan si weyn u qaddarinaynaa doorashadaada, kooxda gaarsiinta ayaana sida ugu dhaqsaha badan kuula soo xiriiri doonta si laguu soo gaarsiiyo calafkaaga tayada sare leh.</p>" +
+          "<div class=\"receipt-meta\">" +
+            "<div class=\"receipt-meta-row\"><span>Lambarka Dalabka:</span><strong>" + orderRef + "</strong></div>" +
+            "<div class=\"receipt-meta-row\"><span>Tirada Kiishashka:</span><strong>" + sacks + " Kiish</strong></div>" +
+            "<div class=\"receipt-meta-row\"><span>Wadarta Guud:</span><strong>$" + total + "</strong></div>" +
+            "<div class=\"receipt-meta-row\"><span>Goobta Gaarsiinta:</span><strong>" + fCity + " — " + fHood + "</strong></div>" +
+            "<div class=\"receipt-meta-row\"><span>Telefoonka:</span><strong>" + fPhone + "</strong></div>" +
+          "</div>" +
+        "</div>";
+      formStatus.classList.add("show");
+      actionForm.style.display = "none";
+    }
+
     actionForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = (document.getElementById("fullName")?.value || document.getElementById("feedName")?.value || "").trim();
-      const item = formItem.value;
       const mode = formMode.value;
+      const item = formItem.value;
+
+      if (mode === "feed") {
+        const fName = (document.getElementById("feedName")?.value || "").trim();
+        const fPhone = (document.getElementById("feedPhone")?.value || "").trim();
+        const fCity = (document.getElementById("feedCity")?.value || "").trim();
+        const fHood = (document.getElementById("feedNeighborhood")?.value || "").trim();
+        const fNotes = (document.getElementById("notes")?.value || "").trim();
+        const sacks = Math.max(1, parseInt(document.getElementById("quantity")?.value, 10) || 1);
+        const total = (sacks * SACK_PRICE).toFixed(2);
+        const orderRef = "BRK-" + Date.now().toString().slice(-6);
+
+        modalSubmitBtn.disabled = true;
+        modalSubmitBtn.textContent = "Waa la hubinayaa...";
+
+        const formData = new FormData();
+        formData.append("_subject", "Dalab Cusub: Calafka Xoolaha (" + orderRef + ")");
+        formData.append("_captcha", "false");
+        formData.append("_template", "table");
+        formData.append("Reference", orderRef);
+        formData.append("Magaca", fName);
+        formData.append("Lambarka", fPhone);
+        formData.append("Magaalada", fCity);
+        formData.append("Xaafadda", fHood);
+        formData.append("Tirada_Kiishashka", sacks + " Kiish");
+        formData.append("Qiimaha_Kiishkii", "$7.00");
+        formData.append("Wadarta_Guud", "$" + total);
+        formData.append("Faahfaahin_Gaarsiinta", fNotes || "Ma jirto");
+
+        fetch("https://formsubmit.co/ajax/haleelrealestate@gmail.com", {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: formData
+        })
+          .catch(function () {})
+          .finally(function () {
+            modalSubmitBtn.disabled = false;
+            modalSubmitBtn.textContent = "Iibso hadda";
+            showFeedCertificate(fName, fPhone, fCity, fHood, sacks, total, orderRef);
+          });
+        return;
+      }
+
+      const name = (document.getElementById("fullName")?.value || "").trim();
       let msg = "Mahadsanid " + name + "! Codsigaaga (" + item + ") waa la helay.";
       if (mode === "treat") {
         const animal = document.getElementById("animalType")?.value || "";
         const disease = document.getElementById("diseaseType")?.value || "";
         msg = "Mahadsanid " + name + "! Xogta daawaynta (" + animal + " - " + disease + ") waa la gudbiyey. Dhakhtar ayaa kula soo xiriiri doona.";
-      } else if (mode === "feed") {
-        const sacks = Math.max(1, parseInt(document.getElementById("quantity")?.value, 10) || 1);
-        const total = (sacks * SACK_PRICE).toFixed(2);
-        msg = "Mahadsanid " + name + "! Dalabkaaga " + sacks + " kiish oo calaf ah (Wadarta: $" + total + ") waa la diiwaangeliyey.";
       } else if (mode === "sell") {
         msg = "Mahadsanid " + name + "! Xogta iibinta (" + item + ") waa la gudbiyey.";
       }
