@@ -71,43 +71,43 @@
     <!-- Header & Back Button -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-            <!-- Back Button to index.html -->
-            <div class="flex items-center gap-3">
-                <a href="index.html"
-                    class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition-colors border border-slate-200 flex-shrink-0">
-                    <span>&larr; Ku noqo (Back)</span>
-                </a>
-                <div class="flex items-center space-x-2.5">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 flex-shrink-0">
-                        <i class="fa-solid fa-house-chimney text-base sm:text-lg"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
-                            Adeega <span class="text-emerald-700">Dilaal</span>
-                        </h1>
-                        <p class="text-[10px] sm:text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block">Guryo, Dhul & Khariidad</p>
-                    </div>
+            <!-- Brand Logo (Left) -->
+            <div class="flex items-center space-x-2.5">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 flex-shrink-0">
+                    <i class="fa-solid fa-house-chimney text-base sm:text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+                        Adeega <span class="text-emerald-700">Dilaal</span>
+                    </h1>
+                    <p class="text-[10px] sm:text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block">Guryo, Dhul & Khariidad</p>
                 </div>
             </div>
 
-            <!-- Desktop 3-Tab Navigation Bar -->
-            <nav class="hidden sm:flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200">
-                <button type="button" onclick="switchTab('iibi')" id="tab-desktop-iibi"
-                    class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-emerald-700 text-white shadow-sm">
-                    <i class="fa-solid fa-circle-plus"></i>
-                    <span>Iibi</span>
-                </button>
-                <button type="button" onclick="switchTab('listings')" id="tab-desktop-listings"
-                    class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
-                    <i class="fa-solid fa-building"></i>
-                    <span>Guryaha & Dhulka Iibka ah</span>
-                </button>
-                <button type="button" onclick="switchTab('maps')" id="tab-desktop-maps"
-                    class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
-                    <i class="fa-solid fa-map-location-dot"></i>
-                    <span>Maps</span>
-                </button>
-            </nav>
+            <!-- Desktop 3-Tab Navigation Bar + Back Button (Right) -->
+            <div class="flex items-center gap-3">
+                <nav class="hidden sm:flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                    <button type="button" onclick="switchTab('iibi')" id="tab-desktop-iibi"
+                        class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-emerald-700 text-white shadow-sm">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span>Iibi</span>
+                    </button>
+                    <button type="button" onclick="switchTab('listings')" id="tab-desktop-listings"
+                        class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-building"></i>
+                        <span>Guryaha & Dhulka Iibka ah</span>
+                    </button>
+                    <button type="button" onclick="switchTab('maps')" id="tab-desktop-maps"
+                        class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Maps</span>
+                    </button>
+                </nav>
+                <a href="index.html"
+                    class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition-colors border border-slate-200 flex-shrink-0">
+                    <span>Ku noqo (Back) &rarr;</span>
+                </a>
+            </div>
         </div>
     </header>
 
