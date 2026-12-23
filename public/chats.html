@@ -1,1 +1,616 @@
+<!DOCTYPE html>
+<html lang="so" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <!-- Xiritaanka Zoom garaynta iyo Pinch Patch loogu talagalay Mobile & PWA -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b141a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Haleel Chats">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- PWA Manifest Data URI -->
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Haleel Chats","short_name":"Haleel","start_url":".","display":"standalone","background_color":"#0b141a","theme_color":"#00a884","orientation":"portrait","icons":[{"src":"https://placehold.co/192x192/00a884/ffffff?text=HC","sizes":"192x192","type":"image/png"},{"src":"https://placehold.co/512x512/00a884/ffffff?text=HC","sizes":"512x512","type":"image/png"}]}'>
 
+    <title>Haleel Chats</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        haleel: {
+                            bg: '#0b141a',
+                            header: '#202c33',
+                            input: '#2a3942',
+                            outgoing: '#005c4b',
+                            incoming: '#202c33',
+                            accent: '#00a884',
+                            accentHover: '#029072',
+                            muted: '#8696a0',
+                            text: '#e9edef'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Xiritaanka Zoom, Pinch iyo Rubber-banding ee shaashadda */
+        html, body {
+            height: 100dvh;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            touch-action: manipulation;
+            overscroll-behavior: none;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            background-color: #0b141a;
+            color: #e9edef;
+        }
+
+        /* Oggolow doorashada qoraalka fariimaha iyo input-ka kaliya */
+        input, textarea, .selectable-text {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        /* Naqshadda gadaal ee qolka wada-sheekeysiga */
+        .chat-pattern {
+            background-color: #0b141a;
+            background-image: radial-gradient(rgba(134, 150, 160, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Scrollbar qarsoon/qurux badan */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(134, 150, 160, 0.3);
+            border-radius: 10px;
+        }
+
+        /* Animation fariimaha cusub */
+        @keyframes msgPop {
+            0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .msg-animate {
+            animation: msgPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Animation duubista codka */
+        @keyframes pulseRed {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+        }
+        .rec-dot {
+            animation: pulseRed 1s infinite;
+        }
+
+        /* Safe areas loogu talagalay taleefannada casriga ah */
+        .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+        .safe-bottom { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
+    </style>
+</head>
+<body class="flex flex-col font-sans antialiased">
+
+    <!-- ===================== MODAL-KA MAGACA ISTICMAALAHA ===================== -->
+    <div id="usernameModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm bg-haleel-header rounded-2xl p-6 shadow-2xl border border-white/10 msg-animate">
+            <div class="flex flex-col items-center text-center mb-5">
+                <div class="w-16 h-16 rounded-2xl bg-haleel-accent/20 border border-haleel-accent/40 flex items-center justify-center mb-3 shadow-lg">
+                    <i class="fa-solid fa-comments text-3xl text-haleel-accent"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white tracking-tight">Haleel Chats</h2>
+                <p class="text-sm text-haleel-muted mt-1">Ku soo dhowow qolka wada-sheekeysiga guud. Geli magacaaga si aad u bilowdo.</p>
+            </div>
+
+            <form id="usernameForm" class="space-y-4">
+                <div>
+                    <label for="usernameInput" class="block text-xs font-medium text-haleel-muted mb-1.5 ml-1">Magacaaga</label>
+                    <input type="text" id="usernameInput" maxlength="25" placeholder="Tusaale: Axmed, Fadumo..." 
+                        class="w-full bg-haleel-input text-white placeholder-haleel-muted/70 rounded-xl px-4 py-3 text-base outline-none focus:ring-2 focus:ring-haleel-accent border border-transparent transition">
+                </div>
+                <button type="submit" 
+                    class="w-full bg-haleel-accent hover:bg-haleel-accentHover active:scale-[0.98] text-white font-semibold py-3 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                    <span>Gal Qolka Haleel Chats</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+                <button type="button" id="joinGuestBtn"
+                    class="w-full bg-white/5 hover:bg-white/10 text-haleel-muted font-medium py-2.5 rounded-xl transition text-sm">
+                    Ku gal Marti ahaan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== LIGHTBOX-KA SAWIRRADA ===================== -->
+    <div id="imageLightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex-col items-center justify-center p-4">
+        <button id="closeLightbox" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center text-xl hover:bg-white/20 transition safe-top">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="Sawir weyn" class="max-w-full max-h-[85dvh] rounded-xl object-contain shadow-2xl">
+    </div>
+
+    <!-- ===================== HEADER-KA SARE ===================== -->
+    <header class="bg-haleel-header border-b border-white/5 px-4 pb-3 safe-top flex items-center justify-between shrink-0 z-20 shadow-md">
+        <div class="flex items-center gap-3">
+            <!-- Logo / Icon -->
+            <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-haleel-accent to-emerald-700 flex items-center justify-center shadow-inner shrink-0">
+                <i class="fa-solid fa-comments text-white text-lg"></i>
+                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-haleel-header rounded-full"></span>
+            </div>
+            <div class="leading-tight">
+                <h1 class="text-base font-bold text-haleel-text tracking-wide flex items-center gap-1.5">
+                    Haleel Chats
+                    <i class="fa-solid fa-circle-check text-haleel-accent text-xs" title="La xaqiijiyay"></i>
+                </h1>
+                <p class="text-xs text-haleel-accent font-medium flex items-center gap-1">
+                    <span>Online</span>
+                    <span class="text-haleel-muted">•</span>
+                    <span class="text-haleel-muted">Qolka Guud</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Magaca isticmaalaha & badhanka beddelka -->
+        <button id="changeNameBtn" title="Beddel magaca" 
+            class="flex items-center gap-2 bg-white/5 hover:bg-white/10 active:scale-95 px-3 py-1.5 rounded-full transition border border-white/5">
+            <i class="fa-regular fa-user text-haleel-accent text-xs"></i>
+            <span id="currentUserBadge" class="text-xs font-medium text-haleel-text max-w-[90px] truncate">Marti</span>
+        </button>
+    </header>
+
+    <!-- ===================== QAYBTA FARIIMAHA (SCROLLABLE) ===================== -->
+    <main id="chatContainer" class="flex-1 overflow-y-auto custom-scroll chat-pattern px-3 py-4 space-y-3">
+        
+        <!-- Calaamadda Maanta -->
+        <div class="flex justify-center mb-2">
+            <span class="bg-haleel-header/90 text-haleel-muted text-[11px] font-medium px-3 py-1 rounded-lg shadow border border-white/5">
+                Maanta
+            </span>
+        </div>
+
+        <!-- Fariimaha halkan ayay ku soo biiri doonaan via JS -->
+        <div id="messagesList" class="flex flex-col space-y-2.5 pb-2"></div>
+
+    </main>
+
+    <!-- ===================== BAR-KA HOOSE EE FARIIN DIRISTA ===================== -->
+    <footer class="bg-haleel-header border-t border-white/5 px-2.5 pt-2.5 safe-bottom shrink-0 z-20">
+        
+        <!-- Muujinta marka cod la duubayo -->
+        <div id="recordingBar" class="hidden items-center justify-between bg-haleel-input rounded-2xl px-4 py-2.5 mb-2 border border-red-500/30">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-red-500 rec-dot"></span>
+                <span class="text-sm font-medium text-white">Cod baa la duubayaa...</span>
+                <span id="recTimer" class="text-sm font-mono text-red-400 font-semibold">00:00</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="cancelRecBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-haleel-muted hover:text-white text-xs font-semibold transition">
+                    Jooji
+                </button>
+                <button id="sendRecBtn" class="px-3.5 py-1.5 rounded-xl bg-haleel-accent hover:bg-haleel-accentHover text-white text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Dir</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bar-ka caadiga ah ee qoraalka, sawirka & mic-ga -->
+        <div id="inputBar" class="flex items-end gap-2">
+            <!-- Input qarsoon oo sawirka lagu soo xulo -->
+            <input type="file" id="imageInput" accept="image/*" class="hidden">
+
+            <div class="flex-1 flex items-end bg-haleel-input rounded-3xl px-2 py-1.5 border border-white/5 shadow-inner">
+                <!-- Badhanka Sawirka -->
+                <button id="attachImageBtn" type="button" title="Dir Sawir"
+                    class="w-10 h-10 rounded-full text-haleel-muted hover:text-haleel-accent active:scale-90 flex items-center justify-center transition shrink-0">
+                    <i class="fa-regular fa-image text-xl"></i>
+                </button>
+
+                <!-- Meesha fariinta lagu qoro -->
+                <textarea id="messageInput" rows="1" placeholder="Fariin qor..."
+                    class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted text-[15px] leading-snug px-2 py-2 outline-none resize-none max-h-28 overflow-y-auto custom-scroll"></textarea>
+            </div>
+
+            <!-- Badhanka Codka (Mic) ama Dir (Send) -->
+            <button id="actionBtn" type="button" title="Duub Cod"
+                class="w-12 h-12 rounded-full bg-haleel-accent hover:bg-haleel-accentHover active:scale-90 text-white flex items-center justify-center shadow-lg transition shrink-0">
+                <i id="actionIcon" class="fa-solid fa-microphone text-lg"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Fariin yar oo degdeg ah) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-haleel-header text-white text-xs font-medium px-4 py-2 rounded-full shadow-xl border border-white/10"></div>
+
+    <script>
+        /* ===================== XIRITAANKA PINCH-TO-ZOOM (JS FALLBACK) ===================== */
+        document.addEventListener('gesturestart', (e) => e.preventDefault());
+        document.addEventListener('gesturechange', (e) => e.preventDefault());
+        document.addEventListener('gestureend', (e) => e.preventDefault());
+        document.addEventListener('touchmove', (e) => {
+            if (e.scale !== undefined && e.scale !== 1) e.preventDefault();
+        }, { passive: false });
+
+        /* ===================== STATE & ELEMENTS ===================== */
+        let currentUser = "Marti";
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let recInterval = null;
+        let recSeconds = 0;
+        let usingSimulatedAudio = false;
+
+        const usernameModal = document.getElementById('usernameModal');
+        const usernameForm = document.getElementById('usernameForm');
+        const usernameInput = document.getElementById('usernameInput');
+        const joinGuestBtn = document.getElementById('joinGuestBtn');
+        const changeNameBtn = document.getElementById('changeNameBtn');
+        const currentUserBadge = document.getElementById('currentUserBadge');
+
+        const chatContainer = document.getElementById('chatContainer');
+        const messagesList = document.getElementById('messagesList');
+        const messageInput = document.getElementById('messageInput');
+        const actionBtn = document.getElementById('actionBtn');
+        const actionIcon = document.getElementById('actionIcon');
+        const attachImageBtn = document.getElementById('attachImageBtn');
+        const imageInput = document.getElementById('imageInput');
+
+        const inputBar = document.getElementById('inputBar');
+        const recordingBar = document.getElementById('recordingBar');
+        const recTimer = document.getElementById('recTimer');
+        const cancelRecBtn = document.getElementById('cancelRecBtn');
+        const sendRecBtn = document.getElementById('sendRecBtn');
+
+        const imageLightbox = document.getElementById('imageLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeLightbox = document.getElementById('closeLightbox');
+        const toast = document.getElementById('toast');
+
+        /* ===================== FUNCTIONS-KA CAAWIMADA ===================== */
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+        }
+
+        function scrollToBottom() {
+            requestAnimationFrame(() => {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            });
+        }
+
+        function formatSeconds(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        /* ===================== DHISIDDA FARIIMAHA ===================== */
+        function addMessage({ sender, type, content, time = "Hada", isMe = false, duration = "00:05" }) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex w-full msg-animate ${isMe ? 'justify-end' : 'justify-start'}`;
+
+            const bubbleColor = isMe
+                ? 'bg-haleel-outgoing rounded-tr-none text-haleel-text'
+                : 'bg-haleel-incoming rounded-tl-none text-haleel-text border border-white/5';
+
+            const senderColor = isMe ? 'text-emerald-200' : 'text-haleel-accent';
+            const ticksHTML = isMe
+                ? `<i class="fa-solid fa-check-double text-[11px] text-sky-400 ml-1"></i>`
+                : '';
+
+            let bodyHTML = '';
+
+            if (type === 'text') {
+                bodyHTML = `<p class="text-[14.5px] leading-relaxed break-words whitespace-pre-wrap selectable-text">${escapeHTML(content)}</p>`;
+            } else if (type === 'image') {
+                bodyHTML = `
+                    <div class="overflow-hidden rounded-xl mb-1 cursor-pointer group" onclick="openLightbox('${content}')">
+                        <img src="${content}" alt="Sawir la soo diray" class="max-w-[240px] sm:max-w-[280px] max-h-[300px] w-full object-cover rounded-xl group-hover:opacity-95 transition">
+                    </div>
+                `;
+            } else if (type === 'audio') {
+                const audioId = 'aud_' + Date.now() + Math.floor(Math.random() * 1000);
+                bodyHTML = `
+                    <div class="flex items-center gap-3 min-w-[210px] py-1">
+                        <button type="button" onclick="toggleAudio('${audioId}', this, ${content ? `'${content}'` : 'null'})"
+                            class="w-10 h-10 rounded-full bg-haleel-accent text-white flex items-center justify-center shrink-0 shadow active:scale-90 transition">
+                            <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                        </button>
+                        <div class="flex-1 flex flex-col gap-1">
+                            <div class="h-1.5 bg-white/20 rounded-full overflow-hidden w-full">
+                                <div id="prog_${audioId}" class="h-full bg-haleel-accent w-0 transition-all duration-150"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-haleel-muted font-mono">
+                                <span>Fariin Cod</span>
+                                <span>${duration}</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-microphone text-haleel-accent/70 text-xs"></i>
+                    </div>
+                    ${content ? `<audio id="${audioId}" src="${content}" class="hidden"></audio>` : ''}
+                `;
+            }
+
+            wrapper.innerHTML = `
+                <div class="max-w-[82%] sm:max-w-[70%] rounded-2xl px-3.5 py-2 shadow-md ${bubbleColor}">
+                    ${!isMe ? `<div class="text-[11px] font-bold ${senderColor} mb-0.5">${escapeHTML(sender)}</div>` : ''}
+                    ${bodyHTML}
+                    <div class="flex items-center justify-end gap-0.5 mt-1 text-[10px] text-haleel-muted/90">
+                        <span>${time}</span>
+                        ${ticksHTML}
+                    </div>
+                </div>
+            `;
+
+            messagesList.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        /* ===================== CIYAARIDDA CODKA (AUDIO PLAYER) ===================== */
+        window.toggleAudio = function(audioId, btn, hasSrc) {
+            const icon = btn.querySelector('i');
+            const prog = document.getElementById('prog_' + audioId);
+
+            if (!hasSrc) {
+                // Haddii uu yahay cod la jilay (simulated fallback)
+                if (icon.classList.contains('fa-play')) {
+                    icon.classList.replace('fa-play', 'fa-pause');
+                    prog.style.width = '100%';
+                    setTimeout(() => {
+                        icon.classList.replace('fa-pause', 'fa-play');
+                        prog.style.width = '0%';
+                    }, 3000);
+                } else {
+                    icon.classList.replace('fa-pause', 'fa-play');
+                    prog.style.width = '0%';
+                }
+                return;
+            }
+
+            const audio = document.getElementById(audioId);
+            if (!audio) return;
+
+            if (audio.paused) {
+                audio.play();
+                icon.classList.replace('fa-play', 'fa-pause');
+                audio.ontimeupdate = () => {
+                    if (audio.duration) {
+                        prog.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+                    }
+                };
+                audio.onended = () => {
+                    icon.classList.replace('fa-pause', 'fa-play');
+                    prog.style.width = '0%';
+                };
+            } else {
+                audio.pause();
+                icon.classList.replace('fa-pause', 'fa-play');
+            }
+        };
+
+        /* ===================== LIGHTBOX SAWIRRO ===================== */
+        window.openLightbox = function(src) {
+            lightboxImg.src = src;
+            imageLightbox.classList.remove('hidden');
+            imageLightbox.classList.add('flex');
+        };
+        closeLightbox.addEventListener('click', () => {
+            imageLightbox.classList.add('hidden');
+            imageLightbox.classList.remove('flex');
+            lightboxImg.src = '';
+        });
+        imageLightbox.addEventListener('click', (e) => {
+            if (e.target === imageLightbox) closeLightbox.click();
+        });
+
+        /* ===================== MAGACA ISTICMAALAHA ===================== */
+        function setUsername(name) {
+            const cleaned = name.trim();
+            currentUser = cleaned.length > 0 ? cleaned : "Marti";
+            currentUserBadge.textContent = currentUser;
+            usernameModal.classList.add('hidden');
+            showToast(`Ku soo dhowow Haleel Chats, ${currentUser}!`);
+        }
+
+        usernameForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            setUsername(usernameInput.value || "Marti");
+        });
+        joinGuestBtn.addEventListener('click', () => setUsername("Marti"));
+        changeNameBtn.addEventListener('click', () => {
+            usernameInput.value = currentUser === "Marti" ? "" : currentUser;
+            usernameModal.classList.remove('hidden');
+            usernameInput.focus();
+        });
+
+        /* ===================== DIRISTA FARIIN QORAAL AH ===================== */
+        function updateActionButton() {
+            const hasText = messageInput.value.trim().length > 0;
+            if (hasText) {
+                actionIcon.className = 'fa-solid fa-paper-plane text-base ml-0.5';
+                actionBtn.title = 'Dir';
+            } else {
+                actionIcon.className = 'fa-solid fa-microphone text-lg';
+                actionBtn.title = 'Duub Cod';
+            }
+        }
+
+        messageInput.addEventListener('input', () => {
+            messageInput.style.height = 'auto';
+            messageInput.style.height = Math.min(messageInput.scrollHeight, 110) + 'px';
+            updateActionButton();
+        });
+
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (messageInput.value.trim().length > 0) sendTextMessage();
+            }
+        });
+
+        function sendTextMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+            addMessage({
+                sender: currentUser,
+                type: 'text',
+                content: text,
+                time: getCurrentTime(),
+                isMe: true
+            });
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            updateActionButton();
+        }
+
+        actionBtn.addEventListener('click', () => {
+            if (messageInput.value.trim().length > 0) {
+                sendTextMessage();
+            } else {
+                startRecording();
+            }
+        });
+
+        /* ===================== DIRISTA SAWIR ===================== */
+        attachImageBtn.addEventListener('click', () => imageInput.click());
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                addMessage({
+                    sender: currentUser,
+                    type: 'image',
+                    content: ev.target.result,
+                    time: getCurrentTime(),
+                    isMe: true
+                });
+            };
+            reader.readAsDataURL(file);
+            imageInput.value = '';
+        });
+
+        /* ===================== DUUBISTA CODKA ===================== */
+        async function startRecording() {
+            isRecording = true;
+            recSeconds = 0;
+            recTimer.textContent = '00:00';
+            inputBar.classList.add('hidden');
+            recordingBar.classList.remove('hidden');
+            recordingBar.classList.add('flex');
+
+            recInterval = setInterval(() => {
+                recSeconds++;
+                recTimer.textContent = formatSeconds(recSeconds);
+            }, 1000);
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                usingSimulatedAudio = false;
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+                mediaRecorder.start();
+            } catch (err) {
+                // Haddii makarafoonka la diido ama aanu jirin, ku sii wad qaab jilid (fallback)
+                usingSimulatedAudio = true;
+                showToast("Codka waxaa loo duubayaa qaab tijaabo ah");
+            }
+        }
+
+        function stopRecordingUI() {
+            isRecording = false;
+            clearInterval(recInterval);
+            recordingBar.classList.add('hidden');
+            recordingBar.classList.remove('flex');
+            inputBar.classList.remove('hidden');
+        }
+
+        cancelRecBtn.addEventListener('click', () => {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(t => t.stop());
+            }
+            stopRecordingUI();
+            showToast("Duubista codka waa la joojiyay");
+        });
+
+        sendRecBtn.addEventListener('click', () => {
+            const finalDuration = formatSeconds(Math.max(1, recSeconds));
+            if (usingSimulatedAudio || !mediaRecorder) {
+                stopRecordingUI();
+                addMessage({
+                    sender: currentUser,
+                    type: 'audio',
+                    content: null,
+                    duration: finalDuration,
+                    time: getCurrentTime(),
+                    isMe: true
+                });
+                return;
+            }
+
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                const audioUrl = URL.createObjectURL(blob);
+                addMessage({
+                    sender: currentUser,
+                    type: 'audio',
+                    content: audioUrl,
+                    duration: finalDuration,
+                    time: getCurrentTime(),
+                    isMe: true
+                });
+                mediaRecorder.stream.getTracks().forEach(t => t.stop());
+            };
+            mediaRecorder.stop();
+            stopRecordingUI();
+        });
+
+        /* ===================== FARIINTA SOO DHOWEYNTA ===================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            addMessage({
+                sender: 'Maamulka Haleel Chats',
+                type: 'text',
+                content: 'Ku soo dhowow Haleel Chats! 👋\nQolkan guud qof walba waxa uu awood u leeyahay inuu diro fariin qoraal ah, duubo cod, ama la wadaago sawir. Zoom garaynta shaashadda waa la xiray si uu ugu shaqeeyo sida app taleefan oo rasmi ah (PWA).',
+                time: 'Hada',
+                isMe: false
+            });
+        });
+    </script>
+</body>
+</html>
