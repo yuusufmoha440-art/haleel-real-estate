@@ -532,7 +532,7 @@
                 </div>
                 <div class="space-y-2">
                     <button id="modal-delete-btn" type="button"
-                        class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">
+                        class="hidden w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">
                         <i class="fa-solid fa-trash-can mr-1.5"></i>Delete Guri / Dhul
                     </button>
                     <button onclick="closeDetailModal()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm">
@@ -586,8 +586,35 @@
 
         const PRIVATE_GMAIL_RECIPIENT = 'haleelrealestate@gmail.com';
         const PUBLIC_COLLECTION = 'public_properties';
+        const OWNER_STORAGE_KEY = 'haleel_account_id';
+        const DEVICE_OWNER_KEY = 'haleel_device_owner_id';
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+
+        function getCurrentOwnerId() {
+            const keys = ['haleel_account_id', 'accountId', 'account_id', 'userAccountId', 'currentAccountId'];
+            for (const k of keys) {
+                const lsVal = localStorage.getItem(k);
+                if (lsVal && String(lsVal).trim() !== '') return String(lsVal).trim();
+                const ssVal = sessionStorage.getItem(k);
+                if (ssVal && String(ssVal).trim() !== '') return String(ssVal).trim();
+            }
+            const params = new URLSearchParams(window.location.search);
+            const urlVal = (params.get('accountId') || params.get('account_id') || '').trim();
+            if (urlVal) return urlVal;
+
+            let deviceId = localStorage.getItem(DEVICE_OWNER_KEY);
+            if (!deviceId) {
+                deviceId = 'dev_' + Math.random().toString(36).slice(2, 12) + '_' + Date.now().toString(36);
+                localStorage.setItem(DEVICE_OWNER_KEY, deviceId);
+            }
+            return deviceId;
+        }
+
+        function canDeleteProperty(item) {
+            if (!item || !item.ownerAccountId) return false;
+            return String(item.ownerAccountId).trim() === getCurrentOwnerId();
+        }
 
         let listings = [];
         let activeFilter = 'Dhammaan';
@@ -735,7 +762,11 @@
 
         window.deleteProperty = async function(id) {
             const item = listings.find(l => l.id === id);
-            const label = item ? `${item.propertyType} (${item.city})` : 'xogtan';
+            if (!item || !canDeleteProperty(item)) {
+                showToast("Waxaad tirtiri kartaa oo keliya guriga ama dhulka aad adigu gelisay.", true);
+                return;
+            }
+            const label = `${item.propertyType} (${item.city})`;
             if (!confirm(`Ma hubtaa inaad tirtirto ${label}? Lama soo celin karo.`)) return;
 
             try {
@@ -824,12 +855,14 @@
                                         class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
                                         Faahfaahin
                                     </button>
-                                    <button type="button" onclick="deleteProperty('${item.id}')"
-                                        class="px-3.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5"
-                                        title="Delete">
-                                        <i class="fa-solid fa-trash-can"></i>
-                                        <span>Delete</span>
-                                    </button>
+                                    ${canDeleteProperty(item) ? `
+                                        <button type="button" onclick="deleteProperty('${item.id}')"
+                                            class="px-3.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+                                            title="Delete">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                            <span>Delete</span>
+                                        </button>
+                                    ` : ''}
                                 </div>
                             </div>
                         </div>
@@ -866,8 +899,13 @@
             document.getElementById('modal-copy-gps').onclick = () => copyGPS(gpsText);
 
             const modalDeleteBtn = document.getElementById('modal-delete-btn');
-            modalDeleteBtn.classList.remove('hidden');
-            modalDeleteBtn.onclick = () => deleteProperty(item.id);
+            if (canDeleteProperty(item)) {
+                modalDeleteBtn.classList.remove('hidden');
+                modalDeleteBtn.onclick = () => deleteProperty(item.id);
+            } else {
+                modalDeleteBtn.classList.add('hidden');
+                modalDeleteBtn.onclick = null;
+            }
 
             document.getElementById('modal-specs').innerHTML = isHouse ? `
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-100"><p class="text-[11px] font-semibold text-slate-500 uppercase">Nooca Guriga</p><p class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(item.houseType || '-')}</p></div>
@@ -982,7 +1020,9 @@
                 return;
             }
 
+            const ownerAccountId = getCurrentOwnerId();
             const publicPayload = {
+                ownerAccountId,
                 city,
                 neighborhood,
                 propertyType,
