@@ -3199,7 +3199,7 @@ Diiwaangeli Guri
     <h2>Other Services</h2>
   </div>
 
-  <style>
+<style>
   .cards-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -3214,20 +3214,20 @@ Diiwaangeli Guri
     padding: 10px;
   }
 
-  /* Naqshadda Kiraale oo dhammaan kaararka loo mideeyay */
+  /* Naqshadda Kiraale oo aan background lahayn */
   .kiraale-style-card {
-    background-color: #f3f4f8;
-    border: 1.5px solid #00b87c;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     border-radius: 14px;
-    padding: 16px 10px;
+    padding: 12px 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    box-shadow: 0 3px 10px rgba(0, 184, 124, 0.08);
     user-select: none;
-    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.15s ease;
   }
 
   .kiraale-style-card.clickable {
@@ -3235,8 +3235,7 @@ Diiwaangeli Guri
   }
 
   .kiraale-style-card.clickable:hover {
-    background-color: #eafaf4;
-    box-shadow: 0 5px 14px rgba(0, 184, 124, 0.14);
+    transform: translateY(-2px);
   }
 
   .kiraale-style-card.clickable:active {
@@ -3252,7 +3251,7 @@ Diiwaangeli Guri
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     color: #ffffff;
   }
 
@@ -3266,7 +3265,7 @@ Diiwaangeli Guri
   }
 
   .kiraale-style-sub {
-    margin-top: 3px;
+    margin-top: 2px;
     font-size: 11px;
     color: #4b6b5c;
     line-height: 1.25;
