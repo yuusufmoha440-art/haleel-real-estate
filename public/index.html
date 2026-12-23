@@ -3114,11 +3114,23 @@ Diiwaangeli Guri
 <div class="section-header">
 <h2>Heerka Isticmaalka</h2>
 <style>
+  .status-section {
+    padding: 12px 10px;
+  }
+
+  .status-heading {
+    text-align: left;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 12px 4px;
+    font-family: sans-serif;
+  }
+
   .status-circles {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
-    padding: 12px 10px;
   }
 
   .status-circle-item {
@@ -3179,23 +3191,27 @@ Diiwaangeli Guri
   }
 </style>
 
-<div class="status-circles">
-  <div class="status-circle-item available">
-    <div class="status-circle-icon">👤</div>
-    <span class="status-circle-title">Kiraale</span>
-    <span class="status-circle-sub">Macmiil</span>
-  </div>
+<div class="status-section">
+  <h3 class="status-heading">Heerka Isticmaalka</h3>
 
-  <div class="status-circle-item rented">
-    <div class="status-circle-icon">🏡</div>
-    <span class="status-circle-title">Guri</span>
-    <span class="status-circle-sub">Macluumaad</span>
-  </div>
+  <div class="status-circles">
+    <div class="status-circle-item available">
+      <div class="status-circle-icon">👤</div>
+      <span class="status-circle-title">Kiraale</span>
+      <span class="status-circle-sub">Macmiil</span>
+    </div>
 
-  <div class="status-circle-item new clickable" id="installAppButton" onclick="installHaleel()">
-    <div class="status-circle-icon">📲</div>
-    <span class="status-circle-title">100k+</span>
-    <span class="status-circle-sub">Install App</span>
+    <div class="status-circle-item rented">
+      <div class="status-circle-icon">🏡</div>
+      <span class="status-circle-title">Guri</span>
+      <span class="status-circle-sub">Macluumaad</span>
+    </div>
+
+    <div class="status-circle-item new clickable" id="installAppButton" onclick="installHaleel()">
+      <div class="status-circle-icon">📲</div>
+      <span class="status-circle-title">100k+</span>
+      <span class="status-circle-sub">Install App</span>
+    </div>
   </div>
 </div>
 <div class="page services-page" id="services">
