@@ -3115,53 +3115,53 @@ Diiwaangeli Guri
 <h2>Heerka Isticmaalka</h2>
 <style>
   .status-circles {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-    padding: 14px 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 12px 10px;
   }
 
-  .circle-item {
+  .status-circle-item {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    width: 96px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 6px 4px;
     user-select: none;
   }
 
-  .circle-item.clickable {
+  .status-circle-item.clickable {
     cursor: pointer;
   }
 
-  .circle-badge {
-    width: 68px;
-    height: 68px;
+  .status-circle-icon {
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
+    font-size: 26px;
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    transition: transform 0.15s ease, filter 0.2s ease;
   }
 
-  .circle-item.clickable:hover .circle-badge {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  .status-circle-item.clickable:hover .status-circle-icon {
+    filter: brightness(0.95);
   }
 
-  .circle-item.clickable:active .circle-badge {
+  .status-circle-item.clickable:active .status-circle-icon {
     transform: scale(0.94);
   }
 
-  .circle-item.available .circle-badge { background-color: #00b87c; }
-  .circle-item.rented .circle-badge    { background-color: #7c5dfa; }
-  .circle-item.new .circle-badge       { background-color: #006CC2; }
+  .status-circle-item.available .status-circle-icon { background-color: #00b87c; }
+  .status-circle-item.rented .status-circle-icon    { background-color: #7c5dfa; }
+  .status-circle-item.new .status-circle-icon       { background-color: #006CC2; }
 
-  .circle-label {
+  .status-circle-title {
     margin-top: 8px;
     font-size: 13px;
     font-weight: 600;
@@ -3170,7 +3170,7 @@ Diiwaangeli Guri
     font-family: sans-serif;
   }
 
-  .circle-sub {
+  .status-circle-sub {
     margin-top: 2px;
     font-size: 11px;
     color: #666666;
@@ -3180,22 +3180,22 @@ Diiwaangeli Guri
 </style>
 
 <div class="status-circles">
-  <div class="circle-item available">
-    <div class="circle-badge">👤</div>
-    <span class="circle-label">Kiraale</span>
-    <span class="circle-sub">Macmiil</span>
+  <div class="status-circle-item available">
+    <div class="status-circle-icon">👤</div>
+    <span class="status-circle-title">Kiraale</span>
+    <span class="status-circle-sub">Macmiil</span>
   </div>
 
-  <div class="circle-item rented">
-    <div class="circle-badge">🏡</div>
-    <span class="circle-label">Guri</span>
-    <span class="circle-sub">Macluumaad</span>
+  <div class="status-circle-item rented">
+    <div class="status-circle-icon">🏡</div>
+    <span class="status-circle-title">Guri</span>
+    <span class="status-circle-sub">Macluumaad</span>
   </div>
 
-  <div class="circle-item new clickable" id="installAppButton" onclick="installHaleel()">
-    <div class="circle-badge">📲</div>
-    <span class="circle-label">100k+</span>
-    <span class="circle-sub">Install App</span>
+  <div class="status-circle-item new clickable" id="installAppButton" onclick="installHaleel()">
+    <div class="status-circle-icon">📲</div>
+    <span class="status-circle-title">100k+</span>
+    <span class="status-circle-sub">Install App</span>
   </div>
 </div>
 <div class="page services-page" id="services">
