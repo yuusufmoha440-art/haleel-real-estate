@@ -3032,6 +3032,61 @@ Diiwaangeli Guri
 <div class="section-header">
 <h2>Adeegyada</h2>
 </div>
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 saf oo siman (ka dhig 3 ama 4 haddii aad rabto) */
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .service-card {
+    background-color: #f3f4f8;
+    border-radius: 14px;
+    padding: 18px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+    user-select: none;
+  }
+
+  .service-card:hover {
+    background-color: #e9ecf2;
+  }
+
+  .service-card:active {
+    transform: scale(0.96);
+  }
+
+  .icon-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+
+  .bg-red    { background-color: #ff7b7b; }
+  .bg-purple { background-color: #7c5dfa; }
+  .bg-green  { background-color: #00b87c; }
+  .bg-blue   { background-color: #6bc5f8; }
+
+  .service-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+    font-family: sans-serif;
+  }
+</style>
+
 <div class="services-grid">
   <div class="service-card" onclick="openPage('ejaar')">
     <div class="icon-circle bg-red">🏠</div>
@@ -3053,6 +3108,7 @@ Diiwaangeli Guri
     <span class="service-title">Musaafir</span>
   </div>
 </div>
+ 
 </section>
 <section class="section">
 <div class="section-header">
