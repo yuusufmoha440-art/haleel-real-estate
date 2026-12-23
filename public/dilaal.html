@@ -378,15 +378,9 @@
                         Dhul
                     </button>
                 </div>
-                <div class="flex items-center gap-3">
-                    <span id="admin-badge" class="hidden inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-200">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>Admin: 0000001</span>
-                    </span>
-                    <p class="text-sm text-slate-600 font-medium">
-                        Wadarta: <span id="results-count" class="font-bold text-emerald-700">0</span>
-                    </p>
-                </div>
+                <p class="text-sm text-slate-600 font-medium">
+                    Wadarta: <span id="results-count" class="font-bold text-emerald-700">0</span>
+                </p>
             </div>
 
             <!-- Loading State -->
@@ -538,7 +532,7 @@
                 </div>
                 <div class="space-y-2">
                     <button id="modal-delete-btn" type="button"
-                        class="hidden w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">
+                        class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">
                         <i class="fa-solid fa-trash-can mr-1.5"></i>Delete Guri / Dhul
                     </button>
                     <button onclick="closeDetailModal()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm">
@@ -592,8 +586,6 @@
 
         const PRIVATE_GMAIL_RECIPIENT = 'haleelrealestate@gmail.com';
         const PUBLIC_COLLECTION = 'public_properties';
-        const ADMIN_ACCOUNT_ID = '0000001';
-
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
@@ -605,24 +597,6 @@
         // Leaflet Map variables
         let map = null;
         let markersLayer = null;
-
-        function getCurrentAccountId() {
-            const fromStorage = localStorage.getItem('haleel_account_id');
-            if (fromStorage) return String(fromStorage).trim();
-            const params = new URLSearchParams(window.location.search);
-            return (params.get('accountId') || '').trim();
-        }
-
-        function isAdminAccount() {
-            return getCurrentAccountId() === ADMIN_ACCOUNT_ID;
-        }
-
-        function syncAdminUI() {
-            const badge = document.getElementById('admin-badge');
-            if (badge) {
-                badge.classList.toggle('hidden', !isAdminAccount());
-            }
-        }
 
         function initMap() {
             if (map) return;
@@ -760,10 +734,6 @@
         };
 
         window.deleteProperty = async function(id) {
-            if (!isAdminAccount()) {
-                showToast("Oggolaansho ma lihid. Account ID 0000001 oo keliya ayaa tirtiri kara.", true);
-                return;
-            }
             const item = listings.find(l => l.id === id);
             const label = item ? `${item.propertyType} (${item.city})` : 'xogtan';
             if (!confirm(`Ma hubtaa inaad tirtirto ${label}? Lama soo celin karo.`)) return;
@@ -779,8 +749,6 @@
         };
 
         function renderListings() {
-            syncAdminUI();
-            const canDelete = isAdminAccount();
             const grid = document.getElementById('listings-grid');
             const emptyState = document.getElementById('empty-state');
             const filtered = activeFilter === 'Dhammaan'
@@ -856,14 +824,12 @@
                                         class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
                                         Faahfaahin
                                     </button>
-                                    ${canDelete ? `
-                                        <button type="button" onclick="deleteProperty('${item.id}')"
-                                            class="px-3.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5"
-                                            title="Delete">
-                                            <i class="fa-solid fa-trash-can"></i>
-                                            <span>Delete</span>
-                                        </button>
-                                    ` : ''}
+                                    <button type="button" onclick="deleteProperty('${item.id}')"
+                                        class="px-3.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+                                        title="Delete">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                        <span>Delete</span>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -900,13 +866,8 @@
             document.getElementById('modal-copy-gps').onclick = () => copyGPS(gpsText);
 
             const modalDeleteBtn = document.getElementById('modal-delete-btn');
-            if (isAdminAccount()) {
-                modalDeleteBtn.classList.remove('hidden');
-                modalDeleteBtn.onclick = () => deleteProperty(item.id);
-            } else {
-                modalDeleteBtn.classList.add('hidden');
-                modalDeleteBtn.onclick = null;
-            }
+            modalDeleteBtn.classList.remove('hidden');
+            modalDeleteBtn.onclick = () => deleteProperty(item.id);
 
             document.getElementById('modal-specs').innerHTML = isHouse ? `
                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-100"><p class="text-[11px] font-semibold text-slate-500 uppercase">Nooca Guriga</p><p class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(item.houseType || '-')}</p></div>
@@ -1160,7 +1121,6 @@
             });
         }
 
-        syncAdminUI();
         subscribeToPublicProperties();
     </script>
 </body>
