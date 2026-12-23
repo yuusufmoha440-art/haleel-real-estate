@@ -3219,18 +3219,18 @@ Diiwaangeli Guri
     </div>
   </div>
 </section>
-  <style>
+ <style>
   .premium-services {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* Ka dhig 1fr haddii aad rabto hal saf */
+    grid-template-columns: repeat(2, 1fr); /* Ka dhig 3 ama 4 haddii aad kaarar ku darto */
     gap: 12px;
     padding: 10px;
   }
 
-  .premium-service-card {
+  .service-tile {
     background-color: #f3f4f8;
     border-radius: 14px;
-    padding: 16px 10px;
+    padding: 18px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3238,18 +3238,20 @@ Diiwaangeli Guri
     text-align: center;
     cursor: pointer;
     user-select: none;
+    border: none;
+    box-shadow: none;
     transition: transform 0.15s ease, background-color 0.2s ease;
   }
 
-  .premium-service-card:hover {
+  .service-tile:hover {
     background-color: #e9ecf2;
   }
 
-  .premium-service-card:active {
+  .service-tile:active {
     transform: scale(0.96);
   }
 
-  .premium-service-icon {
+  .tile-circle {
     width: 46px;
     height: 46px;
     border-radius: 50%;
@@ -3264,36 +3266,24 @@ Diiwaangeli Guri
   .bg-tv     { background-color: #7c5dfa; }
   .bg-barako { background-color: #00b87c; }
 
-  .premium-service-title {
+  .tile-title {
     font-size: 14px;
     font-weight: 600;
     color: #1a1a1a;
-    margin: 0;
-    font-family: sans-serif;
-  }
-
-  .premium-service-sub {
-    font-size: 11px;
-    color: #666666;
-    margin-top: 3px;
     font-family: sans-serif;
   }
 </style>
 
 <div class="premium-services">
-  <!-- Sahan TV -->
-  <article class="premium-service-card" onclick="window.location.href='tv.html'">
-    <div class="premium-service-icon bg-tv">📺</div>
-    <h3 class="premium-service-title">Sahan TV</h3>
-    <span class="premium-service-sub">Watch TV</span>
-  </article>
+  <div class="service-tile" onclick="window.location.href='tv.html'">
+    <div class="tile-circle bg-tv">📺</div>
+    <span class="tile-title">Sahan TV</span>
+  </div>
 
-  <!-- Barako Livestock -->
-  <article class="premium-service-card" onclick="window.location.href='barako.html'">
-    <div class="premium-service-icon bg-barako">🐄</div>
-    <h3 class="premium-service-title">Barako Livestock</h3>
-    <span class="premium-service-sub">Open Service</span>
-  </article>
+  <div class="service-tile" onclick="window.location.href='barako.html'">
+    <div class="tile-circle bg-barako">🐄</div>
+    <span class="tile-title">Barako Livestock</span>
+  </div>
 </div>
  
 <div class="page services-page" id="services">
