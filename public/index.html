@@ -3046,14 +3046,10 @@ Diiwaangeli Guri
 <button class="btn btn-primary" style="margin-top:16px;width:100%" onclick="openPage('soohel')">Open</button>
 </div>
 <div class="card">
-    <div class="service-icon">🤝</div>
-    <h3>Adeega Dilaal</h3>
-    <p>Waxaad iibin kartaa gurigaaga iyo bugcadaada.</p>
-    <button class="btn btn-primary"
-        style="margin-top:16px;width:100%"
-        onclick="window.location.href='dilaal.html'">
-        Open
-    </button>
+<div class="service-icon">🤝</div>
+<h3>Adeega Dilaal</h3>
+<p>Waxaad iibin kartaa gurigaaga iyo bugcadaada.</p>
+<button class="btn btn-primary" style="margin-top:16px;width:100%" onclick="openPage('dilaal')">Open</button>
 </div>
 <div class="card">
 <div class="service-icon">✈️</div>
@@ -3089,10 +3085,68 @@ onclick="installHaleel()">
 </div>
 </div>
 </section>
+<section class="section">
+<div class="section-header">
+<h2>Guryaha Available</h2>
+<button class="btn btn-outline"
+onclick="openPage('property')">
+View All
+</button>
+</div>
+<div class="property-grid" id="homePropertyGrid"></div>
+</section>
+</div>
 
+<div class="page" id="ejaar">
+  <div class="property-header"><div><h2>Adeega Ejaar</h2><p>Dooro adeegga aad rabto.</p></div></div>
+  <div class="ejaar-options">
+    <article class="ejaar-option"><div class="service-icon">🏡</div><h3>Kiree Guri</h3><p>Geli xogta guriga aad rabto inaad dadka kale u kirayso, kadibna Publish Home taabo.</p><button class="btn btn-primary" style="margin-top:18px;width:100%" onclick="openPage('ejaarPublish')">Kiree Guri</button></article>
+    <article class="ejaar-option"><div class="service-icon">🔎</div><h3>Kirayso Guri</h3><p>Fiiri guryaha la daabacay, qiimahooda iyo goobta ay ku yaallaan.</p><button class="btn btn-primary" style="margin-top:18px;width:100%" onclick="openPage('ejaarRent');renderEjaarListings()">Kirayso Guri</button></article>
+  </div>
+</div>
+<div class="page" id="ejaarPublish">
+  <div class="property-header"><div><h2>Publish Home</h2><p>Buuxi xogta guriga aad kiraynayso.</p></div><button class="btn btn-outline" onclick="openPage('ejaar')">← Dib u noqo</button></div>
+  <form class="form-container ejaar-form" id="ejaarPublishForm">
+    <div class="form-grid">
+      <div class="form-group"><label for="ejaarName">Geli Magacaaga</label><input class="input" id="ejaarName" name="ownerName" required placeholder="Magacaaga oo buuxa"></div>
+      <div class="form-group"><label for="ejaarPhone">Geli Lambarkaaga</label><input class="input" id="ejaarPhone" name="phone" required type="tel" placeholder="Lambarka telefoonka"></div>
+      <div class="form-group"><label for="ejaarType">Nooca Guriga</label><select class="input" id="ejaarType" name="type" required><option value="">Dooro nooca guriga</option><option>Guri</option><option>Apartment</option><option>Villa</option><option>Commercial</option><option>Qol</option></select></div>
+      <div class="form-group"><label for="ejaarPrice">Qiimaha Kirada ($ bishii)</label><input class="input" id="ejaarPrice" name="price" type="number" min="1" required placeholder="Tusaale: 250"></div>
+      <div class="form-group"><label for="ejaarCity">Magaalada</label><input class="input" id="ejaarCity" name="city" required placeholder="Magaalada"></div>
+      <div class="form-group"><label for="ejaarNeighborhood">Xaafada</label><input class="input" id="ejaarNeighborhood" name="neighborhood" required placeholder="Xaafada"></div>
+    </div>
+    <div class="form-group"><label for="ejaarImage">Sawirka Guriga</label><input class="input" id="ejaarImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><small>Dooro sawir JPG, PNG, WEBP ama GIF.</small></div>
+    <p class="ejaar-message" id="ejaarPublishMessage" role="status"></p>
+    <button class="btn btn-primary" type="submit">Publish Home</button>
+  </form>
+</div>
+<div class="page" id="ejaarRent">
+  <div class="property-header"><div><h2>Kirayso Guri</h2><p>Guryaha ay dadka kale daabaceen.</p></div><button class="btn btn-outline" onclick="openPage('ejaar')">← Dib u noqo</button></div>
+  <div id="ejaarListingsMessage" class="ejaar-message" role="status"></div>
+  <div class="ejaar-listing-grid" id="ejaarListingGrid"></div>
+</div>
 <div class="page" id="soohel">
   <div class="property-header"><div><h2>Adeega Soohel</h2><p>Ku soo hel guryo kiro ah, kadibna la wadaag macmiilka ama kooxda adeegga.</p></div></div>
   <div class="ejaar-option"><div class="service-icon">📢</div><h3>Soohel Guri</h3><p>Haddii aad taqaan guri kiro ah, la xiriir maamulka Haleel si loo xaqiijiyo xogta iyo khidmada.</p><button class="btn btn-primary" onclick="openPage('care')">La Xiriir Customer Care</button></div>
+</div>
+<div class="page" id="dilaal">
+  <div class="property-header"><div><h2>Adeega Dilaal</h2><p>Adeegga isku xira milkiilayaasha guryaha iyo macaamiisha.</p></div></div>
+  <div class="ejaar-option"><div class="service-icon">🤝</div><h3>Dilaalnimo</h3><p>La xiriir kooxda Haleel si aad u hesho faahfaahin ku saabsan adeegga dilaalka iyo guryaha la heli karo.</p><button class="btn btn-primary" onclick="openPage('care')">La Xiriir Customer Care</button></div>
+</div>
+<div class="page" id="musaafir">
+  <div class="property-header"><div><h2>Adeega Musaafir</h2><p>Codso booking hoygaaga ka hor intaadan magaalada imaan.</p></div></div>
+  <form class="form-container ejaar-form" id="musaafirBookingForm">
+    <div class="form-grid">
+      <div class="form-group"><label for="travelerName">Magacaaga</label><input class="input" id="travelerName" required placeholder="Magacaaga"></div>
+      <div class="form-group"><label for="travelerPhone">Lambarkaaga</label><input class="input" id="travelerPhone" required type="tel" placeholder="Lambarka telefoonka"></div>
+      <div class="form-group"><label for="travelCity">Magaalada</label><input class="input" id="travelCity" required placeholder="Magaalada aad u safrayso"></div>
+      <div class="form-group"><label for="travelDate">Taariikhda Imaanshaha</label><input class="input" id="travelDate" required type="date"></div>
+      <div class="form-group"><label for="travelNights">Tirada Habeennada</label><input class="input" id="travelNights" required type="number" min="1" value="1"></div>
+      <div class="form-group"><label for="travelGuests">Tirada Dadka</label><input class="input" id="travelGuests" required type="number" min="1" value="1"></div>
+    </div>
+    <p id="musaafirBookingMessage" class="ejaar-message" role="status"></p>
+    <button class="btn btn-primary" type="submit">Gudbi Booking Request</button>
+  </form>
 </div>
 
 <div class="page services-page" id="services">
@@ -3127,13 +3181,13 @@ onclick="installHaleel()">
     <article class="premium-service-card">
       <img class="premium-service-bg"
            src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1600&q=85"
-           alt="Chicking Poultry - Chicken">
+           alt="Chicking House - Chicken">
       <div class="premium-service-content">
         <div class="premium-service-icon">🐔</div>
-        <h3>Chicking Poultry</h3>
-        <p>Adeega Chicking Poultry, haddii aad doonaysid inaad iibsatid Xirmooyin Ukumo ah ama Digaag nool
+        <h3>Chicking House</h3>
+        <p>Adeega Chicking House, haddii aad doonaysid inaad iibsatid Xirmooyin Ukumo ah ama Digaag nool
          oo kii dalka ah waa kuu diyaar.</p>
-        <button class="service-register-btn service-open-btn" onclick="openPage('chickingPoultry')">Open</button>
+        <button class="service-register-btn service-open-btn" onclick="openPage('chickingHouse')">Open</button>
       </div>
     </article>
    
@@ -3212,13 +3266,13 @@ onclick="installHaleel()">
     </article>
   </div>
 </div>
-<div class="page chicking-page" id="chickingPoultry">
+<div class="page chicking-page" id="chickingHouse">
   <button class="btn btn-outline chicking-back" onclick="openPage('services')">← Back to Services</button>
   <div class="chicking-hero">
     <div class="chicking-hero-content">
-      <div class="chicking-badge">🐔 CHICKING POULTRY</div>
-      <h1>Dalbo Chicking Poultry</h1>
-      <p>Adeeg Chiking Poultry, Macmiil dalbo haddii aad rabtid Xirmooyin Ukumo ah ama Digaag nool.</p>
+      <div class="chicking-badge">🐔 CHICKING HOUSE</div>
+      <h1>Dalbo Chicking House</h1>
+      <p>Adeeg Chiking House, Macmiil dalbo haddii aad rabtid Xirmooyin Ukumo ah ama Digaag nool.</p>
     </div>
   </div>
   <div class="chicking-total-box" aria-live="polite">
@@ -3337,7 +3391,7 @@ function renderChickingProducts(){
   root.innerHTML=CHICKING_ITEMS.map((item,i)=>`<article class="chicking-card" style="animation-delay:${i*70}ms">
     <img src="${item.image}" alt="${item.name}">
     <div class="chicking-card-body">
-      <div class="chicking-card-label">Chicking Poultry</div><h3>${item.name}</h3>
+      <div class="chicking-card-label">Chicking House</div><h3>${item.name}</h3>
       <div class="chicking-unit-price">1 ${item.name} = ${item.price}</div>
       <div class="chicking-qty-row">
         <button type="button" class="chicking-minus" aria-label="Ka jar ${item.name}" onclick="changeChickingQty(${i},-10)">−</button>
@@ -3377,7 +3431,7 @@ function submitChickingOrder(event){
     .filter(Boolean)
     .join('\n');
   const body=[
-    'CHICKING POULTRY DALAB',
+    'CHICKING HOUSE DALAB',
     '--------------------',
     products,
     '',
@@ -3388,7 +3442,7 @@ function submitChickingOrder(event){
     'Xaafadda: '+d.get('neighborhood'),
     'Lambarka: '+d.get('phone')
   ].join('\n');
-  const subject=encodeURIComponent('Chicking Poultry Dalab - '+totalQty+' xabbo');
+  const subject=encodeURIComponent('Chicking House Dalab - '+totalQty+' xabbo');
   window.location.href='mailto:haleelrealestate@gmail.com?subject='+subject+'&body='+encodeURIComponent(body);
 }
 renderChickingProducts();
@@ -4056,7 +4110,162 @@ function submitFarsamoOrder(){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFarsamoOrder()});
 </script>
+<div class="page" id="property">
+<div class="property-header">
+<div>
+<h2>Raadi Guri</h2>
+<p>
+Macmiil raadi nooca guri aad doonaysid inaad kiraysatid.
+</p>
 </div>
+<div class="result-count" id="resultCount">
+20 Guri ayaa banaan
+</div>
+</div>
+<div class="search-panel">
+<div class="search-top">
+<div class="search-title">
+🔎 Search
+</div>
+<span>Guryaha Banaan</span>
+</div>
+<div class="search-grid">
+<div class="search-field">
+<input
+id="propertySearch"
+class="search-input"
+type="search"
+placeholder="Raadi magaalada, xaafadda, magaca guriga..."
+autocomplete="off">
+<span class="search-icon">🔍</span>
+</div>
+<select id="typeFilter" class="filter-select">
+<option value="">Nooca Guriga</option>
+<option value="Fiilo">Fiilo</option>
+<option value="Apartment">Apartment</option>
+<option value="Dabaq-suge">Dabaq-suge</option>
+<option value="Guri Goglan">Guri Goglan</option>
+<option value="Qol Irid-banaan">Qol Irid-banaan</option>
+<option value="Qol Ganacsi">Qol Ganacsi</option>
+</select>
+<select id="cityFilter" class="filter-select">
+<option value="">Magaalada</option>
+</select>
+<select id="bedroomFilter" class="filter-select">
+<option value="">Tirada Qolalka</option>
+<option value="1">1+ Qol</option>
+<option value="2">2+ Qol</option>
+<option value="3">3+ Qol</option>
+<option value="4">4+ Qol</option>
+</select>
+</div>
+<div class="advanced-filters">
+<div>
+<label class="filter-label">Qiimaha ugu yar</label>
+<input
+id="minPrice"
+class="search-input"
+type="number"
+min="0"
+placeholder="$ Min">
+</div>
+<div>
+<label class="filter-label">Qiimaha ugu badan</label>
+<input
+id="maxPrice"
+class="search-input"
+type="number"
+min="0"
+placeholder="$ Max">
+</div>
+<div>
+<label class="filter-label">Marxaladda</label>
+<select id="statusFilter" class="filter-select">
+<option value="Available">Banaan</option>
+<option value="">La dagay</option>
+</select>
+</div>
+<div>
+<label class="filter-label">Kala hormari</label>
+<select id="sortFilter" class="filter-select">
+<option value="newest">Normal</option>
+<option value="priceLow">Qiimaha Hoose</option>
+<option value="priceHigh">Qiimaha Sare</option>
+<option value="bedrooms">Qolal badan</option>
+</select>
+</div>
+<div>
+<label class="filter-label">&nbsp;</label>
+<button
+class="btn btn-primary"
+style="width:100%;height:52px"
+onclick="filterProperties()">
+🔎 Raadi
+</button>
+</div>
+</div>
+<div class="search-actions">
+<div
+class="active-filter-text"
+id="activeFilterText">
+20 guri ayaa diyaar ah
+</div>
+<div class="filter-buttons">
+<button
+class="btn btn-outline"
+onclick="resetFilters()">
+↻ Reset
+</button>
+</div>
+</div>
+</div>
+<div class="property-grid" id="propertyGrid"></div>
+<div class="no-results" id="noResults">
+<div class="no-results-icon">🏠</div>
+<h3>Guri lama helin</h3>
+<p>
+Wax guri ah oo ku habboon raadintaada lama helin.
+Isku day inaad beddesho filters-ka.
+</p>
+<button
+class="btn btn-primary"
+onclick="resetFilters()">
+Reset Filters
+</button>
+</div>
+</div>
+<div class="page" id="care">
+<div class="care-hero">
+<div class="care-status">
+<span class="care-status-dot"></span>
+Haleel Customer Care Online
+</div>
+<h1>Sideen kuu caawin karnaa?</h1>
+<p>
+Kooxda Haleel Customer Care waxay diyaar u tahay inay kaa caawiso
+kirada, iibka, gudbinta guryaha, cabashooyinka iyo su'aalahaaga.
+</p>
+<div class="care-hero-buttons">
+<button class="btn btn-primary" onclick="openChat()">
+💬 La Hadal Haleel
+</button>
+<a
+class="btn"
+href="https://wa.me/252907469995"
+target="_blank"
+style="background:#20B26B;color:#fff;text-decoration:none">
+🟢 WhatsApp
+</a>
+<a
+class="btn"
+href="tel:+252907469995"
+style="background:#fff;color:#006CC2;text-decoration:none">
+📞 Wac Hadda
+</a>
+</div>
+</div>
+</div>
+
 
 <div class="page" id="submit">
 <div class="form-container">
@@ -5052,7 +5261,454 @@ const HALEEL_BACKEND_URL =
 /* =========================================================
    PROPERTY DATABASE
 ========================================================= */
-
+const properties=[
+{
+id:1,
+title:"Luxury Fiilo",
+type:"Fiilo",
+city:"Garowe",
+neighborhood:"Mubaarak",
+rent:350,
+bedrooms:4,
+bathrooms:3,
+size:"220 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+description:"Fiilo casri ah oo ku taalla Garowe, xaafadda Mubaarak."
+},
+{
+id:2,
+title:"Modern Apartment",
+type:"Apartment",
+city:"Garowe",
+neighborhood:"Hantiwadaag",
+rent:280,
+bedrooms:3,
+bathrooms:2,
+size:"160 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80",
+description:"Apartment nadiif ah oo ku habboon qoys."
+},
+{
+id:3,
+title:"Family Villa",
+type:"Fiilo",
+city:"Garowe",
+neighborhood:"Halgan",
+rent:450,
+bedrooms:5,
+bathrooms:4,
+size:"300 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80",
+description:"Villa ballaaran oo ku habboon qoys weyn."
+},
+{
+id:4,
+title:"Dabaq-suge Center",
+type:"Dabaq-suge",
+city:"Garowe",
+neighborhood:"1da August",
+rent:220,
+bedrooms:2,
+bathrooms:2,
+size:"120 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=80",
+description:"Dabaq-suge ku yaalla meel muhiim ah."
+},
+{
+id:5,
+title:"Elegant Apartment",
+type:"Apartment",
+city:"Gaalkacyo",
+neighborhood:"Wadajir",
+rent:300,
+bedrooms:3,
+bathrooms:2,
+size:"150 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+description:"Apartment qurux badan oo Gaalkacyo ku yaalla."
+},
+{
+id:6,
+title:"Family Home",
+type:"Fiilo",
+city:"Gaalkacyo",
+neighborhood:"Hodan",
+rent:380,
+bedrooms:4,
+bathrooms:3,
+size:"230 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80",
+description:"Guri qoys oo leh qolal badan."
+},
+{
+id:7,
+title:"Cozy Apartment",
+type:"Apartment",
+city:"Bosaaso",
+neighborhood:"Waaberi",
+rent:250,
+bedrooms:2,
+bathrooms:1,
+size:"110 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",
+description:"Apartment yar oo qurux badan."
+},
+{
+id:8,
+title:"Premium Villa",
+type:"Fiilo",
+city:"Bosaaso",
+neighborhood:"Hantiwadaag",
+rent:600,
+bedrooms:5,
+bathrooms:4,
+size:"350 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+description:"Villa premium ah oo leh adeegyo casri ah."
+},
+{
+id:9,
+title:"Guri Goglan Deluxe",
+type:"Guri Goglan",
+city:"Garowe",
+neighborhood:"New Garowe",
+rent:500,
+bedrooms:4,
+bathrooms:3,
+size:"210 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600566753051-f0b89df2dd90?auto=format&fit=crop&w=900&q=80",
+description:"Guri goglan oo diyaar u ah degitaan."
+},
+{
+id:10,
+title:"Modern Family Home",
+type:"Fiilo",
+city:"Qardho",
+neighborhood:"Waaberi",
+rent:270,
+bedrooms:3,
+bathrooms:2,
+size:"170 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+description:"Guri casri ah oo Qardho ku yaalla."
+},
+{
+id:11,
+title:"Small Apartment",
+type:"Apartment",
+city:"Qardho",
+neighborhood:"Hodan",
+rent:180,
+bedrooms:1,
+bathrooms:1,
+size:"80 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+description:"Apartment ku habboon qof ama lamaane."
+},
+{
+id:12,
+title:"Luxury Apartment",
+type:"Apartment",
+city:"Laascaanood",
+neighborhood:"Horseed",
+rent:320,
+bedrooms:3,
+bathrooms:2,
+size:"155 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80",
+description:"Apartment casri ah oo Laascaanood ku yaalla."
+},
+{
+id:13,
+title:"Large Villa",
+type:"Fiilo",
+city:"Laascaanood",
+neighborhood:"Waaberi",
+rent:420,
+bedrooms:5,
+bathrooms:3,
+size:"280 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80",
+description:"Villa ballaaran oo qoysaska ku habboon."
+},
+{
+id:14,
+title:"Affordable Apartment",
+type:"Apartment",
+city:"Buurtinle",
+neighborhood:"Hantiwadaag",
+rent:150,
+bedrooms:2,
+bathrooms:1,
+size:"95 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+description:"Apartment qiimo jaban leh."
+},
+{
+id:15,
+title:"Dabaq-suge Plus",
+type:"Dabaq-suge",
+city:"Buurtinle",
+neighborhood:"Mubaarak",
+rent:200,
+bedrooms:2,
+bathrooms:2,
+size:"115 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+description:"Dabaq-suge ku habboon qoys yar."
+},
+{
+id:16,
+title:"Modern Fiilo",
+type:"Fiilo",
+city:"Goldogob",
+neighborhood:"Wadajir",
+rent:260,
+bedrooms:3,
+bathrooms:2,
+size:"180 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=900&q=80",
+description:"Fiilo casri ah oo Goldogob ku taalla."
+},
+{
+id:17,
+title:"Guri Goglan Premium",
+type:"Guri Goglan",
+city:"Goldogob",
+neighborhood:"Hodan",
+rent:390,
+bedrooms:4,
+bathrooms:3,
+size:"210 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=80",
+description:"Guri goglan oo tayo sare leh."
+},
+{
+id:18,
+title:"Qol Irid-banaan",
+type:"Qol Irid-banaan",
+city:"Garowe",
+neighborhood:"Israac",
+rent:120,
+bedrooms:1,
+bathrooms:1,
+size:"55 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+description:"Qol irid-banaan oo qiimo jaban."
+},
+{
+id:19,
+title:"Commercial Room",
+type:"Qol Ganacsi",
+city:"Garowe",
+neighborhood:"Sunaami",
+rent:550,
+bedrooms:0,
+bathrooms:1,
+size:"90 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80",
+description:"Qol ganacsi oo ku yaalla goob ganacsi."
+},
+{
+id:20,
+title:"Executive Villa",
+type:"Fiilo",
+city:"Garowe",
+neighborhood:"New Garowe",
+rent:750,
+bedrooms:6,
+bathrooms:5,
+size:"420 m²",
+status:"Available",
+image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80",
+description:"Villa executive ah oo aad u ballaaran."
+}
+];
+/* =========================================================
+   PROPERTY RENDER
+========================================================= */
+function renderProperties(list,targetId="propertyGrid"){
+const grid=$(targetId);
+if(!grid)return;
+grid.innerHTML="";
+list.forEach(property=>{
+const card=document.createElement("div");
+card.className="property-card";
+card.innerHTML=`
+<div class="property-image-wrap">
+<img
+class="property-image"
+src="${property.image}"
+alt="${escapeHTML(property.title)}"
+loading="lazy"
+onerror="this.style.opacity='.35'">
+<span class="property-status">
+${escapeHTML(property.status)}
+</span>
+<button
+class="property-favorite"
+type="button"
+onclick="toggleFavorite(this)">
+♡
+</button>
+</div>
+<div class="property-content">
+<div class="property-type">
+${escapeHTML(property.type)}
+</div>
+<h3>
+${escapeHTML(property.title)}
+</h3>
+<div class="location">
+📍 ${escapeHTML(property.city)} —
+${escapeHTML(property.neighborhood)}
+</div>
+<div class="property-meta">
+<span class="meta-item">
+🛏 ${property.bedrooms} Qol
+</span>
+<span class="meta-item">
+🚿 ${property.bathrooms} Suuli
+</span>
+<span class="meta-item">
+📐 ${escapeHTML(property.size)}
+</span>
+</div>
+<div class="property-bottom">
+<div class="price">
+$${property.rent}
+<small>/ Month</small>
+</div>
+<button
+class="btn btn-primary view-btn"
+onclick="openPropertyDetails(${property.id})">
+View Details
+</button>
+</div>
+</div>
+`;
+grid.appendChild(card);
+});
+}
+function renderHomeProperties(){
+renderProperties(
+properties.slice(0,3),
+"homePropertyGrid"
+);
+}
+/* =========================================================
+   FILTER
+========================================================= */
+function filterProperties(){
+const search=$("propertySearch").value.trim().toLowerCase();
+const type=$("typeFilter").value;
+const city=$("cityFilter").value;
+const bedrooms=$("bedroomFilter").value;
+const minPrice=parseFloat($("minPrice").value);
+const maxPrice=parseFloat($("maxPrice").value);
+const status=$("statusFilter").value;
+const sort=$("sortFilter").value;
+let filtered=properties.filter(property=>{
+const searchable=`
+${property.title}
+${property.type}
+${property.city}
+${property.neighborhood}
+${property.description}
+`.toLowerCase();
+return(
+(!search || searchable.includes(search)) &&
+(!type || property.type===type) &&
+(!city || property.city===city) &&
+(!bedrooms || property.bedrooms>=Number(bedrooms)) &&
+(isNaN(minPrice) || property.rent>=minPrice) &&
+(isNaN(maxPrice) || property.rent<=maxPrice) &&
+(!status || property.status===status)
+);
+});
+if(sort==="priceLow"){
+filtered.sort((a,b)=>a.rent-b.rent);
+}
+else if(sort==="priceHigh"){
+filtered.sort((a,b)=>b.rent-a.rent);
+}
+else if(sort==="bedrooms"){
+filtered.sort((a,b)=>b.bedrooms-a.bedrooms);
+}
+else{
+filtered.sort((a,b)=>b.id-a.id);
+}
+renderProperties(filtered);
+$("resultCount").textContent=`${filtered.length} Guri`;
+$("activeFilterText").textContent=
+filtered.length===0
+?"Wax natiijo ah lama helin"
+:`${filtered.length} guri ayaa ku habboon raadintaada`;
+$("noResults").classList.toggle(
+"show",
+filtered.length===0
+);
+}
+function loadCityFilter(){
+const select=$("cityFilter");
+if(!select)return;
+const cities=[
+...new Set(properties.map(p=>p.city))
+].sort();
+cities.forEach(city=>{
+const option=document.createElement("option");
+option.value=city;
+option.textContent=city;
+select.appendChild(option);
+});
+}
+function resetFilters(){
+$("propertySearch").value="";
+$("typeFilter").value="";
+$("cityFilter").value="";
+$("bedroomFilter").value="";
+$("minPrice").value="";
+$("maxPrice").value="";
+$("statusFilter").value="Available";
+$("sortFilter").value="newest";
+filterProperties();
+}
+function enableLiveSearch(){
+[
+"propertySearch",
+"typeFilter",
+"cityFilter",
+"bedroomFilter",
+"minPrice",
+"maxPrice",
+"statusFilter",
+"sortFilter"
+].forEach(id=>{
+const element=$(id);
+if(!element)return;
+element.addEventListener("input",filterProperties);
+element.addEventListener("change",filterProperties);
+});
+}
 /* =========================================================
    DETAILS
 ========================================================= */
