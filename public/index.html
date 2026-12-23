@@ -3114,94 +3114,88 @@ Diiwaangeli Guri
 <div class="section-header">
 <h2>Heerka Isticmaalka</h2>
 <style>
-  .status-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 kaar oo isku xiga (ka dhig 2 ama 1fr mobile-ka) */
-    gap: 12px;
-    padding: 10px;
+  .status-circles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    padding: 14px 10px;
   }
 
-  .status-card {
-    background-color: #f3f4f8;
-    border-radius: 14px;
-    padding: 16px 10px;
+  .circle-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     text-align: center;
+    width: 96px;
     user-select: none;
-    transition: transform 0.15s ease, background-color 0.2s ease;
   }
 
-  .status-card.clickable {
+  .circle-item.clickable {
     cursor: pointer;
   }
 
-  .status-card.clickable:hover {
-    background-color: #e9ecf2;
-  }
-
-  .status-card.clickable:active {
-    transform: scale(0.96);
-  }
-
-  .status-icon {
-    width: 44px;
-    height: 44px;
+  .circle-badge {
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    margin-bottom: 10px;
+    font-size: 28px;
     color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
   }
 
-  .status-card.available .status-icon { background-color: #00b87c; }
-  .status-card.rented .status-icon    { background-color: #7c5dfa; }
-  .status-card.new .status-icon       { background-color: #006CC2; }
+  .circle-item.clickable:hover .circle-badge {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  }
 
-  .status-title {
-    font-size: 14px;
+  .circle-item.clickable:active .circle-badge {
+    transform: scale(0.94);
+  }
+
+  .circle-item.available .circle-badge { background-color: #00b87c; }
+  .circle-item.rented .circle-badge    { background-color: #7c5dfa; }
+  .circle-item.new .circle-badge       { background-color: #006CC2; }
+
+  .circle-label {
+    margin-top: 8px;
+    font-size: 13px;
     font-weight: 600;
     color: #1a1a1a;
-    margin: 0 0 4px 0;
+    line-height: 1.2;
     font-family: sans-serif;
   }
 
-  .status-sub {
-    font-size: 12px;
+  .circle-sub {
+    margin-top: 2px;
+    font-size: 11px;
     color: #666666;
-    margin: 0;
-    line-height: 1.3;
+    line-height: 1.2;
     font-family: sans-serif;
-  }
-
-  @media (max-width: 600px) {
-    .status-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
   }
 </style>
 
-<div class="status-grid">
-  <div class="status-card available">
-    <div class="status-icon">👤</div>
-    <h2 class="status-title">Kiraale</h2>
-    <p class="status-sub">Macmiil kiraale ah</p>
+<div class="status-circles">
+  <div class="circle-item available">
+    <div class="circle-badge">👤</div>
+    <span class="circle-label">Kiraale</span>
+    <span class="circle-sub">Macmiil</span>
   </div>
 
-  <div class="status-card rented">
-    <div class="status-icon">🏡</div>
-    <h2 class="status-title">Guri</h2>
-    <p class="status-sub">Macluumaadka guriga</p>
+  <div class="circle-item rented">
+    <div class="circle-badge">🏡</div>
+    <span class="circle-label">Guri</span>
+    <span class="circle-sub">Macluumaad</span>
   </div>
 
-  <div class="status-card new clickable" id="installAppButton" onclick="installHaleel()">
-    <div class="status-icon">📲</div>
-    <h2 class="status-title">100k+</h2>
-    <p class="status-sub">Install App</p>
+  <div class="circle-item new clickable" id="installAppButton" onclick="installHaleel()">
+    <div class="circle-badge">📲</div>
+    <span class="circle-label">100k+</span>
+    <span class="circle-sub">Install App</span>
   </div>
 </div>
 <div class="page services-page" id="services">
