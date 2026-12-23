@@ -127,7 +127,7 @@
                 </div>
 
                 <form id="publish-form" onsubmit="handlePublishSubmit(event)" class="p-6 sm:p-8 space-y-6">
-                    <!-- Private Owner & Agent Info -->
+                    <!-- Private Owner & Agent Info (Strictly excluded from Firestore public_properties) -->
                     <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-4">
                         <div>
                             <h3 class="text-sm font-bold text-amber-950 flex items-center space-x-2">
@@ -135,7 +135,7 @@
                                 <span>Xogta Mulkiilaha & Dilaalka (Sir — Lama soo bandhigo)</span>
                             </h3>
                             <p class="text-xs text-amber-800 mt-1">
-                                Faahfaahinta mulkiilaha iyo lambarradaada waa sir; waxaa si gaar ah loogu dirayaa <strong>haleelrealestate@gmail.com</strong> oo keliya, lagamana muujinayo bulshada.
+                                Faahfaahinta mulkiilaha iyo lambarradaada waa sir; waxaa si gaar ah loogu dirayaa <strong>haleelrealestate@gmail.com</strong> oo keliya, lagamana kaydiyo <code>public_properties</code>.
                             </p>
                         </div>
 
@@ -495,7 +495,7 @@
         </div>
     </div>
 
-    <!-- Property Detail Modal -->
+    <!-- Property Detail Modal (Public fields only: NO owner name, NO phone1, NO phone2, NO email) -->
     <div id="detail-modal" class="fixed inset-0 z-[9998] hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm fade-in" onclick="closeDetailModalOnBackdrop(event)">
         <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 max-h-[92vh] overflow-y-auto">
             <div id="modal-image-wrapper" class="hidden relative h-52 bg-slate-200">
@@ -540,10 +540,18 @@
     <!-- Leaflet.js Library -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
+    <!-- Firebase Modular SDK v10+ (Firestore only; does not touch FCM / Service Workers) -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            onSnapshot,
+            query,
+            orderBy,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
         // Disable Pinch-to-Zoom & Double-Tap Zoom via JS
         document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
@@ -557,11 +565,23 @@
             lastTouchEnd = now;
         }, { passive: false });
 
+        // Exact Firebase Web App configuration for Haleel App
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYx7b0FYIZqyXuk_t23uAaskTRMagyrKM",
+            authDomain: "haleel-app-c0991.firebaseapp.com",
+            projectId: "haleel-app-c0991",
+            storageBucket: "haleel-app-c0991.firebasestorage.app",
+            messagingSenderId: "364752293089",
+            appId: "1:364752293089:web:0a804f44e9408759483ba0",
+            measurementId: "G-6R8FXTG0FW"
+        };
+
         const PRIVATE_GMAIL_RECIPIENT = 'haleelrealestate@gmail.com';
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'adeega-dilaal-app';
-        let db = null;
-        let auth = null;
-        let currentUser = null;
+        const PUBLIC_COLLECTION = 'public_properties';
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
         let listings = [];
         let activeFilter = 'Dhammaan';
         let uploadedImageBase64 = '';
@@ -573,7 +593,6 @@
 
         function initMap() {
             if (map) return;
-            // Default center: Garowe, Somalia
             map = L.map('map').setView([8.4021, 48.4828], 6);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; OpenStreetMap contributors',
@@ -910,10 +929,13 @@
         window.handlePublishSubmit = async function(e) {
             e.preventDefault();
 
+            // Private fields (routed only to Gmail modal, NEVER written to Firestore public_properties)
             const ownerName = document.getElementById('input-owner-name').value.trim();
             const agentName = document.getElementById('input-agent-name').value.trim();
             const phone1 = document.getElementById('input-phone-1').value.trim();
             const phone2 = document.getElementById('input-phone-2').value.trim();
+
+            // Public fields
             const city = document.getElementById('input-city').value.trim();
             const neighborhood = document.getElementById('input-neighborhood').value.trim();
             const propertyType = document.querySelector('input[name="propertyType"]:checked').value;
@@ -926,7 +948,6 @@
                 return;
             }
 
-            // Public payload: STRICTLY ZERO ownerName, phone1, phone2, email
             const publicPayload = {
                 city,
                 neighborhood,
@@ -936,7 +957,7 @@
                 location: `${Number(latVal.toFixed(6))}, ${Number(lngVal.toFixed(6))}`,
                 imageUrl: uploadedImageBase64 || '',
                 price,
-                createdAtMs: Date.now()
+                createdAt: serverTimestamp()
             };
 
             if (propertyType === 'Guri') {
@@ -988,28 +1009,9 @@
             submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Waa la daabacayaa...</span>`;
 
             try {
-                if (db && currentUser) {
-                    const publicColRef = collection(db, 'artifacts', appId, 'public', 'data', 'public_properties');
-                    await addDoc(publicColRef, {
-                        ...publicPayload,
-                        createdAt: serverTimestamp()
-                    });
-
-                    const privateColRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'private_submissions');
-                    await addDoc(privateColRef, {
-                        recipientEmail: PRIVATE_GMAIL_RECIPIENT,
-                        ownerName,
-                        agentName,
-                        phone1,
-                        phone2: phone2 || '',
-                        propertyType,
-                        city,
-                        neighborhood,
-                        price,
-                        location: publicPayload.location,
-                        createdAt: serverTimestamp()
-                    });
-                }
+                // Save ONLY publicPayload to Firestore collection `public_properties`
+                const publicColRef = collection(db, PUBLIC_COLLECTION);
+                await addDoc(publicColRef, publicPayload);
 
                 document.getElementById('gmail-bundle-preview').textContent = latestGmailBundleText;
                 document.getElementById('gmail-mailto-link').href =
@@ -1021,8 +1023,8 @@
                 toggleFormFields();
                 showToast("Guul! Waxaa lagu kaydiyay public_properties.");
             } catch (err) {
-                console.error("Publish error:", err);
-                showToast("Khalad ayaa dhacay markii la daabacayay.", true);
+                console.error("Firestore publish error:", err);
+                showToast("Khalad ayaa dhacay markii la daabacayay. Hubi Firestore Rules.", true);
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i><span>Iibi</span>`;
@@ -1065,48 +1067,27 @@
             document.getElementById('toast').classList.add('hidden');
         };
 
-        async function initFirebase() {
-            try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    db = getFirestore(app);
-                    auth = getAuth(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                        currentUser = cred.user;
-                    } else {
-                        const cred = await signInAnonymously(auth);
-                        currentUser = cred.user;
-                    }
-
-                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'public_properties');
-                    onSnapshot(colRef, (snapshot) => {
-                        const items = [];
-                        snapshot.forEach((docSnap) => items.push({ id: docSnap.id, ...docSnap.data() }));
-                        items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                        listings = items;
-                        document.getElementById('loading-state').classList.add('hidden');
-                        renderListings();
-                        updateMapMarkers();
-                    }, (err) => {
-                        console.error("Snapshot error:", err);
-                        document.getElementById('loading-state').classList.add('hidden');
-                        renderListings();
-                    });
-                } else {
-                    document.getElementById('loading-state').classList.add('hidden');
-                    renderListings();
-                }
-            } catch (err) {
-                console.error("Firebase init error:", err);
+        // Real-time onSnapshot listener on `public_properties` ordered by createdAt desc
+        function subscribeToPublicProperties() {
+            const q = query(collection(db, PUBLIC_COLLECTION), orderBy('createdAt', 'desc'));
+            onSnapshot(q, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                listings = items;
                 document.getElementById('loading-state').classList.add('hidden');
                 renderListings();
-            }
+                updateMapMarkers();
+            }, (err) => {
+                console.error("Firestore onSnapshot error:", err);
+                document.getElementById('loading-state').classList.add('hidden');
+                renderListings();
+                showToast("Xogta Firestore lama soo kicin karin.", true);
+            });
         }
 
-        initFirebase();
+        subscribeToPublicProperties();
     </script>
 </body>
 </html>
