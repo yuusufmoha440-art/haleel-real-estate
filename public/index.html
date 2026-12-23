@@ -3199,62 +3199,55 @@ Diiwaangeli Guri
     <h2>Other Services</h2>
   </div>
 
-  <div class="status-circles">
-    <div class="status-circle-item available">
-      <div class="status-circle-icon">👤</div>
-      <span class="status-circle-title">Kiraale</span>
-      <span class="status-circle-sub">Macmiil</span>
-    </div>
-
-    <div class="status-circle-item rented">
-      <div class="status-circle-icon">🏡</div>
-      <span class="status-circle-title">Guri</span>
-      <span class="status-circle-sub">Macluumaad</span>
-    </div>
-
-    <div class="status-circle-item new clickable" id="installAppButton" onclick="installHaleel()">
-      <div class="status-circle-icon">📲</div>
-      <span class="status-circle-title">100k+</span>
-      <span class="status-circle-sub">Install App</span>
-    </div>
-  </div>
-</section>
- <style>
-  .premium-services {
+  <style>
+  .cards-grid-3 {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* Ka dhig 3 ama 4 haddii aad kaarar ku darto */
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     padding: 10px;
   }
 
-  .service-tile {
+  .cards-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 10px;
+  }
+
+  /* Naqshadda Kiraale oo dhammaan kaararka loo mideeyay */
+  .kiraale-style-card {
     background-color: #f3f4f8;
+    border: 1.5px solid #00b87c;
     border-radius: 14px;
-    padding: 18px 10px;
+    padding: 16px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 184, 124, 0.08);
     user-select: none;
-    border: none;
-    box-shadow: none;
-    transition: transform 0.15s ease, background-color 0.2s ease;
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .service-tile:hover {
-    background-color: #e9ecf2;
+  .kiraale-style-card.clickable {
+    cursor: pointer;
   }
 
-  .service-tile:active {
+  .kiraale-style-card.clickable:hover {
+    background-color: #eafaf4;
+    box-shadow: 0 5px 14px rgba(0, 184, 124, 0.14);
+  }
+
+  .kiraale-style-card.clickable:active {
     transform: scale(0.96);
   }
 
-  .tile-circle {
+  .kiraale-style-icon {
     width: 46px;
     height: 46px;
     border-radius: 50%;
+    background-color: #00b87c;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3263,26 +3256,65 @@ Diiwaangeli Guri
     color: #ffffff;
   }
 
-  .bg-tv     { background-color: #7c5dfa; }
-  .bg-barako { background-color: #00b87c; }
-
-  .tile-title {
+  .kiraale-style-title {
     font-size: 14px;
-    font-weight: 600;
-    color: #1a1a1a;
+    font-weight: 700;
+    color: #0f5132;
+    line-height: 1.25;
+    margin: 0;
     font-family: sans-serif;
+  }
+
+  .kiraale-style-sub {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #4b6b5c;
+    line-height: 1.25;
+    font-family: sans-serif;
+  }
+
+  @media (max-width: 480px) {
+    .cards-grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
   }
 </style>
 
-<div class="premium-services">
-  <div class="service-tile" onclick="window.location.href='tv.html'">
-    <div class="tile-circle bg-tv">📺</div>
-    <span class="tile-title">Sahan TV</span>
+<!-- Kiraale, Guri & 100k+ -->
+<div class="status-circles cards-grid-3">
+  <div class="status-circle-item available kiraale-style-card">
+    <div class="status-circle-icon kiraale-style-icon">👤</div>
+    <h3 class="status-circle-title kiraale-style-title">Kiraale</h3>
+    <span class="status-circle-sub kiraale-style-sub">Macmiil</span>
   </div>
 
-  <div class="service-tile" onclick="window.location.href='barako.html'">
-    <div class="tile-circle bg-barako">🐄</div>
-    <span class="tile-title">Barako Livestock</span>
+  <div class="status-circle-item rented kiraale-style-card">
+    <div class="status-circle-icon kiraale-style-icon">🏡</div>
+    <h3 class="status-circle-title kiraale-style-title">Guri</h3>
+    <span class="status-circle-sub kiraale-style-sub">Macluumaad</span>
+  </div>
+
+  <div class="status-circle-item new kiraale-style-card clickable" id="installAppButton" onclick="installHaleel()">
+    <div class="status-circle-icon kiraale-style-icon">📲</div>
+    <h3 class="status-circle-title kiraale-style-title">100k+</h3>
+    <span class="status-circle-sub kiraale-style-sub">Install App</span>
+  </div>
+</div>
+</section>
+
+<!-- Sahan TV & Barako Livestock -->
+<div class="premium-services cards-grid-2">
+  <div class="service-tile kiraale-style-card clickable" onclick="window.location.href='tv.html'">
+    <div class="tile-circle kiraale-style-icon">📺</div>
+    <h3 class="tile-title kiraale-style-title">Sahan TV</h3>
+    <span class="kiraale-style-sub">Watch TV</span>
+  </div>
+
+  <div class="service-tile kiraale-style-card clickable" onclick="window.location.href='barako.html'">
+    <div class="tile-circle kiraale-style-icon">🐄</div>
+    <h3 class="tile-title kiraale-style-title">Barako Livestock</h3>
+    <span class="kiraale-style-sub">Open Service</span>
   </div>
 </div>
  
