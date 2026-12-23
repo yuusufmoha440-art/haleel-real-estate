@@ -3089,41 +3089,7 @@ onclick="installHaleel()">
 </div>
 </div>
 </section>
-<section class="section">
-<div class="section-header">
-<h2>Guryaha Available</h2>
-<button class="btn btn-outline"
-onclick="openPage('property')">
-View All
-</button>
-</div>
-<div class="property-grid" id="homePropertyGrid"></div>
-</section>
-</div>
 
-<div class="page" id="ejaar">
-  <div class="property-header"><div><h2>Adeega Ejaar</h2><p>Dooro adeegga aad rabto.</p></div></div>
-  <div class="ejaar-options">
-    <article class="ejaar-option"><div class="service-icon">🏡</div><h3>Kiree Guri</h3><p>Geli xogta guriga aad rabto inaad dadka kale u kirayso, kadibna Publish Home taabo.</p><button class="btn btn-primary" style="margin-top:18px;width:100%" onclick="openPage('ejaarPublish')">Kiree Guri</button></article>
-    <article class="ejaar-option"><div class="service-icon">🔎</div><h3>Kirayso Guri</h3><p>Fiiri guryaha la daabacay, qiimahooda iyo goobta ay ku yaallaan.</p><button class="btn btn-primary" style="margin-top:18px;width:100%" onclick="openPage('ejaarRent');renderEjaarListings()">Kirayso Guri</button></article>
-  </div>
-</div>
-<div class="page" id="ejaarPublish">
-  <div class="property-header"><div><h2>Publish Home</h2><p>Buuxi xogta guriga aad kiraynayso.</p></div><button class="btn btn-outline" onclick="openPage('ejaar')">← Dib u noqo</button></div>
-  <form class="form-container ejaar-form" id="ejaarPublishForm">
-    <div class="form-grid">
-      <div class="form-group"><label for="ejaarName">Geli Magacaaga</label><input class="input" id="ejaarName" name="ownerName" required placeholder="Magacaaga oo buuxa"></div>
-      <div class="form-group"><label for="ejaarPhone">Geli Lambarkaaga</label><input class="input" id="ejaarPhone" name="phone" required type="tel" placeholder="Lambarka telefoonka"></div>
-      <div class="form-group"><label for="ejaarType">Nooca Guriga</label><select class="input" id="ejaarType" name="type" required><option value="">Dooro nooca guriga</option><option>Guri</option><option>Apartment</option><option>Villa</option><option>Commercial</option><option>Qol</option></select></div>
-      <div class="form-group"><label for="ejaarPrice">Qiimaha Kirada ($ bishii)</label><input class="input" id="ejaarPrice" name="price" type="number" min="1" required placeholder="Tusaale: 250"></div>
-      <div class="form-group"><label for="ejaarCity">Magaalada</label><input class="input" id="ejaarCity" name="city" required placeholder="Magaalada"></div>
-      <div class="form-group"><label for="ejaarNeighborhood">Xaafada</label><input class="input" id="ejaarNeighborhood" name="neighborhood" required placeholder="Xaafada"></div>
-    </div>
-    <div class="form-group"><label for="ejaarImage">Sawirka Guriga</label><input class="input" id="ejaarImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><small>Dooro sawir JPG, PNG, WEBP ama GIF.</small></div>
-    <p class="ejaar-message" id="ejaarPublishMessage" role="status"></p>
-    <button class="btn btn-primary" type="submit">Publish Home</button>
-  </form>
-</div>
 <div class="page" id="ejaarRent">
   <div class="property-header"><div><h2>Kirayso Guri</h2><p>Guryaha ay dadka kale daabaceen.</p></div><button class="btn btn-outline" onclick="openPage('ejaar')">← Dib u noqo</button></div>
   <div id="ejaarListingsMessage" class="ejaar-message" role="status"></div>
