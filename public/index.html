@@ -3200,18 +3200,12 @@ Diiwaangeli Guri
   </div>
 
 <style>
-  .cards-grid-3 {
+  .cards-grid-4 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
     padding: 10px;
-  }
-
-  .cards-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 10px;
+    align-items: start;
   }
 
   /* Naqshadda Kiraale oo aan background lahayn */
@@ -3220,11 +3214,11 @@ Diiwaangeli Guri
     border: none !important;
     box-shadow: none !important;
     border-radius: 14px;
-    padding: 12px 8px;
+    padding: 10px 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: center;
     user-select: none;
     transition: transform 0.15s ease;
@@ -3253,10 +3247,11 @@ Diiwaangeli Guri
     font-size: 22px;
     margin-bottom: 8px;
     color: #ffffff;
+    flex-shrink: 0;
   }
 
   .kiraale-style-title {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     color: #0f5132;
     line-height: 1.25;
@@ -3272,16 +3267,31 @@ Diiwaangeli Guri
     font-family: sans-serif;
   }
 
-  @media (max-width: 480px) {
-    .cards-grid-3 {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+  /* Mobile: haddii shaashaddu yaraato, ka dhig 3 ama 2 si aysan qoraalku u isku cidhiidhin */
+  @media (max-width: 520px) {
+    .cards-grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 4px;
+    }
+
+    .kiraale-style-icon {
+      width: 40px;
+      height: 40px;
+      font-size: 19px;
+    }
+
+    .kiraale-style-title {
+      font-size: 11.5px;
+    }
+
+    .kiraale-style-sub {
+      font-size: 10px;
     }
   }
 </style>
 
-<!-- Kiraale, Guri & 100k+ -->
-<div class="status-circles cards-grid-3">
+<div class="cards-grid-4">
   <div class="status-circle-item available kiraale-style-card">
     <div class="status-circle-icon kiraale-style-icon">👤</div>
     <h3 class="status-circle-title kiraale-style-title">Kiraale</h3>
@@ -3299,11 +3309,7 @@ Diiwaangeli Guri
     <h3 class="status-circle-title kiraale-style-title">100k+</h3>
     <span class="status-circle-sub kiraale-style-sub">Install App</span>
   </div>
-</div>
-</section>
 
-<!-- Sahan TV & Barako Livestock -->
-<div class="premium-services cards-grid-2">
   <div class="service-tile kiraale-style-card clickable" onclick="window.location.href='tv.html'">
     <div class="tile-circle kiraale-style-icon">📺</div>
     <h3 class="tile-title kiraale-style-title">Sahan TV</h3>
@@ -3316,6 +3322,7 @@ Diiwaangeli Guri
     <span class="kiraale-style-sub">Open Service</span>
   </div>
 </div>
+</section>
  
 <div class="page services-page" id="services">
   <div class="services-hero">
