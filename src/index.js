@@ -51,6 +51,13 @@ export default {
 if (url.pathname === "/api/send-push") {
   return await sendPushNotification(request, env);
 }
+      if (url.pathname === "/api/chat/send") {
+  return await sendChatMessage(request, env);
+}
+
+if (url.pathname === "/api/chat/messages") {
+  return await getChatMessages(request, env);
+}
 
       if (url.pathname === "/api/profile-picture") {
         if (request.method === "POST") {
