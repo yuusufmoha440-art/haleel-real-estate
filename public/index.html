@@ -3109,21 +3109,24 @@ Diiwaangeli Guri
   </div>
 </div>
  
-</section>
-<section class="section">
-<div class="section-header">
-<h2>Heerka Isticmaalka</h2>
 <style>
-  .status-section {
+  .section {
     padding: 12px 10px;
   }
 
-  .status-heading {
-    text-align: left;
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .section-header h2 {
+    margin: 0 0 0 4px;
     font-size: 16px;
     font-weight: 700;
     color: #1a1a1a;
-    margin: 0 0 12px 4px;
+    text-align: left;
     font-family: sans-serif;
   }
 
@@ -3191,8 +3194,10 @@ Diiwaangeli Guri
   }
 </style>
 
-<div class="status-section">
-  <h3 class="status-heading">Heerka Isticmaalka</h3>
+<section class="section">
+  <div class="section-header">
+    <h2>Heerka Isticmaalka</h2>
+  </div>
 
   <div class="status-circles">
     <div class="status-circle-item available">
@@ -3213,7 +3218,8 @@ Diiwaangeli Guri
       <span class="status-circle-sub">Install App</span>
     </div>
   </div>
-</div>
+</section>
+ 
 <div class="page services-page" id="services">
   <div class="services-hero">
     <div class="services-hero-content">
