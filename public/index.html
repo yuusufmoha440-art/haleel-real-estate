@@ -3113,29 +3113,96 @@ Diiwaangeli Guri
 <section class="section">
 <div class="section-header">
 <h2>Heerka Isticmaalka</h2>
-</div>
+<style>
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kaar oo isku xiga (ka dhig 2 ama 1fr mobile-ka) */
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .status-card {
+    background-color: #f3f4f8;
+    border-radius: 14px;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    user-select: none;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+  }
+
+  .status-card.clickable {
+    cursor: pointer;
+  }
+
+  .status-card.clickable:hover {
+    background-color: #e9ecf2;
+  }
+
+  .status-card.clickable:active {
+    transform: scale(0.96);
+  }
+
+  .status-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+
+  .status-card.available .status-icon { background-color: #00b87c; }
+  .status-card.rented .status-icon    { background-color: #7c5dfa; }
+  .status-card.new .status-icon       { background-color: #006CC2; }
+
+  .status-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+    font-family: sans-serif;
+  }
+
+  .status-sub {
+    font-size: 12px;
+    color: #666666;
+    margin: 0;
+    line-height: 1.3;
+    font-family: sans-serif;
+  }
+
+  @media (max-width: 600px) {
+    .status-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
 <div class="status-grid">
-<div class="status-card available">
-<h2>Kiraale</h2>
-<p>Macmiil waxaad tahay Kiraale</p>
-</div>
-<div class="status-card rented">
-<h2>Guri</h2>
-<p>Macluumaadka Gurigaaga</p>
-</div>
-<div class="status-card new">
-<h2>100k+</h2>
-<p>Downloads</p>
-<button
-class="btn"
-id="installAppButton"
-style="margin-top:14px;background:#fff;color:#006CC2;width:100%;"
-onclick="installHaleel()">
-📲 Download / Install App
-</button>
-</div>
-</div>
-</section>
+  <div class="status-card available">
+    <div class="status-icon">👤</div>
+    <h2 class="status-title">Kiraale</h2>
+    <p class="status-sub">Macmiil kiraale ah</p>
+  </div>
+
+  <div class="status-card rented">
+    <div class="status-icon">🏡</div>
+    <h2 class="status-title">Guri</h2>
+    <p class="status-sub">Macluumaadka guriga</p>
+  </div>
+
+  <div class="status-card new clickable" id="installAppButton" onclick="installHaleel()">
+    <div class="status-icon">📲</div>
+    <h2 class="status-title">100k+</h2>
+    <p class="status-sub">Install App</p>
+  </div>
 </div>
 <div class="page services-page" id="services">
   <div class="services-hero">
