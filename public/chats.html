@@ -366,6 +366,8 @@ async function loadMessages() {
 
     const result = await response.json();
 
+    console.log("CHAT RESPONSE:", result);
+
     if (!result.success) return;
 
     const box = document.getElementById("chatMessages");
@@ -376,7 +378,7 @@ async function loadMessages() {
 
         box.innerHTML += `
             <div class="bg-haleel-accent text-white rounded-xl px-3 py-2">
-                ${msg.message}
+                ${msg.sender_id}: ${msg.message}
             </div>
         `;
 
@@ -386,7 +388,6 @@ async function loadMessages() {
 
 
 loadMessages();
-
 </script>
 
 </body>
