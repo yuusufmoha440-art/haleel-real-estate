@@ -270,83 +270,27 @@ async function getChatMessages(request, env) {
   }
 }
 
-async function getAdminChatMessages(request, env) {
-  if (request.method !== "GET") {
-    return json(
-      {
-        success: false,
-        message: "Method not allowed."
-      },
-      405
-    );
-  }
-
-  if (!env.ACCOUNTS_DB) {
-    return json(
-      {
-        success: false,
-        message: "Accounts database is not connected."
-      },
-      500
-    );
-  }
-
-  const auth = await authenticateUser(request, env);
-
-  if (!auth) {
-    return json(
-      {
-        success: false,
-        message: "Login required."
-      },
-      401
-    );
-  }
-
-  if (!isAdminUser(request, env, auth.accountId)) {
-    return json(
-      {
-        success: false,
-        message: "Admin permission required."
-      },
-      403
-    );
-  }
-
-  const url = new URL(request.url);
-  const userIdParam = url.searchParams.get("userId");
-  const limitRaw = Number(url.searchParams.get("limit") || 100);
-  const limit = Number.isInteger(limitRaw)
-    ? Math.min(Math.max(limitRaw, 1), 500)
-    : 100;
-
-  try {
-    let result;
-
-    if (userIdParam && /^\d+$/.test(userIdParam.trim())) {
-      const userId = String(Number(userIdParam.trim()));
-      result = await env.ACCOUNTS_DB
-        .prepare(
-          `SELECT 
-              chat_messages.id,
-              chat_messages.sender_id,
-              chat_messages.receiver_id,
-              chat_messages.message,
-              chat_messages.sent_at,
-              chat_messages.is_read,
-              users.first_name,
-              users.middle_name,
-              users.last_name,
-              users.profile_picture
-           FROM chat_messages
-           LEFT JOIN users
-             ON chat_messages.sender_id = users.account_id
-           WHERE chat_messages.sender_id = ? OR chat_messages.receiver_id = ?
-           ORDER BY chat_messages.sent_at ASC
-           LIMIT ?`
-        )
-        .bind(userId, userId, limit)
-        .all();
+result = await env.ACCOUNTS_DB
+.prepare(`
+    SELECT 
+        chat_messages.id,
+        chat_messages.sender_id,
+        chat_messages.receiver_id,
+        chat_messages.message,
+        chat_messages.sent_at,
+        chat_messages.is_read,
+        users.first_name,
+        users.middle_name,
+        users.last_name,
+        users.profile_picture
+    FROM chat_messages
+    LEFT JOIN users
+        ON chat_messages.sender_id = users.account_id
+    ORDER BY chat_messages.sent_at ASC
+    LIMIT ?
+`)
+.bind(limit)
+.all();
     } else {
       result = await env.ACCOUNTS_DB
         .prepare(
