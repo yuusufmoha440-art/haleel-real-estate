@@ -56,11 +56,11 @@
             background-color: #050b0f;
             color: #e9edef;
         }
-        input, textarea, .selectable-text {
+        input, .selectable-text {
             -webkit-user-select: text;
             user-select: text;
         }
-        textarea, input { font-size: 16px !important; }
+        input { font-size: 16px !important; }
         .chat-pattern {
             background-color: #0b141a;
             background-image:
@@ -90,7 +90,6 @@
 
         <!-- ===================== HEADER-KA SARE ===================== -->
         <header class="bg-haleel-header border-b border-white/5 px-2.5 pb-2.5 safe-top flex items-center gap-2 shrink-0 z-20 shadow-md">
-            <!-- ⬅️ Back Button -->
             <button id="backBtn" type="button" title="Dib u laabo" aria-label="Dib u laabo"
                 class="w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-text flex items-center justify-center transition shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -98,14 +97,12 @@
                 </svg>
             </button>
 
-            <!-- Sawirka Qofka -->
             <div class="relative shrink-0">
                 <img src="https://placehold.co/100x100/00a884/ffffff?text=HA" alt="Sawirka qofka"
                     class="w-10 h-10 rounded-full object-cover border border-white/10 shadow-inner">
                 <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-haleel-header rounded-full" title="Online"></span>
             </div>
 
-            <!-- Magaca, Account ID, Online -->
             <div class="leading-tight min-w-0 ml-1">
                 <h1 class="text-sm sm:text-[15px] font-bold text-haleel-text truncate">
                     Haleel Admin
@@ -127,37 +124,32 @@
                     Maanta • Wada-sheekeysiga waa ammaan
                 </span>
             </div>
-            <div id="messagesList" class="flex flex-col space-y-2.5 pb-2"></div>
+            <div id="chatMessages" class="flex flex-col space-y-2.5 pb-2"></div>
         </main>
 
         <!-- ===================== QAYBTA HOOSE ===================== -->
         <footer class="relative bg-haleel-header border-t border-white/5 px-2.5 pt-2.5 safe-bottom shrink-0 z-20">
-
             <!-- Sanduuqa Emojis (😊) -->
-            <div id="emojiPicker" class="hidden absolute bottom-full left-2.5 mb-2 bg-haleel-header border border-white/10 rounded-2xl p-2.5 shadow-2xl grid grid-cols-7 gap-1.5 z-30">
-                <!-- Waxaa buuxinaya JS -->
-            </div>
+            <div id="emojiPicker" class="hidden absolute bottom-full left-2.5 mb-2 bg-haleel-header border border-white/10 rounded-2xl p-2.5 shadow-2xl grid grid-cols-7 gap-1.5 z-30"></div>
 
-            <!-- Input Bar-ka -->
-            <div id="inputBar" class="flex items-end gap-2">
-                <div class="flex-1 flex items-end bg-haleel-input rounded-3xl px-1.5 py-1 border border-white/5 shadow-inner">
-                    <!-- 😊 Emoji -->
+            <div class="chat-input flex items-center gap-2">
+                <div class="flex-1 flex items-center bg-haleel-input rounded-3xl px-1.5 py-1 border border-white/5 shadow-inner">
                     <button id="emojiBtn" type="button" title="Emoji" aria-label="Emoji"
                         class="w-9 h-9 rounded-full text-haleel-muted hover:text-haleel-accent active:scale-90 flex items-center justify-center transition shrink-0 text-lg">
                         😊
                     </button>
 
-                    <!-- 📝 Qor fariin -->
-                    <textarea id="messageInput" rows="1" placeholder="Qor fariin..."
-                        class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted leading-snug px-2 py-2 outline-none resize-none max-h-28 overflow-y-auto custom-scroll"></textarea>
+                    <input
+                        id="messageInput"
+                        type="text"
+                        placeholder="Qor fariin..."
+                        class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted leading-snug px-2 py-2 outline-none"
+                    >
                 </div>
 
-                <!-- ➤ Send -->
-                <button id="sendBtn" type="button" title="Send" aria-label="Send"
-                    class="w-11 h-11 rounded-full bg-haleel-accent hover:bg-haleel-accentHover active:scale-90 text-white flex items-center justify-center shadow-lg transition shrink-0">
-                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-                    </svg>
+                <button onclick="sendMessage()" type="button"
+                    class="px-4 h-11 rounded-full bg-haleel-accent hover:bg-haleel-accentHover active:scale-95 text-white font-semibold text-sm flex items-center justify-center shadow-lg transition shrink-0">
+                    Send
                 </button>
             </div>
         </footer>
@@ -167,25 +159,21 @@
     </div>
 
     <script>
-        /* ===================== CONFIG & STATE ===================== */
-        const STORAGE_KEY = 'haleel_chats_text_only_v1';
+        const STORAGE_KEY = 'haleel_chats_text_only_v2';
         const DEFAULT_USER = 'Aniga';
         const MAX_MESSAGES = 80;
         const EMOJIS = ['😊','😂','❤️','👍','🙏','🔥','🎉','😍','😢','😎','🤝','👋','✨','💯'];
 
         let messages = [];
 
-        // DOM Elements
         const chatContainer = document.getElementById('chatContainer');
-        const messagesList = document.getElementById('messagesList');
+        const chatMessages = document.getElementById('chatMessages');
         const messageInput = document.getElementById('messageInput');
-        const sendBtn = document.getElementById('sendBtn');
         const emojiBtn = document.getElementById('emojiBtn');
         const emojiPicker = document.getElementById('emojiPicker');
         const backBtn = document.getElementById('backBtn');
         const toast = document.getElementById('toast');
 
-        /* ===================== HELPERS ===================== */
         let toastTimer = null;
         function showToast(msg) {
             toast.textContent = msg;
@@ -211,10 +199,8 @@
             });
         }
 
-        /* ===================== HEADER ACTION ===================== */
         backBtn.addEventListener('click', () => showToast('Dib ugu laabasho liiska sheekada...'));
 
-        /* ===================== EMOJI MENU ===================== */
         EMOJIS.forEach(em => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -237,12 +223,11 @@
             emojiPicker.classList.add('hidden');
         });
 
-        /* ===================== LOCALSTORAGE ===================== */
         function getWelcomeMessage() {
             return {
                 id: 'welcome_msg',
                 sender: 'Haleel Admin',
-                content: 'Asc! Ku soo dhowow Haleel Chats 👋\nQor fariintaada oo si toos ah u dir.',
+                content: 'Asc! Ku soo dhowow Haleel Chats 👋\nQor fariintaada oo riix Send.',
                 time: getCurrentTime(),
                 isMe: false,
                 status: 'seen'
@@ -270,7 +255,6 @@
             } catch (err) {}
         }
 
-        /* ===================== TICKS (✓ Sent / ✓✓ Seen) ===================== */
         function getTicksHTML(status) {
             if (status === 'seen') {
                 return `<svg class="w-3.5 h-3.5 text-sky-400 inline ml-0.5" title="Seen" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -283,7 +267,7 @@
         }
 
         function renderAllMessages() {
-            messagesList.innerHTML = '';
+            chatMessages.innerHTML = '';
             messages.forEach(msg => appendMessageElement(msg, false));
             scrollToBottom();
         }
@@ -307,58 +291,45 @@
                 </div>
             `;
 
-            messagesList.appendChild(wrapper);
+            chatMessages.appendChild(wrapper);
         }
 
-        function addAndPersistMessage({ sender = DEFAULT_USER, content, isMe = true }) {
+        function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+
             const msg = {
                 id: `${Date.now()}_${Math.floor(Math.random() * 10000)}`,
-                sender,
-                content,
+                sender: DEFAULT_USER,
+                content: text,
                 time: getCurrentTime(),
-                isMe,
+                isMe: true,
                 status: 'sent'
             };
+
             messages.push(msg);
             saveMessages();
             appendMessageElement(msg, true);
             scrollToBottom();
 
-            // U beddel ✓ Sent -> ✓✓ Seen 1.5 ilbiriqsi kaddib
-            if (isMe) {
-                setTimeout(() => {
-                    msg.status = 'seen';
-                    saveMessages();
-                    const ticksEl = document.getElementById(`ticks_${msg.id}`);
-                    if (ticksEl) ticksEl.innerHTML = getTicksHTML('seen');
-                }, 1500);
-            }
-        }
+            messageInput.value = '';
+            messageInput.focus();
 
-        /* ===================== DIRISTA QORAALKA ===================== */
-        messageInput.addEventListener('input', () => {
-            messageInput.style.height = 'auto';
-            messageInput.style.height = Math.min(messageInput.scrollHeight, 110) + 'px';
-        });
+            setTimeout(() => {
+                msg.status = 'seen';
+                saveMessages();
+                const ticksEl = document.getElementById(`ticks_${msg.id}`);
+                if (ticksEl) ticksEl.innerHTML = getTicksHTML('seen');
+            }, 1500);
+        }
 
         messageInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+            if (e.key === 'Enter') {
                 e.preventDefault();
-                sendTextMessage();
+                sendMessage();
             }
         });
 
-        function sendTextMessage() {
-            const text = messageInput.value.trim();
-            if (!text) return;
-            addAndPersistMessage({ content: text, isMe: true });
-            messageInput.value = '';
-            messageInput.style.height = 'auto';
-        }
-
-        sendBtn.addEventListener('click', sendTextMessage);
-
-        /* ===================== BILOWGA ===================== */
         window.addEventListener('DOMContentLoaded', () => {
             loadMessages();
             renderAllMessages();
