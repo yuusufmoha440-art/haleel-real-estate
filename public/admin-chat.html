@@ -357,12 +357,13 @@ ${escapeHtml(msg.message)}
 <div class="reply-box">
 
 <textarea 
-id="replyBox-${msg.sender_id}"
+class="reply-input"
+data-user="${msg.sender_id}"
 placeholder="Qor jawaabta..."
 ></textarea>
 
 
-<button onclick="sendAdminReply('${msg.sender_id}')">
+<button onclick="sendAdminReply(this)">
 📩 Dir Jawaab
 </button>
 
@@ -407,11 +408,13 @@ Cilad ayaa dhacday.
 }
 loadAdminMessages();
 
-    async function sendAdminReply(receiver_id) {
+    async function sendAdminReply(button) {
 
-    const textarea = document.getElementById(`replyBox-${receiver_id}`);
+    const box = button.parentElement.querySelector(".reply-input");
 
-    const message = textarea.value.trim();
+    const receiver_id = box.dataset.user;
+
+    const message = box.value.trim();
 
 
     if (!message) {
@@ -447,18 +450,18 @@ loadAdminMessages();
 
             alert("Jawaabta waa la diray ✅");
 
-            textarea.value = "";
+            box.value = "";
 
             loadAdminMessages();
 
         } else {
 
-            alert(result.message || "Jawaab lama dirin.");
+            alert(result.message);
 
         }
 
 
-    } catch (error) {
+    } catch(error) {
 
         console.error(error);
 
@@ -467,7 +470,6 @@ loadAdminMessages();
     }
 
 }
-
 </script>
 
 </body>
