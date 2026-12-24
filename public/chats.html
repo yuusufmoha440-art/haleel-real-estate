@@ -80,11 +80,6 @@
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .msg-animate { animation: msgPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes pulseRed {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(1.25); }
-        }
-        .rec-dot { animation: pulseRed 1s infinite; }
         .safe-top { padding-top: max(0.7rem, env(safe-area-inset-top)); }
         .safe-bottom { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
     </style>
@@ -93,64 +88,35 @@
 
     <div id="appShell" class="relative w-full h-[100dvh] md:max-w-[460px] md:h-[94dvh] md:rounded-3xl md:border md:border-white/10 md:shadow-2xl flex flex-col overflow-hidden bg-haleel-bg">
 
-        <!-- ===================== LIGHTBOX-KA SAWIRRADA ===================== -->
-        <div id="imageLightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex-col items-center justify-center p-4">
-            <button id="closeLightbox" type="button" aria-label="Xir sawirka"
-                class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition safe-top">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        <!-- ===================== HEADER-KA SARE ===================== -->
+        <header class="bg-haleel-header border-b border-white/5 px-2.5 pb-2.5 safe-top flex items-center gap-2 shrink-0 z-20 shadow-md">
+            <!-- ⬅️ Back Button -->
+            <button id="backBtn" type="button" title="Dib u laabo" aria-label="Dib u laabo"
+                class="w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-text flex items-center justify-center transition shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
                 </svg>
             </button>
-            <img id="lightboxImg" src="" alt="Sawir weyn" class="max-w-full max-h-[85dvh] rounded-xl object-contain shadow-2xl">
-        </div>
 
-        <!-- ===================== HEADER-KA SARE ===================== -->
-        <header class="bg-haleel-header border-b border-white/5 px-2.5 pb-2.5 safe-top flex items-center justify-between gap-2 shrink-0 z-20 shadow-md">
-            <div class="flex items-center gap-1.5 min-w-0">
-                <!-- ⬅️ Back Button -->
-                <button id="backBtn" type="button" title="Dib u laabo" aria-label="Dib u laabo"
-                    class="w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-text flex items-center justify-center transition shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                    </svg>
-                </button>
-
-                <!-- Sawirka Qofka -->
-                <div class="relative shrink-0">
-                    <img src="https://placehold.co/100x100/00a884/ffffff?text=HA" alt="Sawirka qofka"
-                        class="w-10 h-10 rounded-full object-cover border border-white/10 shadow-inner">
-                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-haleel-header rounded-full" title="Online"></span>
-                </div>
-
-                <!-- Magaca, Account ID, Online -->
-                <div class="leading-tight min-w-0 ml-1">
-                    <h1 class="text-sm sm:text-[15px] font-bold text-haleel-text truncate">
-                        Haleel Admin
-                    </h1>
-                    <p class="text-[11px] text-haleel-muted truncate">
-                        ID: @haleel_8842
-                    </p>
-                    <p class="text-[10.5px] text-emerald-400 font-medium flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-                        <span>Online</span>
-                    </p>
-                </div>
+            <!-- Sawirka Qofka -->
+            <div class="relative shrink-0">
+                <img src="https://placehold.co/100x100/00a884/ffffff?text=HA" alt="Sawirka qofka"
+                    class="w-10 h-10 rounded-full object-cover border border-white/10 shadow-inner">
+                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-haleel-header rounded-full" title="Online"></span>
             </div>
 
-            <!-- 📞 Call & 📹 Video Call (mustaqbalka) -->
-            <div class="flex items-center gap-1 shrink-0">
-                <button id="callBtn" type="button" title="Wicitaan cod ah" aria-label="Wicitaan"
-                    class="w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-text flex items-center justify-center transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                    </svg>
-                </button>
-                <button id="videoCallBtn" type="button" title="Video Call (Mustaqbalka)" aria-label="Video Call"
-                    class="relative w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-muted flex items-center justify-center transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                    </svg>
-                </button>
+            <!-- Magaca, Account ID, Online -->
+            <div class="leading-tight min-w-0 ml-1">
+                <h1 class="text-sm sm:text-[15px] font-bold text-haleel-text truncate">
+                    Haleel Admin
+                </h1>
+                <p class="text-[11px] text-haleel-muted truncate">
+                    ID: @haleel_8842
+                </p>
+                <p class="text-[10.5px] text-emerald-400 font-medium flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+                    <span>Online</span>
+                </p>
             </div>
         </header>
 
@@ -172,44 +138,8 @@
                 <!-- Waxaa buuxinaya JS -->
             </div>
 
-            <!-- Menu-ga Attach (📷 Camera / 🖼️ Gallery) -->
-            <div id="attachMenu" class="hidden absolute bottom-full left-12 mb-2 bg-haleel-header border border-white/10 rounded-2xl p-2 shadow-2xl flex flex-col gap-1 min-w-[155px] z-30">
-                <button id="openCameraBtn" type="button" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-sm text-haleel-text transition text-left">
-                    <span>📷</span> <span>Camera</span>
-                </button>
-                <button id="openGalleryBtn" type="button" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-sm text-haleel-text transition text-left">
-                    <span>🖼️</span> <span>Gallery</span>
-                </button>
-            </div>
-
-            <!-- Muujinta marka cod la duubayo -->
-            <div id="recordingBar" class="hidden items-center justify-between bg-haleel-input rounded-2xl px-4 py-2.5 mb-2 border border-red-500/30">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 rec-dot"></span>
-                    <span class="text-xs sm:text-sm font-medium text-white">Cod baa la duubayaa...</span>
-                    <span id="recTimer" class="text-xs sm:text-sm font-mono text-red-400 font-semibold">00:00</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="cancelRecBtn" type="button"
-                        class="px-3 py-1.5 rounded-xl bg-white/10 text-haleel-muted hover:text-white text-xs font-semibold transition">
-                        Jooji
-                    </button>
-                    <button id="sendRecBtn" type="button"
-                        class="px-3.5 py-1.5 rounded-xl bg-haleel-accent hover:bg-haleel-accentHover text-white text-xs font-semibold transition flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-                        </svg>
-                        <span>Dir</span>
-                    </button>
-                </div>
-            </div>
-
             <!-- Input Bar-ka -->
             <div id="inputBar" class="flex items-end gap-2">
-                <!-- Inputs qarsoon oo Camera & Gallery -->
-                <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden">
-                <input type="file" id="galleryInput" accept="image/*" class="hidden">
-
                 <div class="flex-1 flex items-end bg-haleel-input rounded-3xl px-1.5 py-1 border border-white/5 shadow-inner">
                     <!-- 😊 Emoji -->
                     <button id="emojiBtn" type="button" title="Emoji" aria-label="Emoji"
@@ -219,24 +149,13 @@
 
                     <!-- 📝 Qor fariin -->
                     <textarea id="messageInput" rows="1" placeholder="Qor fariin..."
-                        class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted leading-snug px-1.5 py-2 outline-none resize-none max-h-28 overflow-y-auto custom-scroll"></textarea>
-
-                    <!-- 📎 Attach -->
-                    <button id="attachBtn" type="button" title="Attach" aria-label="Attach"
-                        class="w-9 h-9 rounded-full text-haleel-muted hover:text-haleel-accent active:scale-90 flex items-center justify-center transition shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
-                        </svg>
-                    </button>
+                        class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted leading-snug px-2 py-2 outline-none resize-none max-h-28 overflow-y-auto custom-scroll"></textarea>
                 </div>
 
-                <!-- 🎤 Record Voice / ➤ Send -->
-                <button id="actionBtn" type="button" title="Record Voice" aria-label="Record Voice"
+                <!-- ➤ Send -->
+                <button id="sendBtn" type="button" title="Send" aria-label="Send"
                     class="w-11 h-11 rounded-full bg-haleel-accent hover:bg-haleel-accentHover active:scale-90 text-white flex items-center justify-center shadow-lg transition shrink-0">
-                    <svg id="micIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
-                    </svg>
-                    <svg id="sendIcon" class="w-5 h-5 ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
                     </svg>
                 </button>
@@ -249,50 +168,21 @@
 
     <script>
         /* ===================== CONFIG & STATE ===================== */
-        const STORAGE_KEY = 'haleel_chats_messages_v2';
+        const STORAGE_KEY = 'haleel_chats_text_only_v1';
         const DEFAULT_USER = 'Aniga';
         const MAX_MESSAGES = 80;
         const EMOJIS = ['😊','😂','❤️','👍','🙏','🔥','🎉','😍','😢','😎','🤝','👋','✨','💯'];
 
         let messages = [];
-        let mediaRecorder = null;
-        let audioChunks = [];
-        let recInterval = null;
-        let recSeconds = 0;
-        let usingSimulatedAudio = false;
-        let currentPlayingAudio = null;
-        let currentPlayingBtn = null;
 
         // DOM Elements
         const chatContainer = document.getElementById('chatContainer');
         const messagesList = document.getElementById('messagesList');
         const messageInput = document.getElementById('messageInput');
-        const actionBtn = document.getElementById('actionBtn');
-        const micIcon = document.getElementById('micIcon');
-        const sendIcon = document.getElementById('sendIcon');
-
+        const sendBtn = document.getElementById('sendBtn');
         const emojiBtn = document.getElementById('emojiBtn');
         const emojiPicker = document.getElementById('emojiPicker');
-        const attachBtn = document.getElementById('attachBtn');
-        const attachMenu = document.getElementById('attachMenu');
-        const openCameraBtn = document.getElementById('openCameraBtn');
-        const openGalleryBtn = document.getElementById('openGalleryBtn');
-        const cameraInput = document.getElementById('cameraInput');
-        const galleryInput = document.getElementById('galleryInput');
-
-        const inputBar = document.getElementById('inputBar');
-        const recordingBar = document.getElementById('recordingBar');
-        const recTimer = document.getElementById('recTimer');
-        const cancelRecBtn = document.getElementById('cancelRecBtn');
-        const sendRecBtn = document.getElementById('sendRecBtn');
-
         const backBtn = document.getElementById('backBtn');
-        const callBtn = document.getElementById('callBtn');
-        const videoCallBtn = document.getElementById('videoCallBtn');
-
-        const imageLightbox = document.getElementById('imageLightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const closeLightbox = document.getElementById('closeLightbox');
         const toast = document.getElementById('toast');
 
         /* ===================== HELPERS ===================== */
@@ -309,10 +199,6 @@
             return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         }
 
-        function formatSeconds(sec) {
-            return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-        }
-
         function escapeHTML(str) {
             const div = document.createElement('div');
             div.textContent = str;
@@ -325,12 +211,10 @@
             });
         }
 
-        /* ===================== HEADER ACTIONS ===================== */
+        /* ===================== HEADER ACTION ===================== */
         backBtn.addEventListener('click', () => showToast('Dib ugu laabasho liiska sheekada...'));
-        callBtn.addEventListener('click', () => showToast('Wicitaan cod ah ayaa bilaabmaya... 📞'));
-        videoCallBtn.addEventListener('click', () => showToast('Video Call waxaa lagu soo kordhin doonaa mustaqbalka 📹'));
 
-        /* ===================== EMOJI & ATTACH MENUS ===================== */
+        /* ===================== EMOJI MENU ===================== */
         EMOJIS.forEach(em => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -339,7 +223,6 @@
             btn.addEventListener('click', () => {
                 messageInput.value += em;
                 messageInput.focus();
-                updateActionButton();
                 emojiPicker.classList.add('hidden');
             });
             emojiPicker.appendChild(btn);
@@ -347,29 +230,11 @@
 
         emojiBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            attachMenu.classList.add('hidden');
             emojiPicker.classList.toggle('hidden');
-        });
-
-        attachBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            emojiPicker.classList.add('hidden');
-            attachMenu.classList.toggle('hidden');
-        });
-
-        openCameraBtn.addEventListener('click', () => {
-            attachMenu.classList.add('hidden');
-            cameraInput.click();
-        });
-
-        openGalleryBtn.addEventListener('click', () => {
-            attachMenu.classList.add('hidden');
-            galleryInput.click();
         });
 
         document.addEventListener('click', () => {
             emojiPicker.classList.add('hidden');
-            attachMenu.classList.add('hidden');
         });
 
         /* ===================== LOCALSTORAGE ===================== */
@@ -377,8 +242,7 @@
             return {
                 id: 'welcome_msg',
                 sender: 'Haleel Admin',
-                type: 'text',
-                content: 'Asc! Ku soo dhowow Haleel Chats 👋\nWaxaad soo diri kartaa qoraal, sawir (Camera ama Gallery), iyo cod.',
+                content: 'Asc! Ku soo dhowow Haleel Chats 👋\nQor fariintaada oo si toos ah u dir.',
                 time: getCurrentTime(),
                 isMe: false,
                 status: 'seen'
@@ -433,41 +297,9 @@
                 ? 'bg-haleel-outgoing rounded-tr-none text-haleel-text'
                 : 'bg-haleel-incoming rounded-tl-none text-haleel-text border border-white/5';
 
-            let bodyHTML = '';
-            if (msg.type === 'text') {
-                bodyHTML = `<p class="text-[14.5px] leading-relaxed break-words whitespace-pre-wrap selectable-text">${escapeHTML(msg.content)}</p>`;
-            } else if (msg.type === 'image') {
-                bodyHTML = `
-                    <div class="overflow-hidden rounded-xl mb-1 cursor-pointer group" data-lightbox-id="${msg.id}">
-                        <img src="${msg.content}" alt="Sawir" class="max-w-[240px] max-h-[300px] w-full object-cover rounded-xl group-hover:opacity-95 transition">
-                    </div>
-                `;
-            } else if (msg.type === 'audio') {
-                const audioId = `aud_${msg.id}`;
-                bodyHTML = `
-                    <div class="flex items-center gap-3 min-w-[205px] py-1">
-                        <button type="button" data-audio-btn="${audioId}"
-                            class="w-9 h-9 rounded-full bg-haleel-accent hover:bg-haleel-accentHover text-white flex items-center justify-center shrink-0 shadow active:scale-90 transition">
-                            <svg class="w-4 h-4 ml-0.5 play-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            <svg class="w-4 h-4 pause-icon hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                        </button>
-                        <div class="flex-1 flex flex-col gap-1">
-                            <div class="h-1.5 bg-white/15 rounded-full overflow-hidden">
-                                <div id="prog_${audioId}" class="h-full bg-haleel-accent w-0 transition-all duration-150"></div>
-                            </div>
-                            <div class="flex justify-between text-[10.5px] text-haleel-muted font-mono">
-                                <span>Fariin Cod</span>
-                                <span>${msg.duration || '00:03'}</span>
-                            </div>
-                        </div>
-                    </div>
-                    ${msg.content ? `<audio id="${audioId}" src="${msg.content}" class="hidden" preload="metadata"></audio>` : ''}
-                `;
-            }
-
             wrapper.innerHTML = `
                 <div class="max-w-[82%] rounded-2xl px-3.5 py-2 shadow-md ${bubbleColor}">
-                    ${bodyHTML}
+                    <p class="text-[14.5px] leading-relaxed break-words whitespace-pre-wrap selectable-text">${escapeHTML(msg.content)}</p>
                     <div class="flex items-center justify-end gap-1 mt-1 text-[10px] text-haleel-muted/90">
                         <span>${escapeHTML(msg.time)}</span>
                         ${msg.isMe ? `<span id="ticks_${msg.id}">${getTicksHTML(msg.status || 'sent')}</span>` : ''}
@@ -475,25 +307,14 @@
                 </div>
             `;
 
-            if (msg.type === 'image') {
-                const imgBox = wrapper.querySelector('[data-lightbox-id]');
-                if (imgBox) imgBox.addEventListener('click', () => openLightbox(msg.content));
-            }
-            if (msg.type === 'audio') {
-                const btn = wrapper.querySelector('[data-audio-btn]');
-                if (btn) btn.addEventListener('click', () => toggleAudio(`aud_${msg.id}`, btn, !!msg.content));
-            }
-
             messagesList.appendChild(wrapper);
         }
 
-        function addAndPersistMessage({ sender = DEFAULT_USER, type, content, duration = null, isMe = true }) {
+        function addAndPersistMessage({ sender = DEFAULT_USER, content, isMe = true }) {
             const msg = {
                 id: `${Date.now()}_${Math.floor(Math.random() * 10000)}`,
                 sender,
-                type,
                 content,
-                duration,
                 time: getCurrentTime(),
                 isMe,
                 status: 'sent'
@@ -514,161 +335,33 @@
             }
         }
 
-        /* ===================== CIYAARIDDA CODKA ===================== */
-        function setBtnPlayingState(btn, isPlaying) {
-            btn.querySelector('.play-icon')?.classList.toggle('hidden', isPlaying);
-            btn.querySelector('.pause-icon')?.classList.toggle('hidden', !isPlaying);
-        }
-
-        function toggleAudio(audioId, btn, hasSrc) {
-            const prog = document.getElementById('prog_' + audioId);
-            if (!hasSrc) {
-                btn.dataset.sim = btn.dataset.sim === 'true' ? 'false' : 'true';
-                const playing = btn.dataset.sim === 'true';
-                setBtnPlayingState(btn, playing);
-                if (prog) prog.style.width = playing ? '100%' : '0%';
-                if (playing) setTimeout(() => { btn.dataset.sim = 'false'; setBtnPlayingState(btn, false); if (prog) prog.style.width = '0%'; }, 2500);
-                return;
-            }
-            const audio = document.getElementById(audioId);
-            if (!audio) return;
-            if (currentPlayingAudio && currentPlayingAudio !== audio) {
-                currentPlayingAudio.pause();
-                if (currentPlayingBtn) setBtnPlayingState(currentPlayingBtn, false);
-            }
-            if (audio.paused) {
-                audio.play().catch(() => showToast('Codkan lama ciyaari karin'));
-                currentPlayingAudio = audio;
-                currentPlayingBtn = btn;
-                setBtnPlayingState(btn, true);
-                audio.ontimeupdate = () => { if (audio.duration && prog) prog.style.width = `${(audio.currentTime / audio.duration) * 100}%`; };
-                audio.onended = () => { setBtnPlayingState(btn, false); if (prog) prog.style.width = '0%'; };
-            } else {
-                audio.pause();
-                setBtnPlayingState(btn, false);
-            }
-        }
-
-        /* ===================== LIGHTBOX ===================== */
-        function openLightbox(src) {
-            lightboxImg.src = src;
-            imageLightbox.classList.remove('hidden');
-            imageLightbox.classList.add('flex');
-        }
-        closeLightbox.addEventListener('click', () => {
-            imageLightbox.classList.add('hidden');
-            imageLightbox.classList.remove('flex');
-            lightboxImg.src = '';
-        });
-
         /* ===================== DIRISTA QORAALKA ===================== */
-        function updateActionButton() {
-            const hasText = messageInput.value.trim().length > 0;
-            micIcon.classList.toggle('hidden', hasText);
-            sendIcon.classList.toggle('hidden', !hasText);
-            actionBtn.title = hasText ? 'Send' : 'Record Voice';
-        }
-
         messageInput.addEventListener('input', () => {
             messageInput.style.height = 'auto';
             messageInput.style.height = Math.min(messageInput.scrollHeight, 110) + 'px';
-            updateActionButton();
         });
 
         messageInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
-                if (messageInput.value.trim().length > 0) sendTextMessage();
+                sendTextMessage();
             }
         });
 
         function sendTextMessage() {
             const text = messageInput.value.trim();
             if (!text) return;
-            addAndPersistMessage({ type: 'text', content: text, isMe: true });
+            addAndPersistMessage({ content: text, isMe: true });
             messageInput.value = '';
             messageInput.style.height = 'auto';
-            updateActionButton();
         }
 
-        actionBtn.addEventListener('click', () => {
-            if (messageInput.value.trim().length > 0) sendTextMessage();
-            else startRecording();
-        });
-
-        /* ===================== SAWIRRADA (CAMERA & GALLERY) ===================== */
-        function handleImageFile(file) {
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => addAndPersistMessage({ type: 'image', content: ev.target.result, isMe: true });
-            reader.readAsDataURL(file);
-        }
-        cameraInput.addEventListener('change', (e) => { handleImageFile(e.target.files[0]); cameraInput.value = ''; });
-        galleryInput.addEventListener('change', (e) => { handleImageFile(e.target.files[0]); galleryInput.value = ''; });
-
-        /* ===================== DUUBISTA CODKA ===================== */
-        function stopRecordingUI() {
-            clearInterval(recInterval);
-            recordingBar.classList.add('hidden');
-            recordingBar.classList.remove('flex');
-            inputBar.classList.remove('hidden');
-        }
-
-        async function startRecording() {
-            recSeconds = 0;
-            recTimer.textContent = '00:00';
-            inputBar.classList.add('hidden');
-            recordingBar.classList.remove('hidden');
-            recordingBar.classList.add('flex');
-            recInterval = setInterval(() => { recSeconds++; recTimer.textContent = formatSeconds(recSeconds); }, 1000);
-
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                usingSimulatedAudio = true;
-                return;
-            }
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                usingSimulatedAudio = false;
-                audioChunks = [];
-                mediaRecorder = new MediaRecorder(stream);
-                mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
-                mediaRecorder.start();
-            } catch (err) {
-                usingSimulatedAudio = true;
-            }
-        }
-
-        cancelRecBtn.addEventListener('click', () => {
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-                mediaRecorder.onstop = () => mediaRecorder.stream.getTracks().forEach(t => t.stop());
-                mediaRecorder.stop();
-            }
-            stopRecordingUI();
-        });
-
-        sendRecBtn.addEventListener('click', () => {
-            const finalDuration = formatSeconds(Math.max(1, recSeconds));
-            if (usingSimulatedAudio || !mediaRecorder || mediaRecorder.state === 'inactive') {
-                stopRecordingUI();
-                addAndPersistMessage({ type: 'audio', content: null, duration: finalDuration, isMe: true });
-                return;
-            }
-            mediaRecorder.onstop = () => {
-                const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-                const reader = new FileReader();
-                reader.onloadend = () => addAndPersistMessage({ type: 'audio', content: reader.result, duration: finalDuration, isMe: true });
-                reader.readAsDataURL(blob);
-                mediaRecorder.stream.getTracks().forEach(t => t.stop());
-            };
-            mediaRecorder.stop();
-            stopRecordingUI();
-        });
+        sendBtn.addEventListener('click', sendTextMessage);
 
         /* ===================== BILOWGA ===================== */
         window.addEventListener('DOMContentLoaded', () => {
             loadMessages();
             renderAllMessages();
-            updateActionButton();
         });
     </script>
 </body>
