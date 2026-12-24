@@ -336,7 +336,8 @@ async function getAdminChatMessages(request, env) {
               chat_messages.is_read,
               users.first_name,
               users.middle_name,
-              users.last_name
+              users.last_name,
+              users.profile_picture
            FROM chat_messages
            LEFT JOIN users
              ON chat_messages.sender_id = users.account_id
@@ -358,7 +359,8 @@ async function getAdminChatMessages(request, env) {
               chat_messages.is_read,
               users.first_name,
               users.middle_name,
-              users.last_name
+              users.last_name,
+              users.profile_picture
            FROM chat_messages
            LEFT JOIN users
              ON chat_messages.sender_id = users.account_id
