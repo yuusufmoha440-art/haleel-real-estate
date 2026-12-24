@@ -184,7 +184,7 @@ async function sendChatMessage(request, env) {
          (sender_id, receiver_id, message, sent_at, is_read)
          VALUES (?, ?, ?, ?, ?)`
       )
-      .bind(auth.accountId, "admin", message, Date.now(), 0)
+      .bind(String(auth.accountId), "admin", message, Date.now(), 0)
       .run();
 
     return json({
@@ -246,27 +246,23 @@ async function getChatMessages(request, env) {
   const senderKey = String(auth.accountId);
 
   try {
-
     const result = await env.ACCOUNTS_DB
-  .prepare(
-    `
-    SELECT 
-        id,
-        sender_id,
-        receiver_id,
-        message,
-        sent_at,
-        is_read
-    FROM chat_messages
-   WHERE 
-    sender_id = ?
-    OR receiver_id = ?
-    OR (
-        sender_id = 'admin'
-        AND receiver_id = ?
-    )
-  .bind(senderKey, senderKey, senderKey, limit)
-  .all();
+      .prepare(
+        `SELECT
+            id,
+            sender_id,
+            receiver_id,
+            message,
+            sent_at,
+            is_read
+         FROM chat_messages
+         WHERE (sender_id = ? AND receiver_id = 'admin')
+            OR (sender_id = 'admin' AND receiver_id = ?)
+         ORDER BY sent_at DESC
+         LIMIT ?`
+      )
+      .bind(senderKey, senderKey, limit)
+      .all();
 
     return json({
       success: true,
@@ -342,7 +338,7 @@ async function getAdminChatMessages(request, env) {
       const userId = String(Number(userIdParam.trim()));
       result = await env.ACCOUNTS_DB
         .prepare(
-          `SELECT 
+          `SELECT
               chat_messages.id,
               chat_messages.sender_id,
               chat_messages.receiver_id,
@@ -355,7 +351,7 @@ async function getAdminChatMessages(request, env) {
               users.profile_picture
            FROM chat_messages
            LEFT JOIN users
-             ON chat_messages.sender_id = users.account_id
+             ON CAST(users.account_id AS TEXT) = chat_messages.sender_id
            WHERE chat_messages.sender_id = ? OR chat_messages.receiver_id = ?
            ORDER BY chat_messages.sent_at ASC
            LIMIT ?`
@@ -365,7 +361,7 @@ async function getAdminChatMessages(request, env) {
     } else {
       result = await env.ACCOUNTS_DB
         .prepare(
-          `SELECT 
+          `SELECT
               chat_messages.id,
               chat_messages.sender_id,
               chat_messages.receiver_id,
@@ -378,7 +374,7 @@ async function getAdminChatMessages(request, env) {
               users.profile_picture
            FROM chat_messages
            LEFT JOIN users
-             ON chat_messages.sender_id = users.account_id
+             ON CAST(users.account_id AS TEXT) = chat_messages.sender_id
            ORDER BY chat_messages.sent_at ASC
            LIMIT ?`
         )
@@ -485,29 +481,10 @@ async function sendAdminChatMessage(request, env) {
     await env.ACCOUNTS_DB
       .prepare(
         `INSERT INTO chat_messages
-        (
-          sender_id,
-          receiver_id,
-          message,
-          sent_at,
-          is_read
-        )
-        VALUES
-        (
-          ?,
-          ?,
-          ?,
-          ?,
-          ?
-        )`
+         (sender_id, receiver_id, message, sent_at, is_read)
+         VALUES (?, ?, ?, ?, ?)`
       )
-     .bind(
-    "admin",
-    receiver_id,
-    message,
-    Date.now(),
-    0
-)
+      .bind("admin", receiver_id, message, Date.now(), 0)
       .run();
 
     return json({
@@ -1405,11 +1382,7 @@ async function signup(request, env) {
     }),
     {
       status: 201,
-      headers: {
-        "Content-Type": "application/json; charset=UTF-8",
-        "Cache-Control": "no-store",
-        "Set-Cookie": session.cookie
-      }
+      headers: buildSecurityHeaders({ "Set-Cookie": session.cookie })
     }
   );
 }
@@ -1657,11 +1630,7 @@ async function login(request, env) {
     }),
     {
       status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=UTF-8",
-        "Cache-Control": "no-store",
-        "Set-Cookie": session.cookie
-      }
+      headers: buildSecurityHeaders({ "Set-Cookie": session.cookie })
     }
   );
 }
@@ -1762,11 +1731,7 @@ async function getCurrentUser(request, env) {
       }),
       {
         status: 401,
-        headers: {
-          "Content-Type": "application/json; charset=UTF-8",
-          "Cache-Control": "no-store",
-          "Set-Cookie": clearSessionCookie()
-        }
+        headers: buildSecurityHeaders({ "Set-Cookie": clearSessionCookie() })
       }
     );
   }
@@ -1800,11 +1765,7 @@ async function getCurrentUser(request, env) {
       }),
       {
         status: 401,
-        headers: {
-          "Content-Type": "application/json; charset=UTF-8",
-          "Cache-Control": "no-store",
-          "Set-Cookie": clearSessionCookie()
-        }
+        headers: buildSecurityHeaders({ "Set-Cookie": clearSessionCookie() })
       }
     );
   }
@@ -1859,11 +1820,7 @@ async function logout(request, env) {
     }),
     {
       status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=UTF-8",
-        "Cache-Control": "no-store",
-        "Set-Cookie": clearSessionCookie()
-      }
+      headers: buildSecurityHeaders({ "Set-Cookie": clearSessionCookie() })
     }
   );
 }
@@ -2589,15 +2546,13 @@ async function readJSON(request) {
 }
 
 // ============================================================
-// JSON RESPONSE
+// SECURITY HEADERS & JSON RESPONSE
 // ============================================================
 
-function json(data, status = 200) {
+function buildSecurityHeaders(extraHeaders = {}) {
   const headers = new Headers({
     "Content-Type": "application/json; charset=UTF-8",
     "Cache-Control": "no-store",
-
-    // Security Headers
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -2605,9 +2560,17 @@ function json(data, status = 200) {
     "Cross-Origin-Resource-Policy": "same-origin"
   });
 
+  for (const [key, value] of Object.entries(extraHeaders)) {
+    headers.set(key, value);
+  }
+
+  return headers;
+}
+
+function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers
+    headers: buildSecurityHeaders()
   });
 }
 
