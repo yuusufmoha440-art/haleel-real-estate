@@ -357,7 +357,7 @@ ${escapeHtml(msg.message)}
 <div class="reply-box">
 
 <textarea 
-id="reply-${msg.sender_id}"
+id="replyBox-${msg.sender_id}"
 placeholder="Qor jawaabta..."
 ></textarea>
 
@@ -409,7 +409,7 @@ loadAdminMessages();
 
     async function sendAdminReply(receiver_id) {
 
-    const textarea = document.getElementById(`reply-${receiver_id}`);
+    const textarea = document.getElementById(`replyBox-${receiver_id}`);
 
     const message = textarea.value.trim();
 
