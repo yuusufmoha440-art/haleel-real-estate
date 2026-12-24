@@ -96,6 +96,67 @@ if (url.pathname === "/api/chat/messages") {
   }
 };
 
+async function sendChatMessage(request, env) {
+
+  if (request.method !== "POST") {
+    return json(
+      {
+        success: false,
+        message: "Method not allowed."
+      },
+      405
+    );
+  }
+
+  
+
+  const auth = await authenticateUser(request, env);
+
+  if (!auth) {
+    return json(
+      {
+        success: false,
+        message: "Login required."
+      },
+      401
+    );
+  }
+
+  const body = await request.json();
+
+  const message = (body.message || "").trim();
+
+  if (!message) {
+    return json(
+      {
+        success: false,
+        message: "Message is required."
+      },
+      400
+    );
+  }
+
+  await env.ACCOUNTS_DB.prepare(`
+    INSERT INTO chat_messages
+    (sender_id, receiver_id, message, sent_at, is_read)
+    VALUES (?, ?, ?, ?, ?)
+  `)
+    .bind(
+      auth.accountId,
+      "admin",
+      message,
+      Date.now(),
+      0
+    )
+    .run();
+
+  return json({
+    success: true,
+    message: "Message sent successfully."
+  });
+
+}
+
 // ============================================================
 // ADMIN SEND NOTIFICATION
 // ============================================================
