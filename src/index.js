@@ -57,16 +57,16 @@ export default {
         return await sendChatMessage(request, env);
       }
 
-      if (url.pathname === "/api/admin/chat/send") {
-        return await sendAdminChatMessage(request, env);
-      }
-
       if (url.pathname === "/api/chat/messages") {
         return await getChatMessages(request, env);
       }
 
       if (url.pathname === "/api/admin/chat/messages") {
         return await getAdminChatMessages(request, env);
+      }
+
+      if (url.pathname === "/api/admin/chat/send") {
+        return await sendAdminChatMessage(request, env);
       }
 
       if (url.pathname === "/api/profile-picture") {
@@ -386,6 +386,130 @@ async function getAdminChatMessages(request, env) {
       {
         success: false,
         message: "Unable to load admin chat messages."
+      },
+      500
+    );
+  }
+}
+
+async function sendAdminChatMessage(request, env) {
+  if (request.method !== "POST") {
+    return json(
+      {
+        success: false,
+        message: "Method not allowed."
+      },
+      405
+    );
+  }
+
+  if (!env.ACCOUNTS_DB) {
+    return json(
+      {
+        success: false,
+        message: "Accounts database is not connected."
+      },
+      500
+    );
+  }
+
+  const auth = await authenticateUser(request, env);
+
+  if (!auth) {
+    return json(
+      {
+        success: false,
+        message: "Login required."
+      },
+      401
+    );
+  }
+
+  if (!isAdminUser(request, env, auth.accountId)) {
+    return json(
+      {
+        success: false,
+        message: "Admin only."
+      },
+      403
+    );
+  }
+
+  const body = await readJSON(request);
+
+  if (!body) {
+    return json(
+      {
+        success: false,
+        message: "Invalid request."
+      },
+      400
+    );
+  }
+
+  const receiver_id = String(body.receiver_id || "").trim();
+  const message = String(body.message || "").trim();
+
+  if (!receiver_id || !message) {
+    return json(
+      {
+        success: false,
+        message: "Receiver and message required."
+      },
+      400
+    );
+  }
+
+  if (message.length > 4000) {
+    return json(
+      {
+        success: false,
+        message: "Message is too long."
+      },
+      400
+    );
+  }
+
+  try {
+    await env.ACCOUNTS_DB
+      .prepare(
+        `INSERT INTO chat_messages
+        (
+          sender_id,
+          receiver_id,
+          message,
+          sent_at,
+          is_read
+        )
+        VALUES
+        (
+          ?,
+          ?,
+          ?,
+          ?,
+          ?
+        )`
+      )
+      .bind(
+        auth.accountId,
+        receiver_id,
+        message,
+        Date.now(),
+        0
+      )
+      .run();
+
+    return json({
+      success: true,
+      message: "Reply sent."
+    });
+  } catch (error) {
+    console.error("SEND ADMIN CHAT MESSAGE ERROR:", error);
+
+    return json(
+      {
+        success: false,
+        message: "Unable to send reply."
       },
       500
     );
