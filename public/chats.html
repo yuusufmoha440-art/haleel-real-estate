@@ -366,7 +366,7 @@ async function loadMessages() {
 
     const result = await response.json();
 
-    console.log("CHAT RESPONSE:", result);
+    console.log(JSON.stringify(result, null, 2));
 
     if (!result.success) return;
 
