@@ -42,26 +42,28 @@ export default {
       }
 
       if (url.pathname === "/api/register-fcm-token") {
-  return await registerFcmToken(request, env);
-}
+        return await registerFcmToken(request, env);
+      }
+
       if (url.pathname === "/api/admin/send-notification") {
-  return await adminSendNotification(request, env);
-}
+        return await adminSendNotification(request, env);
+      }
 
-if (url.pathname === "/api/send-push") {
-  return await sendPushNotification(request, env);
-}
+      if (url.pathname === "/api/send-push") {
+        return await sendPushNotification(request, env);
+      }
+
       if (url.pathname === "/api/chat/send") {
-  return await sendChatMessage(request, env);
-}
+        return await sendChatMessage(request, env);
+      }
 
-if (url.pathname === "/api/chat/messages") {
-  return await getChatMessages(request, env);
-}
+      if (url.pathname === "/api/chat/messages") {
+        return await getChatMessages(request, env);
+      }
 
-if (url.pathname === "/api/admin/chat/messages") {
-  return await getAdminChatMessages(request, env);
-}
+      if (url.pathname === "/api/admin/chat/messages") {
+        return await getAdminChatMessages(request, env);
+      }
 
       if (url.pathname === "/api/profile-picture") {
         if (request.method === "POST") {
@@ -100,8 +102,11 @@ if (url.pathname === "/api/admin/chat/messages") {
   }
 };
 
-async function sendChatMessage(request, env) {
+// ============================================================
+// CHAT
+// ============================================================
 
+async function sendChatMessage(request, env) {
   if (request.method !== "POST") {
     return json(
       {
@@ -112,7 +117,15 @@ async function sendChatMessage(request, env) {
     );
   }
 
-  
+  if (!env.ACCOUNTS_DB) {
+    return json(
+      {
+        success: false,
+        message: "Accounts database is not connected."
+      },
+      500
+    );
+  }
 
   const auth = await authenticateUser(request, env);
 
@@ -126,9 +139,19 @@ async function sendChatMessage(request, env) {
     );
   }
 
-  const body = await request.json();
+  const body = await readJSON(request);
 
-  const message = (body.message || "").trim();
+  if (!body || typeof body.message !== "string") {
+    return json(
+      {
+        success: false,
+        message: "Message is required."
+      },
+      400
+    );
+  }
+
+  const message = body.message.trim();
 
   if (!message) {
     return json(
@@ -140,25 +163,205 @@ async function sendChatMessage(request, env) {
     );
   }
 
-  await env.ACCOUNTS_DB.prepare(`
-    INSERT INTO chat_messages
-    (sender_id, receiver_id, message, sent_at, is_read)
-    VALUES (?, ?, ?, ?, ?)
-  `)
-    .bind(
-      auth.accountId,
-      "admin",
-      message,
-      Date.now(),
-      0
-    )
-    .run();
+  if (message.length > 4000) {
+    return json(
+      {
+        success: false,
+        message: "Message is too long."
+      },
+      400
+    );
+  }
 
-  return json({
-    success: true,
-    message: "Message sent successfully."
-  });
+  try {
+    await env.ACCOUNTS_DB
+      .prepare(
+        `INSERT INTO chat_messages
+         (sender_id, receiver_id, message, sent_at, is_read)
+         VALUES (?, ?, ?, ?, ?)`
+      )
+      .bind(auth.accountId, "admin", message, Date.now(), 0)
+      .run();
 
+    return json({
+      success: true,
+      message: "Message sent successfully."
+    });
+  } catch (error) {
+    console.error("SEND CHAT MESSAGE ERROR:", error);
+
+    return json(
+      {
+        success: false,
+        message: "Unable to send message."
+      },
+      500
+    );
+  }
+}
+
+async function getChatMessages(request, env) {
+  if (request.method !== "GET") {
+    return json(
+      {
+        success: false,
+        message: "Method not allowed."
+      },
+      405
+    );
+  }
+
+  if (!env.ACCOUNTS_DB) {
+    return json(
+      {
+        success: false,
+        message: "Accounts database is not connected."
+      },
+      500
+    );
+  }
+
+  const auth = await authenticateUser(request, env);
+
+  if (!auth) {
+    return json(
+      {
+        success: false,
+        message: "Login required."
+      },
+      401
+    );
+  }
+
+  const url = new URL(request.url);
+  const limitRaw = Number(url.searchParams.get("limit") || 50);
+  const limit = Number.isInteger(limitRaw)
+    ? Math.min(Math.max(limitRaw, 1), 200)
+    : 50;
+
+  const senderKey = String(auth.accountId);
+
+  try {
+    const result = await env.ACCOUNTS_DB
+      .prepare(
+        `SELECT id, sender_id, receiver_id, message, sent_at, is_read
+         FROM chat_messages
+         WHERE sender_id = ? OR receiver_id = ?
+         ORDER BY sent_at DESC
+         LIMIT ?`
+      )
+      .bind(senderKey, senderKey, limit)
+      .all();
+
+    return json({
+      success: true,
+      messages: (result?.results || []).reverse()
+    });
+  } catch (error) {
+    console.error("GET CHAT MESSAGES ERROR:", error);
+
+    return json(
+      {
+        success: false,
+        message: "Unable to load messages."
+      },
+      500
+    );
+  }
+}
+
+async function getAdminChatMessages(request, env) {
+  if (request.method !== "GET") {
+    return json(
+      {
+        success: false,
+        message: "Method not allowed."
+      },
+      405
+    );
+  }
+
+  if (!env.ACCOUNTS_DB) {
+    return json(
+      {
+        success: false,
+        message: "Accounts database is not connected."
+      },
+      500
+    );
+  }
+
+  const auth = await authenticateUser(request, env);
+
+  if (!auth) {
+    return json(
+      {
+        success: false,
+        message: "Login required."
+      },
+      401
+    );
+  }
+
+  if (!isAdminUser(request, env, auth.accountId)) {
+    return json(
+      {
+        success: false,
+        message: "Admin permission required."
+      },
+      403
+    );
+  }
+
+  const url = new URL(request.url);
+  const userIdParam = url.searchParams.get("userId");
+  const limitRaw = Number(url.searchParams.get("limit") || 100);
+  const limit = Number.isInteger(limitRaw)
+    ? Math.min(Math.max(limitRaw, 1), 500)
+    : 100;
+
+  try {
+    let result;
+
+    if (userIdParam && /^\d+$/.test(userIdParam.trim())) {
+      const userId = String(Number(userIdParam.trim()));
+      result = await env.ACCOUNTS_DB
+        .prepare(
+          `SELECT id, sender_id, receiver_id, message, sent_at, is_read
+           FROM chat_messages
+           WHERE sender_id = ? OR receiver_id = ?
+           ORDER BY sent_at DESC
+           LIMIT ?`
+        )
+        .bind(userId, userId, limit)
+        .all();
+    } else {
+      result = await env.ACCOUNTS_DB
+        .prepare(
+          `SELECT id, sender_id, receiver_id, message, sent_at, is_read
+           FROM chat_messages
+           ORDER BY sent_at DESC
+           LIMIT ?`
+        )
+        .bind(limit)
+        .all();
+    }
+
+    return json({
+      success: true,
+      messages: (result?.results || []).reverse()
+    });
+  } catch (error) {
+    console.error("GET ADMIN CHAT MESSAGES ERROR:", error);
+
+    return json(
+      {
+        success: false,
+        message: "Unable to load admin chat messages."
+      },
+      500
+    );
+  }
 }
 
 // ============================================================
@@ -236,14 +439,14 @@ async function registerFcmToken(request, env) {
 
   try {
     await env.ACCOUNTS_DB
-  .prepare(
-    `INSERT INTO fcm_tokens (account_id, token, created_at)
-     VALUES (?, ?, CURRENT_TIMESTAMP)
-     ON CONFLICT(token) DO UPDATE SET
-       account_id = excluded.account_id`
-  )
-  .bind(auth.accountId, fcmToken)
-  .run();
+      .prepare(
+        `INSERT INTO fcm_tokens (account_id, token, created_at)
+         VALUES (?, ?, CURRENT_TIMESTAMP)
+         ON CONFLICT(token) DO UPDATE SET
+           account_id = excluded.account_id`
+      )
+      .bind(auth.accountId, fcmToken)
+      .run();
 
     await logAudit(
       env,
@@ -741,64 +944,23 @@ async function signup(request, env) {
     return json(
       {
         success: false,
-        message:
-          "First name, middle name and last name are required."
+        message: "First name, middle name and last name are required."
       },
       400
     );
   }
 
-  if (firstName.length > 100) {
+  if (firstName.length > 100 || middleName.length > 100 || lastName.length > 100) {
     return json(
       {
         success: false,
-        message: "First name is too long."
+        message: "Name is too long."
       },
       400
     );
   }
 
-  if (middleName.length > 100) {
-    return json(
-      {
-        success: false,
-        message: "Middle name is too long."
-      },
-      400
-    );
-  }
-
-  if (lastName.length > 100) {
-    return json(
-      {
-        success: false,
-        message: "Last name is too long."
-      },
-      400
-    );
-  }
-
-  if (!phoneNumber) {
-    return json(
-      {
-        success: false,
-        message: "Phone number is required."
-      },
-      400
-    );
-  }
-
-  if (phoneNumber.length > 30) {
-    return json(
-      {
-        success: false,
-        message: "Phone number is too long."
-      },
-      400
-    );
-  }
-
-  if (!/^[0-9+\-\s()]+$/.test(phoneNumber)) {
+  if (!phoneNumber || phoneNumber.length > 30 || !/^[0-9+\-\s()]+$/.test(phoneNumber)) {
     return json(
       {
         success: false,
@@ -808,21 +970,11 @@ async function signup(request, env) {
     );
   }
 
-  if (password.length < 8) {
+  if (password.length < 8 || password.length > 128) {
     return json(
       {
         success: false,
-        message: "Password must contain at least 8 characters."
-      },
-      400
-    );
-  }
-
-  if (password.length > 128) {
-    return json(
-      {
-        success: false,
-        message: "Password is too long."
+        message: "Password must be between 8 and 128 characters."
       },
       400
     );
@@ -860,22 +1012,13 @@ async function signup(request, env) {
     }
 
     try {
-      signupProfilePicture =
-        await prepareSignupProfilePicture(
-          body.profilePicture
-        );
+      signupProfilePicture = await prepareSignupProfilePicture(body.profilePicture);
     } catch (error) {
-      console.error(
-        "SIGNUP PROFILE PICTURE ERROR:",
-        error
-      );
-
+      console.error("SIGNUP PROFILE PICTURE ERROR:", error);
       return json(
         {
           success: false,
-          message:
-            error.message ||
-            "Invalid profile picture."
+          message: error.message || "Invalid profile picture."
         },
         400
       );
@@ -883,17 +1026,13 @@ async function signup(request, env) {
   }
 
   let existingPhone;
-
   try {
     existingPhone = await env.ACCOUNTS_DB
-      .prepare(
-        "SELECT account_id FROM users WHERE phone_number = ? LIMIT 1"
-      )
+      .prepare("SELECT account_id FROM users WHERE phone_number = ? LIMIT 1")
       .bind(phoneNumber)
       .first();
   } catch (error) {
     console.error("PHONE CHECK ERROR:", error);
-
     return json(
       {
         success: false,
@@ -907,124 +1046,105 @@ async function signup(request, env) {
     return json(
       {
         success: false,
-        message:
-          "This phone number is already registered."
-      },
-      409
-    );
-  }
-
-  let sequence;
-
-  try {
-    sequence = await env.ACCOUNTS_DB
-      .prepare(
-        "SELECT next_id FROM account_sequence WHERE id = 1 LIMIT 1"
-      )
-      .first();
-  } catch (error) {
-    console.error(
-      "ACCOUNT SEQUENCE READ ERROR:",
-      error
-    );
-
-    return json(
-      {
-        success: false,
-        message:
-          "Unable to read account sequence."
-      },
-      500
-    );
-  }
-
-  if (!sequence) {
-    return json(
-      {
-        success: false,
-        message:
-          "Account sequence is not configured."
-      },
-      500
-    );
-  }
-
-  const accountId = Number(sequence.next_id);
-
-  if (
-    !Number.isInteger(accountId) ||
-    accountId < 1 ||
-    accountId > MAX_ACCOUNT_ID
-  ) {
-    return json(
-      {
-        success: false,
-        message:
-          "No more account IDs are available."
+        message: "This phone number is already registered."
       },
       409
     );
   }
 
   let passwordHash;
-
   try {
-    passwordHash =
-      await hashPassword(password);
+    passwordHash = await hashPassword(password);
   } catch (error) {
-    console.error(
-      "PASSWORD HASH ERROR:",
-      error
-    );
-
+    console.error("PASSWORD HASH ERROR:", error);
     return json(
       {
         success: false,
-        message:
-          "Unable to secure password."
+        message: "Unable to secure password."
       },
       500
     );
   }
 
-  let session;
-
-  try {
-    session =
-      await buildSession(accountId);
-  } catch (error) {
-    console.error(
-      "SESSION BUILD ERROR:",
-      error
-    );
-
-    return json(
-      {
-        success: false,
-        message:
-          "Unable to create session."
-      },
-      500
-    );
-  }
-
+  let accountId = null;
   let profilePictureKey = null;
+
+  // Retry loop to reduce race conditions on account_sequence
+  for (let attempt = 0; attempt < 5; attempt++) {
+    let sequence;
+    try {
+      sequence = await env.ACCOUNTS_DB
+        .prepare("SELECT next_id FROM account_sequence WHERE id = 1 LIMIT 1")
+        .first();
+    } catch (error) {
+      console.error("ACCOUNT SEQUENCE READ ERROR:", error);
+      return json(
+        {
+          success: false,
+          message: "Unable to read account sequence."
+        },
+        500
+      );
+    }
+
+    if (!sequence) {
+      return json(
+        {
+          success: false,
+          message: "Account sequence is not configured."
+        },
+        500
+      );
+    }
+
+    const candidateId = Number(sequence.next_id);
+    if (!Number.isInteger(candidateId) || candidateId < 1 || candidateId > MAX_ACCOUNT_ID) {
+      return json(
+        {
+          success: false,
+          message: "No more account IDs are available."
+        },
+        409
+      );
+    }
+
+    const seqUpdate = await env.ACCOUNTS_DB
+      .prepare(
+        "UPDATE account_sequence SET next_id = next_id + 1 WHERE id = 1 AND next_id = ?"
+      )
+      .bind(candidateId)
+      .run();
+
+    if (!seqUpdate?.meta?.changes) {
+      continue;
+    }
+
+    accountId = candidateId;
+    break;
+  }
+
+  if (!accountId) {
+    return json(
+      {
+        success: false,
+        message: "Could not reserve an account ID. Please try again."
+      },
+      409
+    );
+  }
 
   if (signupProfilePicture) {
     if (!env.PROFILE_BUCKET) {
       return json(
         {
           success: false,
-          message:
-            "Profile picture storage is not connected."
+          message: "Profile picture storage is not connected."
         },
         500
       );
     }
 
-    const formattedAccountId =
-      String(accountId).padStart(7, "0");
-
+    const formattedAccountId = String(accountId).padStart(7, "0");
     const objectKey =
       "profile-pictures/" +
       formattedAccountId +
@@ -1034,35 +1154,37 @@ async function signup(request, env) {
       signupProfilePicture.extension;
 
     try {
-      await env.PROFILE_BUCKET.put(
-        objectKey,
-        signupProfilePicture.bytes,
-        {
-          httpMetadata: {
-            contentType:
-              signupProfilePicture.contentType,
-            cacheControl:
-              "private, max-age=3600"
-          }
+      await env.PROFILE_BUCKET.put(objectKey, signupProfilePicture.bytes, {
+        httpMetadata: {
+          contentType: signupProfilePicture.contentType,
+          cacheControl: "private, max-age=3600"
         }
-      );
-
+      });
       profilePictureKey = objectKey;
     } catch (error) {
-      console.error(
-        "SIGNUP R2 PROFILE UPLOAD ERROR:",
-        error
-      );
-
+      console.error("SIGNUP R2 PROFILE UPLOAD ERROR:", error);
       return json(
         {
           success: false,
-          message:
-            "Unable to save profile picture."
+          message: "Unable to save profile picture."
         },
         500
       );
     }
+  }
+
+  let session;
+  try {
+    session = await buildSession(accountId);
+  } catch (error) {
+    console.error("SESSION BUILD ERROR:", error);
+    return json(
+      {
+        success: false,
+        message: "Unable to create session."
+      },
+      500
+    );
   }
 
   try {
@@ -1082,84 +1204,48 @@ async function signup(request, env) {
       .run();
 
     await env.ACCOUNTS_DB
-      .prepare(
-        "UPDATE account_sequence SET next_id = next_id + 1 WHERE id = 1 AND next_id = ?"
-      )
-      .bind(accountId)
-      .run();
-
-    await env.ACCOUNTS_DB
-      .prepare(
-        "INSERT INTO sessions (account_id, token_hash, expires_at) VALUES (?, ?, ?)"
-      )
-      .bind(
-        accountId,
-        session.tokenHash,
-        session.expiresAt
-      )
+      .prepare("INSERT INTO sessions (account_id, token_hash, expires_at) VALUES (?, ?, ?)")
+      .bind(accountId, session.tokenHash, session.expiresAt)
       .run();
   } catch (error) {
-    console.error(
-      "SIGNUP DATABASE ERROR:",
-      error
-    );
+    console.error("SIGNUP DATABASE ERROR:", error);
 
-    if (
-      profilePictureKey &&
-      env.PROFILE_BUCKET
-    ) {
+    if (profilePictureKey && env.PROFILE_BUCKET) {
       try {
-        await env.PROFILE_BUCKET.delete(
-          profilePictureKey
-        );
+        await env.PROFILE_BUCKET.delete(profilePictureKey);
       } catch (deleteError) {
-        console.error(
-          "SIGNUP R2 ROLLBACK ERROR:",
-          deleteError
-        );
+        console.error("SIGNUP R2 ROLLBACK ERROR:", deleteError);
       }
     }
 
     return json(
       {
         success: false,
-        message:
-          "Unable to create account."
+        message: "Unable to create account."
       },
       500
     );
   }
 
-  const formattedAccountId =
-    String(accountId).padStart(7, "0");
+  const formattedAccountId = String(accountId).padStart(7, "0");
 
   return new Response(
     JSON.stringify({
       success: true,
-      accountId:
-        formattedAccountId,
-      firstName:
-        firstName,
-      middleName:
-        middleName,
-      lastName:
-        lastName,
-      phoneNumber:
-        phoneNumber,
-      profilePicture:
-        profilePictureKey,
-      message:
-        "Account created successfully."
+      accountId: formattedAccountId,
+      firstName,
+      middleName,
+      lastName,
+      phoneNumber,
+      profilePicture: profilePictureKey,
+      message: "Account created successfully."
     }),
     {
       status: 201,
       headers: {
-        "Content-Type":
-          "application/json; charset=UTF-8",
-        "Cache-Control":
-          "no-store",
-        "Set-Cookie":
-          session.cookie
+        "Content-Type": "application/json; charset=UTF-8",
+        "Cache-Control": "no-store",
+        "Set-Cookie": session.cookie
       }
     }
   );
@@ -1169,106 +1255,49 @@ async function signup(request, env) {
 // PREPARE SIGNUP PROFILE PICTURE
 // ============================================================
 
-async function prepareSignupProfilePicture(
-  value
-) {
-  const match =
-    value.match(
-      /^data:(image\/(?:jpeg|png|webp|gif));base64,([\s\S]+)$/
-    );
+async function prepareSignupProfilePicture(value) {
+  const match = value.match(
+    /^data:(image\/(?:jpeg|png|webp|gif));base64,([\s\S]+)$/
+  );
 
   if (!match) {
-    throw new Error(
-      "Profile picture must be a valid JPG, PNG, WEBP or GIF image."
-    );
+    throw new Error("Profile picture must be a valid JPG, PNG, WEBP or GIF image.");
   }
 
-  const contentType =
-    match[1].toLowerCase();
-
-  const extension =
-    ALLOWED_PROFILE_TYPES[
-      contentType
-    ];
+  const contentType = match[1].toLowerCase();
+  const extension = ALLOWED_PROFILE_TYPES[contentType];
 
   if (!extension) {
-    throw new Error(
-      "Only JPG, PNG, WEBP and GIF images are allowed."
-    );
+    throw new Error("Only JPG, PNG, WEBP and GIF images are allowed.");
   }
 
-  const base64Data =
-    match[2]
-      .replace(/\s/g, "");
-
+  const base64Data = match[2].replace(/\s/g, "");
   if (!base64Data) {
-    throw new Error(
-      "The selected image is empty."
-    );
+    throw new Error("The selected image is empty.");
   }
 
-  const estimatedSize =
-    Math.floor(
-      (base64Data.length * 3) / 4
-    );
-
-  if (
-    estimatedSize >
-    MAX_PROFILE_IMAGE_SIZE
-  ) {
-    throw new Error(
-      "Profile picture must be 5 MB or smaller."
-    );
+  const estimatedSize = Math.floor((base64Data.length * 3) / 4);
+  if (estimatedSize > MAX_PROFILE_IMAGE_SIZE) {
+    throw new Error("Profile picture must be 5 MB or smaller.");
   }
 
   let binary;
-
   try {
-    binary =
-      atob(base64Data);
+    binary = atob(base64Data);
   } catch {
-    throw new Error(
-      "Invalid profile picture data."
-    );
+    throw new Error("Invalid profile picture data.");
   }
 
-  if (!binary.length) {
-    throw new Error(
-      "The selected image is empty."
-    );
+  if (!binary.length || binary.length > MAX_PROFILE_IMAGE_SIZE) {
+    throw new Error("Profile picture size is invalid.");
   }
 
-  if (
-    binary.length >
-    MAX_PROFILE_IMAGE_SIZE
-  ) {
-    throw new Error(
-      "Profile picture must be 5 MB or smaller."
-    );
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
   }
 
-  const bytes =
-    new Uint8Array(
-      binary.length
-    );
-
-  for (
-    let i = 0;
-    i < binary.length;
-    i++
-  ) {
-    bytes[i] =
-      binary.charCodeAt(i);
-  }
-
-  return {
-    bytes:
-      bytes,
-    contentType:
-      contentType,
-    extension:
-      extension
-  };
+  return { bytes, contentType, extension };
 }
 
 // ============================================================
@@ -1290,15 +1319,13 @@ async function login(request, env) {
     return json(
       {
         success: false,
-        message:
-          "Accounts database is not connected."
+        message: "Accounts database is not connected."
       },
       500
     );
   }
 
-  const body =
-    await readJSON(request);
+  const body = await readJSON(request);
 
   if (!body) {
     return json(
@@ -1310,15 +1337,8 @@ async function login(request, env) {
     );
   }
 
-  const accountId =
-    String(
-      body.accountId || ""
-    ).trim();
-
-  const password =
-    typeof body.password === "string"
-      ? body.password
-      : "";
+  const accountId = String(body.accountId || "").trim();
+  const password = typeof body.password === "string" ? body.password : "";
 
   if (!/^\d{7}$/.test(accountId)) {
     return invalidLogin();
@@ -1328,13 +1348,10 @@ async function login(request, env) {
     return invalidLogin();
   }
 
-  const numericAccountId =
-    Number(accountId);
+  const numericAccountId = Number(accountId);
 
   if (
-    !Number.isInteger(
-      numericAccountId
-    ) ||
+    !Number.isInteger(numericAccountId) ||
     numericAccountId < 1 ||
     numericAccountId > MAX_ACCOUNT_ID
   ) {
@@ -1344,26 +1361,19 @@ async function login(request, env) {
   let user;
 
   try {
-    user =
-      await env.ACCOUNTS_DB
-        .prepare(
-          "SELECT account_id, password_hash, first_name, middle_name, last_name, phone_number, profile_picture FROM users WHERE account_id = ? LIMIT 1"
-        )
-        .bind(
-          numericAccountId
-        )
-        .first();
+    user = await env.ACCOUNTS_DB
+      .prepare(
+        "SELECT account_id, password_hash, first_name, middle_name, last_name, phone_number, profile_picture FROM users WHERE account_id = ? LIMIT 1"
+      )
+      .bind(numericAccountId)
+      .first();
   } catch (error) {
-    console.error(
-      "LOGIN DATABASE ERROR:",
-      error
-    );
+    console.error("LOGIN DATABASE ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to access account database."
+        message: "Unable to access account database."
       },
       500
     );
@@ -1373,10 +1383,7 @@ async function login(request, env) {
     return invalidLogin();
   }
 
-  const loginAttempt = await getLoginAttempts(
-    env,
-    Number(user.account_id)
-  );
+  const loginAttempt = await getLoginAttempts(env, Number(user.account_id));
 
   if (
     loginAttempt &&
@@ -1386,42 +1393,28 @@ async function login(request, env) {
     return json(
       {
         success: false,
-        message:
-          "Too many failed login attempts. Please try again in 5 minutes."
+        message: "Too many failed login attempts. Please try again in 5 minutes."
       },
       429
     );
   }
 
-  if (
-    typeof user.password_hash !== "string" ||
-    !user.password_hash
-  ) {
+  if (typeof user.password_hash !== "string" || !user.password_hash) {
     return invalidLogin();
   }
 
   let passwordCorrect;
 
   try {
-    passwordCorrect =
-      await verifyPassword(
-        password,
-        user.password_hash
-      );
+    passwordCorrect = await verifyPassword(password, user.password_hash);
   } catch (error) {
-    console.error(
-      "PASSWORD VERIFY ERROR:",
-      error
-    );
+    console.error("PASSWORD VERIFY ERROR:", error);
 
     return invalidLogin();
   }
 
   if (!passwordCorrect) {
-    const result = await recordFailedLogin(
-      env,
-      Number(user.account_id)
-    );
+    const result = await recordFailedLogin(env, Number(user.account_id));
 
     await logAudit(
       env,
@@ -1456,21 +1449,14 @@ async function login(request, env) {
   let session;
 
   try {
-    session =
-      await buildSession(
-        Number(user.account_id)
-      );
+    session = await buildSession(Number(user.account_id));
   } catch (error) {
-    console.error(
-      "LOGIN SESSION BUILD ERROR:",
-      error
-    );
+    console.error("LOGIN SESSION BUILD ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to create login session."
+        message: "Unable to create login session."
       },
       500
     );
@@ -1481,23 +1467,15 @@ async function login(request, env) {
       .prepare(
         "INSERT INTO sessions (account_id, token_hash, expires_at) VALUES (?, ?, ?)"
       )
-      .bind(
-        Number(user.account_id),
-        session.tokenHash,
-        session.expiresAt
-      )
+      .bind(Number(user.account_id), session.tokenHash, session.expiresAt)
       .run();
   } catch (error) {
-    console.error(
-      "LOGIN SESSION ERROR:",
-      error
-    );
+    console.error("LOGIN SESSION ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to create login session."
+        message: "Unable to create login session."
       },
       500
     );
@@ -1506,41 +1484,20 @@ async function login(request, env) {
   return new Response(
     JSON.stringify({
       success: true,
-
-      accountId:
-        String(
-          user.account_id
-        ).padStart(7, "0"),
-
-      firstName:
-        user.first_name || "",
-
-      middleName:
-        user.middle_name || "",
-
-      lastName:
-        user.last_name || "",
-
-      phoneNumber:
-        user.phone_number || "",
-
-      profilePicture:
-        user.profile_picture || null,
-
-      message:
-        "Login successful."
+      accountId: String(user.account_id).padStart(7, "0"),
+      firstName: user.first_name || "",
+      middleName: user.middle_name || "",
+      lastName: user.last_name || "",
+      phoneNumber: user.phone_number || "",
+      profilePicture: user.profile_picture || null,
+      message: "Login successful."
     }),
     {
       status: 200,
       headers: {
-        "Content-Type":
-          "application/json; charset=UTF-8",
-
-        "Cache-Control":
-          "no-store",
-
-        "Set-Cookie":
-          session.cookie
+        "Content-Type": "application/json; charset=UTF-8",
+        "Cache-Control": "no-store",
+        "Set-Cookie": session.cookie
       }
     }
   );
@@ -1554,8 +1511,7 @@ function invalidLogin() {
   return json(
     {
       success: false,
-      message:
-        "Invalid ID or password."
+      message: "Invalid ID or password."
     },
     401
   );
@@ -1565,16 +1521,12 @@ function invalidLogin() {
 // CURRENT USER
 // ============================================================
 
-async function getCurrentUser(
-  request,
-  env
-) {
+async function getCurrentUser(request, env) {
   if (request.method !== "GET") {
     return json(
       {
         success: false,
-        message:
-          "Method not allowed."
+        message: "Method not allowed."
       },
       405
     );
@@ -1590,11 +1542,7 @@ async function getCurrentUser(
     );
   }
 
-  const token =
-    getCookie(
-      request,
-      "haleel_session"
-    );
+  const token = getCookie(request, "haleel_session");
 
   if (!token) {
     return json(
@@ -1609,13 +1557,9 @@ async function getCurrentUser(
   let tokenHash;
 
   try {
-    tokenHash =
-      await sha256(token);
+    tokenHash = await sha256(token);
   } catch (error) {
-    console.error(
-      "TOKEN HASH ERROR:",
-      error
-    );
+    console.error("TOKEN HASH ERROR:", error);
 
     return json(
       {
@@ -1629,21 +1573,14 @@ async function getCurrentUser(
   let session;
 
   try {
-    session =
-      await env.ACCOUNTS_DB
-        .prepare(
-          "SELECT account_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ? LIMIT 1"
-        )
-        .bind(
-          tokenHash,
-          new Date().toISOString()
-        )
-        .first();
+    session = await env.ACCOUNTS_DB
+      .prepare(
+        "SELECT account_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ? LIMIT 1"
+      )
+      .bind(tokenHash, new Date().toISOString())
+      .first();
   } catch (error) {
-    console.error(
-      "SESSION LOOKUP ERROR:",
-      error
-    );
+    console.error("SESSION LOOKUP ERROR:", error);
 
     return json(
       {
@@ -1663,14 +1600,9 @@ async function getCurrentUser(
       {
         status: 401,
         headers: {
-          "Content-Type":
-            "application/json; charset=UTF-8",
-
-          "Cache-Control":
-            "no-store",
-
-          "Set-Cookie":
-            clearSessionCookie()
+          "Content-Type": "application/json; charset=UTF-8",
+          "Cache-Control": "no-store",
+          "Set-Cookie": clearSessionCookie()
         }
       }
     );
@@ -1679,22 +1611,14 @@ async function getCurrentUser(
   let user;
 
   try {
-    user =
-      await env.ACCOUNTS_DB
-        .prepare(
-          "SELECT first_name, middle_name, last_name, phone_number, profile_picture, created_at FROM users WHERE account_id = ? LIMIT 1"
-        )
-        .bind(
-          Number(
-            session.account_id
-          )
-        )
-        .first();
+    user = await env.ACCOUNTS_DB
+      .prepare(
+        "SELECT first_name, middle_name, last_name, phone_number, profile_picture, created_at FROM users WHERE account_id = ? LIMIT 1"
+      )
+      .bind(Number(session.account_id))
+      .first();
   } catch (error) {
-    console.error(
-      "CURRENT USER DATABASE ERROR:",
-      error
-    );
+    console.error("CURRENT USER DATABASE ERROR:", error);
 
     return json(
       {
@@ -1714,14 +1638,9 @@ async function getCurrentUser(
       {
         status: 401,
         headers: {
-          "Content-Type":
-            "application/json; charset=UTF-8",
-
-          "Cache-Control":
-            "no-store",
-
-          "Set-Cookie":
-            clearSessionCookie()
+          "Content-Type": "application/json; charset=UTF-8",
+          "Cache-Control": "no-store",
+          "Set-Cookie": clearSessionCookie()
         }
       }
     );
@@ -1730,29 +1649,13 @@ async function getCurrentUser(
   return json({
     success: true,
     loggedIn: true,
-
-    accountId:
-      String(
-        session.account_id
-      ).padStart(7, "0"),
-
-    firstName:
-      user.first_name || "",
-
-    middleName:
-      user.middle_name || "",
-
-    lastName:
-      user.last_name || "",
-
-    phoneNumber:
-      user.phone_number || "",
-
-    created_at:
-      user.created_at || null,
-
-    profilePicture:
-      user.profile_picture || null
+    accountId: String(session.account_id).padStart(7, "0"),
+    firstName: user.first_name || "",
+    middleName: user.middle_name || "",
+    lastName: user.last_name || "",
+    phoneNumber: user.phone_number || "",
+    created_at: user.created_at || null,
+    profilePicture: user.profile_picture || null
   });
 }
 
@@ -1760,66 +1663,43 @@ async function getCurrentUser(
 // LOGOUT
 // ============================================================
 
-async function logout(
-  request,
-  env
-) {
+async function logout(request, env) {
   if (request.method !== "POST") {
     return json(
       {
         success: false,
-        message:
-          "Method not allowed."
+        message: "Method not allowed."
       },
       405
     );
   }
 
-  const token =
-    getCookie(
-      request,
-      "haleel_session"
-    );
+  const token = getCookie(request, "haleel_session");
 
-  if (
-    token &&
-    env.ACCOUNTS_DB
-  ) {
+  if (token && env.ACCOUNTS_DB) {
     try {
-      const tokenHash =
-        await sha256(token);
+      const tokenHash = await sha256(token);
 
       await env.ACCOUNTS_DB
-        .prepare(
-          "DELETE FROM sessions WHERE token_hash = ?"
-        )
+        .prepare("DELETE FROM sessions WHERE token_hash = ?")
         .bind(tokenHash)
         .run();
     } catch (error) {
-      console.error(
-        "LOGOUT DATABASE ERROR:",
-        error
-      );
+      console.error("LOGOUT DATABASE ERROR:", error);
     }
   }
 
   return new Response(
     JSON.stringify({
       success: true,
-      message:
-        "Logged out successfully."
+      message: "Logged out successfully."
     }),
     {
       status: 200,
       headers: {
-        "Content-Type":
-          "application/json; charset=UTF-8",
-
-        "Cache-Control":
-          "no-store",
-
-        "Set-Cookie":
-          clearSessionCookie()
+        "Content-Type": "application/json; charset=UTF-8",
+        "Cache-Control": "no-store",
+        "Set-Cookie": clearSessionCookie()
       }
     }
   );
@@ -1829,19 +1709,12 @@ async function logout(
 // AUTHENTICATE USER
 // ============================================================
 
-async function authenticateUser(
-  request,
-  env
-) {
+async function authenticateUser(request, env) {
   if (!env.ACCOUNTS_DB) {
     return null;
   }
 
-  const token =
-    getCookie(
-      request,
-      "haleel_session"
-    );
+  const token = getCookie(request, "haleel_session");
 
   if (!token) {
     return null;
@@ -1850,42 +1723,29 @@ async function authenticateUser(
   let tokenHash;
 
   try {
-    tokenHash =
-      await sha256(token);
+    tokenHash = await sha256(token);
   } catch {
     return null;
   }
 
   try {
-    const session =
-      await env.ACCOUNTS_DB
-        .prepare(
-          "SELECT account_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ? LIMIT 1"
-        )
-        .bind(
-          tokenHash,
-          new Date().toISOString()
-        )
-        .first();
+    const session = await env.ACCOUNTS_DB
+      .prepare(
+        "SELECT account_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ? LIMIT 1"
+      )
+      .bind(tokenHash, new Date().toISOString())
+      .first();
 
     if (!session) {
       return null;
     }
 
     return {
-      accountId:
-        Number(
-          session.account_id
-        ),
-
-      tokenHash:
-        tokenHash
+      accountId: Number(session.account_id),
+      tokenHash
     };
   } catch (error) {
-    console.error(
-      "AUTHENTICATION ERROR:",
-      error
-    );
+    console.error("AUTHENTICATION ERROR:", error);
 
     return null;
   }
@@ -1895,16 +1755,12 @@ async function authenticateUser(
 // UPLOAD PROFILE PICTURE
 // ============================================================
 
-async function uploadProfilePicture(
-  request,
-  env
-) {
+async function uploadProfilePicture(request, env) {
   if (request.method !== "POST") {
     return json(
       {
         success: false,
-        message:
-          "Method not allowed."
+        message: "Method not allowed."
       },
       405
     );
@@ -1914,8 +1770,7 @@ async function uploadProfilePicture(
     return json(
       {
         success: false,
-        message:
-          "Accounts database is not connected."
+        message: "Accounts database is not connected."
       },
       500
     );
@@ -1925,25 +1780,19 @@ async function uploadProfilePicture(
     return json(
       {
         success: false,
-        message:
-          "Profile picture storage is not connected."
+        message: "Profile picture storage is not connected."
       },
       500
     );
   }
 
-  const auth =
-    await authenticateUser(
-      request,
-      env
-    );
+  const auth = await authenticateUser(request, env);
 
   if (!auth) {
     return json(
       {
         success: false,
-        message:
-          "You must be logged in."
+        message: "You must be logged in."
       },
       401
     );
@@ -1952,39 +1801,29 @@ async function uploadProfilePicture(
   let formData;
 
   try {
-    formData =
-      await request.formData();
+    formData = await request.formData();
   } catch (error) {
-    console.error(
-      "PROFILE FORM ERROR:",
-      error
-    );
+    console.error("PROFILE FORM ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Invalid upload request."
+        message: "Invalid upload request."
       },
       400
     );
   }
 
   const file =
-    formData.get(
-      "profilePicture"
-    ) ||
-    formData.get(
-      "profile_picture"
-    ) ||
+    formData.get("profilePicture") ||
+    formData.get("profile_picture") ||
     formData.get("file");
 
   if (!(file instanceof File)) {
     return json(
       {
         success: false,
-        message:
-          "Profile picture file is required."
+        message: "Profile picture file is required."
       },
       400
     );
@@ -1994,123 +1833,76 @@ async function uploadProfilePicture(
     return json(
       {
         success: false,
-        message:
-          "The selected image is empty."
+        message: "The selected image is empty."
       },
       400
     );
   }
 
-  if (
-    file.size >
-    MAX_PROFILE_IMAGE_SIZE
-  ) {
+  if (file.size > MAX_PROFILE_IMAGE_SIZE) {
     return json(
       {
         success: false,
-        message:
-          "Profile picture must be 5 MB or smaller."
+        message: "Profile picture must be 5 MB or smaller."
       },
       413
     );
   }
 
-  const contentType =
-    String(
-      file.type || ""
-    ).toLowerCase();
-
-  const extension =
-    ALLOWED_PROFILE_TYPES[
-      contentType
-    ];
+  const contentType = String(file.type || "").toLowerCase();
+  const extension = ALLOWED_PROFILE_TYPES[contentType];
 
   if (!extension) {
     return json(
       {
         success: false,
-        message:
-          "Only JPG, PNG, WEBP and GIF images are allowed."
+        message: "Only JPG, PNG, WEBP and GIF images are allowed."
       },
       415
     );
   }
 
-  const accountId =
-    String(
-      auth.accountId
-    ).padStart(7, "0");
+  const accountId = String(auth.accountId).padStart(7, "0");
+  const uniqueId = crypto.randomUUID();
+  const objectKey = "profile-pictures/" + accountId + "/" + uniqueId + "." + extension;
 
-  const uniqueId =
-    crypto.randomUUID();
-
-  const objectKey =
-    "profile-pictures/" +
-    accountId +
-    "/" +
-    uniqueId +
-    "." +
-    extension;
-
-  let oldProfilePicture =
-    null;
+  let oldProfilePicture = null;
 
   try {
-    const oldUser =
-      await env.ACCOUNTS_DB
-        .prepare(
-          "SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1"
-        )
-        .bind(
-          auth.accountId
-        )
-        .first();
+    const oldUser = await env.ACCOUNTS_DB
+      .prepare("SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1")
+      .bind(auth.accountId)
+      .first();
 
     if (oldUser) {
-      oldProfilePicture =
-        oldUser.profile_picture ||
-        null;
+      oldProfilePicture = oldUser.profile_picture || null;
     }
   } catch (error) {
-    console.error(
-      "OLD PROFILE LOOKUP ERROR:",
-      error
-    );
+    console.error("OLD PROFILE LOOKUP ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to read current profile picture."
+        message: "Unable to read current profile picture."
       },
       500
     );
   }
 
   try {
-    await env.PROFILE_BUCKET.put(
-      objectKey,
-      file.stream(),
-      {
-        httpMetadata: {
-          contentType:
-            contentType,
-          cacheControl:
-            "private, max-age=3600"
-        }
+    await env.PROFILE_BUCKET.put(objectKey, file.stream(), {
+      httpMetadata: {
+        contentType,
+        cacheControl: "private, max-age=3600"
       }
-    );
+    });
   } catch (error) {
-    console.error(
-      "R2 PROFILE UPLOAD ERROR:",
-      error
-    );
+    console.error("R2 PROFILE UPLOAD ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to save profile picture."
+        message: "Unable to save profile picture."
       },
       500
     );
@@ -2118,63 +1910,39 @@ async function uploadProfilePicture(
 
   try {
     await env.ACCOUNTS_DB
-      .prepare(
-        "UPDATE users SET profile_picture = ? WHERE account_id = ?"
-      )
-      .bind(
-        objectKey,
-        auth.accountId
-      )
+      .prepare("UPDATE users SET profile_picture = ? WHERE account_id = ?")
+      .bind(objectKey, auth.accountId)
       .run();
   } catch (error) {
-    console.error(
-      "PROFILE DATABASE UPDATE ERROR:",
-      error
-    );
+    console.error("PROFILE DATABASE UPDATE ERROR:", error);
 
     try {
-      await env.PROFILE_BUCKET.delete(
-        objectKey
-      );
+      await env.PROFILE_BUCKET.delete(objectKey);
     } catch (deleteError) {
-      console.error(
-        "ROLLBACK R2 DELETE ERROR:",
-        deleteError
-      );
+      console.error("ROLLBACK R2 DELETE ERROR:", deleteError);
     }
 
     return json(
       {
         success: false,
-        message:
-          "Unable to save profile picture information."
+        message: "Unable to save profile picture information."
       },
       500
     );
   }
 
-  if (
-    oldProfilePicture &&
-    oldProfilePicture !== objectKey
-  ) {
+  if (oldProfilePicture && oldProfilePicture !== objectKey) {
     try {
-      await env.PROFILE_BUCKET.delete(
-        oldProfilePicture
-      );
+      await env.PROFILE_BUCKET.delete(oldProfilePicture);
     } catch (error) {
-      console.error(
-        "OLD PROFILE DELETE ERROR:",
-        error
-      );
+      console.error("OLD PROFILE DELETE ERROR:", error);
     }
   }
 
   return json({
     success: true,
-    profilePicture:
-      objectKey,
-    message:
-      "Profile picture updated successfully."
+    profilePicture: objectKey,
+    message: "Profile picture updated successfully."
   });
 }
 
@@ -2182,47 +1950,34 @@ async function uploadProfilePicture(
 // GET PROFILE PICTURE
 // ============================================================
 
-async function getProfilePicture(
-  request,
-  env
-) {
+async function getProfilePicture(request, env) {
   if (request.method !== "GET") {
     return json(
       {
         success: false,
-        message:
-          "Method not allowed."
+        message: "Method not allowed."
       },
       405
     );
   }
 
-  if (
-    !env.ACCOUNTS_DB ||
-    !env.PROFILE_BUCKET
-  ) {
+  if (!env.ACCOUNTS_DB || !env.PROFILE_BUCKET) {
     return json(
       {
         success: false,
-        message:
-          "Profile picture service is not connected."
+        message: "Profile picture service is not connected."
       },
       500
     );
   }
 
-  const auth =
-    await authenticateUser(
-      request,
-      env
-    );
+  const auth = await authenticateUser(request, env);
 
   if (!auth) {
     return json(
       {
         success: false,
-        message:
-          "You must be logged in."
+        message: "You must be logged in."
       },
       401
     );
@@ -2231,40 +1986,27 @@ async function getProfilePicture(
   let user;
 
   try {
-    user =
-      await env.ACCOUNTS_DB
-        .prepare(
-          "SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1"
-        )
-        .bind(
-          auth.accountId
-        )
-        .first();
+    user = await env.ACCOUNTS_DB
+      .prepare("SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1")
+      .bind(auth.accountId)
+      .first();
   } catch (error) {
-    console.error(
-      "PROFILE LOOKUP ERROR:",
-      error
-    );
+    console.error("PROFILE LOOKUP ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to read profile picture."
+        message: "Unable to read profile picture."
       },
       500
     );
   }
 
-  if (
-    !user ||
-    !user.profile_picture
-  ) {
+  if (!user || !user.profile_picture) {
     return json(
       {
         success: false,
-        message:
-          "No profile picture found."
+        message: "No profile picture found."
       },
       404
     );
@@ -2273,21 +2015,14 @@ async function getProfilePicture(
   let object;
 
   try {
-    object =
-      await env.PROFILE_BUCKET.get(
-        user.profile_picture
-      );
+    object = await env.PROFILE_BUCKET.get(user.profile_picture);
   } catch (error) {
-    console.error(
-      "R2 PROFILE GET ERROR:",
-      error
-    );
+    console.error("R2 PROFILE GET ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to load profile picture."
+        message: "Unable to load profile picture."
       },
       500
     );
@@ -2297,84 +2032,55 @@ async function getProfilePicture(
     return json(
       {
         success: false,
-        message:
-          "Profile picture file was not found."
+        message: "Profile picture file was not found."
       },
       404
     );
   }
 
-  const headers =
-    new Headers();
+  const headers = new Headers();
+  object.writeHttpMetadata(headers);
+  headers.set("ETag", object.httpEtag);
+  headers.set("Cache-Control", "private, max-age=3600");
 
-  object.writeHttpMetadata(
+  return new Response(object.body, {
+    status: 200,
     headers
-  );
-
-  headers.set(
-    "ETag",
-    object.httpEtag
-  );
-
-  headers.set(
-    "Cache-Control",
-    "private, max-age=3600"
-  );
-
-  return new Response(
-    object.body,
-    {
-      status: 200,
-      headers: headers
-    }
-  );
+  });
 }
 
 // ============================================================
 // DELETE PROFILE PICTURE
 // ============================================================
 
-async function deleteProfilePicture(
-  request,
-  env
-) {
+async function deleteProfilePicture(request, env) {
   if (request.method !== "DELETE") {
     return json(
       {
         success: false,
-        message:
-          "Method not allowed."
+        message: "Method not allowed."
       },
       405
     );
   }
 
-  if (
-    !env.ACCOUNTS_DB ||
-    !env.PROFILE_BUCKET
-  ) {
+  if (!env.ACCOUNTS_DB || !env.PROFILE_BUCKET) {
     return json(
       {
         success: false,
-        message:
-          "Profile picture service is not connected."
+        message: "Profile picture service is not connected."
       },
       500
     );
   }
 
-  const auth =
-    await authenticateUser(
-      request,
-      env
-    );
+  const auth = await authenticateUser(request, env);
 
   if (!auth) {
     return json(
       {
         success: false,
-        message:
-          "You must be logged in."
+        message: "You must be logged in."
       },
       401
     );
@@ -2383,50 +2089,32 @@ async function deleteProfilePicture(
   let user;
 
   try {
-    user =
-      await env.ACCOUNTS_DB
-        .prepare(
-          "SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1"
-        )
-        .bind(
-          auth.accountId
-        )
-        .first();
+    user = await env.ACCOUNTS_DB
+      .prepare("SELECT profile_picture FROM users WHERE account_id = ? LIMIT 1")
+      .bind(auth.accountId)
+      .first();
   } catch (error) {
-    console.error(
-      "PROFILE DELETE LOOKUP ERROR:",
-      error
-    );
+    console.error("PROFILE DELETE LOOKUP ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to find profile picture."
+        message: "Unable to find profile picture."
       },
       500
     );
   }
 
-  if (
-    user &&
-    user.profile_picture
-  ) {
+  if (user && user.profile_picture) {
     try {
-      await env.PROFILE_BUCKET.delete(
-        user.profile_picture
-      );
+      await env.PROFILE_BUCKET.delete(user.profile_picture);
     } catch (error) {
-      console.error(
-        "R2 PROFILE DELETE ERROR:",
-        error
-      );
+      console.error("R2 PROFILE DELETE ERROR:", error);
 
       return json(
         {
           success: false,
-          message:
-            "Unable to delete profile picture."
+          message: "Unable to delete profile picture."
         },
         500
       );
@@ -2435,24 +2123,16 @@ async function deleteProfilePicture(
 
   try {
     await env.ACCOUNTS_DB
-      .prepare(
-        "UPDATE users SET profile_picture = NULL WHERE account_id = ?"
-      )
-      .bind(
-        auth.accountId
-      )
+      .prepare("UPDATE users SET profile_picture = NULL WHERE account_id = ?")
+      .bind(auth.accountId)
       .run();
   } catch (error) {
-    console.error(
-      "PROFILE CLEAR DATABASE ERROR:",
-      error
-    );
+    console.error("PROFILE CLEAR DATABASE ERROR:", error);
 
     return json(
       {
         success: false,
-        message:
-          "Unable to clear profile picture information."
+        message: "Unable to clear profile picture information."
       },
       500
     );
@@ -2461,8 +2141,7 @@ async function deleteProfilePicture(
   return json({
     success: true,
     profilePicture: null,
-    message:
-      "Profile picture deleted successfully."
+    message: "Profile picture deleted successfully."
   });
 }
 
@@ -2537,9 +2216,7 @@ async function recordFailedLogin(env, accountId) {
 
 async function clearLoginAttempts(env, accountId) {
   await env.ACCOUNTS_DB
-    .prepare(
-      "DELETE FROM login_attempts WHERE account_id = ?"
-    )
+    .prepare("DELETE FROM login_attempts WHERE account_id = ?")
     .bind(accountId)
     .run();
 }
@@ -2548,30 +2225,18 @@ async function clearLoginAttempts(env, accountId) {
 // AUDIT LOG HELPER
 // ============================================================
 
-async function logAudit(
-  env,
-  accountId,
-  action,
-  details = ""
-) {
+async function logAudit(env, accountId, action, details = "") {
   try {
     await env.ACCOUNTS_DB
       .prepare(
         `INSERT INTO audit_logs
-        (account_id, action, details)
-        VALUES (?, ?, ?)`
+         (account_id, action, details)
+         VALUES (?, ?, ?)`
       )
-      .bind(
-        accountId || null,
-        action,
-        details
-      )
+      .bind(accountId || null, action, details)
       .run();
   } catch (error) {
-    console.error(
-      "AUDIT LOG ERROR:",
-      error
-    );
+    console.error("AUDIT LOG ERROR:", error);
   }
 }
 
@@ -2595,76 +2260,49 @@ function clearSessionCookie() {
 // ============================================================
 
 async function sha256(value) {
-  const data =
-    new TextEncoder().encode(
-      value
-    );
-
-  const hash =
-    await crypto.subtle.digest(
-      "SHA-256",
-      data
-    );
-
-  return bytesToBase64Url(
-    new Uint8Array(hash)
-  );
+  const data = new TextEncoder().encode(value);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return bytesToBase64Url(new Uint8Array(hash));
 }
 
 // ============================================================
 // PASSWORD HASH
 // ============================================================
 
-async function hashPassword(
-  password
-) {
-  const salt =
-    new Uint8Array(16);
+async function hashPassword(password) {
+  const salt = new Uint8Array(16);
+  crypto.getRandomValues(salt);
 
-  crypto.getRandomValues(
-    salt
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    {
+      name: "PBKDF2"
+    },
+    false,
+    ["deriveBits"]
   );
 
-  const key =
-    await crypto.subtle.importKey(
-      "raw",
-      new TextEncoder().encode(
-        password
-      ),
-      {
-        name: "PBKDF2"
-      },
-      false,
-      ["deriveBits"]
-    );
+  const bits = await crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      salt,
+      iterations: PBKDF2_ITERATIONS,
+      hash: "SHA-256"
+    },
+    key,
+    PASSWORD_HASH_LENGTH
+  );
 
-  const bits =
-    await crypto.subtle.deriveBits(
-      {
-        name: "PBKDF2",
-        salt: salt,
-        iterations:
-          PBKDF2_ITERATIONS,
-        hash: "SHA-256"
-      },
-      key,
-      PASSWORD_HASH_LENGTH
-    );
-
-  const hash =
-    new Uint8Array(bits);
+  const hash = new Uint8Array(bits);
 
   return (
     "pbkdf2$" +
     PBKDF2_ITERATIONS +
     "$" +
-    bytesToBase64Url(
-      salt
-    ) +
+    bytesToBase64Url(salt) +
     "$" +
-    bytesToBase64Url(
-      hash
-    )
+    bytesToBase64Url(hash)
   );
 }
 
@@ -2672,29 +2310,16 @@ async function hashPassword(
 // VERIFY PASSWORD
 // ============================================================
 
-async function verifyPassword(
-  password,
-  storedHash
-) {
-  const parts =
-    storedHash.split("$");
+async function verifyPassword(password, storedHash) {
+  const parts = storedHash.split("$");
 
-  if (
-    parts.length !== 4 ||
-    parts[0] !== "pbkdf2"
-  ) {
+  if (parts.length !== 4 || parts[0] !== "pbkdf2") {
     return false;
   }
 
-  const iterations =
-    Number(parts[1]);
+  const iterations = Number(parts[1]);
 
-  if (
-    !Number.isInteger(
-      iterations
-    ) ||
-    iterations < 1
-  ) {
+  if (!Number.isInteger(iterations) || iterations < 1) {
     return false;
   }
 
@@ -2702,83 +2327,55 @@ async function verifyPassword(
   let expectedHash;
 
   try {
-    salt =
-      base64UrlToBytes(
-        parts[2]
-      );
-
-    expectedHash =
-      base64UrlToBytes(
-        parts[3]
-      );
+    salt = base64UrlToBytes(parts[2]);
+    expectedHash = base64UrlToBytes(parts[3]);
   } catch {
     return false;
   }
 
-  if (
-    salt.length === 0 ||
-    expectedHash.length === 0
-  ) {
+  if (salt.length === 0 || expectedHash.length === 0) {
     return false;
   }
 
-  const key =
-    await crypto.subtle.importKey(
-      "raw",
-      new TextEncoder().encode(
-        password
-      ),
-      {
-        name: "PBKDF2"
-      },
-      false,
-      ["deriveBits"]
-    );
-
-  const bits =
-    await crypto.subtle.deriveBits(
-      {
-        name: "PBKDF2",
-        salt: salt,
-        iterations:
-          iterations,
-        hash: "SHA-256"
-      },
-      key,
-      expectedHash.length *
-        8
-    );
-
-  const actualHash =
-    new Uint8Array(bits);
-
-  return timingSafeEqual(
-    actualHash,
-    expectedHash
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    {
+      name: "PBKDF2"
+    },
+    false,
+    ["deriveBits"]
   );
+
+  const bits = await crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      salt,
+      iterations,
+      hash: "SHA-256"
+    },
+    key,
+    expectedHash.length * 8
+  );
+
+  const actualHash = new Uint8Array(bits);
+
+  return timingSafeEqual(actualHash, expectedHash);
 }
 
 // ============================================================
 // TIMING-SAFE COMPARISON
 // ============================================================
 
-function timingSafeEqual(
-  a,
-  b
-) {
+function timingSafeEqual(a, b) {
   if (a.length !== b.length) {
     return false;
   }
 
   let difference = 0;
 
-  for (
-    let i = 0;
-    i < a.length;
-    i++
-  ) {
-    difference |=
-      a[i] ^ b[i];
+  for (let i = 0; i < a.length; i++) {
+    difference |= a[i] ^ b[i];
   }
 
   return difference === 0;
@@ -2788,43 +2385,25 @@ function timingSafeEqual(
 // COOKIE READER
 // ============================================================
 
-function getCookie(
-  request,
-  name
-) {
-  const cookieHeader =
-    request.headers.get(
-      "Cookie"
-    );
+function getCookie(request, name) {
+  const cookieHeader = request.headers.get("Cookie");
 
   if (!cookieHeader) {
     return null;
   }
 
-  const cookies =
-    cookieHeader.split(";");
+  const cookies = cookieHeader.split(";");
 
   for (const cookie of cookies) {
-    const trimmed =
-      cookie.trim();
-
-    const separator =
-      trimmed.indexOf("=");
+    const trimmed = cookie.trim();
+    const separator = trimmed.indexOf("=");
 
     if (separator === -1) {
       continue;
     }
 
-    const key =
-      trimmed.slice(
-        0,
-        separator
-      );
-
-    const value =
-      trimmed.slice(
-        separator + 1
-      );
+    const key = trimmed.slice(0, separator);
+    const value = trimmed.slice(separator + 1);
 
     if (key === name) {
       return value || null;
@@ -2838,9 +2417,7 @@ function getCookie(
 // JSON READER
 // ============================================================
 
-async function readJSON(
-  request
-) {
+async function readJSON(request) {
   try {
     return await request.json();
   } catch {
@@ -2865,90 +2442,41 @@ function json(data, status = 200) {
     "Cross-Origin-Resource-Policy": "same-origin"
   });
 
-  return new Response(
-    JSON.stringify(data),
-    {
-      status,
-      headers
-    }
-  );
+  return new Response(JSON.stringify(data), {
+    status,
+    headers
+  });
 }
 
 // ============================================================
-// BYTES → BASE64URL
+// BYTES -> BASE64URL
 // ============================================================
 
-function bytesToBase64Url(
-  bytes
-) {
+function bytesToBase64Url(bytes) {
   let binary = "";
 
   for (const byte of bytes) {
-    binary +=
-      String.fromCharCode(
-        byte
-      );
+    binary += String.fromCharCode(byte);
   }
 
   return btoa(binary)
-    .replace(
-      /\+/g,
-      "-"
-    )
-    .replace(
-      /\//g,
-      "_"
-    )
-    .replace(
-      /=+$/g,
-      ""
-    );
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
 }
 
 // ============================================================
-// BASE64URL → BYTES
+// BASE64URL -> BYTES
 // ============================================================
 
-function base64UrlToBytes(
-  value
-) {
-  const base64 =
-    value
-      .replace(
-        /-/g,
-        "+"
-      )
-      .replace(
-        /_/g,
-        "/"
-      );
+function base64UrlToBytes(value) {
+  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padding = "=".repeat((4 - (base64.length % 4)) % 4);
+  const binary = atob(base64 + padding);
+  const bytes = new Uint8Array(binary.length);
 
-  const padding =
-    "=".repeat(
-      (4 -
-        (base64.length %
-          4)) %
-        4
-    );
-
-  const binary =
-    atob(
-      base64 +
-        padding
-    );
-
-  const bytes =
-    new Uint8Array(
-      binary.length
-    );
-
-  for (
-    let i = 0;
-    i < binary.length;
-    i++
-  ) {
-    bytes[i] =
-      binary.charCodeAt(i);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
   }
 
   return bytes;
