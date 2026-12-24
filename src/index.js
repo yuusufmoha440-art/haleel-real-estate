@@ -57,6 +57,10 @@ export default {
         return await sendChatMessage(request, env);
       }
 
+      if (url.pathname === "/api/admin/chat/send") {
+        return await sendAdminChatMessage(request, env);
+      }
+
       if (url.pathname === "/api/chat/messages") {
         return await getChatMessages(request, env);
       }
