@@ -294,9 +294,31 @@
             chatMessages.appendChild(wrapper);
         }
 
-        function sendMessage() {
-            const text = messageInput.value.trim();
-            if (!text) return;
+       async function sendMessage() {
+
+    const text = messageInput.value.trim();
+
+    if (!text) return;
+
+
+    try {
+
+        const response = await fetch("/api/chat/send", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: text
+            })
+        });
+
+
+        const result = await response.json();
+
+
+        if (result.success) {
 
             const msg = {
                 id: `${Date.now()}_${Math.floor(Math.random() * 10000)}`,
@@ -304,66 +326,37 @@
                 content: text,
                 time: getCurrentTime(),
                 isMe: true,
-                status: 'sent'
+                status: "sent"
             };
 
+
             messages.push(msg);
+
             saveMessages();
+
             appendMessageElement(msg, true);
+
             scrollToBottom();
 
-            messageInput.value = '';
+
+            messageInput.value = "";
             messageInput.focus();
 
-            setTimeout(() => {
-                msg.status = 'seen';
-                saveMessages();
-                const ticksEl = document.getElementById(`ticks_${msg.id}`);
-                if (ticksEl) ticksEl.innerHTML = getTicksHTML('seen');
-            }, 1500);
+
+        } else {
+
+            alert(result.message);
+
         }
 
-        messageInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                sendMessage();
-            }
-        });
 
-        window.addEventListener('DOMContentLoaded', () => {
-            loadMessages();
-            renderAllMessages();
-        });
-   <script>
+    } catch(error) {
 
-async function sendMessage() {
+        console.error("SEND MESSAGE ERROR:", error);
 
-    const input = document.getElementById("messageInput");
-    const message = input.value.trim();
-
-    if (!message) return;
-
-    const response = await fetch("/api/chat/send", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            message: message
-        })
-    });
-
-    const result = await response.json();
-
-    if (result.success) {
-        input.value = "";
-        loadMessages();
-    } else {
-        alert(result.message);
+        alert("Fariinta lama diri karin.");
     }
 }
-
 
 async function loadMessages() {
 
