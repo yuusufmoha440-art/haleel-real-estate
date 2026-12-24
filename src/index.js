@@ -258,15 +258,14 @@ async function getChatMessages(request, env) {
         sent_at,
         is_read
     FROM chat_messages
-    WHERE 
-        sender_id = ?
-        OR receiver_id = ?
-        OR sender_id = 'admin'
-    ORDER BY sent_at ASC
-    LIMIT ?
-    `
-  )
-  .bind(senderKey, senderKey, limit)
+   WHERE 
+    sender_id = ?
+    OR receiver_id = ?
+    OR (
+        sender_id = 'admin'
+        AND receiver_id = ?
+    )
+  .bind(senderKey, senderKey, senderKey, limit)
   .all();
 
     return json({
