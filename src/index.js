@@ -323,29 +323,28 @@ async function getAdminChatMessages(request, env) {
   try {
     let result;
 
-    if (userIdParam && /^\d+$/.test(userIdParam.trim())) {
-      const userId = String(Number(userIdParam.trim()));
-      result = await env.ACCOUNTS_DB
-        .prepare(
-          `SELECT 
-              chat_messages.id,
-              chat_messages.sender_id,
-              chat_messages.receiver_id,
-              chat_messages.message,
-              chat_messages.sent_at,
-              chat_messages.is_read,
-              users.first_name,
-              users.middle_name,
-              users.last_name
-           FROM chat_messages
-           LEFT JOIN users
-             ON chat_messages.sender_id = users.account_id
-           WHERE chat_messages.sender_id = ? OR chat_messages.receiver_id = ?
-           ORDER BY chat_messages.sent_at ASC
-           LIMIT ?`
-        )
-        .bind(userId, userId, limit)
-        .all();
+const result = await env.ACCOUNTS_DB
+.prepare(`
+    SELECT 
+        chat_messages.id,
+        chat_messages.sender_id,
+        chat_messages.receiver_id,
+        chat_messages.message,
+        chat_messages.sent_at,
+        chat_messages.is_read,
+
+        users.first_name,
+        users.middle_name,
+        users.last_name
+
+    FROM chat_messages
+
+    LEFT JOIN users
+    ON chat_messages.sender_id = users.account_id
+
+    ORDER BY chat_messages.sent_at ASC
+`)
+.all();
     } else {
       result = await env.ACCOUNTS_DB
         .prepare(
