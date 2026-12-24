@@ -327,10 +327,21 @@ async function getAdminChatMessages(request, env) {
       const userId = String(Number(userIdParam.trim()));
       result = await env.ACCOUNTS_DB
         .prepare(
-          `SELECT id, sender_id, receiver_id, message, sent_at, is_read
+          `SELECT 
+              chat_messages.id,
+              chat_messages.sender_id,
+              chat_messages.receiver_id,
+              chat_messages.message,
+              chat_messages.sent_at,
+              chat_messages.is_read,
+              users.first_name,
+              users.middle_name,
+              users.last_name
            FROM chat_messages
-           WHERE sender_id = ? OR receiver_id = ?
-           ORDER BY sent_at DESC
+           LEFT JOIN users
+             ON chat_messages.sender_id = users.account_id
+           WHERE chat_messages.sender_id = ? OR chat_messages.receiver_id = ?
+           ORDER BY chat_messages.sent_at ASC
            LIMIT ?`
         )
         .bind(userId, userId, limit)
@@ -338,9 +349,20 @@ async function getAdminChatMessages(request, env) {
     } else {
       result = await env.ACCOUNTS_DB
         .prepare(
-          `SELECT id, sender_id, receiver_id, message, sent_at, is_read
+          `SELECT 
+              chat_messages.id,
+              chat_messages.sender_id,
+              chat_messages.receiver_id,
+              chat_messages.message,
+              chat_messages.sent_at,
+              chat_messages.is_read,
+              users.first_name,
+              users.middle_name,
+              users.last_name
            FROM chat_messages
-           ORDER BY sent_at DESC
+           LEFT JOIN users
+             ON chat_messages.sender_id = users.account_id
+           ORDER BY chat_messages.sent_at ASC
            LIMIT ?`
         )
         .bind(limit)
@@ -349,7 +371,7 @@ async function getAdminChatMessages(request, env) {
 
     return json({
       success: true,
-      messages: (result?.results || []).reverse()
+      messages: result?.results || []
     });
   } catch (error) {
     console.error("GET ADMIN CHAT MESSAGES ERROR:", error);
