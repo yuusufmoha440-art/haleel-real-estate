@@ -334,6 +334,67 @@
             loadMessages();
             renderAllMessages();
         });
-    </script>
+   <script>
+
+async function sendMessage() {
+
+    const input = document.getElementById("messageInput");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    const response = await fetch("/api/chat/send", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            message: message
+        })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+        input.value = "";
+        loadMessages();
+    } else {
+        alert(result.message);
+    }
+}
+
+
+async function loadMessages() {
+
+    const response = await fetch("/api/chat/messages", {
+        credentials: "include"
+    });
+
+    const result = await response.json();
+
+    if (!result.success) return;
+
+    const box = document.getElementById("chatMessages");
+
+    box.innerHTML = "";
+
+    result.messages.forEach(msg => {
+
+        box.innerHTML += `
+            <div class="bg-haleel-accent text-white rounded-xl px-3 py-2">
+                ${msg.message}
+            </div>
+        `;
+
+    });
+
+}
+
+
+loadMessages();
+
+</script>
+
 </body>
 </html>
