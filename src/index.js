@@ -247,27 +247,27 @@ async function getChatMessages(request, env) {
 
   try {
 
-    console.log("CHAT USER KEY:", senderKey);
     const result = await env.ACCOUNTS_DB
-      .prepare(
-        `
-        SELECT 
-            id,
-            sender_id,
-            receiver_id,
-            message,
-            sent_at,
-            is_read
-        FROM chat_messages
-        WHERE 
-            sender_id = ?
-            OR receiver_id = ?
-        ORDER BY sent_at ASC
-        LIMIT ?
-        `
-      )
-      .bind(senderKey, senderKey, limit)
-      .all();
+  .prepare(
+    `
+    SELECT 
+        id,
+        sender_id,
+        receiver_id,
+        message,
+        sent_at,
+        is_read
+    FROM chat_messages
+    WHERE 
+        sender_id = ?
+        OR receiver_id = ?
+        OR sender_id = 'admin'
+    ORDER BY sent_at ASC
+    LIMIT ?
+    `
+  )
+  .bind(senderKey, senderKey, limit)
+  .all();
 
     return json({
       success: true,
