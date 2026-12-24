@@ -246,6 +246,8 @@ async function getChatMessages(request, env) {
   const senderKey = String(auth.accountId);
 
   try {
+
+    console.log("CHAT USER KEY:", senderKey);
     const result = await env.ACCOUNTS_DB
       .prepare(
         `
