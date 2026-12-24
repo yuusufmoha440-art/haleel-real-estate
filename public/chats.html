@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0b141a">
+    <meta name="theme-color" content="#070d12">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Haleel Chats">
     <meta name="mobile-web-app-capable" content="yes">
 
-    <link rel="manifest" href='data:application/manifest+json,{"name":"Haleel Chats","short_name":"Haleel","start_url":".","display":"standalone","background_color":"#0b141a","theme_color":"#00a884","orientation":"portrait","icons":[{"src":"https://placehold.co/192x192/00a884/ffffff?text=HC","sizes":"192x192","type":"image/png"},{"src":"https://placehold.co/512x512/00a884/ffffff?text=HC","sizes":"512x512","type":"image/png"}]}'>
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Haleel Chats","short_name":"Haleel","start_url":".","display":"standalone","background_color":"#070d12","theme_color":"#00a884","orientation":"portrait","icons":[{"src":"https://placehold.co/192x192/00a884/ffffff?text=HC","sizes":"192x192","type":"image/png"},{"src":"https://placehold.co/512x512/00a884/ffffff?text=HC","sizes":"512x512","type":"image/png"}]}'>
 
     <title>Haleel Chats</title>
 
@@ -24,16 +24,18 @@
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
                         haleel: {
-                            outer: '#050b0f',
-                            bg: '#0b141a',
-                            header: '#202c33',
-                            input: '#2a3942',
+                            outer: '#04080c',
+                            bg: '#070d12',
+                            surface: '#101a21',
+                            header: '#121e26',
+                            input: '#1a2730',
                             outgoing: '#005c4b',
-                            incoming: '#202c33',
+                            outgoingEnd: '#047862',
+                            incoming: '#18242c',
                             accent: '#00a884',
-                            accentHover: '#029072',
-                            muted: '#8696a0',
-                            text: '#e9edef'
+                            accentHover: '#06c29a',
+                            muted: '#8b9ca6',
+                            text: '#eef3f6'
                         }
                     }
                 }
@@ -42,6 +44,11 @@
     </script>
 
     <style>
+        :root {
+            --glass-bg: rgba(18, 30, 38, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
         html, body {
             height: 100dvh;
             width: 100%;
@@ -53,74 +60,105 @@
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
-            background-color: #050b0f;
-            color: #e9edef;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(0, 168, 132, 0.14), transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.10), transparent 45%),
+                #04080c;
+            color: #eef3f6;
         }
+
         input, .selectable-text {
             -webkit-user-select: text;
             user-select: text;
         }
+
         input { font-size: 16px !important; }
-        .chat-pattern {
-            background-color: #0b141a;
-            background-image:
-                radial-gradient(rgba(134, 150, 160, 0.08) 1px, transparent 1px),
-                radial-gradient(rgba(0, 168, 132, 0.04) 1px, transparent 1px);
-            background-size: 22px 22px;
-            background-position: 0 0, 11px 11px;
+
+        .glass-bar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-color: var(--glass-border);
         }
-        .custom-scroll::-webkit-scrollbar { width: 4px; }
+
+        .chat-pattern {
+            background-color: #070d12;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                radial-gradient(circle at 50% 0%, rgba(0, 168, 132, 0.08), transparent 55%);
+            background-size: 24px 24px, 100% 100%;
+        }
+
+        .bubble-out {
+            background: linear-gradient(135deg, #006955 0%, #004d40 100%);
+            box-shadow: 0 8px 20px -8px rgba(0, 168, 132, 0.35);
+        }
+
+        .bubble-in {
+            background: linear-gradient(180deg, #1b2832 0%, #141f27 100%);
+            box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
         .custom-scroll::-webkit-scrollbar-track { background: transparent; }
         .custom-scroll::-webkit-scrollbar-thumb {
-            background: rgba(134, 150, 160, 0.28);
+            background: rgba(139, 156, 166, 0.25);
             border-radius: 9999px;
         }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 168, 132, 0.45);
+        }
+
         @keyframes msgPop {
             0% { opacity: 0; transform: translateY(10px) scale(0.97); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .msg-animate { animation: msgPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .safe-top { padding-top: max(0.7rem, env(safe-area-inset-top)); }
-        .safe-bottom { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
+
+        .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+        .safe-bottom { padding-bottom: max(0.7rem, env(safe-area-inset-bottom)); }
     </style>
 </head>
 <body class="flex items-center justify-center font-sans antialiased">
 
-    <div id="appShell" class="relative w-full h-[100dvh] md:max-w-[460px] md:h-[94dvh] md:rounded-3xl md:border md:border-white/10 md:shadow-2xl flex flex-col overflow-hidden bg-haleel-bg">
+    <div id="appShell" class="relative w-full h-[100dvh] md:max-w-[460px] md:h-[94dvh] md:rounded-[30px] md:border md:border-white/10 md:shadow-[0_25px_90px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden bg-haleel-bg">
 
         <!-- ===================== HEADER-KA SARE ===================== -->
-        <header class="bg-haleel-header border-b border-white/5 px-2.5 pb-2.5 safe-top flex items-center gap-2 shrink-0 z-20 shadow-md">
-            <button id="backBtn" type="button" title="Dib u laabo" aria-label="Dib u laabo"
-                class="w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-text flex items-center justify-center transition shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                </svg>
-            </button>
+        <header class="glass-bar border-b px-3 pb-3 safe-top flex items-center justify-between gap-2 shrink-0 z-20">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button id="backBtn" type="button" title="Dib u laabo" aria-label="Dib u laabo"
+                    class="w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-text flex items-center justify-center transition shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
 
-            <div class="relative shrink-0">
-                <img src="https://placehold.co/100x100/00a884/ffffff?text=HA" alt="Sawirka qofka"
-                    class="w-10 h-10 rounded-full object-cover border border-white/10 shadow-inner">
-                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-haleel-header rounded-full" title="Online"></span>
+                <div class="relative shrink-0">
+                    <img src="https://placehold.co/100x100/00a884/ffffff?text=HA" alt="Sawirka qofka"
+                        class="w-10 h-10 rounded-full object-cover ring-2 ring-emerald-400/30">
+                    <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 border-2 border-[#121e26] rounded-full shadow-sm" title="Online"></span>
+                </div>
+
+                <div class="leading-tight min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-[15px] font-bold text-haleel-text truncate">Haleel Admin</h1>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/20">
+                            Pro
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-haleel-muted truncate">ID: @haleel_8842 • <span class="text-emerald-400 font-medium">Online</span></p>
+                </div>
             </div>
 
-            <div class="leading-tight min-w-0 ml-1">
-                <h1 class="text-sm sm:text-[15px] font-bold text-haleel-text truncate">
-                    Haleel Admin
-                </h1>
-                <p class="text-[11px] text-haleel-muted truncate">
-                    ID: @haleel_8842
-                </p>
-                <p class="text-[10.5px] text-emerald-400 font-medium flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-                    <span>Online</span>
-                </p>
+            <div class="flex items-center gap-1 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Xiriirku waa firfircoon yahay"></span>
             </div>
         </header>
 
         <!-- ===================== QAYBTA FARIIMAHA ===================== -->
-        <main id="chatContainer" class="flex-1 overflow-y-auto custom-scroll chat-pattern px-3 py-4 space-y-3">
-            <div class="flex justify-center mb-1">
-                <span class="bg-haleel-header/90 text-haleel-muted text-[11px] font-medium px-3 py-1 rounded-lg shadow border border-white/5">
+        <main id="chatContainer" class="flex-1 overflow-y-auto custom-scroll chat-pattern px-3.5 py-4 space-y-3">
+            <div class="flex justify-center mb-2 sticky top-0 z-10">
+                <span class="glass-bar text-haleel-muted text-[11px] font-medium px-3.5 py-1 rounded-full border shadow-sm">
                     Maanta • Wada-sheekeysiga waa ammaan
                 </span>
             </div>
@@ -128,34 +166,38 @@
         </main>
 
         <!-- ===================== QAYBTA HOOSE ===================== -->
-        <footer class="relative bg-haleel-header border-t border-white/5 px-2.5 pt-2.5 safe-bottom shrink-0 z-20">
+        <footer class="relative glass-bar border-t px-3 pt-2.5 safe-bottom shrink-0 z-20">
             <!-- Sanduuqa Emojis (😊) -->
-            <div id="emojiPicker" class="hidden absolute bottom-full left-2.5 mb-2 bg-haleel-header border border-white/10 rounded-2xl p-2.5 shadow-2xl grid grid-cols-7 gap-1.5 z-30"></div>
+            <div id="emojiPicker" class="hidden absolute bottom-full left-3 mb-2.5 glass-bar border rounded-2xl p-2.5 shadow-2xl grid grid-cols-7 gap-1.5 z-30"></div>
 
-            <div class="chat-input flex items-center gap-2">
-                <div class="flex-1 flex items-center bg-haleel-input rounded-3xl px-1.5 py-1 border border-white/5 shadow-inner">
+            <form id="chatForm" class="flex items-end gap-2" onsubmit="event.preventDefault(); sendMessage();">
+                <div class="flex-1 flex items-center bg-haleel-input/90 focus-within:bg-haleel-input focus-within:ring-2 focus-within:ring-haleel-accent/50 rounded-[24px] px-1.5 py-1 border border-white/10 transition">
                     <button id="emojiBtn" type="button" title="Emoji" aria-label="Emoji"
-                        class="w-9 h-9 rounded-full text-haleel-muted hover:text-haleel-accent active:scale-90 flex items-center justify-center transition shrink-0 text-lg">
+                        class="w-9 h-9 rounded-full text-haleel-muted hover:text-white hover:bg-white/10 active:scale-90 flex items-center justify-center transition shrink-0 text-lg">
                         😊
                     </button>
 
                     <input
                         id="messageInput"
                         type="text"
+                        autocomplete="off"
                         placeholder="Qor fariin..."
-                        class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted leading-snug px-2 py-2 outline-none"
+                        class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted/80 leading-snug px-2 py-2 outline-none"
                     >
                 </div>
 
-                <button onclick="sendMessage()" type="button"
-                    class="px-4 h-11 rounded-full bg-haleel-accent hover:bg-haleel-accentHover active:scale-95 text-white font-semibold text-sm flex items-center justify-center shadow-lg transition shrink-0">
-                    Send
+                <button id="sendBtn" type="submit"
+                    class="h-11 px-4 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-95 text-white font-semibold text-sm flex items-center gap-1.5 shadow-[0_8px_22px_-6px_rgba(0,168,132,0.65)] transition shrink-0">
+                    <span>Send</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                    </svg>
                 </button>
-            </div>
+            </form>
         </footer>
 
         <!-- Toast Notification -->
-        <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-haleel-header/95 text-white text-xs font-medium px-4 py-2 rounded-full shadow-xl border border-white/10 whitespace-nowrap"></div>
+        <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden glass-bar text-white text-xs font-medium px-4 py-2 rounded-full shadow-2xl border whitespace-nowrap"></div>
     </div>
 
     <script>
@@ -165,10 +207,12 @@
         const EMOJIS = ['😊','😂','❤️','👍','🙏','🔥','🎉','😍','😢','😎','🤝','👋','✨','💯'];
 
         let messages = [];
+        let lastRenderedSignature = '';
 
         const chatContainer = document.getElementById('chatContainer');
         const chatMessages = document.getElementById('chatMessages');
         const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
         const emojiBtn = document.getElementById('emojiBtn');
         const emojiPicker = document.getElementById('emojiPicker');
         const backBtn = document.getElementById('backBtn');
@@ -187,15 +231,27 @@
             return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         }
 
+        function formatTime(val) {
+            if (!val) return getCurrentTime();
+            const d = new Date(val);
+            if (!Number.isNaN(d.getTime())) {
+                return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            }
+            return String(val);
+        }
+
         function escapeHTML(str) {
             const div = document.createElement('div');
-            div.textContent = str;
+            div.textContent = String(str ?? '');
             return div.innerHTML;
         }
 
-        function scrollToBottom() {
+        function scrollToBottom(force = false) {
             requestAnimationFrame(() => {
-                chatContainer.scrollTop = chatContainer.scrollHeight;
+                const nearBottom = chatContainer.scrollHeight - chatContainer.scrollTop - chatContainer.clientHeight < 140;
+                if (force || nearBottom) {
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }
             });
         }
 
@@ -205,7 +261,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.textContent = em;
-            btn.className = 'w-8 h-8 rounded-lg hover:bg-white/10 text-lg flex items-center justify-center transition';
+            btn.className = 'w-8 h-8 rounded-xl hover:bg-white/15 active:scale-90 text-lg flex items-center justify-center transition';
             btn.addEventListener('click', () => {
                 messageInput.value += em;
                 messageInput.focus();
@@ -227,6 +283,7 @@
             return {
                 id: 'welcome_msg',
                 sender: 'Haleel Admin',
+                sender_id: 'admin',
                 content: 'Asc! Ku soo dhowow Haleel Chats 👋\nQor fariintaada oo riix Send.',
                 time: getCurrentTime(),
                 isMe: false,
@@ -234,7 +291,16 @@
             };
         }
 
-        function loadMessages() {
+        function saveMessages() {
+            if (messages.length > MAX_MESSAGES) {
+                messages = messages.slice(messages.length - MAX_MESSAGES);
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+            } catch (err) {}
+        }
+
+        function loadLocalMessages() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
@@ -248,165 +314,155 @@
             messages = [getWelcomeMessage()];
         }
 
-        function saveMessages() {
-            if (messages.length > MAX_MESSAGES) messages = messages.slice(messages.length - MAX_MESSAGES);
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-            } catch (err) {}
-        }
-
         function getTicksHTML(status) {
             if (status === 'seen') {
                 return `<svg class="w-3.5 h-3.5 text-sky-400 inline ml-0.5" title="Seen" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2 12l5 5L17 7m-7 5l5 5L22 7"/>
                 </svg>`;
             }
-            return `<svg class="w-3.5 h-3.5 text-haleel-muted inline ml-0.5" title="Sent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            return `<svg class="w-3.5 h-3.5 text-emerald-100/80 inline ml-0.5" title="Sent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
             </svg>`;
         }
 
-        function renderAllMessages() {
-            chatMessages.innerHTML = '';
-            messages.forEach(msg => appendMessageElement(msg, false));
-            scrollToBottom();
+        function normalizeMessage(msg) {
+            const isMe = typeof msg.isMe === 'boolean' ? msg.isMe : msg.sender_id !== 'admin';
+            return {
+                id: msg.id ?? `${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+                sender: msg.sender ?? (isMe ? DEFAULT_USER : 'Haleel Admin'),
+                sender_id: msg.sender_id ?? (isMe ? 'user' : 'admin'),
+                content: msg.content ?? msg.message ?? '',
+                time: formatTime(msg.time || msg.created_at),
+                isMe: isMe,
+                status: msg.status || 'sent'
+            };
         }
 
-        function appendMessageElement(msg, animate = true) {
-            const wrapper = document.createElement('div');
-            wrapper.id = `msg_${msg.id}`;
-            wrapper.className = `flex w-full ${animate ? 'msg-animate' : ''} ${msg.isMe ? 'justify-end' : 'justify-start'}`;
+        function buildMessageHTML(rawMsg, animate = true) {
+            const msg = normalizeMessage(rawMsg);
+            const isAdmin = !msg.isMe;
+            const senderLabel = isAdmin ? 'Haleel Admin' : 'Adiga';
 
-            const bubbleColor = msg.isMe
-                ? 'bg-haleel-outgoing rounded-tr-none text-haleel-text'
-                : 'bg-haleel-incoming rounded-tl-none text-haleel-text border border-white/5';
-
-            wrapper.innerHTML = `
-                <div class="max-w-[82%] rounded-2xl px-3.5 py-2 shadow-md ${bubbleColor}">
-                    <p class="text-[14.5px] leading-relaxed break-words whitespace-pre-wrap selectable-text">${escapeHTML(msg.content)}</p>
-                    <div class="flex items-center justify-end gap-1 mt-1 text-[10px] text-haleel-muted/90">
-                        <span>${escapeHTML(msg.time)}</span>
-                        ${msg.isMe ? `<span id="ticks_${msg.id}">${getTicksHTML(msg.status || 'sent')}</span>` : ''}
+            return `
+                <div id="msg_${escapeHTML(msg.id)}" class="flex w-full ${animate ? 'msg-animate' : ''} ${isAdmin ? 'justify-start' : 'justify-end'}">
+                    <div class="max-w-[82%] rounded-2xl px-3.5 py-2.5 border ${
+                        isAdmin
+                            ? 'bubble-in rounded-tl-sm border-white/10 text-haleel-text'
+                            : 'bubble-out rounded-tr-sm border-emerald-300/20 text-white'
+                    }">
+                        <div class="flex items-center justify-between gap-3 mb-0.5">
+                            <span class="text-[10.5px] font-semibold tracking-wide ${
+                                isAdmin ? 'text-emerald-300/90' : 'text-emerald-100/85'
+                            }">${senderLabel}</span>
+                        </div>
+                        <p class="text-[14.5px] leading-relaxed break-words whitespace-pre-wrap selectable-text">${escapeHTML(msg.content)}</p>
+                        <div class="flex items-center justify-end gap-1 mt-1 text-[10px] ${
+                            isAdmin ? 'text-haleel-muted' : 'text-emerald-100/75'
+                        }">
+                            <span>${escapeHTML(msg.time)}</span>
+                            ${msg.isMe ? `<span id="ticks_${escapeHTML(msg.id)}">${getTicksHTML(msg.status)}</span>` : ''}
+                        </div>
                     </div>
                 </div>
             `;
-
-            chatMessages.appendChild(wrapper);
         }
 
-       async function sendMessage() {
+        function renderAllMessages(forceScroll = false, animate = false) {
+            if (!messages.length) {
+                messages = [getWelcomeMessage()];
+            }
+            const signature = JSON.stringify(
+                messages.map(m => {
+                    const n = normalizeMessage(m);
+                    return [n.id, n.sender_id, n.content, n.time, n.status];
+                })
+            );
+            if (signature === lastRenderedSignature) return;
+            lastRenderedSignature = signature;
 
-    const text = messageInput.value.trim();
-
-    if (!text) return;
-
-
-    try {
-
-        const response = await fetch("/api/chat/send", {
-            method: "POST",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: text
-            })
-        });
-
-
-        const result = await response.json();
-
-
-        if (result.success) {
-
-            const msg = {
-                id: `${Date.now()}_${Math.floor(Math.random() * 10000)}`,
-                sender: DEFAULT_USER,
-                content: text,
-                time: getCurrentTime(),
-                isMe: true,
-                status: "sent"
-            };
-
-
-            messages.push(msg);
-
-            saveMessages();
-
-            appendMessageElement(msg, true);
-
-            scrollToBottom();
-
-
-            messageInput.value = "";
-            messageInput.focus();
-
-
-        } else {
-
-            alert(result.message);
-
+            chatMessages.innerHTML = messages.map(m => buildMessageHTML(m, animate)).join('');
+            scrollToBottom(forceScroll);
         }
 
+        async function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
 
-    } catch(error) {
+            sendBtn.disabled = true;
+            sendBtn.classList.add('opacity-70');
 
-        console.error("SEND MESSAGE ERROR:", error);
+            try {
+                const response = await fetch('/api/chat/send', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
 
-        alert("Fariinta lama diri karin.");
-    }
-}
+                const result = await response.json();
 
-async function loadMessages() {
+                if (result.success) {
+                    const newMsg = {
+                        id: result.id ?? `${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+                        sender: DEFAULT_USER,
+                        sender_id: 'user',
+                        content: text,
+                        time: getCurrentTime(),
+                        isMe: true,
+                        status: 'sent'
+                    };
 
-    const response = await fetch("/api/chat/messages", {
-        credentials: "include"
-    });
+                    if (messages.length === 1 && messages[0].id === 'welcome_msg') {
+                        messages = [];
+                    }
+                    messages.push(newMsg);
+                    saveMessages();
+                    renderAllMessages(true, true);
 
-    const result = await response.json();
+                    messageInput.value = '';
+                    messageInput.focus();
 
-    console.log(JSON.stringify(result, null, 2));
+                    await loadMessages(true);
+                } else {
+                    showToast(result.message || 'Fariinta lama diri karin.');
+                }
+            } catch (error) {
+                console.error('SEND MESSAGE ERROR:', error);
+                showToast('Fariinta lama diri karin.');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.classList.remove('opacity-70');
+            }
+        }
 
-    if (!result.success) return;
+        async function loadMessages(forceScroll = false) {
+            try {
+                const response = await fetch('/api/chat/messages', {
+                    credentials: 'include'
+                });
+                const result = await response.json();
 
-    const box = document.getElementById("chatMessages");
+                if (!result.success || !Array.isArray(result.messages)) return;
 
-    box.innerHTML = "";
+                if (result.messages.length === 0) {
+                    messages = [getWelcomeMessage()];
+                } else {
+                    messages = result.messages.map(normalizeMessage);
+                    saveMessages();
+                }
 
-    result.messages.forEach(msg => {
+                renderAllMessages(forceScroll, false);
+            } catch (err) {
+                console.error('LOAD MESSAGES ERROR:', err);
+            }
+        }
 
-    const isAdmin = msg.sender_id === "admin";
+        // Marka hore soo celi local cache si shaashaddu uusan u madhnaan, kadib API-ga la xiriir
+        loadLocalMessages();
+        renderAllMessages(true, false);
+        loadMessages(true);
 
-    box.innerHTML += `
-        <div class="${isAdmin ? 'text-left' : 'text-right'} mb-3">
-
-            <div class="inline-block ${
-                isAdmin 
-                ? 'bg-gray-700 text-white' 
-                : 'bg-haleel-accent text-white'
-            } rounded-xl px-3 py-2">
-
-                <small class="block opacity-70">
-                    ${isAdmin ? "👤 Haleel Admin" : "👤 Adiga"}
-                </small>
-
-                ${msg.message}
-
-            </div>
-
-        </div>
-    `;
-
-});
-
-}
-
-loadMessages();
-
-setInterval(loadMessages, 2000);
-
-</script>
-
+        setInterval(() => loadMessages(false), 2000);
+    </script>
 </body>
 </html>
