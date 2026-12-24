@@ -248,11 +248,21 @@ async function getChatMessages(request, env) {
   try {
     const result = await env.ACCOUNTS_DB
       .prepare(
-        `SELECT id, sender_id, receiver_id, message, sent_at, is_read
-         FROM chat_messages
-         WHERE sender_id = ? OR receiver_id = ?
-         ORDER BY sent_at DESC
-         LIMIT ?`
+        `
+        SELECT 
+            id,
+            sender_id,
+            receiver_id,
+            message,
+            sent_at,
+            is_read
+        FROM chat_messages
+        WHERE 
+            sender_id = ?
+            OR receiver_id = ?
+        ORDER BY sent_at ASC
+        LIMIT ?
+        `
       )
       .bind(senderKey, senderKey, limit)
       .all();
