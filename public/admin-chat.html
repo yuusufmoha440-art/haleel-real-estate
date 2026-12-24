@@ -1,289 +1,410 @@
 <!DOCTYPE html>
 <html lang="so">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haleel Admin Chat</title>
-  <style>
-    :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --border: #e2e8f0;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    * {
-      box-sizing: border-box;
-    }
+<title>Haleel Admin Chats</title>
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 260px);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 28px 16px;
-    }
+<style>
 
-    .chat-shell {
-      max-width: 860px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
+body {
+    margin:0;
+    padding:20px;
+    font-family: Arial, sans-serif;
+    background:#f5f8fc;
+    color:#222;
+}
 
-    .chat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 20px 24px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
 
-    .chat-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+.header {
+    background:#006CC2;
+    color:white;
+    padding:20px;
+    border-radius:16px;
+    margin-bottom:20px;
+}
 
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
-      flex-shrink: 0;
-    }
 
-    h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+.header h2 {
+    margin:0 0 8px 0;
+}
 
-    .subtitle {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+.refresh-btn {
 
-    .count-badge {
-      background: #eff6ff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    background:white;
+    color:#006CC2;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
 
-    .btn-refresh {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.12s ease;
-    }
+}
 
-    .btn-refresh:hover {
-      background: var(--primary-hover);
-    }
 
-    .btn-refresh:active {
-      transform: scale(0.98);
-    }
+#adminMessages {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
 
-    #adminMessages {
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-height: 72vh;
-      overflow-y: auto;
-      background: var(--surface-soft);
-    }
 
-    .msg-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
+.msg-card {
 
-    .msg-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
-    }
+    background:white;
+    border-radius:16px;
+    padding:16px;
 
-    .msg-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
 
-    .msg-sender {
-      font-size: 0.86rem;
-      color: var(--text);
-    }
+    border-left:5px solid #006CC2;
 
-    .msg-sender b {
-      color: var(--muted);
-      font-weight: 600;
-      margin-right: 4px;
-    }
+}
 
-    .msg-time {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
 
-    .msg-body {
-      font-size: 0.96rem;
-      line-height: 1.55;
-      color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+.msg-user {
 
-    .state-box {
-      text-align: center;
-      padding: 44px 20px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      font-size: 0.95rem;
-    }
+    display:flex;
+    align-items:center;
+    gap:12px;
 
-    @media (max-width: 600px) {
-      body {
-        padding: 12px 10px;
-      }
+}
 
-      .chat-header {
-        padding: 16px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
 
-      #adminMessages {
-        padding: 14px;
-      }
-    }
-  </style>
+.user-avatar {
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    background:#ddd;
+
+}
+
+
+.user-name {
+
+    font-size:16px;
+    font-weight:bold;
+    color:#006CC2;
+
+}
+
+
+.account-id {
+
+    font-size:13px;
+    color:#777;
+
+}
+
+
+.msg-body {
+
+    margin-top:15px;
+
+    background:#eef6ff;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+}
+
+
+.msg-time {
+
+    display:block;
+
+    margin-top:10px;
+
+    font-size:12px;
+
+    color:#888;
+
+}
+
+
+.state-box {
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+}
+
+
+</style>
+
 </head>
 
+
 <body>
-  <div class="chat-shell">
-    <div class="chat-header">
-      <div class="chat-title-wrap">
-        <span class="status-dot" aria-hidden="true"></span>
-        <div>
-          <h2>Haleel Admin Messages</h2>
-          <p class="subtitle">Liiska fariimaha maamulka (Admin)</p>
-        </div>
-      </div>
 
-      <div class="header-actions">
-        <span id="msgCount" class="count-badge">0 fariin</span>
-        <button type="button" class="btn-refresh" onclick="loadAdminMessages()">Cusboonaysii</button>
-      </div>
-    </div>
 
-    <div id="adminMessages">
-      <div class="state-box">Fariimaha ayaa soo degaya...</div>
-    </div>
-  </div>
+<div class="header">
 
-  <script>
-    function escapeHtml(value) {
-      return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+<h2>💬 Haleel Admin Messages</h2>
 
-    async function loadAdminMessages() {
-      const box = document.getElementById("adminMessages");
-      const countEl = document.getElementById("msgCount");
+<p>
+Liiska fariimaha maamulka (Admin)
+</p>
 
-      box.innerHTML = `<div class="state-box">Fariimaha ayaa soo degaya...</div>`;
+<button class="refresh-btn" onclick="loadAdminMessages()">
+🔄 Cusboonaysii
+</button>
 
-      try {
-        const response = await fetch("/api/admin/chat/messages", {
-          credentials: "include"
-        });
+<h3 id="msgCount">
+0 fariimood
+</h3>
 
-        const result = await response.json();
+</div>
 
-        if (!result.success) {
-          alert(result.message);
-          box.innerHTML = `<div class="state-box">${escapeHtml(result.message || "Cilad ayaa dhacday.")}</div>`;
-          return;
-        }
 
-        const messages = Array.isArray(result.messages) ? result.messages : [];
-        countEl.textContent = `${messages.length} ${messages.length === 1 ? "fariin" : "fariimood"}`;
 
-        box.innerHTML = "";
+<div id="adminMessages">
 
-        if (messages.length === 0) {
-          box.innerHTML = `<div class="state-box">Weli wax fariimo ah lama helin.</div>`;
-          return;
-        }
+<div class="state-box">
+Fariimaha ayaa soo degaya...
+</div>
 
-        messages.forEach(msg => {
-          const formattedDate = msg.sent_at
-            ? new Date(msg.sent_at).toLocaleString()
-            : "";
+</div>
 
-          box.innerHTML += `
-            <div class="msg-card">
-              <div class="msg-meta">
-                <span class="msg-sender"><b>Account ID:</b> ${escapeHtml(msg.sender_id)}</span>
-                <small class="msg-time">${escapeHtml(formattedDate)}</small>
-              </div>
-              <div class="msg-body">${escapeHtml(msg.message)}</div>
-            </div>
-          `;
-        });
-      } catch (err) {
-        box.innerHTML = `<div class="state-box">Xidhiidhka server-ka ayaa fashilmay. Fadlan mar kale isku day.</div>`;
-      }
-    }
 
-    loadAdminMessages();
-  </script>
+
+<script>
+
+
+function escapeHtml(text){
+
+    if(text === null || text === undefined)
+        return "";
+
+    return String(text)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+
+async function loadAdminMessages(){
+
+
+const box = document.getElementById("adminMessages");
+
+const countEl = document.getElementById("msgCount");
+
+
+box.innerHTML = `
+<div class="state-box">
+Fariimaha ayaa soo degaya...
+</div>
+`;
+
+
+try {
+
+
+const response = await fetch(
+"/api/admin/chat/messages",
+{
+credentials:"include"
+}
+);
+
+
+
+const result = await response.json();
+
+
+
+if(!result.success){
+
+
+box.innerHTML = `
+
+<div class="state-box">
+${escapeHtml(result.message)}
+</div>
+
+`;
+
+return;
+
+}
+
+
+
+const messages = Array.isArray(result.messages)
+? result.messages
+: [];
+
+
+
+countEl.textContent =
+`${messages.length} ${messages.length === 1 ? "fariin":"fariimood"}`;
+
+
+
+box.innerHTML="";
+
+
+
+if(messages.length===0){
+
+box.innerHTML=`
+
+<div class="state-box">
+Weli wax fariimo ah lama helin.
+</div>
+
+`;
+
+return;
+
+}
+
+
+
+
+messages.forEach(msg=>{
+
+
+const name = 
+`${msg.first_name || ""}
+ ${msg.middle_name || ""}
+ ${msg.last_name || ""}`
+.trim();
+
+
+
+const formattedDate =
+msg.sent_at
+?
+new Date(msg.sent_at)
+.toLocaleString()
+:
+"";
+
+
+
+box.innerHTML += `
+
+
+<div class="msg-card">
+
+
+<div class="msg-user">
+
+
+<img
+class="user-avatar"
+src="${msg.profile_picture || "icons/default-user.png"}"
+onerror="this.src='icons/default-user.png'"
+>
+
+
+
+<div>
+
+
+<div class="user-name">
+
+👤 ${escapeHtml(name || "User")}
+
+</div>
+
+
+
+<div class="account-id">
+
+Account ID: ${escapeHtml(msg.sender_id)}
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="msg-body">
+
+${escapeHtml(msg.message)}
+
+</div>
+
+
+
+<div class="msg-time">
+
+${escapeHtml(formattedDate)}
+
+</div>
+
+
+
+</div>
+
+
+`;
+
+
+
+});
+
+
+
+}
+
+catch(error){
+
+
+console.error(error);
+
+
+box.innerHTML=`
+
+<div class="state-box">
+Cilad ayaa dhacday.
+</div>
+
+`;
+
+}
+
+
+
+}
+
+
+
+
+loadAdminMessages();
+
+
+
+</script>
+
+
 </body>
 </html>
