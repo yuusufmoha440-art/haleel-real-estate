@@ -354,6 +354,19 @@ ${escapeHtml(msg.message)}
 </div>
 
 
+<div class="reply-box">
+
+<textarea 
+id="reply-${msg.sender_id}"
+placeholder="Qor jawaabta..."
+></textarea>
+
+
+<button onclick="sendAdminReply('${msg.sender_id}')">
+📩 Dir Jawaab
+</button>
+
+</div>
 
 <div class="msg-time">
 
