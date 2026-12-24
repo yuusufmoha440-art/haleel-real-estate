@@ -59,6 +59,10 @@ if (url.pathname === "/api/chat/messages") {
   return await getChatMessages(request, env);
 }
 
+if (url.pathname === "/api/admin/chat/messages") {
+  return await getAdminChatMessages(request, env);
+}
+
       if (url.pathname === "/api/profile-picture") {
         if (request.method === "POST") {
           return await uploadProfilePicture(request, env);
