@@ -490,13 +490,13 @@ async function sendAdminChatMessage(request, env) {
           ?
         )`
       )
-      .bind(
-        auth.accountId,
-        receiver_id,
-        message,
-        Date.now(),
-        0
-      )
+     .bind(
+    "admin",
+    receiver_id,
+    message,
+    Date.now(),
+    0
+)
       .run();
 
     return json({
