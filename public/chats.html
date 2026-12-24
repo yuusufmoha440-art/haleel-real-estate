@@ -376,13 +376,29 @@ async function loadMessages() {
 
     result.messages.forEach(msg => {
 
-        box.innerHTML += `
-            <div class="bg-haleel-accent text-white rounded-xl px-3 py-2">
-                ${msg.sender_id}: ${msg.message}
-            </div>
-        `;
+    const isAdmin = msg.sender_id === "admin";
 
-    });
+    box.innerHTML += `
+        <div class="${isAdmin ? 'text-left' : 'text-right'} mb-3">
+
+            <div class="inline-block ${
+                isAdmin 
+                ? 'bg-gray-700 text-white' 
+                : 'bg-haleel-accent text-white'
+            } rounded-xl px-3 py-2">
+
+                <small class="block opacity-70">
+                    ${isAdmin ? "👤 Haleel Admin" : "👤 Adiga"}
+                </small>
+
+                ${msg.message}
+
+            </div>
+
+        </div>
+    `;
+
+});
 
 }
 
