@@ -2,7 +2,6 @@
 <html lang="so" class="dark">
 <head>
     <meta charset="UTF-8">
-    <!-- Xiritaanka Zoom garaynta iyo Pinch Patch loogu talagalay Mobile & PWA -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0b141a">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,14 +9,11 @@
     <meta name="apple-mobile-web-app-title" content="Haleel Chats">
     <meta name="mobile-web-app-capable" content="yes">
 
-    <!-- PWA Manifest Data URI -->
     <link rel="manifest" href='data:application/manifest+json,{"name":"Haleel Chats","short_name":"Haleel","start_url":".","display":"standalone","background_color":"#0b141a","theme_color":"#00a884","orientation":"portrait","icons":[{"src":"https://placehold.co/192x192/00a884/ffffff?text=HC","sizes":"192x192","type":"image/png"},{"src":"https://placehold.co/512x512/00a884/ffffff?text=HC","sizes":"512x512","type":"image/png"}]}'>
 
     <title>Haleel Chats</title>
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
@@ -46,7 +42,6 @@
     </script>
 
     <style>
-        /* Xiritaanka Zoom, Pinch iyo Rubber-banding ee shaashadda */
         html, body {
             height: 100dvh;
             width: 100%;
@@ -61,19 +56,11 @@
             background-color: #050b0f;
             color: #e9edef;
         }
-
-        /* Oggolow doorashada qoraalka fariimaha iyo input-ka kaliya */
         input, textarea, .selectable-text {
             -webkit-user-select: text;
             user-select: text;
         }
-
-        /* Ka hortagga iOS auto-zoom marka la riixo input-ka */
-        textarea, input {
-            font-size: 16px !important;
-        }
-
-        /* Naqshadda gadaal ee qolka wada-sheekeysiga */
+        textarea, input { font-size: 16px !important; }
         .chat-pattern {
             background-color: #0b141a;
             background-image:
@@ -82,76 +69,29 @@
             background-size: 22px 22px;
             background-position: 0 0, 11px 11px;
         }
-
-        /* Scrollbar qurux badan */
-        .custom-scroll::-webkit-scrollbar {
-            width: 4px;
-        }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: transparent;
-        }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
         .custom-scroll::-webkit-scrollbar-thumb {
             background: rgba(134, 150, 160, 0.28);
             border-radius: 9999px;
         }
-
-        /* Animation fariimaha cusub */
         @keyframes msgPop {
             0% { opacity: 0; transform: translateY(10px) scale(0.97); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .msg-animate {
-            animation: msgPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* Animation duubista codka */
+        .msg-animate { animation: msgPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes pulseRed {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(1.25); }
         }
-        .rec-dot {
-            animation: pulseRed 1s infinite;
-        }
-
-        /* Safe areas loogu talagalay taleefannada casriga ah */
-        .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+        .rec-dot { animation: pulseRed 1s infinite; }
+        .safe-top { padding-top: max(0.7rem, env(safe-area-inset-top)); }
         .safe-bottom { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
     </style>
 </head>
 <body class="flex items-center justify-center font-sans antialiased">
 
-    <!-- ===================== QAAB-DHISMEEDKA APP-KA (RESPONSIVE FRAME) ===================== -->
     <div id="appShell" class="relative w-full h-[100dvh] md:max-w-[460px] md:h-[94dvh] md:rounded-3xl md:border md:border-white/10 md:shadow-2xl flex flex-col overflow-hidden bg-haleel-bg">
-
-        <!-- ===================== MODAL-KA XAQIJINTA NADIIFINTA ===================== -->
-        <div id="clearModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-            <div class="w-full max-w-xs bg-haleel-header rounded-2xl p-5 shadow-2xl border border-white/10 msg-animate">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white">Nadiifi Fariimaha</h3>
-                        <p class="text-xs text-haleel-muted">Ma hubtaa inaad tirtirto dhammaan?</p>
-                    </div>
-                </div>
-                <p class="text-xs text-haleel-muted/90 mb-5 leading-relaxed">
-                    Tallaabadan waxay tirtiraysaa dhammaan fariimaha, codadka, iyo sawirrada ku kaydsan qalabkan.
-                </p>
-                <div class="flex items-center gap-2.5">
-                    <button id="cancelClearBtn" type="button"
-                        class="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-haleel-text text-sm font-medium transition">
-                        Jooji
-                    </button>
-                    <button id="confirmClearBtn" type="button"
-                        class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-semibold shadow-lg transition">
-                        Haa, Nadiifi
-                    </button>
-                </div>
-            </div>
-        </div>
 
         <!-- ===================== LIGHTBOX-KA SAWIRRADA ===================== -->
         <div id="imageLightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex-col items-center justify-center p-4">
@@ -165,55 +105,82 @@
         </div>
 
         <!-- ===================== HEADER-KA SARE ===================== -->
-        <header class="bg-haleel-header border-b border-white/5 px-4 pb-3 safe-top flex items-center justify-between shrink-0 z-20 shadow-md">
-            <div class="flex items-center gap-3">
-                <!-- Astaanta Haleel Chats -->
-                <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-haleel-accent to-emerald-700 flex items-center justify-center shadow-inner shrink-0">
-                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 11H6v-2h12v2zm0-3H6V8h12v2z"/>
+        <header class="bg-haleel-header border-b border-white/5 px-2.5 pb-2.5 safe-top flex items-center justify-between gap-2 shrink-0 z-20 shadow-md">
+            <div class="flex items-center gap-1.5 min-w-0">
+                <!-- ⬅️ Back Button -->
+                <button id="backBtn" type="button" title="Dib u laabo" aria-label="Dib u laabo"
+                    class="w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-text flex items-center justify-center transition shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
                     </svg>
-                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-haleel-header rounded-full"></span>
+                </button>
+
+                <!-- Sawirka Qofka -->
+                <div class="relative shrink-0">
+                    <img src="https://placehold.co/100x100/00a884/ffffff?text=HA" alt="Sawirka qofka"
+                        class="w-10 h-10 rounded-full object-cover border border-white/10 shadow-inner">
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-haleel-header rounded-full" title="Online"></span>
                 </div>
-                <div class="leading-tight">
-                    <h1 class="text-base font-bold text-haleel-text tracking-wide flex items-center gap-1.5">
-                        Haleel Chats
-                        <svg class="w-4 h-4 text-haleel-accent shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                        </svg>
+
+                <!-- Magaca, Account ID, Online -->
+                <div class="leading-tight min-w-0 ml-1">
+                    <h1 class="text-sm sm:text-[15px] font-bold text-haleel-text truncate">
+                        Haleel Admin
                     </h1>
-                    <p class="text-xs text-haleel-accent font-medium flex items-center gap-1">
+                    <p class="text-[11px] text-haleel-muted truncate">
+                        ID: @haleel_8842
+                    </p>
+                    <p class="text-[10.5px] text-emerald-400 font-medium flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
                         <span>Online</span>
-                        <span class="text-haleel-muted">•</span>
-                        <span class="text-haleel-muted">Qolka Guud</span>
                     </p>
                 </div>
             </div>
 
-            <!-- Badhanka Nadiifi -->
-            <button id="openClearBtn" type="button" title="Nadiifi fariimaha"
-                class="flex items-center gap-1.5 bg-white/5 hover:bg-red-500/20 hover:text-red-300 active:scale-95 text-haleel-muted px-3 py-1.5 rounded-full transition border border-white/5 text-xs font-medium">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                </svg>
-                <span>Nadiifi</span>
-            </button>
+            <!-- 📞 Call & 📹 Video Call (mustaqbalka) -->
+            <div class="flex items-center gap-1 shrink-0">
+                <button id="callBtn" type="button" title="Wicitaan cod ah" aria-label="Wicitaan"
+                    class="w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-text flex items-center justify-center transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                </button>
+                <button id="videoCallBtn" type="button" title="Video Call (Mustaqbalka)" aria-label="Video Call"
+                    class="relative w-9 h-9 rounded-full hover:bg-white/10 active:scale-90 text-haleel-muted flex items-center justify-center transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                </button>
+            </div>
         </header>
 
         <!-- ===================== QAYBTA FARIIMAHA ===================== -->
         <main id="chatContainer" class="flex-1 overflow-y-auto custom-scroll chat-pattern px-3 py-4 space-y-3">
-            <!-- Calaamadda Maanta -->
             <div class="flex justify-center mb-1">
                 <span class="bg-haleel-header/90 text-haleel-muted text-[11px] font-medium px-3 py-1 rounded-lg shadow border border-white/5">
-                    Maanta • Wada-sheekeysiga waa kaydsan yahay
+                    Maanta • Wada-sheekeysiga waa ammaan
                 </span>
             </div>
-
-            <!-- Liiska Fariimaha -->
             <div id="messagesList" class="flex flex-col space-y-2.5 pb-2"></div>
         </main>
 
-        <!-- ===================== BAR-KA HOOSE EE DIRISTA ===================== -->
-        <footer class="bg-haleel-header border-t border-white/5 px-2.5 pt-2.5 safe-bottom shrink-0 z-20">
+        <!-- ===================== QAYBTA HOOSE ===================== -->
+        <footer class="relative bg-haleel-header border-t border-white/5 px-2.5 pt-2.5 safe-bottom shrink-0 z-20">
+
+            <!-- Sanduuqa Emojis (😊) -->
+            <div id="emojiPicker" class="hidden absolute bottom-full left-2.5 mb-2 bg-haleel-header border border-white/10 rounded-2xl p-2.5 shadow-2xl grid grid-cols-7 gap-1.5 z-30">
+                <!-- Waxaa buuxinaya JS -->
+            </div>
+
+            <!-- Menu-ga Attach (📷 Camera / 🖼️ Gallery) -->
+            <div id="attachMenu" class="hidden absolute bottom-full left-12 mb-2 bg-haleel-header border border-white/10 rounded-2xl p-2 shadow-2xl flex flex-col gap-1 min-w-[155px] z-30">
+                <button id="openCameraBtn" type="button" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-sm text-haleel-text transition text-left">
+                    <span>📷</span> <span>Camera</span>
+                </button>
+                <button id="openGalleryBtn" type="button" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-sm text-haleel-text transition text-left">
+                    <span>🖼️</span> <span>Gallery</span>
+                </button>
+            </div>
 
             <!-- Muujinta marka cod la duubayo -->
             <div id="recordingBar" class="hidden items-center justify-between bg-haleel-input rounded-2xl px-4 py-2.5 mb-2 border border-red-500/30">
@@ -237,33 +204,38 @@
                 </div>
             </div>
 
-            <!-- Bar-ka caadiga ah ee qoraalka, sawirka & codka -->
+            <!-- Input Bar-ka -->
             <div id="inputBar" class="flex items-end gap-2">
-                <!-- Input qarsoon oo sawirka lagu soo xulo -->
-                <input type="file" id="imageInput" accept="image/*" class="hidden">
+                <!-- Inputs qarsoon oo Camera & Gallery -->
+                <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden">
+                <input type="file" id="galleryInput" accept="image/*" class="hidden">
 
-                <div class="flex-1 flex items-end bg-haleel-input rounded-3xl px-2 py-1.5 border border-white/5 shadow-inner">
-                    <!-- Badhanka Sawirka -->
-                    <button id="attachImageBtn" type="button" title="Dir Sawir" aria-label="Dir Sawir"
-                        class="w-10 h-10 rounded-full text-haleel-muted hover:text-haleel-accent active:scale-90 flex items-center justify-center transition shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
+                <div class="flex-1 flex items-end bg-haleel-input rounded-3xl px-1.5 py-1 border border-white/5 shadow-inner">
+                    <!-- 😊 Emoji -->
+                    <button id="emojiBtn" type="button" title="Emoji" aria-label="Emoji"
+                        class="w-9 h-9 rounded-full text-haleel-muted hover:text-haleel-accent active:scale-90 flex items-center justify-center transition shrink-0 text-lg">
+                        😊
                     </button>
 
-                    <!-- Meesha fariinta lagu qoro -->
-                    <textarea id="messageInput" rows="1" placeholder="Fariin qor..."
-                        class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted leading-snug px-2 py-2 outline-none resize-none max-h-28 overflow-y-auto custom-scroll"></textarea>
+                    <!-- 📝 Qor fariin -->
+                    <textarea id="messageInput" rows="1" placeholder="Qor fariin..."
+                        class="flex-1 bg-transparent text-haleel-text placeholder-haleel-muted leading-snug px-1.5 py-2 outline-none resize-none max-h-28 overflow-y-auto custom-scroll"></textarea>
+
+                    <!-- 📎 Attach -->
+                    <button id="attachBtn" type="button" title="Attach" aria-label="Attach"
+                        class="w-9 h-9 rounded-full text-haleel-muted hover:text-haleel-accent active:scale-90 flex items-center justify-center transition shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                        </svg>
+                    </button>
                 </div>
 
-                <!-- Badhanka Codka (Duub Cod) ama Dir -->
-                <button id="actionBtn" type="button" title="Duub Cod" aria-label="Duub Cod"
-                    class="w-12 h-12 rounded-full bg-haleel-accent hover:bg-haleel-accentHover active:scale-90 text-white flex items-center justify-center shadow-lg transition shrink-0">
-                    <!-- Mic Icon -->
-                    <svg id="micIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <!-- 🎤 Record Voice / ➤ Send -->
+                <button id="actionBtn" type="button" title="Record Voice" aria-label="Record Voice"
+                    class="w-11 h-11 rounded-full bg-haleel-accent hover:bg-haleel-accentHover active:scale-90 text-white flex items-center justify-center shadow-lg transition shrink-0">
+                    <svg id="micIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
                     </svg>
-                    <!-- Send Icon -->
                     <svg id="sendIcon" class="w-5 h-5 ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
                     </svg>
@@ -276,39 +248,11 @@
     </div>
 
     <script>
-        /* ===================== XIRITAANKA PINCH-TO-ZOOM & DOUBLE-TAP ===================== */
-        let lastTouchEnd = 0;
-
-        document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-        document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
-        document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
-
-        document.addEventListener('touchstart', (e) => {
-            if (e.touches.length > 1) e.preventDefault();
-        }, { passive: false });
-
-        document.addEventListener('touchmove', (e) => {
-            if (e.touches.length > 1 || (e.scale !== undefined && e.scale !== 1)) {
-                e.preventDefault();
-            }
-        }, { passive: false });
-
-        document.addEventListener('touchend', (e) => {
-            const now = Date.now();
-            if (now - lastTouchEnd <= 300) {
-                e.preventDefault();
-            }
-            lastTouchEnd = now;
-        }, { passive: false });
-
-        document.addEventListener('wheel', (e) => {
-            if (e.ctrlKey || e.metaKey) e.preventDefault();
-        }, { passive: false });
-
         /* ===================== CONFIG & STATE ===================== */
-        const STORAGE_KEY = 'haleel_chats_messages_v1';
+        const STORAGE_KEY = 'haleel_chats_messages_v2';
         const DEFAULT_USER = 'Aniga';
         const MAX_MESSAGES = 80;
+        const EMOJIS = ['😊','😂','❤️','👍','🙏','🔥','🎉','😍','😢','😎','🤝','👋','✨','💯'];
 
         let messages = [];
         let mediaRecorder = null;
@@ -326,8 +270,15 @@
         const actionBtn = document.getElementById('actionBtn');
         const micIcon = document.getElementById('micIcon');
         const sendIcon = document.getElementById('sendIcon');
-        const attachImageBtn = document.getElementById('attachImageBtn');
-        const imageInput = document.getElementById('imageInput');
+
+        const emojiBtn = document.getElementById('emojiBtn');
+        const emojiPicker = document.getElementById('emojiPicker');
+        const attachBtn = document.getElementById('attachBtn');
+        const attachMenu = document.getElementById('attachMenu');
+        const openCameraBtn = document.getElementById('openCameraBtn');
+        const openGalleryBtn = document.getElementById('openGalleryBtn');
+        const cameraInput = document.getElementById('cameraInput');
+        const galleryInput = document.getElementById('galleryInput');
 
         const inputBar = document.getElementById('inputBar');
         const recordingBar = document.getElementById('recordingBar');
@@ -335,10 +286,9 @@
         const cancelRecBtn = document.getElementById('cancelRecBtn');
         const sendRecBtn = document.getElementById('sendRecBtn');
 
-        const openClearBtn = document.getElementById('openClearBtn');
-        const clearModal = document.getElementById('clearModal');
-        const cancelClearBtn = document.getElementById('cancelClearBtn');
-        const confirmClearBtn = document.getElementById('confirmClearBtn');
+        const backBtn = document.getElementById('backBtn');
+        const callBtn = document.getElementById('callBtn');
+        const videoCallBtn = document.getElementById('videoCallBtn');
 
         const imageLightbox = document.getElementById('imageLightbox');
         const lightboxImg = document.getElementById('lightboxImg');
@@ -351,20 +301,16 @@
             toast.textContent = msg;
             toast.classList.remove('hidden');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
         }
 
         function getCurrentTime() {
             const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            return `${hh}:${mm}`;
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         }
 
         function formatSeconds(sec) {
-            const m = String(Math.floor(sec / 60)).padStart(2, '0');
-            const s = String(sec % 60).padStart(2, '0');
-            return `${m}:${s}`;
+            return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
         }
 
         function escapeHTML(str) {
@@ -379,15 +325,63 @@
             });
         }
 
-        /* ===================== LOCALSTORAGE KEYDINTA JOOGTADA AH ===================== */
+        /* ===================== HEADER ACTIONS ===================== */
+        backBtn.addEventListener('click', () => showToast('Dib ugu laabasho liiska sheekada...'));
+        callBtn.addEventListener('click', () => showToast('Wicitaan cod ah ayaa bilaabmaya... 📞'));
+        videoCallBtn.addEventListener('click', () => showToast('Video Call waxaa lagu soo kordhin doonaa mustaqbalka 📹'));
+
+        /* ===================== EMOJI & ATTACH MENUS ===================== */
+        EMOJIS.forEach(em => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = em;
+            btn.className = 'w-8 h-8 rounded-lg hover:bg-white/10 text-lg flex items-center justify-center transition';
+            btn.addEventListener('click', () => {
+                messageInput.value += em;
+                messageInput.focus();
+                updateActionButton();
+                emojiPicker.classList.add('hidden');
+            });
+            emojiPicker.appendChild(btn);
+        });
+
+        emojiBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            attachMenu.classList.add('hidden');
+            emojiPicker.classList.toggle('hidden');
+        });
+
+        attachBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            emojiPicker.classList.add('hidden');
+            attachMenu.classList.toggle('hidden');
+        });
+
+        openCameraBtn.addEventListener('click', () => {
+            attachMenu.classList.add('hidden');
+            cameraInput.click();
+        });
+
+        openGalleryBtn.addEventListener('click', () => {
+            attachMenu.classList.add('hidden');
+            galleryInput.click();
+        });
+
+        document.addEventListener('click', () => {
+            emojiPicker.classList.add('hidden');
+            attachMenu.classList.add('hidden');
+        });
+
+        /* ===================== LOCALSTORAGE ===================== */
         function getWelcomeMessage() {
             return {
                 id: 'welcome_msg',
-                sender: 'Maamulka Haleel Chats',
+                sender: 'Haleel Admin',
                 type: 'text',
-                content: 'Ku soo dhowow Haleel Chats! 👋\nSi toos ah ayaad u diri kartaa fariin qoraal ah, cod, ama sawir. Dhammaan fariimahaagu si toos ah ayay u kaydsanayaan xitaa haddii aad ka baxdo.',
-                time: 'Hada',
-                isMe: false
+                content: 'Asc! Ku soo dhowow Haleel Chats 👋\nWaxaad soo diri kartaa qoraal, sawir (Camera ama Gallery), iyo cod.',
+                time: getCurrentTime(),
+                isMe: false,
+                status: 'seen'
             };
         }
 
@@ -401,32 +395,29 @@
                         return;
                     }
                 }
-            } catch (err) {
-                console.warn('Akhrista localStorage wuu ku fashilmay:', err);
-            }
+            } catch (err) {}
             messages = [getWelcomeMessage()];
         }
 
         function saveMessages() {
-            if (messages.length > MAX_MESSAGES) {
-                messages = messages.slice(messages.length - MAX_MESSAGES);
-            }
+            if (messages.length > MAX_MESSAGES) messages = messages.slice(messages.length - MAX_MESSAGES);
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-            } catch (err) {
-                // Haddii kaydku buuxsamo, ka saar fariimihii hore ee culus oo mar kale isku day
-                try {
-                    const trimmed = messages.slice(-20);
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
-                    messages = trimmed;
-                    showToast('Kaydka waa la habeeyay si fariimaha cusub u galaan');
-                } catch (e2) {
-                    showToast('Kaydka taleefanku wuu buuxsamay');
-                }
-            }
+            } catch (err) {}
         }
 
-        /* ===================== DHISIDDA & MUUJINTA FARIIMAHA ===================== */
+        /* ===================== TICKS (✓ Sent / ✓✓ Seen) ===================== */
+        function getTicksHTML(status) {
+            if (status === 'seen') {
+                return `<svg class="w-3.5 h-3.5 text-sky-400 inline ml-0.5" title="Seen" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 12l5 5L17 7m-7 5l5 5L22 7"/>
+                </svg>`;
+            }
+            return `<svg class="w-3.5 h-3.5 text-haleel-muted inline ml-0.5" title="Sent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>`;
+        }
+
         function renderAllMessages() {
             messagesList.innerHTML = '';
             messages.forEach(msg => appendMessageElement(msg, false));
@@ -435,54 +426,38 @@
 
         function appendMessageElement(msg, animate = true) {
             const wrapper = document.createElement('div');
+            wrapper.id = `msg_${msg.id}`;
             wrapper.className = `flex w-full ${animate ? 'msg-animate' : ''} ${msg.isMe ? 'justify-end' : 'justify-start'}`;
 
             const bubbleColor = msg.isMe
                 ? 'bg-haleel-outgoing rounded-tr-none text-haleel-text'
                 : 'bg-haleel-incoming rounded-tl-none text-haleel-text border border-white/5';
 
-            const senderColor = msg.isMe ? 'text-emerald-200' : 'text-haleel-accent';
-            const ticksHTML = msg.isMe
-                ? `<svg class="w-3.5 h-3.5 text-sky-400 inline ml-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                       <path stroke-linecap="round" stroke-linejoin="round" d="M2 12l5 5L17 7m-7 5l5 5L22 7"/>
-                   </svg>`
-                : '';
-
             let bodyHTML = '';
-
             if (msg.type === 'text') {
                 bodyHTML = `<p class="text-[14.5px] leading-relaxed break-words whitespace-pre-wrap selectable-text">${escapeHTML(msg.content)}</p>`;
             } else if (msg.type === 'image') {
                 bodyHTML = `
                     <div class="overflow-hidden rounded-xl mb-1 cursor-pointer group" data-lightbox-id="${msg.id}">
-                        <img src="${msg.content}" alt="Sawir la diray" class="max-w-[240px] sm:max-w-[270px] max-h-[300px] w-full object-cover rounded-xl group-hover:opacity-95 transition">
+                        <img src="${msg.content}" alt="Sawir" class="max-w-[240px] max-h-[300px] w-full object-cover rounded-xl group-hover:opacity-95 transition">
                     </div>
                 `;
             } else if (msg.type === 'audio') {
                 const audioId = `aud_${msg.id}`;
-                const bars = [35, 65, 45, 90, 55, 80, 40, 75, 60, 95, 50, 70, 35, 60];
-                const barsHTML = bars.map(h => `<span class="w-1 rounded-full bg-white/30" style="height:${Math.max(25, h * 0.24)}px"></span>`).join('');
                 bodyHTML = `
-                    <div class="flex items-center gap-3 min-w-[215px] py-1">
+                    <div class="flex items-center gap-3 min-w-[205px] py-1">
                         <button type="button" data-audio-btn="${audioId}"
-                            class="w-10 h-10 rounded-full bg-haleel-accent hover:bg-haleel-accentHover text-white flex items-center justify-center shrink-0 shadow active:scale-90 transition">
-                            <svg class="w-4 h-4 ml-0.5 play-icon" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="w-4 h-4 pause-icon hidden" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
+                            class="w-9 h-9 rounded-full bg-haleel-accent hover:bg-haleel-accentHover text-white flex items-center justify-center shrink-0 shadow active:scale-90 transition">
+                            <svg class="w-4 h-4 ml-0.5 play-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="w-4 h-4 pause-icon hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                         </button>
-                        <div class="flex-1 flex flex-col gap-1.5">
-                            <div class="relative flex items-center justify-between gap-0.5 h-6">
-                                ${barsHTML}
-                                <div class="absolute inset-x-0 bottom-0 h-1 bg-white/15 rounded-full overflow-hidden">
-                                    <div id="prog_${audioId}" class="h-full bg-haleel-accent w-0 transition-all duration-150"></div>
-                                </div>
+                        <div class="flex-1 flex flex-col gap-1">
+                            <div class="h-1.5 bg-white/15 rounded-full overflow-hidden">
+                                <div id="prog_${audioId}" class="h-full bg-haleel-accent w-0 transition-all duration-150"></div>
                             </div>
-                            <div class="flex justify-between text-[11px] text-haleel-muted font-mono">
+                            <div class="flex justify-between text-[10.5px] text-haleel-muted font-mono">
                                 <span>Fariin Cod</span>
-                                <span>${msg.duration || '00:04'}</span>
+                                <span>${msg.duration || '00:03'}</span>
                             </div>
                         </div>
                     </div>
@@ -492,29 +467,21 @@
 
             wrapper.innerHTML = `
                 <div class="max-w-[82%] rounded-2xl px-3.5 py-2 shadow-md ${bubbleColor}">
-                    ${!msg.isMe ? `<div class="text-[11px] font-bold ${senderColor} mb-0.5">${escapeHTML(msg.sender)}</div>` : ''}
                     ${bodyHTML}
-                    <div class="flex items-center justify-end gap-0.5 mt-1 text-[10px] text-haleel-muted/90">
+                    <div class="flex items-center justify-end gap-1 mt-1 text-[10px] text-haleel-muted/90">
                         <span>${escapeHTML(msg.time)}</span>
-                        ${ticksHTML}
+                        ${msg.isMe ? `<span id="ticks_${msg.id}">${getTicksHTML(msg.status || 'sent')}</span>` : ''}
                     </div>
                 </div>
             `;
 
-            // Lightbox event for images
             if (msg.type === 'image') {
                 const imgBox = wrapper.querySelector('[data-lightbox-id]');
-                if (imgBox) {
-                    imgBox.addEventListener('click', () => openLightbox(msg.content));
-                }
+                if (imgBox) imgBox.addEventListener('click', () => openLightbox(msg.content));
             }
-
-            // Audio player event
             if (msg.type === 'audio') {
                 const btn = wrapper.querySelector('[data-audio-btn]');
-                if (btn) {
-                    btn.addEventListener('click', () => toggleAudio(`aud_${msg.id}`, btn, !!msg.content));
-                }
+                if (btn) btn.addEventListener('click', () => toggleAudio(`aud_${msg.id}`, btn, !!msg.content));
             }
 
             messagesList.appendChild(wrapper);
@@ -528,81 +495,57 @@
                 content,
                 duration,
                 time: getCurrentTime(),
-                isMe
+                isMe,
+                status: 'sent'
             };
             messages.push(msg);
             saveMessages();
             appendMessageElement(msg, true);
             scrollToBottom();
+
+            // U beddel ✓ Sent -> ✓✓ Seen 1.5 ilbiriqsi kaddib
+            if (isMe) {
+                setTimeout(() => {
+                    msg.status = 'seen';
+                    saveMessages();
+                    const ticksEl = document.getElementById(`ticks_${msg.id}`);
+                    if (ticksEl) ticksEl.innerHTML = getTicksHTML('seen');
+                }, 1500);
+            }
         }
 
         /* ===================== CIYAARIDDA CODKA ===================== */
         function setBtnPlayingState(btn, isPlaying) {
-            const playIcon = btn.querySelector('.play-icon');
-            const pauseIcon = btn.querySelector('.pause-icon');
-            if (!playIcon || !pauseIcon) return;
-            if (isPlaying) {
-                playIcon.classList.add('hidden');
-                pauseIcon.classList.remove('hidden');
-            } else {
-                playIcon.classList.remove('hidden');
-                pauseIcon.classList.add('hidden');
-            }
+            btn.querySelector('.play-icon')?.classList.toggle('hidden', isPlaying);
+            btn.querySelector('.pause-icon')?.classList.toggle('hidden', !isPlaying);
         }
 
         function toggleAudio(audioId, btn, hasSrc) {
             const prog = document.getElementById('prog_' + audioId);
-
             if (!hasSrc) {
-                // Cod jilid (fallback) haddii makarafoonku xiran yahay
-                const isCurrentlyPlaying = btn.dataset.simPlaying === 'true';
-                if (isCurrentlyPlaying) {
-                    btn.dataset.simPlaying = 'false';
-                    setBtnPlayingState(btn, false);
-                    if (prog) prog.style.width = '0%';
-                    clearTimeout(btn._simTimer);
-                } else {
-                    btn.dataset.simPlaying = 'true';
-                    setBtnPlayingState(btn, true);
-                    if (prog) prog.style.width = '100%';
-                    btn._simTimer = setTimeout(() => {
-                        btn.dataset.simPlaying = 'false';
-                        setBtnPlayingState(btn, false);
-                        if (prog) prog.style.width = '0%';
-                    }, 3000);
-                }
+                btn.dataset.sim = btn.dataset.sim === 'true' ? 'false' : 'true';
+                const playing = btn.dataset.sim === 'true';
+                setBtnPlayingState(btn, playing);
+                if (prog) prog.style.width = playing ? '100%' : '0%';
+                if (playing) setTimeout(() => { btn.dataset.sim = 'false'; setBtnPlayingState(btn, false); if (prog) prog.style.width = '0%'; }, 2500);
                 return;
             }
-
             const audio = document.getElementById(audioId);
             if (!audio) return;
-
             if (currentPlayingAudio && currentPlayingAudio !== audio) {
                 currentPlayingAudio.pause();
                 if (currentPlayingBtn) setBtnPlayingState(currentPlayingBtn, false);
             }
-
             if (audio.paused) {
                 audio.play().catch(() => showToast('Codkan lama ciyaari karin'));
                 currentPlayingAudio = audio;
                 currentPlayingBtn = btn;
                 setBtnPlayingState(btn, true);
-                audio.ontimeupdate = () => {
-                    if (audio.duration && prog) {
-                        prog.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
-                    }
-                };
-                audio.onended = () => {
-                    setBtnPlayingState(btn, false);
-                    if (prog) prog.style.width = '0%';
-                    currentPlayingAudio = null;
-                    currentPlayingBtn = null;
-                };
+                audio.ontimeupdate = () => { if (audio.duration && prog) prog.style.width = `${(audio.currentTime / audio.duration) * 100}%`; };
+                audio.onended = () => { setBtnPlayingState(btn, false); if (prog) prog.style.width = '0%'; };
             } else {
                 audio.pause();
                 setBtnPlayingState(btn, false);
-                currentPlayingAudio = null;
-                currentPlayingBtn = null;
             }
         }
 
@@ -617,44 +560,13 @@
             imageLightbox.classList.remove('flex');
             lightboxImg.src = '';
         });
-        imageLightbox.addEventListener('click', (e) => {
-            if (e.target === imageLightbox) closeLightbox.click();
-        });
-
-        /* ===================== NADIIFINTA FARIIMAHA ===================== */
-        openClearBtn.addEventListener('click', () => {
-            clearModal.classList.remove('hidden');
-            clearModal.classList.add('flex');
-        });
-        cancelClearBtn.addEventListener('click', () => {
-            clearModal.classList.add('hidden');
-            clearModal.classList.remove('flex');
-        });
-        clearModal.addEventListener('click', (e) => {
-            if (e.target === clearModal) cancelClearBtn.click();
-        });
-        confirmClearBtn.addEventListener('click', () => {
-            messages = [getWelcomeMessage()];
-            saveMessages();
-            renderAllMessages();
-            cancelClearBtn.click();
-            showToast('Dhammaan fariimaha waa la nadiifiyay');
-        });
 
         /* ===================== DIRISTA QORAALKA ===================== */
         function updateActionButton() {
             const hasText = messageInput.value.trim().length > 0;
-            if (hasText) {
-                micIcon.classList.add('hidden');
-                sendIcon.classList.remove('hidden');
-                actionBtn.title = 'Dir';
-                actionBtn.setAttribute('aria-label', 'Dir');
-            } else {
-                micIcon.classList.remove('hidden');
-                sendIcon.classList.add('hidden');
-                actionBtn.title = 'Duub Cod';
-                actionBtn.setAttribute('aria-label', 'Duub Cod');
-            }
+            micIcon.classList.toggle('hidden', hasText);
+            sendIcon.classList.toggle('hidden', !hasText);
+            actionBtn.title = hasText ? 'Send' : 'Record Voice';
         }
 
         messageInput.addEventListener('input', () => {
@@ -673,72 +585,28 @@
         function sendTextMessage() {
             const text = messageInput.value.trim();
             if (!text) return;
-            addAndPersistMessage({
-                sender: DEFAULT_USER,
-                type: 'text',
-                content: text,
-                isMe: true
-            });
+            addAndPersistMessage({ type: 'text', content: text, isMe: true });
             messageInput.value = '';
             messageInput.style.height = 'auto';
             updateActionButton();
         }
 
         actionBtn.addEventListener('click', () => {
-            if (messageInput.value.trim().length > 0) {
-                sendTextMessage();
-            } else {
-                startRecording();
-            }
+            if (messageInput.value.trim().length > 0) sendTextMessage();
+            else startRecording();
         });
 
-        /* ===================== DIRISTA SAWIRKA (COMPRESS + BASE64) ===================== */
-        function compressImageToDataURL(file, maxWidth = 900, quality = 0.72) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onerror = reject;
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onerror = reject;
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-                        if (width > maxWidth) {
-                            height = Math.round((height * maxWidth) / width);
-                            width = maxWidth;
-                        }
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        attachImageBtn.addEventListener('click', () => imageInput.click());
-        imageInput.addEventListener('change', async (e) => {
-            const file = e.target.files[0];
+        /* ===================== SAWIRRADA (CAMERA & GALLERY) ===================== */
+        function handleImageFile(file) {
             if (!file) return;
-            try {
-                const compressedDataUrl = await compressImageToDataURL(file);
-                addAndPersistMessage({
-                    sender: DEFAULT_USER,
-                    type: 'image',
-                    content: compressedDataUrl,
-                    isMe: true
-                });
-            } catch (err) {
-                showToast('Sawirka lama soo diri karin');
-            }
-            imageInput.value = '';
-        });
+            const reader = new FileReader();
+            reader.onload = (ev) => addAndPersistMessage({ type: 'image', content: ev.target.result, isMe: true });
+            reader.readAsDataURL(file);
+        }
+        cameraInput.addEventListener('change', (e) => { handleImageFile(e.target.files[0]); cameraInput.value = ''; });
+        galleryInput.addEventListener('change', (e) => { handleImageFile(e.target.files[0]); galleryInput.value = ''; });
 
-        /* ===================== DUUBISTA CODKA (MEDIARECORDER + BASE64) ===================== */
+        /* ===================== DUUBISTA CODKA ===================== */
         function stopRecordingUI() {
             clearInterval(recInterval);
             recordingBar.classList.add('hidden');
@@ -752,70 +620,43 @@
             inputBar.classList.add('hidden');
             recordingBar.classList.remove('hidden');
             recordingBar.classList.add('flex');
-
-            recInterval = setInterval(() => {
-                recSeconds++;
-                recTimer.textContent = formatSeconds(recSeconds);
-            }, 1000);
+            recInterval = setInterval(() => { recSeconds++; recTimer.textContent = formatSeconds(recSeconds); }, 1000);
 
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 usingSimulatedAudio = true;
-                showToast('Codka waxaa loo duubayaa qaab tijaabo ah');
                 return;
             }
-
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 usingSimulatedAudio = false;
                 audioChunks = [];
                 mediaRecorder = new MediaRecorder(stream);
-                mediaRecorder.ondataavailable = (ev) => {
-                    if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
-                };
+                mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
                 mediaRecorder.start();
             } catch (err) {
                 usingSimulatedAudio = true;
-                showToast('Codka waxaa loo duubayaa qaab tijaabo ah');
             }
         }
 
         cancelRecBtn.addEventListener('click', () => {
             if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-                mediaRecorder.onstop = () => {
-                    mediaRecorder.stream.getTracks().forEach(t => t.stop());
-                };
+                mediaRecorder.onstop = () => mediaRecorder.stream.getTracks().forEach(t => t.stop());
                 mediaRecorder.stop();
             }
             stopRecordingUI();
-            showToast('Duubista codka waa la joojiyay');
         });
 
         sendRecBtn.addEventListener('click', () => {
             const finalDuration = formatSeconds(Math.max(1, recSeconds));
             if (usingSimulatedAudio || !mediaRecorder || mediaRecorder.state === 'inactive') {
                 stopRecordingUI();
-                addAndPersistMessage({
-                    sender: DEFAULT_USER,
-                    type: 'audio',
-                    content: null,
-                    duration: finalDuration,
-                    isMe: true
-                });
+                addAndPersistMessage({ type: 'audio', content: null, duration: finalDuration, isMe: true });
                 return;
             }
-
             mediaRecorder.onstop = () => {
                 const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
                 const reader = new FileReader();
-                reader.onloadend = () => {
-                    addAndPersistMessage({
-                        sender: DEFAULT_USER,
-                        type: 'audio',
-                        content: reader.result,
-                        duration: finalDuration,
-                        isMe: true
-                    });
-                };
+                reader.onloadend = () => addAndPersistMessage({ type: 'audio', content: reader.result, duration: finalDuration, isMe: true });
                 reader.readAsDataURL(blob);
                 mediaRecorder.stream.getTracks().forEach(t => t.stop());
             };
@@ -823,7 +664,7 @@
             stopRecordingUI();
         });
 
-        /* ===================== BILOWGA APP-KA ===================== */
+        /* ===================== BILOWGA ===================== */
         window.addEventListener('DOMContentLoaded', () => {
             loadMessages();
             renderAllMessages();
