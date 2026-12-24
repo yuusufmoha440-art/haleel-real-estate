@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Haleel Admin Chat</title>
+</head>
+
+<body>
+
+<h2>Haleel Admin Messages</h2>
+
+<div id="adminMessages"></div>
+
+
+<script>
+
+async function loadAdminMessages(){
+
+    const response = await fetch("/api/admin/chat/messages", {
+        credentials:"include"
+    });
+
+
+    const result = await response.json();
+
+
+    if(!result.success){
+        alert(result.message);
+        return;
+    }
+
+
+    const box = document.getElementById("adminMessages");
+
+    box.innerHTML="";
+
+
+    result.messages.forEach(msg=>{
+
+        box.innerHTML += `
+            <div style="
+            padding:10px;
+            margin:10px;
+            background:#eee;
+            border-radius:10px;
+            ">
+
+            <b>Account ID:</b> ${msg.sender_id}
+
+            <br>
+
+            ${msg.message}
+
+            <br>
+
+            <small>
+            ${new Date(msg.sent_at).toLocaleString()}
+            </small>
+
+            </div>
+        `;
+
+    });
+
+}
+
+
+loadAdminMessages();
+
+
+</script>
+
+
+</body>
+</html>
