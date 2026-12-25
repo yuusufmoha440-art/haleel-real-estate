@@ -2686,51 +2686,7 @@ body.dark .ejaar-listing-body h3{color:#f1f5f9}
 
 </style>
 <style>
-.phub-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
-.phub-actions .farsamo-action{flex:1 1 140px;min-width:0}
-@media(max-width:480px){.phub-actions{flex-direction:column}.phub-actions .farsamo-action{width:100%}}
-</style>
-<style>
-/* FARSAMO ORDER FORM */
-.farsamo-order-overlay{
-  display:none;position:fixed;inset:0;z-index:100001;align-items:center;justify-content:center;
-  padding:18px;background:rgba(3,13,24,.68);backdrop-filter:blur(8px)
-}
-.farsamo-order-overlay.show{display:flex;animation:farsamoFade .2s ease}
-.farsamo-order-modal{
-  width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;
-  padding:28px;color:#122033;box-shadow:0 30px 90px rgba(0,0,0,.30);position:relative;animation:farsamoUp .28s ease
-}
-.farsamo-order-close{position:absolute;right:14px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:#eef2f6;color:#203040;font-size:27px;cursor:pointer}
-.farsamo-order-head{display:flex;gap:14px;align-items:center;padding-right:48px;margin-bottom:24px}
-.farsamo-order-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#006CC2,#20B26B);color:#fff;font-size:25px;box-shadow:0 10px 25px rgba(0,108,194,.18)}
-.farsamo-order-head small{display:block;color:#006CC2;font-weight:900;letter-spacing:.10em;text-transform:uppercase;font-size:11px}
-.farsamo-order-head h2{margin:4px 0 5px;font-size:26px}
-.farsamo-order-head p{margin:0;color:#718096;line-height:1.5}
-.farsamo-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.farsamo-field{display:flex;flex-direction:column;gap:7px}
-.farsamo-field.full{grid-column:1/-1}
-.farsamo-field label{font-size:13px;font-weight:850;color:#43576b}
-.farsamo-field input,.farsamo-field select,.farsamo-field textarea{width:100%;box-sizing:border-box;border:1px solid #dce4ec;border-radius:13px;background:#f9fbfd;color:#17283a;padding:13px 14px;font:inherit;outline:none;transition:.2s}
-.farsamo-field input,.farsamo-field select{height:48px}
-.farsamo-field textarea{min-height:110px;resize:vertical}
-.farsamo-field input:focus,.farsamo-field select:focus,.farsamo-field textarea:focus{border-color:#006CC2;box-shadow:0 0 0 4px rgba(0,108,194,.09);background:#fff}
-.farsamo-submit-row{display:flex;gap:11px;margin-top:21px}
-.farsamo-cancel,.farsamo-submit{flex:1;border:0;border-radius:13px;padding:14px 18px;font-weight:900;cursor:pointer;transition:.2s}
-.farsamo-cancel{background:#edf1f5;color:#25364a}.farsamo-submit{background:linear-gradient(135deg,#006CC2,#20B26B);color:#fff;box-shadow:0 10px 24px rgba(0,108,194,.18)}
-.farsamo-cancel:hover,.farsamo-submit:hover{transform:translateY(-2px)}
-.farsamo-order-status{margin-top:12px;font-size:13px;font-weight:800;text-align:center;min-height:18px}
-@keyframes farsamoFade{from{opacity:0}to{opacity:1}}
-@keyframes farsamoUp{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-@media(max-width:650px){
- .farsamo-order-modal{padding:21px;border-radius:21px;max-height:94vh}
- .farsamo-form-grid{grid-template-columns:1fr}.farsamo-field.full{grid-column:auto}
- .farsamo-submit-row{flex-direction:column-reverse}.farsamo-cancel,.farsamo-submit{width:100%}
- .farsamo-order-head h2{font-size:22px}
-}
-</style>
-</head>
-<body>
+
 <section class="auth-gate" id="authGate">
   <div class="auth-shell">
     <div class="auth-brand-panel">
