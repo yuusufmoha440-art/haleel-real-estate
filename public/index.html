@@ -5453,6 +5453,78 @@ const HALEEL_BACKEND_URL =
 ========================================================= */
 
 /* =========================================================
+   PROPERTY RENDER
+========================================================= */
+function renderProperties(list,targetId="propertyGrid"){
+const grid=$(targetId);
+if(!grid)return;
+grid.innerHTML="";
+list.forEach(property=>{
+const card=document.createElement("div");
+card.className="property-card";
+card.innerHTML=`
+<div class="property-image-wrap">
+<img
+class="property-image"
+src="${property.image}"
+alt="${escapeHTML(property.title)}"
+loading="lazy"
+onerror="this.style.opacity='.35'">
+<span class="property-status">
+${escapeHTML(property.status)}
+</span>
+<button
+class="property-favorite"
+type="button"
+onclick="toggleFavorite(this)">
+♡
+</button>
+</div>
+<div class="property-content">
+<div class="property-type">
+${escapeHTML(property.type)}
+</div>
+<h3>
+${escapeHTML(property.title)}
+</h3>
+<div class="location">
+📍 ${escapeHTML(property.city)} —
+${escapeHTML(property.neighborhood)}
+</div>
+<div class="property-meta">
+<span class="meta-item">
+🛏 ${property.bedrooms} Qol
+</span>
+<span class="meta-item">
+🚿 ${property.bathrooms} Suuli
+</span>
+<span class="meta-item">
+📐 ${escapeHTML(property.size)}
+</span>
+</div>
+<div class="property-bottom">
+<div class="price">
+$${property.rent}
+<small>/ Month</small>
+</div>
+<button
+class="btn btn-primary view-btn"
+onclick="openPropertyDetails(${property.id})">
+View Details
+</button>
+</div>
+</div>
+`;
+grid.appendChild(card);
+});
+}
+function renderHomeProperties(){
+renderProperties(
+properties.slice(0,3),
+"homePropertyGrid"
+);
+}
+/* =========================================================
    FILTER
 ========================================================= */
 function filterProperties(){
